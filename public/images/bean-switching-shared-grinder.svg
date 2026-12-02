@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" role="img" aria-labelledby="title desc">
+  <title id="title">Two removable bean hoppers feed one grinder</title>
+  <desc id="desc">Regular and decaf beans can stay in separate removable hoppers, but the mounted hopper feeds a shared grinder and brew path.</desc>
+  <rect width="820" height="310" rx="20" fill="#f8f4e9"/>
+  <text x="32" y="42" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#20211f">What a hopper swap separates</text>
+  <rect x="32" y="79" width="210" height="88" rx="12" fill="#fff" stroke="#2b3329" stroke-width="2"/>
+  <text x="137" y="116" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#20211f">Regular</text>
+  <text x="137" y="144" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#454942">removable hopper</text>
+  <rect x="32" y="185" width="210" height="88" rx="12" fill="#fff" stroke="#2b3329" stroke-width="2"/>
+  <text x="137" y="222" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#20211f">Decaf</text>
+  <text x="137" y="250" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#454942">removable hopper</text>
+  <path d="M257 125 H330 V176 H373 M257 229 H330 V176" fill="none" stroke="#2b3329" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m363 166 13 10-13 10" fill="none" stroke="#2b3329" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="385" y="130" width="170" height="92" rx="14" fill="#ffda36" stroke="#2b3329" stroke-width="2"/>
+  <text x="470" y="169" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#20211f">One shared</text>
+  <text x="470" y="196" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#20211f">grinder</text>
+  <path d="M558 176 H617" stroke="#2b3329" stroke-width="4" stroke-linecap="round"/>
+  <path d="m606 166 13 10-13 10" fill="none" stroke="#2b3329" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="630" y="130" width="158" height="92" rx="14" fill="#fff" stroke="#2b3329" stroke-width="2"/>
+  <text x="709" y="169" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#20211f">One shared</text>
+  <text x="709" y="196" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#20211f">brew path</text>
+  <text x="385" y="271" font-family="Arial,sans-serif" font-size="15" fill="#454942">A swap does not certify zero carryover.</text>
+</svg>
