@@ -140158,16 +140158,40 @@
     "page:f31f4586b295314e90ea": {
       "sourcePath": "/espresso-machine/ninja-luxe-cafe-pro-es701/video/toms-coffee-corner/",
       "path": "/espresso-maschine/ninja-luxe-cafe-pro-es701/video/toms-coffee-ecke/"
+    },
+    "page:e2684557a714188fa081": {
+      "sourcePath": "/espresso-machine/best-bean-switching-superautomatic-espresso-machines/",
+      "path": "/espresso-maschine/beste-bohnen-wechsel-superautomatische-espresso-maschinen/"
+    },
+    "page:0d1240bc0a6d27ddf413": {
+      "sourcePath": "/espresso-machine/profitec-go-2-0/",
+      "path": "/espresso-maschine/profitec-go-2-0/"
+    },
+    "page:e6391ea2e8714e916938": {
+      "sourcePath": "/grinder/baratza-vario-w-plus/",
+      "path": "/mahlwerk/baratza-vario-w-plus/"
+    },
+    "page:0420378a624519addd80": {
+      "sourcePath": "/grinder/baratza-vario-w-plus/video/lifestyle-lab/",
+      "path": "/mahlwerk/baratza-vario-w-plus/video/lifestyle-lab/"
+    },
+    "page:0f805ce699351e980a24": {
+      "sourcePath": "/grinder/eureka-mignon-specialita/",
+      "path": "/mahlwerk/eureka-mignon-specialita/"
+    },
+    "page:3280f5119dc81b7747b3": {
+      "sourcePath": "/grinder/eureka-mignon-specialita/video/toms-coffee-corner/",
+      "path": "/mahlwerk/eureka-mignon-specialita/video/toms-coffee-corner/"
     }
   },
   "lastModel": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
   "lastUsage": {
-    "prompt_tokens": 1564,
-    "completion_tokens": 741,
-    "total_tokens": 2305,
+    "prompt_tokens": 771,
+    "completion_tokens": 206,
+    "total_tokens": 977,
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "neurons": 193.46897888183594
+    "neurons": 62.75067138671875
   }
 }
