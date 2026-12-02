@@ -1,35 +1,22 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
 import CoffeeFinder from '../components/CoffeeFinder.astro';
+import HomeMachineGuide from '../components/HomeMachineGuide.astro';
+import HomeReviewPicks from '../components/HomeReviewPicks.astro';
 import '../styles/journal.css';
 
 const base = import.meta.env.BASE_URL;
 ---
 
-<HomeLayout>
+<HomeLayout
+  title="What Espresso Machine Should I Buy? | Coffeedant"
+  description="Find the best home espresso machine for your drinks, budget and counter space. Take the espresso machine finder quiz or compare our picks for beginners, lattes and more."
+  image="images/home-espresso-pour.webp"
+  imageAlt="Espresso pouring into a yellow ceramic cup"
+>
   <main id="main-content">
-    <section class="hero">
-      <div class="shell hero-grid">
-        <div>
-          <p class="eyebrow">Independent coffee gear guidance</p>
-          <h1>Find your espresso machine. Fast.</h1>
-          <p class="hero-copy">Tell us only what you know. The Coffee Finder searches every published espresso-machine review and builds a practical shortlist around your budget, drinks, workflow, space, and experience.</p>
-          <ul class="proof-row" aria-label="What Coffeedant offers">
-            <li>Buyer-first reviews</li>
-            <li>Real trade-offs</li>
-            <li>No jargon wall</li>
-          </ul>
-        </div>
-
-        <aside class="finder" aria-label="Coffee Finder introduction" data-label="60-sec shortlist">
-          <p class="finder-step">Start with one constraint</p>
-          <h2>Every filter is optional.</h2>
-          <p>Choose a budget, workflow, or drink style—or search the complete catalog immediately. High-end ranges now extend beyond $5,000.</p>
-          <a class="finder-button" href="#coffee-finder">Open the Coffee Finder →</a>
-          <p class="finder-note">No email required. Results update instantly.</p>
-        </aside>
-      </div>
-    </section>
+    <HomeMachineGuide />
+    <HomeReviewPicks />
 
     <section class="journal-home-entry" aria-labelledby="journal-home-title">
       <div class="shell">
@@ -83,7 +70,7 @@ const base = import.meta.env.BASE_URL;
           <li><div><strong>Start with the routine</strong><span>Drink preference, volume, experience, and available time.</span></div></li>
           <li><div><strong>Translate the hardware</strong><span>Heat-up, temperature control, grinder quality, steam, and cleanup.</span></div></li>
           <li><div><strong>Name the trade-offs</strong><span>Every recommendation includes who should skip it and why.</span></div></li>
-          <li><div><strong>Keep the catalog current</strong><span>The finder re-indexes every review every two weeks and incorporates current Amazon offer data where an exact listing is verified.</span></div></li>
+          <li><div><strong>Compare the whole setup</strong><span>The finder accounts for a separate grinder when you need one, so you can budget for the way you actually make coffee.</span></div></li>
         </ol>
       </div>
     </section>

@@ -1,0 +1,154 @@
+---
+import EspressoGuideIcon, { type IconName } from './EspressoGuideIcon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const machines = `${base}espresso-machine/`;
+type Guide = [slug: string, label: string, icon: IconName];
+const featured: Guide[] = [
+  ['superautomatic', 'Superautomatic machines', 'automatic'],
+  ['built-in-grinder', 'Built-in grinder', 'grinder'],
+  ['small', 'Compact machines', 'compact'],
+  ['beginners', 'For beginners', 'beginner'],
+  ['cheap-budget-under-500', 'Under $500', 'budget'],
+  ['best-espresso-machines-for-back-to-back-milk-drinks', 'Milk drinks', 'milk'],
+];
+const more: Guide[] = [
+  ['prosumer-under-1000', 'Prosumer under $1,000', 'prosumer'],
+  ['without-grinder', 'Without grinder', 'separate'],
+  ['single-boiler', 'Single boiler', 'boiler'],
+  ['best-manual-espresso-makers-no-plug', 'Manual espresso', 'manual'],
+  ['best-espresso-machines-for-espresso-drip-cold-coffee', 'Multi-drink machines', 'drinks'],
+  ['best-bean-switching-superautomatic-espresso-machines', 'Bean switching', 'beans'],
+];
+---
+<section class="machine-entry" aria-labelledby="home-machine-title">
+  <div class="shell">
+    <header class="machine-cover">
+      <p class="cover-kicker">Independent espresso guides</p>
+      <h1 id="home-machine-title">Find <em>your</em><br />espresso machine.</h1>
+      <p class="machine-lede">One espresso before work or four lattes back to back? Tell us what you drink and what you want to spend. We’ll shortlist machines that fit your routine and your counter.</p>
+      <img class="cover-photo" src={`${base}images/home-espresso-pour.webp`} width="900" height="600" alt="Espresso pouring from a chrome portafilter into a yellow ceramic cup." fetchpriority="high" />
+    </header>
+
+    <nav class="guide-index" aria-labelledby="guide-index-title">
+      <div class="guide-intro">
+        <h2 id="guide-index-title">Shop by what matters to you</h2>
+        <a href={machines}>All espresso machines</a>
+      </div>
+      <ul class="guide-tiles">
+        {featured.map(([slug, label, icon]) => (
+          <li><a href={`${machines}${slug}/`}><EspressoGuideIcon name={icon} />{label}</a></li>
+        ))}
+      </ul>
+      <details class="more-guides" open>
+        <summary><span>More buying guides</span><span aria-hidden="true" class="disclosure-mark"></span></summary>
+        <ul class="guide-tiles">
+          {more.map(([slug, label, icon]) => (
+            <li><a href={`${machines}${slug}/`}><EspressoGuideIcon name={icon} />{label}</a></li>
+          ))}
+        </ul>
+      </details>
+    </nav>
+
+    <nav class="machine-actions" aria-label="Espresso shopping tools">
+      <a class="quiz-action" href={`${machines}#coffee-finder`}>
+        <EspressoGuideIcon name="finder" />
+        <span><strong>Espresso machine finder</strong><small>7-question quiz · No email needed</small></span>
+      </a>
+      <a class="deals-action" href={`${base}deals/`}>
+        <span class="neon-sign"><i aria-hidden="true">✦</i><strong>Deals</strong><i aria-hidden="true">✦</i></span>
+      </a>
+      <a class="video-action" href={`${base}videos/`}><EspressoGuideIcon name="play" /><strong>Watch videos</strong></a>
+    </nav>
+  </div>
+</section>
+
+<script>
+  const extraGuides = document.querySelector<HTMLDetailsElement>('.more-guides');
+  if (extraGuides) {
+    const narrow = window.matchMedia('(max-width: 760px)');
+    const setGuides = () => { extraGuides.open = !narrow.matches; };
+    setGuides();
+    narrow.addEventListener('change', setGuides);
+  }
+</script>
+
+<style>
+  .machine-entry { --blue: #243cce; --rust: #8a4329; color: #1b1a17; background: #fffefa; padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(1.8rem, 3vw, 2.8rem); }
+  .machine-cover { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); grid-template-areas: 'kicker photo' 'title photo' 'copy photo'; align-items: center; column-gap: clamp(1.5rem, 4.3vw, 4.25rem); }
+  .cover-kicker { grid-area: kicker; display: flex; align-items: center; gap: .65rem; margin: 0 0 .95rem; color: var(--rust); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .cover-kicker::before { content: ''; width: 1.8rem; height: 2px; background: var(--rust); }
+  .machine-cover h1 { grid-area: title; margin: 0; max-width: none; font-size: clamp(3rem, 5.1vw, 4.65rem); font-weight: 850; letter-spacing: -.07em; line-height: .99; }
+  .machine-cover em { display: inline-block; margin-inline: .015em; padding: 0 .14em .055em .08em; color: white; background: var(--blue); box-shadow: 0 .065em var(--blue); transform: rotate(-3deg); font: italic normal 1.02em/.88 Georgia, serif; letter-spacing: -.075em; }
+  .machine-lede { grid-area: copy; max-width: 53ch; margin: 1.1rem 0 0; font-size: clamp(1rem, 1.4vw, 1.16rem); line-height: 1.48; color: #413e36; }
+  .cover-photo { grid-area: photo; align-self: stretch; width: 100%; height: 100%; min-height: 0; max-height: 19rem; object-fit: cover; object-position: center 51%; }
+  .guide-index { margin-top: clamp(1.55rem, 3.2vw, 2.75rem); }
+  .guide-intro { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .8rem; }
+  .guide-intro h2 { margin: 0; font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.1; letter-spacing: -.045em; }
+  .guide-intro a { color: #504b40; font-size: .9rem; font-weight: 650; text-underline-offset: .2em; }
+  .guide-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; border-top: 1px solid #bbb5a7; border-left: 1px solid #bbb5a7; }
+  .guide-tiles li { min-width: 0; }
+  .guide-tiles a { display: flex; height: 100%; min-height: 4rem; align-items: center; gap: .65rem; padding: .68rem .8rem; border-right: 1px solid #bbb5a7; border-bottom: 1px solid #bbb5a7; background: #faf9f3; color: #28251e; font-size: .94rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.16; text-decoration: none; }
+  .guide-tiles svg { flex: none; color: #53452b; }
+  .guide-tiles a:hover, .guide-tiles a:focus-visible { background: #ffed90; color: #19170e; }
+  .guide-index a:focus-visible, .machine-actions a:focus-visible, .more-guides summary:focus-visible { position: relative; z-index: 1; outline: 3px solid var(--blue); outline-offset: 2px; }
+  .more-guides .guide-tiles { border-top: 0; }
+  .more-guides summary { display: none; cursor: pointer; }
+  .machine-actions { display: grid; grid-template-columns: 1.55fr .88fr 1fr; gap: .75rem; margin-top: 1.1rem; }
+  .machine-actions > a { display: flex; min-height: 4.55rem; align-items: center; justify-content: center; gap: .72rem; padding: .65rem 1rem; text-decoration: none; line-height: 1.12; }
+  .machine-actions strong { font-size: clamp(1rem, 1.55vw, 1.35rem); letter-spacing: -.035em; }
+  .quiz-action { border: 2px solid var(--blue); background: var(--blue); color: white; box-shadow: 3px 3px 0 #171813; }
+  .quiz-action svg { width: 2.25rem; height: 2.25rem; flex: none; }
+  .quiz-action small { display: block; margin-top: .28rem; font-size: .84rem; line-height: 1.25; }
+  .quiz-action:hover { background: #192d9e; }
+  .deals-action { background: #2c201f; color: #ffdda2; }
+  .neon-sign { display: inline-flex; gap: .7rem; align-items: center; justify-content: center; border: 1.5px solid #ffab82; border-radius: 50%; padding: .2rem 1.1rem .3rem; transform: rotate(-4deg); box-shadow: 0 0 6px #f4775780, inset 0 0 4px #f4775777; }
+  .neon-sign strong { font: italic 700 1.7rem/1 Georgia, serif; color: #fff1cd; text-shadow: 0 0 5px #fa9966; }
+  .neon-sign i { color: #ffc68a; font-size: .9rem; font-style: normal; text-shadow: 0 0 6px #ff9b5b; }
+  @media (prefers-reduced-motion: no-preference) {
+    .neon-sign { animation: neon-glow 2.2s ease-in-out 2; }
+    .neon-sign i { animation: neon-wink 2.2s ease-in-out 2; }
+    .neon-sign i:last-child { animation-delay: .18s; }
+    .deals-action:hover .neon-sign { box-shadow: 0 0 12px #ff996b, inset 0 0 5px #f47757b0; }
+  }
+  @keyframes neon-glow { 0%, 35%, 70%, 100% { box-shadow: 0 0 8px #ff996bc2, inset 0 0 5px #f4775780; } 53% { box-shadow: none; border-color: #ad6f57; } }
+  @keyframes neon-wink { 0%, 35%, 70%, 100% { opacity: 1; } 53% { opacity: .16; } }
+  .video-action { color: #27241c; border: 1px solid #514d42; background: #fffefa; }
+  .video-action:hover { background: #f1eddf; }
+  @media (min-width: 761px) and (max-width: 1050px) {
+    .guide-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .guide-tiles a { min-height: 3.15rem; }
+  }
+  @media (max-width: 760px) {
+    .machine-entry { padding-top: 1.35rem; }
+    .machine-cover { grid-template-columns: minmax(0, 1fr) minmax(0, .44fr); grid-template-areas: 'kicker kicker' 'title photo' 'copy copy'; gap: 0 .85rem; }
+    .cover-kicker { font-size: .75rem; margin-bottom: .85rem; }
+    .machine-cover h1 { font-size: clamp(2.65rem, 8.3vw, 3.95rem); }
+    .cover-photo { height: 100%; max-height: 10rem; object-position: center; }
+    .machine-lede { max-width: 59ch; margin-top: .9rem; }
+    .guide-intro { align-items: end; }
+    .guide-intro a { max-width: 9rem; text-align: right; line-height: 1.2; }
+    .guide-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .guide-tiles a { min-height: 3.4rem; }
+    .more-guides summary { display: flex; min-height: 44px; align-items: center; justify-content: center; gap: .55rem; border: 1px solid #bbb5a7; border-top: 0; color: #463e31; font-size: .9rem; font-weight: 700; list-style: none; }
+    .more-guides summary::-webkit-details-marker { display: none; }
+    .disclosure-mark::before { content: '+'; }
+    .more-guides[open] .disclosure-mark::before { content: '−'; }
+    .machine-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .9rem; }
+    .quiz-action { grid-column: 1 / -1; }
+    .machine-actions > a { min-height: 3.4rem; }
+    .machine-actions .quiz-action { min-height: 4.2rem; }
+  }
+  @media (max-width: 505px) {
+    .guide-intro h2 { max-width: 14ch; }
+    .guide-intro a { max-width: 8rem; }
+    .guide-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guide-tiles a { gap: .6rem; padding: .5rem .65rem; }
+    .guide-tiles svg { width: 1.45rem; }
+  }
+  @media (max-width: 360px) {
+    .machine-cover h1 { font-size: 2.45rem; }
+    .machine-cover { grid-template-columns: 1fr .35fr; }
+    .guide-tiles a { font-size: .88rem; padding-inline: .45rem; }
+  }
+</style>

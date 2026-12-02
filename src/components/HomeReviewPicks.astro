@@ -1,0 +1,159 @@
+---
+import { modernReviews } from '../data/review-registry';
+import { getReviewOverallScore } from '../data/reviews';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const picks = [
+  {
+    slug: 'ecm-synchronika',
+    fit: 'For back-to-back lattes',
+    verdict: 'Pull a shot while you steam milk for the next latte. Allow room for a separate grinder alongside the 49 cm-deep machine.',
+  },
+  {
+    slug: 'rocket-r-nine-one',
+    fit: 'For fine-tuning espresso',
+    verdict: 'Change the pressure by hand as a shot pours, then save the settings for tomorrow. At 47.4 kg, the Rocket needs a permanent spot.',
+  },
+  {
+    slug: 'breville-oracle-jet-bes985',
+    fit: 'For guided espresso',
+    verdict: 'The Jet grinds, doses and tamps for you. You move the portafilter to pull your shot, then let the wand texture the milk.',
+  },
+].map((pick) => {
+  const path = `espresso-machine/${pick.slug}/`;
+  const review = modernReviews.find((item) => item.slug === `/${path}`);
+  if (!review) throw new Error(`Featured review missing from registry: /${path}`);
+  return {
+    ...pick,
+    href: `${base}${path}`,
+    name: `${review.brand} ${review.model}`,
+    score: getReviewOverallScore(review.evaluation)?.toFixed(1),
+    // These optimized photos are drawn from the matching review's hero image.
+    image: `${base}images/home-picks/${pick.slug}.webp`,
+  };
+});
+---
+
+<section class="review-picks" aria-labelledby="home-review-title">
+  <div class="shell">
+    <h2 id="home-review-title">Our top 3 espresso machine reviews</h2>
+    <ul class="pick-list">
+      {picks.map((pick) => (
+        <li class="pick">
+          <div class="pick-photo">
+            <img src={pick.image} alt="" width="410" height="460" loading="lazy" decoding="async" />
+          </div>
+          <div class="pick-content">
+            <div class="pick-meta">
+              <span>{pick.fit}</span>
+              {pick.score && <span class="pick-score" aria-label={`Editorial rating ${pick.score} out of 5`}><span aria-hidden="true">★</span> {pick.score}/5</span>}
+            </div>
+            <h3>{pick.name}</h3>
+            <p>{pick.verdict}</p>
+            <a class="pick-link" href={pick.href} aria-label={`Read the review of ${pick.name}`}>Read the review</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .review-picks {
+    color: #201e19;
+    background: #fbf8ef;
+    padding-block: clamp(1.8rem, 2.9vw, 2.6rem) clamp(2.5rem, 5vw, 4.5rem);
+    border-block: 1px solid #c2b9a8;
+  }
+  .review-picks h2 {
+    margin: 0 0 clamp(1.25rem, 2vw, 1.7rem);
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.04;
+    letter-spacing: -.06em;
+    text-wrap: balance;
+  }
+  .pick-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.65rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pick {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    position: relative;
+  }
+  .pick-photo {
+    position: relative;
+    aspect-ratio: 1.82;
+    background: #ede8db;
+    border-block: 1px solid #cec5b4;
+  }
+  .pick-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: clamp(.8rem, 1.5vw, 1.35rem);
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+  .pick-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 1.05rem;
+  }
+  .pick-meta {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .18rem .6rem;
+    color: #854329;
+    font-size: .82rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .pick-score { color: #4c493e; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pick-score > span { color: #854329; }
+  .pick h3 {
+    margin: .36rem 0 .45rem;
+    font: 700 clamp(1.45rem, 2.3vw, 2.1rem)/1.1 Georgia, 'Times New Roman', serif;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  .pick p { margin: 0 0 .6rem; color: #423e34; line-height: 1.5; }
+  .pick-link {
+    display: inline-flex;
+    min-height: 44px;
+    margin-top: auto;
+    align-items: center;
+    color: inherit;
+    font-size: .93rem;
+    font-weight: 700;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: .24em;
+  }
+  .pick-link::after { content: ''; position: absolute; inset: 0; }
+  .pick:hover .pick-link { color: #854329; }
+  .pick-link:focus-visible::after { outline: 3px solid #2548b2; outline-offset: 4px; }
+  @media (max-width: 700px) {
+    .pick-list { grid-template-columns: 1fr; gap: 1.3rem; }
+    .pick { display: grid; grid-template-columns: minmax(88px, .56fr) 1fr; gap: clamp(.85rem, 3vw, 1.3rem); }
+    .pick-photo { min-height: 9rem; aspect-ratio: auto; }
+    .pick-photo img { padding: .5rem; }
+    .pick-content { padding-block: .4rem 0; }
+    .pick p { margin-bottom: .15rem; font-size: 1rem; }
+    .pick-meta { justify-content: flex-start; }
+    .pick h3 { margin-block: .34rem .4rem; }
+  }
+  @media (max-width: 370px) {
+    .pick { grid-template-columns: minmax(74px, .43fr) 1fr; }
+  }
+</style>
