@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 
 const migration=JSON.parse(await readFile(new URL('../src/data/journal-route-migration.json',import.meta.url),'utf8'));
-export const journalRedirects={...migration.blogs,...migration.guides,...migration.hubs};
+export const journalRedirects={...migration.blogs,...migration.practical,...migration.guides,...migration.hubs};
 export const journalDestination=route=>journalRedirects[route]??route;
 const htmlFiles=async directory=>(await Promise.all((await readdir(directory,{withFileTypes:true})).map(entry=>{
  const file=path.join(directory,entry.name);return entry.isDirectory()?htmlFiles(file):file.endsWith('.html')?[file]:[];
@@ -16,7 +16,7 @@ export const rewriteJournalHref=value=>{
  if(!['https://coffeedant.com','https://www.coffeedant.com'].includes(url.origin)&&!preview)return value;
  const prefix=url.pathname.startsWith('/coffeedant/')?'/coffeedant':'';
  const route=prefix?url.pathname.slice(prefix.length):url.pathname;
- const destination=journalRedirects[route];if(!destination)return value;
+ const destination=journalRedirects[route.endsWith('/')?route:route+'/'];if(!destination)return value;
  return value.startsWith('/')?`${prefix}${destination}${url.search}${url.hash}`:`${url.origin}${prefix}${destination}${url.search}${url.hash}`;
 };
 

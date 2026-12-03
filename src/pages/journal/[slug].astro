@@ -1,24 +1,16 @@
 ---
-import HomeLayout from '../../layouts/HomeLayout.astro';
-import JournalExperience from '../../components/journal/JournalExperience.astro';
-import ResearchArticle from '../../components/articles/ResearchArticle.astro';
+import StoryArticle from '../../components/journal/StoryArticle.astro';
 import {stories} from '../../data/journal';
-import {upgradedBlogArticles} from '../../data/blog-articles';
 import migration from '../../data/journal-route-migration.json';
-import {journalPath, storyPath} from '../../lib/journal-routes';
-import {journalStorySchema} from '../../lib/journal-schema';
+import {storyPath} from '../../lib/journal-routes';
 
 export function getStaticPaths() {
  return [
-  ...stories.map(story=>({params:{slug:story.id}, props:{story}})),
-  ...upgradedBlogArticles.map(article=>({params:{slug:article.slug}, props:{article:{...article,path:journalPath(article.path)}}})),
-  ...Object.entries(migration.guides).map(([source,destination])=>({params:{slug:source.split('/').filter(Boolean).at(-1)},props:{redirect:destination}})),
+  ...stories.filter(story=>storyPath(story.id).startsWith('/journal/')).map(story=>({params:{slug:story.id},props:{story}})),
+  ...Object.entries({...migration.practical,...migration.guides}).map(([source,destination])=>({params:{slug:source.split('/').filter(Boolean).at(-1)},props:{redirect:destination}})),
  ];
 }
-const {story, article, redirect}=Astro.props;
+const {story, redirect}=Astro.props;
 if(redirect)return Astro.redirect(`${import.meta.env.BASE_URL}${redirect.replace(/^\//,'')}`,301);
 ---
-{story ? <HomeLayout title={`${story.title} | Coffeedant Journal`} description={story.dek} canonicalPath={storyPath(story.id)} image={`journal/${story.hero}.webp`} imageAlt={story.heroAlt} ogType="article" published="2026-10-13" updated="2026-10-13">
- <script type="application/ld+json" set:html={JSON.stringify(journalStorySchema(story)).replace(/</g,'\\u003c')} />
- <main id="main-content"><JournalExperience selectedStory={story.id}/></main>
- </HomeLayout> : article ? <ResearchArticle article={article}/> : null}
+<StoryArticle story={story}/>

@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { root, config, readJson, writeJson, loadCache, safeRoute, parseHtml, walk, attr } from './core.mjs';
+import { root, config, readJson, writeJson, loadCache, safeRoute, parseHtml, walk, attr, sameSourcePage } from './core.mjs';
 
 // Public HTTPS checks are sufficient here: Git-connected Pages performs the
 // deployments, so GitHub does not need another copy of a Cloudflare API token.
@@ -23,7 +23,7 @@ for (const edition of config.editions.filter(({ id, published }) => id !== 'us' 
     const verifiedPaths = {};
     for (const page of manifest.pages) {
       if (page.sourcePath === '/404/') continue;
-      if (cache.routes[page.id]?.path !== page.path || cache.routes[page.id]?.sourcePath !== page.sourcePath) throw new Error('Live route does not match the stable registry');
+      if (cache.routes[page.id]?.path !== page.path || !sameSourcePage(cache.routes[page.id]?.sourcePath,page.sourcePath)) throw new Error('Live route does not match the stable registry');
       verifiedPaths[page.id] = safeRoute(page.path);
     }
     releases.editions[edition.id] = { verifiedPaths };

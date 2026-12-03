@@ -1,11 +1,11 @@
-# Current Journal routes — 13 October 2026
+# Journal and Guide routes
 
-The Journal contains ten editorials and seven practical informational articles, each with a canonical `/journal/name/` URL. The library renders separate Editorials and Guides sections. Buying-guide listicles belong under `/espresso-machine/` and retain their original eight URLs.
+Updated December 3, 2026.
 
-The seven former blog posts stay at `/journal/` with their existing slugs. The old `/blog/` index and post URLs, slashless variants and root aliases permanently redirect to the Journal. Old `#story-id` links to the Journal library forward to standalone editorial URLs in the browser.
+The Journal contains seven editorial features on coffee history, culture, trade and changing practices. The Ottoman coffeehouse story stays at its established Journal URL. The guide library contains fifteen educational articles. The three practical Brew Lab features and seven former blog tutorials retain their original article content and slugs at their new guide URLs.
 
-The temporary Journal buying-guide URLs from the earlier consolidation now return 301 redirects to the original `/espresso-machine/` guides. Their original URLs serve full content and self-canonical metadata. The sitemap, shared navigation and rendered internal links use the final destinations, and reciprocal redirects are removed.
+The former Journal and blog article URLs redirect permanently to the corresponding guide in one hop. The old blog index opens the guide library. The earlier Journal aliases for eight equipment buying guides continue to redirect to their existing equipment category URLs. Reviews and product comparison roundups keep their category canonicals.
 
-`src/data/journal-route-migration.json` records both directions: blog URLs to Journal articles, and temporary Journal buying-guide URLs back to espresso-machine guides. Static noindex redirect fallbacks support preview hosting; Cloudflare `_redirects` supplies permanent server responses. Redirect fallbacks are excluded from the canonical sitemap and localization content inventory.
+The route map in `src/data/journal-route-migration.json` drives static redirect fallbacks, internal links and localization source exclusions. Cloudflare uses the matching rules in `public/_redirects`. The post sitemap lists the editorial features. The page sitemap lists the practical articles at their guide URLs.
 
-The build hook changes only href values, preserving archived article content, markup and entity bytes. Historical audit manifests resolve destinations through the route map. Specialized guide defaults use their original identity. Product reviews and category/brand hubs retain their routes. See `guide-enrichment.md` for the visual and owner-evidence expansion of both guide sets.
+Run `npm run validate:journal` on the production build to check both libraries, article media, canonicals and redirect destinations.

@@ -1,0 +1,14 @@
+---
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import JournalExperience from './JournalExperience.astro';
+import {storyPath} from '../../lib/journal-routes';
+import {journalStorySchema} from '../../lib/journal-schema';
+
+const {story}=Astro.props;
+const path=storyPath(story.id);
+const section=path.startsWith('/guide/')?'Guides':'Journal';
+---
+<HomeLayout title={`${story.title} | Coffeedant ${section}`} description={story.dek} canonicalPath={path} image={`journal/${story.hero}.webp`} imageAlt={story.heroAlt} ogType="article" published="2026-10-13" updated="2026-10-13">
+  <script type="application/ld+json" set:html={JSON.stringify(journalStorySchema(story)).replace(/</g,'\\u003c')} />
+  <main id="main-content"><JournalExperience selectedStory={story.id}/></main>
+</HomeLayout>

@@ -12,22 +12,56 @@ const read=route=>walk(parse(fs.readFileSync(output(route),'utf8')));
 const graph=nodes=>nodes.filter(n=>n.tagName==='script'&&attr(n,'type')==='application/ld+json').flatMap(n=>{const v=JSON.parse(text(n));return v['@graph']??[v];});
 const canonical=nodes=>attr(nodes.find(n=>n.tagName==='link'&&attr(n,'rel')==='canonical'),'href');
 const routeOf=url=>new URL(url,'https://coffeedant.com').pathname.replace(/^\/coffeedant/,'');
-const hub=read('/journal/');
-const cards=hub.filter(n=>hasClass(n,'journal-card'));
-assert.equal(cards.length,17,'All features, informational articles and Journal guides must appear');
-assert.equal(hub.filter(n=>attr(n,'data-reader')).length,0,'Hub is a library, not hidden duplicate articles');
-assert.equal(graph(hub).find(n=>n['@type']==='ItemList').numberOfItems,17);
-assert.equal(graph(hub).filter(n=>n['@type']==='Article').length,0);
-assert.equal(new Set(cards.map(n=>attr(n,'href'))).size,17);
-for(const card of cards){const img=walk(card).find(n=>n.tagName==='img');const src=attr(img,'src');assert.ok(src&&attr(img,'alt'));if(!/^https:\/\//.test(src)){const file=src.replace(/^\/coffeedant\//,'/').replace(/^\//,'');assert.ok(fs.existsSync(path.join('dist',file)),`Library thumbnail missing: ${src}`);}}
-assert.deepEqual(cards.reduce((c,n)=>{const k=attr(n,'data-kind');c[k]=(c[k]??0)+1;return c;},{}),{feature:10,informational:7});
+const site = 'https://coffeedant.com';
+const migration = JSON.parse(fs.readFileSync('src/data/journal-route-migration.json', 'utf8'));
+const journal = read('/journal/');
+const guides = read('/guide/');
+const journalCards = journal.filter(node => hasClass(node, 'journal-card'));
+const guideResults = guides.find(node => attr(node, 'id') === 'guide-results');
+assert.ok(guideResults, 'Guide directory');
+const directoryLinks = walk(guideResults).filter(node => attr(node, 'data-entry') !== undefined)
+  .map(node => node.childNodes.find(child => child.tagName === 'a'));
+const editorialRoutes = ['istanbul-coffeehouses', 'coffeehouse-public-life', 'coffee-colonial-world', 'kopi-luwak', 'robusta-reconsidered', 'decaf-renaissance', 'fermentation-frontier'].map(slug => '/journal/' + slug + '/');
+const homeRoutes = ['is-an-espresso-machine-worth-it', 'latte-at-home', 'first-espresso-setup-budget', 'do-you-need-an-espresso-grinder', 'espresso-machine-types'].map(slug => '/guide/' + slug + '/');
+const movedRoutes = Object.values(migration.practical);
+const enrichedArticles = new Set(Object.values(migration.blogs));
+const guideRoutes = [...homeRoutes, ...movedRoutes];
+const sorted = values => [...values].sort();
+assert.equal(enrichedArticles.size, 7);
+assert.equal(movedRoutes.length, 10);
+assert.equal(journalCards.length, 7);
+const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const rankingRoutes = [
+  ...Object.values(migration.guides),
+  ...sitemapUrls.map(routeOf).filter(route => /^\/(?:coffee-beans|espresso-machine|grinder)\/best-[^/]+\/$/.test(route))
+];
+assert.equal(rankingRoutes.length, 29, 'Directory includes all category buying guides');
+const indexedRoutes = [...guideRoutes, ...rankingRoutes];
+assert.equal(directoryLinks.length, indexedRoutes.length, 'Directory has 15 practical articles and 29 buying guides');
+assert.equal(canonical(journal), site + '/journal/');
+assert.equal(canonical(guides), site + '/guide/');
+assert.equal(journal.filter(node => attr(node, 'data-reader')).length, 0);
+assert.equal(graph(journal).find(node => node['@type'] === 'ItemList')?.numberOfItems, 7);
+assert.equal(graph(journal).filter(node => node['@type'] === 'Article').length, 0);
+assert.deepEqual(sorted(journalCards.map(card => routeOf(attr(card, 'href')))), sorted(editorialRoutes));
+assert.deepEqual(sorted(directoryLinks.map(link => routeOf(attr(link, 'href')))), sorted(indexedRoutes));
+for (const [hub, routes] of [[journal, editorialRoutes], [guides, indexedRoutes]]) {
+  const collection = graph(hub).find(node => node['@type'] === 'CollectionPage');
+  assert.ok(collection, 'Hub collection schema');
+  assert.deepEqual(sorted(collection.hasPart.map(part => routeOf(part.url ?? part['@id']))), sorted(routes));
+}
+for (const card of journalCards) {
+  const img = walk(card).find(node => node.tagName === 'img');
+  const src = attr(img, 'src');
+  assert.ok(src && attr(img, 'alt'), 'Library card image');
+  if (!/^https:\/\//.test(src)) assert.ok(fs.existsSync(path.join('dist', routeOf(src))), 'Missing thumbnail: ' + src);
+}
 const media=JSON.parse(fs.readFileSync('src/data/journal-existing-media.json','utf8'));
-const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
 const redirects=fs.readFileSync('public/_redirects','utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')).map(l=>l.trim().split(/\s+/));
-const sitemapUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(sitemapUrls).size,sitemapUrls.length);
-for(const card of cards){
- const route=routeOf(attr(card,'href'));assert.match(route,/^\/journal\/[a-z0-9-]+\/$/);
+for(const route of [...editorialRoutes, ...guideRoutes]){
+ const parent = route.startsWith('/journal/') ? '/journal/' : '/guide/';
  const nodes=read(route);const schema=graph(nodes);const article=schema.find(n=>n['@type']==='Article');
  const main=nodes.find(n=>n.tagName==='main');assert.ok(main);const content=walk(main);
  assert.equal(canonical(nodes),`https://coffeedant.com${route}`);
@@ -37,8 +71,12 @@ for(const card of cards){
  const ids=nodes.map(n=>attr(n,'id')).filter(Boolean);assert.equal(new Set(ids).size,ids.length,`${route}: unique IDs`);
  for(const n of nodes.filter(n=>n.tagName==='a'))assert.equal(rewriteJournalHref(attr(n,'href')),attr(n,'href'),`${route}: obsolete internal link`);
  for(const button of content.filter(n=>attr(n,'data-chapter')))assert.ok(ids.includes(attr(button,'data-chapter')));
- const kind=attr(card,'data-kind');
- if(kind==='feature'){
+ assert.ok(schema.some(node => node['@type'] === 'BreadcrumbList' && node.itemListElement.some(item => item.item === site + parent)), route + ': breadcrumb links to its library');
+ if (homeRoutes.includes(route)) {
+  assert.ok(content.some(node => hasClass(node, 'eg-body')), route + ': modern guide layout');
+  assert.ok(content.some(node => attr(node, 'data-guide-video')), route + ': video lesson retained');
+  assert.ok(content.some(node => hasClass(node, 'eg-faq')), route + ': reader questions');
+ } else if(!enrichedArticles.has(route)){
   const reader=content.find(n=>attr(n,'data-reader'));assert.ok(reader);assert.equal(attr(reader,'hidden'),undefined,`${route}: article must be visible without JavaScript`);
   assert.equal(content.filter(n=>attr(n,'data-reader')).length,1);
   const id=attr(reader,'data-reader'),records=media[id];assert.ok(records);
@@ -52,9 +90,8 @@ for(const card of cards){
   assert.equal(article.associatedMedia.length,2);
   assert.ok(content.filter(n=>n.tagName==='a'&&/^https:/.test(attr(n,'href')??'')).length>=4);
  }else{
-  assert.ok(content.some(n=>hasClass(n,kind==='informational'?'article-guide':'guide-article')),`${route}: existing article layout retained`);
+  assert.ok(content.some(n=>hasClass(n,'article-guide')),`${route}: existing article layout retained`);
   assert.ok(text(main).split(/\s+/).filter(Boolean).length>4000,`${route}: full guide retained`);
-  assert.ok(schema.some(n=>n['@type']==='BreadcrumbList'&&n.itemListElement.some(x=>x.item==='https://coffeedant.com/journal/')));
   assert.equal(content.filter(n=>attr(n,'data-journal-guide-evidence')!==undefined).length,1);
   assert.equal(content.filter(n=>attr(n,'data-technique-schematic')).length,1);
   assert.equal(content.filter(n=>attr(n,'data-guide-photo')!==undefined).length,2);
@@ -64,6 +101,8 @@ for(const card of cards){
  for(const img of content.filter(n=>n.tagName==='img'&&(attr(n,'src')??'').includes('/journal/'))){assert.ok(attr(img,'alt'));const src=attr(img,'src').replace(/^\/coffeedant\//,'/').replace(/^\//,'');assert.ok(fs.existsSync(path.join('dist',src)));}
 }
 for(const [oldRoute,newRoute] of Object.entries(journalRedirects)){
+ assert.ok(fs.existsSync(output(newRoute)), oldRoute + ': redirect destination built');
+ assert.equal(canonical(read(newRoute)), site + newRoute, oldRoute + ': redirect lands on final canonical');
  assert.ok(redirects.some(([from,to,status])=>from===oldRoute&&to===newRoute&&status==='301'),`${oldRoute}: permanent redirect missing`);
  assert.ok(redirects.some(([from,to,status])=>from===oldRoute.slice(0,-1)&&to===newRoute&&status==='301'),`${oldRoute}: slashless redirect missing`);
  assert.ok(!sitemapUrls.includes(`https://coffeedant.com${oldRoute}`),`${oldRoute}: obsolete sitemap entry`);
@@ -71,12 +110,7 @@ for(const [oldRoute,newRoute] of Object.entries(journalRedirects)){
 }
 for(const [from,to,status] of redirects){if(status==='301')assert.ok(!journalRedirects[to],`${from}: Journal redirect chain`);}
 const homepage=read('/');assert.ok(homepage.some(n=>attr(n,'data-journal-home-link')!==undefined&&routeOf(attr(n,'href'))==='/journal/'));assert.equal(homepage.filter(n=>attr(n,'data-reader')).length,0);
-assert.ok(hub.some(n=>attr(n,'data-filter')==='Guides'));
-assert.ok(hub.some(n=>attr(n,'data-journal-section')==='Editorials'));
-assert.ok(hub.some(n=>attr(n,'data-journal-section')==='Guides'));
-assert.equal(walk(hub.find(n=>attr(n,'data-journal-section')==='Editorials')).filter(n=>hasClass(n,'journal-card')).length,10);
-assert.equal(walk(hub.find(n=>attr(n,'data-journal-section')==='Guides')).filter(n=>hasClass(n,'journal-card')).length,7);
-const migration=JSON.parse(fs.readFileSync('src/data/journal-route-migration.json','utf8'));
+assert.equal(Object.keys(migration.guides).length, 8, 'Eight equipment roundups remain in their product category');
 const systems=JSON.parse(fs.readFileSync('src/data/buying-guide-schematic-evidence.json','utf8'));
 const owners=JSON.parse(fs.readFileSync('src/data/buying-guide-owner-evidence.json','utf8'));
 assert.equal(Object.keys(systems).length,19);assert.equal(owners.products.length,19);
@@ -91,4 +125,4 @@ for(const route of Object.values(migration.guides)){
  for(const image of content.filter(n=>n.tagName==='img'&&!/^https:\/\//.test(attr(n,'src')??''))){const source=(attr(image,'src')??'').replace(/^\/coffeedant\//,'/').replace(/^\//,'');assert.ok(fs.existsSync(path.join('dist',source)),source);}
  for(const feedback of content.filter(n=>attr(n,'data-owner-feedback')!==undefined))assert.ok(article.citation.includes(attr(feedback,'data-source-url')));
 }
-console.log('Journal and guides passed: 17 Journal articles in two sections; eight restored buying guides; 32 product diagrams; seven interactive technique diagrams; credited photos and sourced owner feedback; canonicals, sitemap and redirects.');
+console.log('Journal and guide validation passed for seven editorials, fifteen guides, eight equipment roundups, article media, reader evidence, canonicals, aliases and the sitemap.');

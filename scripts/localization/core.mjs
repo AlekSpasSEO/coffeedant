@@ -53,7 +53,12 @@ export const routeFromFile = (file, directory) => {
   if (relative === '404.html') return '/404/';
   return relative === 'index.html' ? '/' : `/${relative.replace(/\/index\.html$/, '').replace(/\.html$/, '')}/`;
 };
-export const contentId = (sourcePath) => `page:${digest(sourcePath).slice(0, 20)}`;
+// The translated URLs and release receipts are keyed by the original article.
+// Moving its English URL to Guides must preserve that identity.
+const {practical: movedGuides} = JSON.parse(await readFile(new URL('../../src/data/journal-route-migration.json',import.meta.url),'utf8'));
+const originalGuidePaths = new Map(Object.entries(movedGuides).map(([oldPath,newPath]) => [newPath,oldPath]));
+export const contentId = sourcePath => `page:${digest(originalGuidePaths.get(sourcePath) ?? sourcePath).slice(0,20)}`;
+export const sameSourcePage = (left,right) => Boolean(left && right) && (movedGuides[left] ?? left) === (movedGuides[right] ?? right);
 const excluded = new Set(['script', 'style', 'code', 'pre']);
 const readable = (text) => /\p{L}/u.test(text) && !/^https?:\/\/|^[\w.+-]+@[\w.-]+\.[a-z]+$/i.test(text.trim());
 export const segmentId = (text, kind = 'text') => digest(`${promptVersion}\n${kind}\n${text.trim()}`);

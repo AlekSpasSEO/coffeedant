@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL;
 
     <section class="journal-home-entry" aria-labelledby="journal-home-title">
       <div class="shell">
-        <div><span class="journal-label">New / Coffeedant Journal · Volume 01</span><h2 id="journal-home-title">There’s a world<br/>in your cup.</h2><p>From the coffeehouses of Süleyman’s Istanbul to the science of a sweeter Americano. Deeply researched stories, practical brewing knowledge and buying guides for the endlessly curious.</p><a href={`${base}journal/`} data-journal-home-link>Explore the Journal ↗</a><small>History · Zeitgeist · Brew Lab · Guides</small><noscript><a href={`${base}journal/`}>Read the Journal →</a></noscript></div>
+        <div><span class="journal-label">Coffeedant Journal · Volume 01</span><h2 id="journal-home-title">There’s a world<br/>in your cup.</h2><p>Step inside Istanbul’s early coffeehouses, trace coffee through colonial trade and explore how fermentation is changing what reaches the cup.</p><a href={`${base}journal/`} data-journal-home-link>Explore the Journal ↗</a></div>
         <img src={`${base}journal/history.webp`} width="1536" height="1024" alt="Original illustrated reconstruction of an Ottoman coffeehouse" loading="lazy" />
       </div>
     </section>
@@ -34,6 +34,7 @@ const base = import.meta.env.BASE_URL;
           <span class="section-number">02 / Field guides</span>
           <h2 id="guides-title">Choose with context.</h2>
           <p>Clear comparisons for the decisions that actually change what ends up in your cup.</p>
+          <a href={`${base}guide/`}>Explore all practical guides →</a>
         </div>
 
         <div class="guide-grid">
@@ -47,7 +48,7 @@ const base = import.meta.env.BASE_URL;
             <h3>Best machines with a grinder</h3>
             <p>When the all-in-one route makes sense, and where it forces a compromise.</p>
           </a>
-          <a class="guide-card" href={`${base}blog/conical-vs-flat-burr-grinders/`}>
+          <a class="guide-card" href={`${base}guide/conical-vs-flat-burr-grinders/`}>
             <span class="guide-kicker">Explainer · Grinders</span>
             <h3>Conical vs. flat burrs</h3>
             <p>A practical look at taste, workflow, retention, and value.</p>

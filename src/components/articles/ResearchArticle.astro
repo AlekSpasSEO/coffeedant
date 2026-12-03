@@ -33,7 +33,7 @@ const schema = {
     {
       '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://coffeedant.com/' },
-        { '@type': 'ListItem', position: 2, name: 'Coffee journal', item: 'https://coffeedant.com/journal/' },
+        { '@type': 'ListItem', position: 2, name: 'Coffee guides', item: 'https://coffeedant.com/guide/' },
         { '@type': 'ListItem', position: 3, name: article.title, item: canonical },
       ],
     },
@@ -53,7 +53,7 @@ const schema = {
     <div class="review-shell">
       <nav class="review-breadcrumbs" aria-label="Breadcrumb">
         <a href={base}>Home</a><span aria-hidden="true">/</span>
-        <a href={`${base}journal/`}>Coffee journal</a><span aria-hidden="true">/</span>
+        <a href={`${base}guide/`}>Coffee guides</a><span aria-hidden="true">/</span>
         <span aria-current="page">{article.category}</span>
       </nav>
 
@@ -115,7 +115,7 @@ const schema = {
         </section>
       </article>
 
-      <footer class="review-meta-footer"><span>Published <time datetime={article.published}>{formatDate(article.published)}</time></span><span>Updated <time datetime={article.updated}>{formatDate(article.updated)}</time></span><a href={`${base}journal/`}>Browse the coffee journal</a></footer>
+      <footer class="review-meta-footer"><span>Published <time datetime={article.published}>{formatDate(article.published)}</time></span><span>Updated <time datetime={article.updated}>{formatDate(article.updated)}</time></span><a href={`${base}guide/`}>Browse the coffee guides</a></footer>
     </div>
   </main>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />

@@ -51,7 +51,7 @@ const absoluteAsset = (url, siteOrigin) => {
   if (value.origin === siteOrigin) value.pathname = value.pathname.replace(/^\/coffeedant(?=\/)/, '');
   return /^https?:$/.test(value.protocol) ? value.href : undefined;
 };
-const labels = { 'espresso-machine': 'Espresso machines', grinder: 'Coffee grinders', 'coffee-machine': 'Coffee machines', 'coffee-beans': 'Coffee beans', journal: 'Journal', brands: 'Brands' };
+const labels = { 'espresso-machine': 'Espresso machines', grinder: 'Coffee grinders', 'coffee-machine': 'Coffee machines', 'coffee-beans': 'Coffee beans', guide: 'Coffee guides', journal: 'Journal', brands: 'Brands' };
 
 export const enhancePage = (html, route, options = {}) => {
   const siteOrigin = options.origin ?? origin;

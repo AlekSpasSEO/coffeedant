@@ -5,7 +5,7 @@ import {journalRedirects} from '../migrate-journal-links.mjs';
 import { buildSeo } from '../build-seo.mjs';
 import { root, config, getEdition, sourceOrigin, interfaceSource, readJson, loadCache, safeRoute,
   translatedText, translateDom, parseHtml, serializeHtml, walk, attr, setAttr, detach,
-  appendHtml, jsonSlots, textContent, contentId, writeJson, policyHash } from './core.mjs';
+  appendHtml, jsonSlots, textContent, sameSourcePage, writeJson, policyHash } from './core.mjs';
 import { collectSource, prepareRegionalDocument, documentJson } from './source.mjs';
 import { readySource } from './ready.mjs';
 import { addSelector, contextSummary } from './region-ui.mjs';
@@ -16,7 +16,7 @@ export const validatedRoutes = (source, cache) => {
   const result = new Map(); const used = new Set();
   for (const page of source.pages) {
     const record = cache.routes[page.id];
-    if (!record || record.sourcePath !== page.sourcePath) throw new Error(`Missing route for ${page.sourcePath}`);
+    if (!record || !sameSourcePage(record.sourcePath,page.sourcePath)) throw new Error(`Missing route for ${page.sourcePath}`);
     const target = safeRoute(record.path);
     if (used.has(target)) throw new Error(`Localized route collision: ${target}`);
     if (page.sourcePath === '/' && target !== '/') throw new Error('Homepage must remain at /');

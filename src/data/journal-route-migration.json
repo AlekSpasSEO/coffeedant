@@ -1,12 +1,24 @@
 {
   "blogs": {
-    "/blog/conical-vs-flat-burr-grinders/": "/journal/conical-vs-flat-burr-grinders/",
-    "/blog/espresso-dosing/": "/journal/espresso-dosing/",
-    "/blog/espresso-tamp-guide/": "/journal/espresso-tamp-guide/",
-    "/blog/espresso-techniques/": "/journal/espresso-techniques/",
-    "/blog/golden-ratio-espresso/": "/journal/golden-ratio-espresso/",
-    "/blog/ground-distribution/": "/journal/ground-distribution/",
-    "/blog/nordic-style-coffee/": "/journal/nordic-style-coffee/"
+    "/blog/conical-vs-flat-burr-grinders/": "/guide/conical-vs-flat-burr-grinders/",
+    "/blog/espresso-dosing/": "/guide/espresso-dosing/",
+    "/blog/espresso-tamp-guide/": "/guide/espresso-tamp-guide/",
+    "/blog/espresso-techniques/": "/guide/espresso-techniques/",
+    "/blog/golden-ratio-espresso/": "/guide/golden-ratio-espresso/",
+    "/blog/ground-distribution/": "/guide/ground-distribution/",
+    "/blog/nordic-style-coffee/": "/guide/nordic-style-coffee/"
+  },
+  "practical": {
+    "/journal/conical-vs-flat-burr-grinders/": "/guide/conical-vs-flat-burr-grinders/",
+    "/journal/espresso-dosing/": "/guide/espresso-dosing/",
+    "/journal/espresso-tamp-guide/": "/guide/espresso-tamp-guide/",
+    "/journal/espresso-techniques/": "/guide/espresso-techniques/",
+    "/journal/golden-ratio-espresso/": "/guide/golden-ratio-espresso/",
+    "/journal/ground-distribution/": "/guide/ground-distribution/",
+    "/journal/nordic-style-coffee/": "/guide/nordic-style-coffee/",
+    "/journal/dark-roast-americano/": "/guide/dark-roast-americano/",
+    "/journal/water-hidden-ingredient/": "/guide/water-hidden-ingredient/",
+    "/journal/freshness-clock/": "/guide/freshness-clock/"
   },
   "guides": {
     "/journal/espresso-machines-for-beginners/": "/espresso-machine/beginners/",
@@ -19,6 +31,6 @@
     "/journal/espresso-machines-without-grinder/": "/espresso-machine/without-grinder/"
   },
   "hubs": {
-    "/blog/": "/journal/"
+    "/blog/": "/guide/"
   }
 }

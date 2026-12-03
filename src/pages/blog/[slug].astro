@@ -1,5 +1,6 @@
 ---
 import {upgradedBlogArticles} from '../../data/blog-articles';
+import {journalPath} from '../../lib/journal-routes';
 export function getStaticPaths(){return upgradedBlogArticles.map(article=>({params:{slug:article.slug}}));}
-return Astro.redirect(`${import.meta.env.BASE_URL}journal/${Astro.params.slug}/`,301);
+return Astro.redirect(import.meta.env.BASE_URL+journalPath(`/blog/${Astro.params.slug}/`).slice(1),301);
 ---
