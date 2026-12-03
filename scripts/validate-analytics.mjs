@@ -45,7 +45,10 @@ for (const file of htmlFiles) {
 
 const storageKey = 'coffeedant.analytics-consent.v1';
 const run = ({ hostname = 'coffeedant.com', choice, savedAt = Date.now(), gpc = false, dnt = false, brokenStorage = false } = {}) => {
-  const events = [];
+  const documentEvents = new Map();
+  const dispatch = (name, event = {}) => {
+    for (const handler of documentEvents.get(name) ?? []) handler({ type: name, ...event });
+  };
   const appended = [];
   const deletedCookies = [];
   const timers = new Map();
@@ -79,7 +82,10 @@ const run = ({ hostname = 'coffeedant.com', choice, savedAt = Date.now(), gpc = 
     createElement: () => ({ remove() { this.removed = true; } }),
     querySelector: (selector) => selector.includes('preferences') ? preferences : banner,
     querySelectorAll: () => preferenceButtons,
-    addEventListener: (_, handler) => events.push(handler),
+    addEventListener(name, handler) {
+      if (!documentEvents.has(name)) documentEvents.set(name, []);
+      documentEvents.get(name).push(handler);
+    },
     get cookie() { return '_ga=old; _ga_270R14ZHVX=old; essential=keep'; },
     set cookie(value) { deletedCookies.push(value); },
   };
@@ -89,7 +95,7 @@ const run = ({ hostname = 'coffeedant.com', choice, savedAt = Date.now(), gpc = 
     localStorage: {
       getItem(key) { if (brokenStorage) throw new Error('Storage blocked'); return storage.get(key) ?? null; },
       setItem(key, value) { if (brokenStorage) throw new Error('Storage blocked'); storage.set(key, value); },
-    }, Date, AbortController,
+    }, Date, AbortController, URLSearchParams,
     fetch(url, options) {
       return new Promise((resolve, reject) => {
         const request = { url, options, resolve, reject, ignoreAbort: false };
@@ -101,9 +107,9 @@ const run = ({ hostname = 'coffeedant.com', choice, savedAt = Date.now(), gpc = 
     clearTimeout(id) { timers.delete(id); },
   });
   vm.runInContext(bootstrap, context);
-  events.forEach((handler) => handler());
+  dispatch('DOMContentLoaded');
   return {
-    window, banner, buttons, preferences, preferenceButtons, focusCalls, copies, note, storage, appended, deletedCookies, timers, requests,
+    window, banner, buttons, preferences, preferenceButtons, focusCalls, copies, note, storage, appended, deletedCookies, timers, requests, dispatch,
     repeatBootstrap: () => vm.runInContext(bootstrap, context),
     storageEvent: (value) => windowEvents.get('storage')({ key: storageKey, newValue: value === null ? null : JSON.stringify({ value, savedAt }) }),
     flushTimers: (delay) => { for (const [id, timer] of [...timers]) if (delay === undefined || delay === timer.delay) { timers.delete(id); timer.handler(); } },
@@ -114,6 +120,52 @@ const run = ({ hostname = 'coffeedant.com', choice, savedAt = Date.now(), gpc = 
     rejectRegion: async () => { requests.at(-1).reject(new Error('Network failed')); await new Promise(setImmediate); },
   };
 };
+// Exercise the built bootstrap with new DOM targets on every action. The fake document never navigates or loads Google.
+const amazonRun = run();
+const affiliateEvents = () => amazonRun.window.dataLayer.filter(args => args[1] === 'amazon_affiliate_click');
+const activate = (href, { type = 'click', button = 0, sponsored = false, ...options } = {}) => {
+  const url = new URL(href);
+  url.relList = { contains: name => sponsored && name === 'sponsored' };
+  amazonRun.dispatch(type, {
+    button, target: { closest: selector => selector === 'a[href]' ? url : null }, ...options,
+  });
+};
+const productUrl = 'https://www.amazon.com/Coffee-Maker/dp/B000000001?tag=example-20';
+activate(productUrl);
+await amazonRun.resolveRegion('opt-in');
+activate(productUrl);
+assert.equal(affiliateEvents().length, 0, 'Blocked while consent is pending or ungranted');
+amazonRun.buttons[0].handlers.click();
+amazonRun.repeatBootstrap();
+for (const [href, options, marketplace, destination] of [
+  [productUrl, {}, 'US', 'product'],
+  ['https://www.amazon.co.uk/s?k=machine&tag=example-21', { type: 'auxclick', button: 1 }, 'UK', 'search'],
+  ['https://www.amazon.co.uk/gp/search?keywords=coffee&tag=example-21', {}, 'UK', 'search'],
+  ['https://amazon.de/gp/product/B000000002?tag=example-21', { detail: 0 }, 'DE', 'product'],
+  ['https://www.amazon.ca/gp/aw/d/B000000003?tag=example-20', { ctrlKey: true }, 'CA', 'product'],
+  ['https://www.amazon.com/b?node=123&tag=example-20', {}, 'US', 'other'],
+  ['https://amzn.to/4sB8GNM', {}, 'US', 'product'],
+  ['https://amzn.to/unverified', { sponsored: true }, 'unknown', 'unknown'],
+]) {
+  const before = affiliateEvents().length;
+  activate(href, options);
+  assert.equal(affiliateEvents().length, before + 1, 'Exactly one event per native link activation');
+  assert.deepEqual({ ...affiliateEvents().at(-1)[2] }, {
+    link_url: href, link_domain: new URL(href).hostname,
+    amazon_marketplace: marketplace, amazon_destination_type: destination,
+  });
+}
+const recorded = affiliateEvents().length;
+for (const [href, options] of [
+  [productUrl, { type: 'auxclick', button: 2 }], [productUrl, { button: 1 }],
+  [productUrl, { defaultPrevented: true }], ['https://www.amazon.com/dp/B000000001', {}],
+  ['https://coffeedant.com/?tag=example-20', {}], ['https://amazon.com.example.org/?tag=example-20', {}],
+  ['https://amzn.to/unverified', {}], ['https://example.org/', { sponsored: true }],
+]) activate(href, options);
+amazonRun.dispatch('click', { button: 0, target: { closest: () => null } });
+amazonRun.storageEvent('denied');
+activate(productUrl);
+assert.equal(affiliateEvents().length, recorded, 'Ignore canceled, secondary, untagged or unrelated actions and respect withdrawn consent');
 for (const buttonIndex of [0, 1]) {
   const initial = run();
   await initial.resolveRegion('opt-in');
