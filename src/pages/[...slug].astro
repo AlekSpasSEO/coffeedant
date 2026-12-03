@@ -7,11 +7,10 @@ import a from '../data/pages-a.json';
 import b from '../data/pages-b.json';
 import privacyPolicy from '../data/privacy-policy.html?raw';
 import { brands } from '../data/catalog';
-import { modernReviewSlugs, modernReviews } from '../data/review-registry';
+import { modernReviewSlugs } from '../data/review-registry';
 import { upgradedBlogPaths } from '../data/blog-articles';
 import {journalRedirects} from '../lib/journal-routes';
 import { isMigratedLegacyPath, migrateLegacyHtml } from '../lib/legacy-content-migration';
-const all = [...a, ...b, ...modernReviews.map((review) => ({ path: review.slug, title: review.title }))];
 export function getStaticPaths(){
   const reserved = new Set([
     '/espresso-machine/',
@@ -85,7 +84,7 @@ const support = page ? supportingMeta[page.path] : undefined;
 ) : brand?.slug === 'ascaso' ? (
   <AscasoLanding />
 ) : brand ? (
-  <BrandLanding brand={brand} pages={all} />
+  <BrandLanding brand={brand} />
 ) : (
   <Base title={page.title} description={page.description || support?.description} canonical={page.canonical}>
     <div class="container article">

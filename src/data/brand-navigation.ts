@@ -1,5 +1,6 @@
 import { brands } from './catalog';
 import { modernReviews } from './review-registry';
+import { getReviewRouteDefinition } from './review-routes';
 import { bambinoReview, type MachineReviewData } from './reviews';
 
 type NavigationBrand = {
@@ -47,3 +48,10 @@ export const brandNavigation = [...byBrand.values()]
     ...brand,
     reviews: brand.reviews.sort((a, b) => a.model.localeCompare(b.model, 'en')),
   }));
+
+export const espressoBrandNavigation = brandNavigation.flatMap((brand) => {
+  const reviews = brand.reviews.filter((review) => getReviewRouteDefinition(review.slug)?.family === 'espresso-machine');
+  if (!reviews.length) return [];
+  const reviewPath = brand.hasGuide ? `${brand.path}#espresso-machine-reviews` : `/brands/${brand.slug}/`;
+  return [{ ...brand, reviews, reviewPath }];
+});

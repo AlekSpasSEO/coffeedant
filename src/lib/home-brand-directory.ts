@@ -1,8 +1,6 @@
-import { beanReviews, type BeanReviewData } from '../data/bean-reviews';
-import { brandNavigation } from '../data/brand-navigation';
+import { espressoBrandNavigation } from '../data/brand-navigation';
 import { equipmentPriceMerchants } from '../data/home-brand-price-sources';
 import { homeBrandSelections } from '../data/home-brand-selections';
-import roasterPrices from '../data/home-roaster-prices.json';
 import equipmentPrices from '../data/home-equipment-prices.json';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -21,6 +19,7 @@ export type HomeBrandPick = {
 export type HomeBrand = {
   name: string;
   slug: string;
+  reviewsPath: string;
   reviewCount: number;
   scoredCount: number;
   averageScore: number | null;
@@ -37,7 +36,6 @@ type DirectoryReview = {
   path: string;
   name: string;
   image: string;
-  category: string;
   score: number | null;
   price: Price | null;
   beginnerFit: boolean;
@@ -45,7 +43,6 @@ type DirectoryReview = {
   valueScore: number;
   advancedScore: number;
 };
-type Group = { name: string; slug: string; reviews: DirectoryReview[] };
 
 const pathSegment = (path: string) => path.split('/').filter(Boolean).at(-1)!;
 const merchants = new Map(Object.entries(equipmentPriceMerchants)
@@ -77,17 +74,6 @@ function equipmentPrice(review: MachineReviewData): Price | null {
   return { amount, currency, checked, unit: slug === 'londinium-r24' ? 'ex VAT' : '', from: /^from\b/i.test(msrp) };
 }
 
-function beanPrice(review: BeanReviewData): Price | null {
-  const quotes: Record<string, { amount: number; unit: string; source: string }> = roasterPrices.quotes;
-  const quote = quotes[review.slug];
-  if (quote) return { amount: quote.amount, currency: roasterPrices.currency, unit: quote.unit, checked: roasterPrices.checked };
-  // A checkout prompt has no amount. Compare the same market and pack size,
-  // never a subscription, bulk-bag price or a number found elsewhere in prose.
-  const bag = /^\$(\d+(?:\.\d{1,2})?) for (?:the )?(\d+ oz)(?: direct)?(?: selection)?$/i.exec(review.price);
-  if (!bag || review.market !== 'United States' || !review.priceChecked || !review.officialUrl) return null;
-  return { amount: Number(bag[1]), currency: 'USD', unit: bag[2], checked: review.priceChecked };
-}
-
 function displayAmount(amount: number, currency: string) {
   return new Intl.NumberFormat('en-US', {
     style: 'currency', currency, minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
@@ -107,7 +93,7 @@ function priceSummary(reviews: DirectoryReview[]) {
     groups.set(key, prices);
   }
   // US listings take priority. Otherwise use the largest single currency and
-  // unit group. Never synthesize a range using exchange rates or mixed bags.
+  // unit group so all prices in the range are directly comparable.
   const [comparable] = [...groups.values()].sort((a, b) =>
     Number((b[0].condition ?? 'new') === 'new') - Number((a[0].condition ?? 'new') === 'new') ||
     Number(b[0].currency === 'USD') - Number(a[0].currency === 'USD') || b.length - a.length);
@@ -139,49 +125,23 @@ function pickReview(review: DirectoryReview, role: string): HomeBrandPick {
   };
 }
 
-const groups = new Map<string, Group>();
-const seen = new Set<string>();
-function addReview(slug: string, name: string, review: DirectoryReview) {
-  if (seen.has(review.path)) return;
-  seen.add(review.path);
-  const group = groups.get(slug) ?? { name, slug, reviews: [] };
-  group.reviews.push(review);
-  groups.set(slug, group);
-}
-
-for (const brand of brandNavigation) {
-  for (const review of brand.reviews) {
-    const family = review.slug.split('/')[1];
-    const category = family === 'grinder' ? 'Coffee grinder' : family === 'coffee-machine' ? 'Coffee brewer' : 'Espresso machine';
-    addReview(brand.slug, brand.name, {
-      path: review.slug, name: review.model, image: review.image, category,
-      score: getReviewOverallScore(review.evaluation), price: equipmentPrice(review),
-      beginnerFit: /beginner|first.machine|newcomer|one.touch|straightforward|first grinder/i.test(review.bestFor.join(' ')),
-      automatic: /super.?automatic|fully.automatic|bean.to.cup/i.test(review.category),
-      valueScore: review.evaluation.dimensions.find((dimension) => dimension.id === 'value')?.score ?? 0,
-      advancedScore: review.evaluation.dimensions.find((dimension) => dimension.id === 'features')?.score ?? 0,
-    });
-  }
-}
-for (const review of beanReviews) {
-  const name = review.roaster.replace(/'/g, '’');
-  const slug = name.toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  addReview(slug, name, {
-    path: review.slug, name: review.coffee, image: review.image, category: 'Coffee beans', score: null, price: beanPrice(review),
-    beginnerFit: /familiar|daily|automatic drip|batch drip/i.test(review.bestFor.join(' ')),
-    automatic: false,
-    valueScore: 0,
-    advancedScore: Number(/espresso|pour.over|fruit|experimental|recipe/i.test(review.bestFor.join(' '))),
-  });
+function directoryReview(review: MachineReviewData): DirectoryReview {
+  return {
+    path: review.slug, name: review.model, image: review.image,
+    score: getReviewOverallScore(review.evaluation), price: equipmentPrice(review),
+    beginnerFit: /beginner|first.machine|newcomer|one.touch|straightforward/i.test(review.bestFor.join(' ')),
+    automatic: /super.?automatic|fully.automatic|bean.to.cup/i.test(review.category),
+    valueScore: review.evaluation.dimensions.find((dimension) => dimension.id === 'value')?.score ?? 0,
+    advancedScore: review.evaluation.dimensions.find((dimension) => dimension.id === 'features')?.score ?? 0,
+  };
 }
 
 function selectPicks(slug: string, reviews: DirectoryReview[]): HomeBrandPick[] {
-  if (reviews.length <= 3) return reviews.map((review) => pickReview(review, review.category));
+  if (reviews.length <= 3) return reviews.map((review) => pickReview(review, 'Espresso machine'));
   const curated = homeBrandSelections[slug] ?? [];
   const available = reviews.slice();
-  const beans = reviews.every((r) => r.category === 'Coffee beans');
   const automatic = ['jura', 'krups', 'philips', 'de-longhi'].includes(slug) || reviews.every((r) => r.automatic);
-  const labels = ['Beginner', 'Best value', beans ? 'Enthusiast' : automatic ? 'Advanced automatic' : 'Prosumer'];
+  const labels = ['Beginner', 'Best value', automatic ? 'Advanced automatic' : 'Prosumer'];
   return labels.map((role, index) => {
     const chosen = available.find((r) => pathSegment(r.path) === curated[index]);
     // New catalogs can cross the three-product threshold between editorial
@@ -189,9 +149,7 @@ function selectPicks(slug: string, reviews: DirectoryReview[]): HomeBrandPick[] 
     const rank = (review: DirectoryReview) => {
       if (index === 0) return Number(review.beginnerFit);
       if (index === 2) return review.advancedScore;
-      if (!beans) return review.valueScore;
-      return review.price?.currency === 'USD' && /^\d+ oz$/.test(review.price.unit)
-        ? -review.price.amount / parseFloat(review.price.unit) : -Infinity;
+      return review.valueScore;
     };
     const pick = chosen ?? available.slice().sort((a, b) => rank(b) - rank(a) || a.path.localeCompare(b.path))[0];
     available.splice(available.indexOf(pick), 1);
@@ -199,12 +157,13 @@ function selectPicks(slug: string, reviews: DirectoryReview[]): HomeBrandPick[] 
   });
 }
 
-export const homeBrandDirectory: HomeBrand[] = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'))
-  .map(({ name, slug, reviews }) => {
-    const scores = reviews.flatMap(({ score }) => score === null ? [] : [score]);
-    return {
-      name, slug, reviewCount: reviews.length, scoredCount: scores.length,
-      averageScore: scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null,
-      ...priceSummary(reviews), picks: selectPicks(slug, reviews),
-    };
-  });
+export const homeBrandDirectory: HomeBrand[] = espressoBrandNavigation.map((brand) => {
+  const reviews = brand.reviews.map(directoryReview);
+  const scores = reviews.flatMap(({ score }) => score === null ? [] : [score]);
+  return {
+    name: brand.name, slug: brand.slug, reviewsPath: brand.reviewPath,
+    reviewCount: reviews.length, scoredCount: scores.length,
+    averageScore: scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null,
+    ...priceSummary(reviews), picks: selectPicks(brand.slug, reviews),
+  };
+});

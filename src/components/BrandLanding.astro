@@ -2,11 +2,12 @@
 import HomeLayout from '../layouts/HomeLayout.astro';
 import CoffeeFinder from './CoffeeFinder.astro';
 import type { Brand } from '../data/catalog';
-import { brandDetails, brands, machinePagesForBrand } from '../data/catalog';
+import { brandDetails, brands } from '../data/catalog';
+import { espressoBrandNavigation } from '../data/brand-navigation';
 
-const { brand, pages } = Astro.props as { brand: Brand; pages: any[] };
+const { brand } = Astro.props as { brand: Brand };
 const base = import.meta.env.BASE_URL;
-const machines = machinePagesForBrand(brand, pages);
+const machines = espressoBrandNavigation.find((entry) => entry.slug === brand.slug)?.reviews ?? [];
 const controlLabel = brand.position < 30 ? 'Convenience first' : brand.position > 75 ? 'Control first' : 'Balanced workflow';
 const details = brandDetails[brand.slug];
 const comparableBrands = [brand, ...brands
@@ -113,19 +114,19 @@ const comparableBrands = [brand, ...brands
       </div>
     </section>
 
-    <section class="section guides" aria-labelledby="models-title">
+    <section id="espresso-machine-reviews" class="section guides" aria-labelledby="models-title">
       <div class="shell">
         <div class="section-heading">
           <span class="section-number">04 / Reviews</span>
           <h2 id="models-title">The {brand.name} lineup.</h2>
-          <p>Every available Coffeedant review, without making you dig through an archive.</p>
+          <p>Browse every {brand.name} espresso machine we’ve reviewed.</p>
         </div>
         {machines.length > 0 ? (
           <div class="model-index">
             {machines.map((machine, index) => (
-              <a href={`${base}${machine.path.replace(/^\//, '')}`}>
+              <a href={`${base}${machine.slug.replace(/^\//, '')}`}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
-                <strong>{machine.title}</strong>
+                <strong>{machine.model}</strong>
                 <b aria-hidden="true">→</b>
               </a>
             ))}

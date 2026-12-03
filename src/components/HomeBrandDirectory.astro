@@ -13,8 +13,8 @@ const brands = [...homeBrandDirectory].sort((a, b) => b.reviewCount - a.reviewCo
   <div class="brand-sheet">
     <header class="brand-intro">
       <div>
-        <h2 id="home-brands-title">Reviews by brand</h2>
-        <p>Browse our most-reviewed brands first, or find a favorite by name. Prices are dated references. Each average includes every scored review for that brand.</p>
+        <h2 id="home-brands-title">Espresso machine reviews by brand</h2>
+        <p>Browse our most-reviewed espresso machine brands or search by name. Prices are dated references. Brand averages include every scored espresso machine review.</p>
       </div>
       <div class="brand-search" role="search" aria-label="Brand directory" hidden>
         <label for="home-brand-query">Find a brand</label>
@@ -39,7 +39,7 @@ const brands = [...homeBrandDirectory].sort((a, b) => b.reviewCount - a.reviewCo
               <header class="maker">
                 {identity?.logo && <span class="maker-mark"><img src={url(identity.logo)} width="64" height="64" alt="" loading="lazy" decoding="async" /></span>}
                 <div>
-                  <h3 id={`maker-${brand.slug}`}>{brand.name}</h3>
+                  <h3 id={`maker-${brand.slug}`} tabindex="-1">{brand.name}</h3>
                   {identity?.year
                     ? <a class="maker-year" href={identity.yearSource} aria-label={`${brand.name} history: ${yearLabel} ${identity.year}`}>{yearLabel} {identity.year}</a>
                     : <span class="maker-year">Founding year unverified</span>}
@@ -71,12 +71,14 @@ const brands = [...homeBrandDirectory].sort((a, b) => b.reviewCount - a.reviewCo
                   </li>
                 ))}
               </ul>
+              <div class="brand-footer"><a class="brand-reviews-link" href={url(brand.reviewsPath)}>View all {brand.name} reviews</a></div>
             </article>
           </li>
         );
       })}
     </ul>
     <p class="brand-empty" hidden>No brands match your search. Try another name.</p>
+    <button type="button" class="brand-toggle" aria-controls="home-brand-list" aria-expanded="false" hidden>Show all brands</button>
   </div>
 </section>
 
@@ -88,25 +90,59 @@ const brands = [...homeBrandDirectory].sort((a, b) => b.reviewCount - a.reviewCo
     const clear = search.querySelector<HTMLButtonElement>('button')!;
     const tally = directory.querySelector<HTMLElement>('[data-brand-count]')!;
     const empty = directory.querySelector<HTMLElement>('.brand-empty')!;
+    const toggle = directory.querySelector<HTMLButtonElement>('.brand-toggle')!;
+    const mobile = window.matchMedia('(max-width: 767px)');
+    let expanded = false;
     const normalize = (value: string) => value.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
     const cards = [...directory.querySelectorAll<HTMLElement>('.brand-card')].map((card) => ({
       card, name: normalize(card.dataset.name!), reviews: Number(card.dataset.reviewCount),
     }));
-    const filter = () => {
+    const initialCount = () => mobile.matches ? 4 : 8;
+    const render = () => {
       const query = normalize(input.value);
-      let brands = 0, reviews = 0;
-      for (const entry of cards) {
-        entry.card.hidden = !entry.name.includes(query);
-        if (!entry.card.hidden) { brands++; reviews += entry.reviews; }
-      }
-      tally.textContent = `${brands} ${brands === 1 ? 'brand' : 'brands'} · ${reviews} ${reviews === 1 ? 'review' : 'reviews'}`;
+      const limit = initialCount();
+      let matches = 0, reviews = 0;
+      cards.forEach((entry, index) => {
+        const match = entry.name.includes(query);
+        entry.card.hidden = !match || (!query && !expanded && index >= limit);
+        if (match) { matches++; reviews += entry.reviews; }
+      });
+      const count = !query && !expanded && matches > limit ? `Showing ${limit} of ${matches}` : matches;
+      tally.textContent = `${count} ${matches === 1 ? 'brand' : 'brands'} · ${reviews} ${reviews === 1 ? 'review' : 'reviews'}`;
       clear.hidden = !input.value;
-      empty.hidden = brands !== 0;
+      empty.hidden = matches !== 0;
+      toggle.hidden = Boolean(query) || cards.length <= limit;
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Show fewer brands' : 'Show all brands';
+    };
+    const revealLinkedBrand = () => {
+      const target = cards.find(({ card }) => '#' + card.id === window.location.hash);
+      if (!target || !target.card.hidden) return;
+      input.value = '';
+      expanded = cards.indexOf(target) >= initialCount();
+      render();
+      target.card.scrollIntoView({block: 'start'});
     };
     search.hidden = false;
-    input.addEventListener('input', filter);
-    clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
-    if (input.value) filter();
+    input.addEventListener('input', render);
+    clear.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+      if (expanded) {
+        const firstNewHeading = cards[initialCount()]?.card.querySelector('h3');
+        firstNewHeading?.focus({ preventScroll: true });
+        firstNewHeading?.scrollIntoView({ block: 'nearest' });
+      } else {
+        toggle.focus({ preventScroll: true });
+        toggle.scrollIntoView({ block: 'nearest' });
+      }
+    });
+    mobile.addEventListener('change', render);
+    window.addEventListener('hashchange', revealLinkedBrand);
+    render();
+    directory.dataset.ready = '';
+    revealLinkedBrand();
   }
 </script>
 
@@ -128,7 +164,20 @@ const brands = [...homeBrandDirectory].sort((a, b) => b.reviewCount - a.reviewCo
   .brand-cards, .maker-picks { margin: 0; padding: 0; list-style: none; }
   .brand-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.05rem; align-items: stretch; }
   .brand-card { min-width: 0; padding: clamp(.75rem, 1.15vw, 1.15rem); border: 1px solid var(--rule); border-top: 2px solid #74664c; border-radius: 2px; background: #fff; scroll-margin-top: 6.5rem; }
+  .brand-card article { display: flex; height: 100%; flex-direction: column; }
+  .brand-footer { margin-top: auto; padding-top: .8rem; }
+  .brand-reviews-link { display: inline-flex; align-items: center; min-height: 2.75rem; color: #273b98; font-size: .92rem; font-weight: 650; text-underline-offset: .19em; }
+  .brand-reviews-link:hover { color: #182459; }
+  .brand-toggle { display: block; min-height: 2.9rem; margin: 1.35rem auto 0; padding: .65rem 1.4rem; border: 1px solid var(--sheet-ink); border-radius: 3px; background: var(--sheet-ink); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .brand-toggle:hover { background: #464035; }
+  .brand-toggle:focus-visible, .brand-reviews-link:focus-visible, .maker h3:focus-visible { outline: 2px solid #243cce; outline-offset: 3px; }
   .brand-shelf [hidden] { display: none; }
+  @media (scripting: enabled) {
+    .brand-shelf:not([data-ready]) .brand-card:nth-child(n+9) { display: none; }
+  }
+  @media (scripting: enabled) and (max-width: 767px) {
+    .brand-shelf:not([data-ready]) .brand-card:nth-child(n+5) { display: none; }
+  }
   .maker { display: flex; min-height: 3.6rem; align-items: center; gap: .75rem; }
   .maker-mark { display: grid; flex: none; place-items: center; width: clamp(2.6rem, 3.7vw, 3.4rem); aspect-ratio: 1; padding: .38rem; border: 1px solid var(--rule); border-radius: 50%; overflow: hidden; background: white; }
   .maker-mark img { width: 100%; height: 100%; object-fit: contain; }
