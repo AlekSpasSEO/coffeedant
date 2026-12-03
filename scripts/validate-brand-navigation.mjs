@@ -72,30 +72,34 @@ for (const screen of screens) {
   const expectedLinks = nodes(screen).filter((node) => node.tagName === 'a' && links.has(route(attr(node, 'href')))).map((node) => attr(node, 'href'));
   assert.deepEqual(nodes(group).filter((node) => node.tagName === 'a').map((node) => attr(node, 'href')), expectedLinks, `${slug}: menu and directory agree`);
 }
-const espressoByBrand = new Map();
-for (const [path, brand] of links) {
-  if (!path.startsWith('/espresso-machine/')) continue;
-  if (!espressoByBrand.has(brand)) espressoByBrand.set(brand, new Set());
-  espressoByBrand.get(brand).add(path);
+for (const [family, id] of [['espresso-machine', 'reviewed-brands'], ['grinder', 'grinder-brands']]) {
+  const reviewsByBrand = new Map();
+  for (const [path, brand] of links) {
+    if (!path.startsWith(`/${family}/`)) continue;
+    if (!reviewsByBrand.has(brand)) reviewsByBrand.set(brand, new Set());
+    reviewsByBrand.get(brand).add(path);
+  }
+  const section = home.find((node) => attr(node, 'id') === id);
+  assert.ok(section, `missing ${family} directory`);
+  const cards = nodes(section).filter((node) => hasClass(node, 'brand-card'));
+  assert.deepEqual(cards.map((card) => attr(card, 'data-name')).sort(), [...reviewsByBrand.keys()].sort(), `homepage covers exactly the ${family} brands`);
+  for (const card of cards) {
+    const brand = attr(card, 'data-name');
+    const expected = reviewsByBrand.get(brand);
+    assert.equal(Number(attr(card, 'data-review-count')), expected.size, `${brand}: ${family} review count`);
+    const picks = nodes(card).filter((node) => hasClass(node, 'maker-pick')).map((pick) => route(attr(pick, 'href')));
+    assert.equal(new Set(picks).size, Math.min(3, expected.size), `${brand}: distinct featured reviews`);
+    for (const pick of picks) assert.ok(expected.has(pick), `${brand}: matching featured review ${pick}`);
+    const allReviews = nodes(card).find((node) => hasClass(node, 'brand-reviews-link'));
+    assert.ok(allReviews, `${brand}: card links to the brand page`);
+    const href = attr(allReviews, 'href');
+    assert.ok(href.startsWith(base), `${brand}: internal brand page`);
+    const { pathname, hash } = new URL(href, 'https://coffeedant.com');
+    const main = nodes(parse(read(`dist/${pathname.slice(base.length)}index.html`))).find((node) => node.tagName === 'main');
+    const listing = nodes(main).find((node) => attr(node, 'id') === (hash.slice(1) || `${family}-reviews`));
+    assert.ok(listing, `${brand}: destination review list exists`);
+    const destinations = nodes(listing).filter((node) => node.tagName === 'a').map((node) => route(attr(node, 'href')));
+    assert.deepEqual(destinations.sort(), [...expected].sort(), `${brand}: brand page lists every owned ${family} review once`);
+  }
 }
-const cards = home.filter((node) => hasClass(node, 'brand-card'));
-assert.deepEqual(cards.map((card) => attr(card, 'data-name')).sort(), [...espressoByBrand.keys()].sort(), 'homepage covers exactly the espresso brands');
-for (const card of cards) {
-  const brand = attr(card, 'data-name');
-  const expected = espressoByBrand.get(brand);
-  assert.equal(Number(attr(card, 'data-review-count')), expected.size, `${brand}: espresso-only count`);
-  const picks = nodes(card).filter((node) => hasClass(node, 'maker-pick')).map((pick) => route(attr(pick, 'href')));
-  assert.equal(new Set(picks).size, Math.min(3, expected.size), `${brand}: distinct featured machines`);
-  for (const pick of picks) assert.ok(expected.has(pick), `${brand}: matching featured machine ${pick}`);
-  const allReviews = nodes(card).find((node) => hasClass(node, 'brand-reviews-link'));
-  assert.ok(allReviews, `${brand}: card links to the brand page`);
-  const href = attr(allReviews, 'href');
-  assert.ok(href.startsWith(base), `${brand}: internal brand page`);
-  const { pathname, hash } = new URL(href, 'https://coffeedant.com');
-  const main = nodes(parse(read(`dist/${pathname.slice(base.length)}index.html`))).find((node) => node.tagName === 'main');
-  const listing = nodes(main).find((node) => attr(node, 'id') === (hash.slice(1) || 'espresso-machine-reviews'));
-  assert.ok(listing, `${brand}: destination review list exists`);
-  const destinations = nodes(listing).filter((node) => node.tagName === 'a').map((node) => route(attr(node, 'href')));
-  assert.deepEqual(destinations.sort(), [...expected].sort(), `${brand}: brand page lists every owned espresso review once`);
-}
-console.log(`Brand navigation: ${screens.length} equipment brands and ${cards.length} homepage espresso brands passed review ownership and destination checks.`);
+console.log(`Verified ${screens.length} equipment brands and both homepage directories against the canonical review catalog.`);

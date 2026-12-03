@@ -1,45 +1,59 @@
 ---
-import { homeBrandDirectory } from '../lib/home-brand-directory';
+import { getHomeBrandDirectory } from '../lib/home-brand-directory';
+import type { BrandDirectoryCategory } from '../data/brand-navigation';
 import { homeBrandIdentities } from '../data/home-brand-identities';
 
+interface Props { category?: BrandDirectoryCategory }
+const { category = 'espresso-machine' } = Astro.props;
+const isGrinder = category === 'grinder';
+const prefix = isGrinder ? 'grinder-' : '';
+const sectionId = isGrinder ? 'grinder-brands' : 'reviewed-brands';
+const titleId = `home-${prefix}brands-title`;
+const queryId = `home-${prefix}brand-query`;
+const listId = `home-${prefix}brand-list`;
+const family = isGrinder ? 'Coffee grinder' : 'Espresso machine';
+const directory = getHomeBrandDirectory(category);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const url = (path: string) => /^(?:https?:)?\/\//.test(path) ? path : base + path.replace(/^\//, '');
 const rating = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const totalReviews = homeBrandDirectory.reduce((sum, brand) => sum + brand.reviewCount, 0);
-const brands = [...homeBrandDirectory].sort((a, b) => b.reviewCount - a.reviewCount || a.name.localeCompare(b.name, 'en'));
+const totalReviews = directory.reduce((sum, brand) => sum + brand.reviewCount, 0);
+const brands = directory.sort((a, b) => b.reviewCount - a.reviewCount || a.name.localeCompare(b.name, 'en'));
 ---
 
-<section class="brand-shelf" id="reviewed-brands" aria-labelledby="home-brands-title">
+<section class="brand-shelf" id={sectionId} data-brand-category={category} aria-labelledby={titleId}>
   <div class="brand-sheet">
     <header class="brand-intro">
       <div>
-        <h2 id="home-brands-title">Espresso machine reviews by brand</h2>
-        <p>Browse our most-reviewed espresso machine brands or search by name. Prices are dated references. Brand averages include every scored espresso machine review.</p>
+        <h2 id={titleId}>{family} reviews by brand</h2>
+        <p>{isGrinder
+          ? 'Compare hand grinders and electric grinders for espresso and filter coffee. Prices are dated references. Brand averages include every scored grinder review.'
+          : 'Browse our most-reviewed espresso machine brands or search by name. Prices are dated references. Brand averages include every scored espresso machine review.'}</p>
       </div>
-      <div class="brand-search" role="search" aria-label="Brand directory" hidden>
-        <label for="home-brand-query">Find a brand</label>
+      <div class="brand-search" role="search" aria-label={`${family} brand directory`} hidden>
+        <label for={queryId}>{isGrinder ? 'Find a grinder brand' : 'Find a brand'}</label>
         <div class="brand-input">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
-          <input id="home-brand-query" type="search" placeholder="Search brands" aria-controls="home-brand-list" autocomplete="off" />
+          <input id={queryId} type="search" placeholder="Search brands" aria-controls={listId} autocomplete="off" />
           <button type="button" data-clear-brand hidden>Clear</button>
         </div>
       </div>
     </header>
     <p class="brand-tally" role="status" aria-live="polite" aria-atomic="true" data-brand-count>
-      {homeBrandDirectory.length} brands · {totalReviews} reviews
+      {brands.length} brands · {totalReviews} reviews
     </p>
 
-    <ul class="brand-cards" id="home-brand-list">
+    <ul class="brand-cards" id={listId}>
       {brands.map((brand) => {
         const identity = homeBrandIdentities[brand.slug];
         const yearLabel = identity?.yearLabel ?? 'Founded';
+        const headingId = `${prefix}maker-${brand.slug}`;
         return (
-          <li class="brand-card" data-name={brand.name} data-review-count={brand.reviewCount} id={`brand-${brand.slug}`}>
-            <article aria-labelledby={`maker-${brand.slug}`}>
+          <li class="brand-card" data-name={brand.name} data-review-count={brand.reviewCount} id={`${prefix}brand-${brand.slug}`}>
+            <article aria-labelledby={headingId}>
               <header class="maker">
                 {identity?.logo && <span class="maker-mark"><img src={url(identity.logo)} width="64" height="64" alt="" loading="lazy" decoding="async" /></span>}
                 <div>
-                  <h3 id={`maker-${brand.slug}`} tabindex="-1">{brand.name}</h3>
+                  <h3 id={headingId} tabindex="-1">{brand.name}</h3>
                   {identity?.year
                     ? <a class="maker-year" href={identity.yearSource} aria-label={`${brand.name} history: ${yearLabel} ${identity.year}`}>{yearLabel} {identity.year}</a>
                     : <span class="maker-year">Founding year unverified</span>}
@@ -71,20 +85,19 @@ const brands = [...homeBrandDirectory].sort((a, b) => b.reviewCount - a.reviewCo
                   </li>
                 ))}
               </ul>
-              <div class="brand-footer"><a class="brand-reviews-link" href={url(brand.reviewsPath)}>View all {brand.name} reviews</a></div>
+              <div class="brand-footer"><a class="brand-reviews-link" href={url(brand.reviewsPath)}>View all {brand.name} {isGrinder ? 'grinder reviews' : 'reviews'}</a></div>
             </article>
           </li>
         );
       })}
     </ul>
     <p class="brand-empty" hidden>No brands match your search. Try another name.</p>
-    <button type="button" class="brand-toggle" aria-controls="home-brand-list" aria-expanded="false" hidden>Show all brands</button>
+    <button type="button" class="brand-toggle" aria-controls={listId} aria-expanded="false" hidden>Show all brands</button>
   </div>
 </section>
 
 <script>
-  const directory = document.querySelector<HTMLElement>('.brand-shelf');
-  if (directory) {
+  for (const directory of document.querySelectorAll<HTMLElement>('.brand-shelf')) {
     const search = directory.querySelector<HTMLElement>('.brand-search')!;
     const input = search.querySelector<HTMLInputElement>('input')!;
     const clear = search.querySelector<HTMLButtonElement>('button')!;
@@ -179,7 +192,7 @@ const brands = [...homeBrandDirectory].sort((a, b) => b.reviewCount - a.reviewCo
     .brand-shelf:not([data-ready]) .brand-card:nth-child(n+5) { display: none; }
   }
   .maker { display: flex; min-height: 3.6rem; align-items: center; gap: .75rem; }
-  .maker-mark { display: grid; flex: none; place-items: center; width: clamp(2.6rem, 3.7vw, 3.4rem); aspect-ratio: 1; padding: .38rem; border: 1px solid var(--rule); border-radius: 50%; overflow: hidden; background: white; }
+  .maker-mark { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); flex: none; place-items: center; width: clamp(2.6rem, 3.7vw, 3.4rem); aspect-ratio: 1; padding: .38rem; border: 1px solid var(--rule); border-radius: 50%; overflow: hidden; background: white; }
   .maker-mark img { width: 100%; height: 100%; object-fit: contain; }
   .maker h3 { margin: 0; font: 700 clamp(1.12rem, 1.46vw, 1.55rem)/1.07 Georgia, 'Times New Roman', serif; letter-spacing: -.04em; overflow-wrap: anywhere; }
   .maker-year { color: #6a604f; font-size: .79rem; line-height: 1.3; text-decoration: underline dotted; text-underline-offset: .2em; }

@@ -1,0 +1,177 @@
+---
+import { beanFilterOptions, homeBeans } from '../lib/home-bean-directory';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const assetUrl = (path: string) => /^(?:https?:)?\/\//.test(path) ? path : base + path.replace(/^\//, '');
+const filters = [
+  { key: 'methods', label: 'Machine or brew method', all: 'Any brew method', options: beanFilterOptions.methods },
+  { key: 'roasts', label: 'Roast level', all: 'Any roast', options: beanFilterOptions.roasts },
+  { key: 'flavors', label: 'Flavor', all: 'Any flavor', options: beanFilterOptions.flavors },
+];
+---
+
+<section class="bean-shelf" id="coffee-bean-reviews" aria-labelledby="home-beans-title">
+  <div class="bean-sheet">
+    <header class="bean-intro">
+      <h2 id="home-beans-title">Coffee bean reviews</h2>
+      <p>Find a coffee for your brewer and the flavors you like. Tasting notes come from the roasters.</p>
+    </header>
+
+    <div class="bean-controls" role="group" aria-label="Filter coffee beans" hidden>
+      {filters.map(({ key, label, all, options }) => (
+        <label class="bean-field">
+          <span>{label}</span>
+          <select data-bean-filter={key} aria-controls="home-bean-list">
+            <option value="">{all}</option>
+            {options.map((option) => <option value={option}>{option}</option>)}
+          </select>
+        </label>
+      ))}
+      <label class="bean-decaf">
+        <input type="checkbox" data-bean-decaf aria-controls="home-bean-list" />
+        Decaf only
+      </label>
+    </div>
+
+    <div class="bean-results">
+      <p role="status" aria-live="polite" aria-atomic="true" data-bean-count>{homeBeans.length} coffees</p>
+      <button type="button" class="bean-clear" data-bean-clear hidden>Clear filters</button>
+    </div>
+    <ul class="bean-cards" id="home-bean-list">
+      {homeBeans.map((bean) => (
+        <li class="bean-card" data-methods={JSON.stringify(bean.methods)} data-roast={bean.roast}
+          data-flavors={JSON.stringify(bean.flavors)} data-decaf={String(bean.decaf)}>
+          <a class="bean-link" href={assetUrl(bean.path)} aria-label={`Read our ${bean.roaster} ${bean.name} review`}>
+            <div class="bean-image">
+              <img src={assetUrl(bean.image)} alt="" width="128" height="140" loading="lazy" decoding="async" />
+            </div>
+            <div class="bean-info">
+              <span class="bean-roaster">{bean.roaster}</span>
+              <h3>{bean.name}</h3>
+              <p class="bean-roast">{bean.roast}{bean.decaf && ' · Decaf'}</p>
+              {bean.notes && <p class="bean-notes">{bean.notes}</p>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="bean-empty" hidden>No coffees match these filters. Try a different brew method, roast, or flavor.</p>
+    <button type="button" class="bean-toggle" data-bean-toggle aria-controls="home-bean-list" aria-expanded="false" hidden>Show all coffees</button>
+  </div>
+</section>
+
+<script>
+  const shelf = document.querySelector<HTMLElement>('.bean-shelf');
+  if (shelf) {
+    const controls = shelf.querySelector<HTMLElement>('.bean-controls')!;
+    const method = controls.querySelector<HTMLSelectElement>('[data-bean-filter="methods"]')!;
+    const roast = controls.querySelector<HTMLSelectElement>('[data-bean-filter="roasts"]')!;
+    const flavor = controls.querySelector<HTMLSelectElement>('[data-bean-filter="flavors"]')!;
+    const decaf = controls.querySelector<HTMLInputElement>('[data-bean-decaf]')!;
+    const tally = shelf.querySelector<HTMLElement>('[data-bean-count]')!;
+    const clear = shelf.querySelector<HTMLButtonElement>('[data-bean-clear]')!;
+    const toggle = shelf.querySelector<HTMLButtonElement>('[data-bean-toggle]')!;
+    const empty = shelf.querySelector<HTMLElement>('.bean-empty')!;
+    const cards = [...shelf.querySelectorAll<HTMLElement>('.bean-card')].map((card) => ({
+      card,
+      methods: JSON.parse(card.dataset.methods!) as string[],
+      roast: card.dataset.roast,
+      flavors: JSON.parse(card.dataset.flavors!) as string[],
+      decaf: card.dataset.decaf === 'true',
+    }));
+    const mobile = window.matchMedia('(max-width: 767px)');
+    const previewSize = () => mobile.matches ? 4 : 8;
+    let expanded = false;
+
+    const render = () => {
+      const filtered = Boolean(method.value || roast.value || flavor.value || decaf.checked);
+      const limit = filtered || expanded ? cards.length : previewSize();
+      let matches = 0;
+      for (const coffee of cards) {
+        const match = (!method.value || coffee.methods.includes(method.value)) &&
+          (!roast.value || coffee.roast === roast.value) &&
+          (!flavor.value || coffee.flavors.includes(flavor.value)) && (!decaf.checked || coffee.decaf);
+        coffee.card.hidden = !match || matches >= limit;
+        if (match) matches++;
+      }
+      const noun = matches === 1 ? 'coffee' : 'coffees';
+      tally.textContent = matches > limit ? `Showing ${limit} of ${matches} coffees` : `${matches} ${noun}`;
+      clear.hidden = !filtered;
+      empty.hidden = matches > 0;
+      toggle.hidden = filtered || cards.length <= previewSize();
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Show fewer coffees' : 'Show all coffees';
+    };
+
+    controls.addEventListener('change', render);
+    clear.addEventListener('click', () => {
+      method.value = roast.value = flavor.value = '';
+      decaf.checked = false;
+      render();
+      method.focus();
+    });
+    toggle.addEventListener('click', () => {
+      expanded = !expanded;
+      render();
+      const destination = expanded ? cards[previewSize()]?.card.querySelector('a') : toggle;
+      destination?.focus({ preventScroll: true });
+      destination?.scrollIntoView({ block: 'nearest' });
+    });
+    mobile.addEventListener('change', render);
+    render();
+    controls.hidden = false;
+    shelf.dataset.ready = '';
+  }
+</script>
+
+<style>
+  .bean-shelf { --bean-ink: #25221a; --bean-rule: #cec7b8; background: #f5f2e9; color: var(--bean-ink); padding-block: clamp(2.4rem, 5vw, 4.6rem); scroll-margin-top: 5rem; }
+  .bean-sheet { width: min(calc(100% - 48px), 1440px); margin-inline: auto; }
+  .bean-intro h2 { margin: 0; font-size: clamp(2.2rem, 4.2vw, 3.65rem); letter-spacing: -.055em; line-height: 1.04; }
+  .bean-intro p { margin: .65rem 0 0; max-width: 66ch; color: #575043; font-size: 1rem; line-height: 1.5; }
+  .bean-controls { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; align-items: end; gap: .9rem; margin-top: 1.4rem; }
+  .bean-field { display: grid; min-width: 0; gap: .3rem; }
+  .bean-field span, .bean-decaf { font-size: .9rem; font-weight: 700; }
+  .bean-field select { width: 100%; min-width: 0; min-height: 46px; padding: .5rem .6rem; border: 1px solid #9b927d; border-radius: 3px; color: var(--bean-ink); background-color: #fff; font: inherit; cursor: pointer; }
+  .bean-decaf { display: flex; min-height: 46px; align-items: center; gap: .5rem; padding-inline: .45rem; cursor: pointer; }
+  .bean-decaf input { width: 1.12rem; height: 1.12rem; margin: 0; accent-color: #243cce; }
+  .bean-results { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3rem; margin-top: 1rem; border-top: 2px solid var(--bean-ink); color: #5b503b; }
+  .bean-results p { margin: 0; font-size: .9rem; font-weight: 650; }
+  .bean-clear { min-height: 44px; padding: 0; border: 0; background: transparent; color: #263aa5; text-decoration: underline; text-underline-offset: .2em; font: inherit; font-size: .92rem; cursor: pointer; }
+  .bean-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .bean-card { min-width: 0; border: 1px solid var(--bean-rule); background: #fff; }
+  .bean-link { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: clamp(.6rem, .9vw, 1rem); align-items: center; height: 100%; min-height: 9rem; padding: clamp(.65rem, 1vw, 1rem); color: inherit; text-decoration: none; }
+  .bean-image { display: grid; place-items: center; }
+  .bean-image img { width: 100%; max-width: 8rem; height: clamp(6.2rem, 7.5vw, 8rem); object-fit: contain; }
+  .bean-info { min-width: 0; overflow-wrap: anywhere; }
+  .bean-roaster { display: block; margin: 0 0 .22rem; color: #685336; font-size: .83rem; line-height: 1.28; font-weight: 650; }
+  .bean-link h3 { margin: 0; font: 700 clamp(1.08rem, 1.35vw, 1.42rem)/1.12 Georgia, 'Times New Roman', serif; letter-spacing: -.025em; text-decoration: underline; text-decoration-color: #b9ad99; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+  .bean-link:hover h3, .bean-link:focus-visible h3 { color: #243cce; text-decoration-color: currentColor; }
+  .bean-roast { margin: .48rem 0 0; color: #574a38; font-size: .84rem; line-height: 1.3; font-weight: 700; }
+  .bean-notes { margin: .22rem 0 0; color: #514c42; font-size: .92rem; line-height: 1.35; }
+  .bean-empty { margin: 0; padding: 1.2rem; border: 1px solid var(--bean-rule); background: white; }
+  .bean-toggle { display: block; min-height: 2.9rem; margin: 1.35rem auto 0; padding: .65rem 1.4rem; border: 1px solid var(--bean-ink); border-radius: 3px; color: white; background: var(--bean-ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .bean-toggle:hover { background: #464035; }
+  .bean-shelf :focus-visible { outline: 2px solid #243cce; outline-offset: 3px; }
+  .bean-shelf [hidden] { display: none; }
+  @media (scripting: enabled) {
+    .bean-shelf:not([data-ready]) .bean-card:nth-child(n+9) { display: none; }
+  }
+  @media (scripting: enabled) and (max-width: 767px) {
+    .bean-shelf:not([data-ready]) .bean-card:nth-child(n+5) { display: none; }
+  }
+  @media (min-width: 768px) and (max-width: 1100px) {
+    .bean-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .bean-sheet { width: min(calc(100% - 28px), 38rem); }
+    .bean-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+    .bean-field:first-child { grid-column: 1 / -1; }
+    .bean-decaf { grid-column: 1 / -1; width: fit-content; padding: 0; }
+    .bean-results { margin-top: .4rem; }
+    .bean-cards { grid-template-columns: 1fr; gap: .6rem; }
+    .bean-link { grid-template-columns: 4.8rem minmax(0, 1fr); gap: .95rem; min-height: 6.8rem; padding: .7rem; }
+    .bean-image img { height: 5.3rem; }
+    .bean-link h3 { font-size: 1.22rem; }
+  }
+</style>

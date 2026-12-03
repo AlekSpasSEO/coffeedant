@@ -1,4 +1,4 @@
-import { espressoBrandNavigation } from '../data/brand-navigation';
+import { espressoBrandNavigation, grinderBrandNavigation, type BrandDirectoryCategory } from '../data/brand-navigation';
 import { equipmentPriceMerchants } from '../data/home-brand-price-sources';
 import { homeBrandSelections } from '../data/home-brand-selections';
 import equipmentPrices from '../data/home-equipment-prices.json';
@@ -136,11 +136,11 @@ function directoryReview(review: MachineReviewData): DirectoryReview {
   };
 }
 
-function selectPicks(slug: string, reviews: DirectoryReview[]): HomeBrandPick[] {
-  if (reviews.length <= 3) return reviews.map((review) => pickReview(review, 'Espresso machine'));
-  const curated = homeBrandSelections[slug] ?? [];
+function selectPicks(slug: string, reviews: DirectoryReview[], category: BrandDirectoryCategory): HomeBrandPick[] {
+  if (reviews.length <= 3) return reviews.map((review) => pickReview(review, category === 'grinder' ? 'Coffee grinder' : 'Espresso machine'));
+  const curated = category === 'espresso-machine' ? homeBrandSelections[slug] ?? [] : [];
   const available = reviews.slice();
-  const automatic = ['jura', 'krups', 'philips', 'de-longhi'].includes(slug) || reviews.every((r) => r.automatic);
+  const automatic = category === 'espresso-machine' && (['jura', 'krups', 'philips', 'de-longhi'].includes(slug) || reviews.every((r) => r.automatic));
   const labels = ['Beginner', 'Best value', automatic ? 'Advanced automatic' : 'Prosumer'];
   return labels.map((role, index) => {
     const chosen = available.find((r) => pathSegment(r.path) === curated[index]);
@@ -157,13 +157,16 @@ function selectPicks(slug: string, reviews: DirectoryReview[]): HomeBrandPick[] 
   });
 }
 
-export const homeBrandDirectory: HomeBrand[] = espressoBrandNavigation.map((brand) => {
-  const reviews = brand.reviews.map(directoryReview);
-  const scores = reviews.flatMap(({ score }) => score === null ? [] : [score]);
-  return {
-    name: brand.name, slug: brand.slug, reviewsPath: brand.reviewPath,
-    reviewCount: reviews.length, scoredCount: scores.length,
-    averageScore: scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null,
-    ...priceSummary(reviews), picks: selectPicks(brand.slug, reviews),
-  };
-});
+export function getHomeBrandDirectory(category: BrandDirectoryCategory): HomeBrand[] {
+  const navigation = category === 'grinder' ? grinderBrandNavigation : espressoBrandNavigation;
+  return navigation.map((brand) => {
+    const reviews = brand.reviews.map(directoryReview);
+    const scores = reviews.flatMap(({ score }) => score === null ? [] : [score]);
+    return {
+      name: brand.name, slug: brand.slug, reviewsPath: brand.reviewPath,
+      reviewCount: reviews.length, scoredCount: scores.length,
+      averageScore: scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null,
+      ...priceSummary(reviews), picks: selectPicks(brand.slug, reviews, category),
+    };
+  });
+}

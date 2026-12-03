@@ -1,20 +1,25 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
-import { espressoBrandNavigation } from '../../data/brand-navigation';
+import { espressoBrandNavigation, grinderBrandNavigation } from '../../data/brand-navigation';
 import { homeBrandIdentities } from '../../data/home-brand-identities';
 
 export function getStaticPaths() {
-  return espressoBrandNavigation
+  const machines = espressoBrandNavigation
     .filter((brand) => !brand.hasGuide)
-    .map((brand) => ({ params: { brand: brand.slug }, props: { brand } }));
+    .map((brand) => ({ params: { brand: brand.slug }, props: { brand, family: 'espresso machine', listId: 'espresso-machine-reviews' } }));
+  const grinders = grinderBrandNavigation.map((brand) => ({
+    params: { brand: `${brand.slug}/grinders` },
+    props: { brand, family: 'coffee grinder', listId: 'grinder-reviews' },
+  }));
+  return [...machines, ...grinders];
 }
 
-const { brand } = Astro.props;
+const { brand, family, listId } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const logo = homeBrandIdentities[brand.slug]?.logo;
 const count = brand.reviews.length;
-const heading = `${brand.name} espresso machine reviews`;
-const description = `Browse Coffeedant’s ${brand.name} espresso machine reviews. Read our assessment of each reviewed model, who it suits and what to check before buying.`;
+const heading = `${brand.name} ${family} reviews`;
+const description = `Browse Coffeedant’s ${heading}. Read our assessment of each reviewed model, who it suits and what to check before buying.`;
 ---
 <HomeLayout title={`${heading} | Coffeedant`} description={description} canonicalPath={brand.reviewPath}>
   <main id="main-content" class="review-directory">
@@ -23,7 +28,7 @@ const description = `Browse Coffeedant’s ${brand.name} espresso machine review
       {logo && <img src={`${base}${logo}`} alt="" width="72" height="72" />}
       <div><h1>{heading}</h1><p>{count} {count === 1 ? 'review' : 'reviews'}</p></div>
     </header>
-    <ul id="espresso-machine-reviews" aria-label={heading}>
+    <ul id={listId} aria-label={heading}>
       {brand.reviews.map((review) => (
         <li>
           <h2><a href={`${base}${review.slug}`}>{review.model}</a></h2>

@@ -49,9 +49,18 @@ export const brandNavigation = [...byBrand.values()]
     reviews: brand.reviews.sort((a, b) => a.model.localeCompare(b.model, 'en')),
   }));
 
-export const espressoBrandNavigation = brandNavigation.flatMap((brand) => {
-  const reviews = brand.reviews.filter((review) => getReviewRouteDefinition(review.slug)?.family === 'espresso-machine');
-  if (!reviews.length) return [];
-  const reviewPath = brand.hasGuide ? `${brand.path}#espresso-machine-reviews` : `/brands/${brand.slug}/`;
-  return [{ ...brand, reviews, reviewPath }];
-});
+export type BrandDirectoryCategory = 'espresso-machine' | 'grinder';
+
+function brandsForCategory(category: BrandDirectoryCategory) {
+  return brandNavigation.flatMap((brand) => {
+    const reviews = brand.reviews.filter((review) => getReviewRouteDefinition(review.slug)?.family === category);
+    if (!reviews.length) return [];
+    const reviewPath = category === 'grinder'
+      ? `/brands/${brand.slug}/grinders/`
+      : brand.hasGuide ? `${brand.path}#espresso-machine-reviews` : `/brands/${brand.slug}/`;
+    return [{ ...brand, reviews, reviewPath }];
+  });
+}
+
+export const espressoBrandNavigation = brandsForCategory('espresso-machine');
+export const grinderBrandNavigation = brandsForCategory('grinder');

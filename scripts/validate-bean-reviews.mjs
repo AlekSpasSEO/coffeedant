@@ -60,5 +60,15 @@ for (const item of manifest) {
   }
 }
 if (!fs.existsSync(path.join(dist, 'coffee-beans/index.html'))) errors.push('Missing bean category index');
+const homepage = descendants(parse(fs.readFileSync(path.join(dist, 'index.html'), 'utf8')));
+const beanSection = homepage.find((node) => attr(node, 'id') === 'coffee-bean-reviews');
+if (beanSection) {
+  const cards = descendants(beanSection).filter((node) => attr(node, 'class').split(/\s+/).includes('bean-card'));
+  const reviewPaths = new Set(cards.flatMap((card) => descendants(card).filter((node) => node.tagName === 'a').map((link) => attr(link, 'href'))));
+  if (cards.length !== manifest.length || reviewPaths.size !== manifest.length) errors.push('Homepage bean directory must list each coffee once');
+  for (const { slug } of manifest) if (!reviewPaths.has(base + slug.slice(1))) errors.push(`Homepage missing bean review ${slug}`);
+} else {
+  errors.push('Missing homepage bean directory');
+}
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
 else console.log(`Validated ${manifest.length} bean review(s), index, source evidence and schema.`);
