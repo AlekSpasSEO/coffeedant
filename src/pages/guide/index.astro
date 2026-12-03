@@ -1,0 +1,20 @@
+---
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import { guides } from '../../data/home-espresso-guides/index.mjs';
+import '../../styles/home-espresso-guides.css';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const description = 'Learn how to make a latte, plan your first espresso setup and decide whether a machine belongs in your kitchen. Explore five practical guides from Coffeedant.';
+const schema = { '@context':'https://schema.org','@type':'CollectionPage',url:'https://coffeedant.com/guide/',name:'Home espresso guides',description,
+  hasPart:guides.map(g=>({'@type':'Article',headline:g.title,url:'https://coffeedant.com/guide/'+g.slug+'/'})) };
+---
+<HomeLayout title="Home Espresso Guides | Coffeedant" description={description} canonicalPath="/guide/" image={guides[1].image.src} imageAlt={guides[1].image.alt}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <main id="main-content" class="eg-wrap eg-index">
+    <nav class="eg-crumb" aria-label="Breadcrumb"><a href={base}>Home</a><span aria-hidden="true">/</span>Guides</nav>
+    <header><h1>Home espresso guides</h1><p class="eg-deck">Start with the cup you want to make. Work out which equipment you need, what to spend, and what to do with it on the first morning.</p></header>
+    <div class="eg-cards">{guides.map(guide => <article><a href={base+'guide/'+guide.slug+'/'}>
+      <img src={base+guide.image.src.replace(/^\//,'')} alt={guide.image.alt} width="640" height="400" loading="lazy" />
+      <div><h2>{guide.title}</h2><p>{guide.description}</p></div></a>
+      <small class="eg-credit">{guide.image.caption} {guide.image.sourceUrl && <a href={guide.image.sourceUrl}>Original image</a>} {guide.image.licenseUrl && <a href={guide.image.licenseUrl}>License</a>}</small></article>)}</div>
+  </main>
+</HomeLayout>

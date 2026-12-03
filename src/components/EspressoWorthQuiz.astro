@@ -1,0 +1,117 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const questions = [
+  { name: 'drink', title: 'Which cup are you trying to make?', choices: [
+    ['filter', 'A full mug of filter coffee'], ['shot', 'Espresso or an Americano'], ['milk', 'A latte, flat white or cappuccino'],
+  ] },
+  { name: 'pace', title: 'How often would you choose that drink at home?', choices: [
+    ['rare', 'A few times a month'], ['regular', 'Several days a week'], ['queue', 'Two or more in a row most days'],
+  ] },
+  { name: 'work', title: 'Which part would you enjoy doing?', choices: [
+    ['none', 'Just choose a drink'], ['prepare', 'Grind, tamp and pull the shot'], ['lever', 'Control the whole shot by hand'],
+  ] },
+  { name: 'setup', title: 'What can your kitchen take on?', choices: [
+    ['stay', 'I want to use what I already have'], ['compact', 'One compact appliance'], ['station', 'A machine and grinder can both fit'],
+  ] },
+];
+---
+<section id="espresso-worth-quiz" aria-labelledby="worth-quiz-title" class="worth-quiz">
+  <h2 id="worth-quiz-title">Would an espresso machine suit your mornings?</h2>
+  <p>Answer four questions to see whether to keep your setup or explore a particular type of machine.</p>
+  <form data-worth-quiz hidden data-base={base}>
+    {questions.map(question => (
+      <fieldset>
+        <legend>{question.title}</legend>
+        <div class="choices">
+          {question.choices.map(([value, label]) => (
+            <label><input type="radio" name={question.name} value={value} required /><span>{label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <button type="submit">See my result</button>
+    <div data-worth-result class="result" hidden>
+      <h3 tabindex="-1"></h3>
+      <p></p>
+      <a></a>
+    </div>
+  </form>
+  <noscript><p>For an occasional milk drink, try the <a href={base + '/guide/latte-at-home/'}>home latte guide</a>. For regular espresso, compare the daily work in our <a href={base + '/guide/espresso-machine-types/'}>machine type guide</a>.</p></noscript>
+</section>
+
+<script>
+  type Result = { title: string; advice: string; text: string; href: string };
+
+  function recommend(answers: FormData): Result {
+    const drink = answers.get('drink');
+    const pace = answers.get('pace');
+    const work = answers.get('work');
+    const setup = answers.get('setup');
+
+    if (drink === 'filter') {
+      return { title: 'Keep the filter brewer', advice: 'For a full mug of brewed coffee, your existing brewer already makes the style you want. Borrow a machine or order a straight espresso before setting aside counter space for a different drink.', text: 'Compare what each brewing system makes', href: '/guide/espresso-machine-types/' };
+    }
+    if (setup === 'stay' || (pace === 'rare' && work === 'none')) {
+      return drink === 'milk'
+        ? { title: 'Try a milk drink with your current setup', advice: 'Start with a small, strong coffee and milk you can heat and froth. Try it on a weekday. If the espresso base or steam texture is what you miss, you now have a specific reason to shop.', text: 'Make a latte-style drink at home', href: '/guide/latte-at-home/' }
+        : { title: 'Try the full espresso routine before buying', advice: pace === 'rare' ? 'An occasional espresso is a good reason to visit a café. Try a friend’s machine once, including cleanup, before giving a machine a permanent home.' : 'You would drink espresso regularly and want to keep your existing equipment. Try a borrowed machine on an ordinary morning, including cleanup. That can show whether making the drink yourself is worth changing your setup.', text: 'See what a first setup would cost', href: '/guide/first-espresso-setup-budget/' };
+    }
+    if (work === 'none') {
+      return { title: 'Explore a bean-to-cup machine', advice: drink === 'milk'
+        ? 'A milk-capable automatic can grind, brew and dispense your regular drink. Ask to see how the milk system comes apart for cleaning and whether your cups fit under the spouts.'
+        : 'A bean-to-cup machine can grind and brew your espresso on command. Compare access to the tank and grounds bin, especially if you are fitting it under a cabinet.', text: 'Compare superautomatic machines', href: '/espresso-machine/superautomatic/' };
+    }
+    if (work === 'lever' && drink === 'milk') {
+      return { title: 'Try a lever and a separate milk routine', advice: (pace === 'queue' ? 'Make two complete milk drinks in a row before committing. ' : 'Try the whole drink once before committing. ') + 'A brew-only lever lets you control the shot, but you must heat and texture milk separately. ' + (setup === 'compact' ? 'Lay out the lever, grinder, kettle and milk tools to see whether they fit. ' : '') + 'If the extra milk step puts you off, a semi-automatic with a steam wand lets you prepare the shot and milk at one station.', text: 'Compare lever and steam-wand routines', href: '/guide/espresso-machine-types/' };
+    }
+    if (work === 'lever' && drink === 'shot') {
+      return { title: 'Try a manual lever before buying', advice: (pace === 'queue'
+        ? 'Pull two shots in succession. Emptying, refilling and resetting between drinks will tell you whether the lever still feels like a pleasure on a busy morning.'
+        : 'Preparing and pulling one shot yourself sounds like part of the appeal. Try the lever stroke and basket cleanup in person.') + (setup === 'compact' ? ' Allow room for the lever stroke, grinder and any kettle the model needs.' : ' Budget for a grinder and check whether the model needs a separate kettle.'), text: 'Compare manual lever machines', href: '/espresso-machine/best-manual-espresso-makers-no-plug/' };
+    }
+    if (setup === 'compact') {
+      return { title: 'Compare compact all-in-one machines', advice: 'You want to prepare a shot yourself and have room for one appliance. An integrated grinder can make that practical. Measure the full width and depth, then allow enough space to fill the hopper and pull the tank.' + (drink === 'milk' ? ' Try the pitcher and wand together before choosing.' : ''), text: 'See machines with a built-in grinder', href: '/espresso-machine/built-in-grinder/' };
+    }
+    if (drink === 'milk' && pace === 'queue') {
+      return { title: 'Compare machines that can brew and steam together', advice: 'Your second milk drink is the deciding test. Look for the time spent switching between shot and steam, the space available for the pitcher, and which steps can overlap.', text: 'Compare machines for back-to-back milk drinks', href: '/espresso-machine/best-espresso-machines-for-back-to-back-milk-drinks/' };
+    }
+    return { title: 'Start with a semi-automatic and an espresso grinder', advice: drink === 'milk' ? 'A steam wand lets you work on the texture you enjoy. For one drink at a time, see whether the wait between pulling a shot and steaming milk is comfortable.' : 'A separate grinder and a simple portafilter machine give you room to practice. Put money toward grind adjustment before paying for extra steam capacity.', text: 'Explore first espresso machines', href: '/espresso-machine/beginners/' };
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-worth-quiz]');
+  if (form) {
+    const result = form.querySelector<HTMLElement>('[data-worth-result]')!;
+    const heading = result.querySelector('h3')!;
+    const detail = result.querySelector('p')!;
+    const link = result.querySelector('a')!;
+    form.hidden = false;
+    form.addEventListener('input', () => { result.hidden = true; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const recommendation = recommend(new FormData(form));
+      heading.textContent = recommendation.title;
+      detail.textContent = recommendation.advice;
+      link.textContent = recommendation.text;
+      link.href = (form.dataset.base || '') + recommendation.href;
+      result.hidden = false;
+      heading.focus();
+    });
+  }
+</script>
+
+<style>
+  .worth-quiz { border: 1px solid #c9b7a1; color: #2d241e; background: #fbf7ee; padding: clamp(1.1rem,3vw,2rem); border-radius: 1rem; }
+  .worth-quiz h2 { margin-top: 0; }
+  .worth-quiz fieldset { min-width: 0; border: 0; padding: 0; margin: 1.3rem 0; }
+  .worth-quiz legend { font-weight: 700; margin-bottom: .45rem; padding: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .choices label { cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; border: 1px solid #b9a68c; background: white; padding: .4rem .75rem; border-radius: .4rem; line-height: 1.35; }
+  .choices label:has(:checked) { background: #eee2ca; border-color: #67472d; }
+  .choices input { accent-color: #603e26; margin: 0; }
+  .worth-quiz button { font: inherit; font-weight: 700; padding: .7rem 1.05rem; color: white; background: #523722; border: 0; border-radius: .4rem; cursor: pointer; }
+  .worth-quiz :focus-visible { outline: 3px solid #265b81; outline-offset: 3px; }
+  .result { margin-top: 1rem; border-left: .25rem solid #795535; padding: .2rem 0 .2rem 1rem; }
+  .result h3 { margin: 0; }
+  .result p { margin: .4rem 0; }
+  .worth-quiz [hidden] { display: none; }
+</style>

@@ -1,0 +1,106 @@
+---
+import { getModernReviewsByRouteFamily } from '../data/review-registry';
+import { bambinoReview, type MachineReviewData } from '../data/reviews';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const reviews = [bambinoReview, ...getModernReviewsByRouteFamily('espresso-machine')];
+const byBrand = new Map<string, MachineReviewData[]>();
+for (const review of reviews) {
+  const brandReviews = byBrand.get(review.brand) || [];
+  brandReviews.push(review);
+  byBrand.set(review.brand, brandReviews);
+}
+const brands = Array.from(byBrand.keys()).sort((left, right) => left.localeCompare(right, 'en'));
+const datedOrInternal = /in.stock|out.of.stock|live price|verified price|price (?:checked|observed)|as of 20\d\d|unresolved|evidence (?:set|packet)|affiliate|source ledger|\$\d|£\d|€\d/i;
+const buyingDetail = (options: string[]) => options.find(text => !datedOrInternal.test(text));
+// These reviews summarize their buying verdict in dated offer bullets. The
+// evergreen objections below come from the same reviews' workflow and setup sections.
+const evergreenVeto: Record<string, string> = {
+  '/espresso-machine/rancilio-silvia/': 'You want to steam milk while pulling a shot. The Silvia V6 shares a single boiler between the two jobs.',
+  '/espresso-machine/rancilio-silvia-pro-x/': 'You want the machine to stop your shot at a saved volume. The Pro X leaves the stop to you.',
+  '/espresso-machine/ascaso-steel-uno/': 'You need to steam while the shot is running. The Uno uses one thermoblock and switches tasks after brewing.',
+  '/espresso-machine/ascaso-steel-duo-pid/': 'Your kitchen cannot accommodate the required circuit. The US 120 V version reviewed specifies a 20 A circuit and a NEMA 5-20 plug.',
+};
+---
+<section class="model-index" id="model-decisions" aria-labelledby="model-index-title">
+  <h2 id="model-index-title">Is the model you have in mind worth it?</h2>
+  <p>Choose a brand to see who each machine suits and what might rule it out. Open the review for the evidence behind the decision.</p>
+  <div class="search" data-model-search hidden>
+    <label for="worth-model-query">Find a brand or model</label>
+    <input type="search" id="worth-model-query" placeholder="e.g. Linea Micra" aria-controls="worth-model-groups" />
+    <p aria-live="polite" aria-atomic="true" data-model-count>{reviews.length} models</p>
+  </div>
+  <div id="worth-model-groups">
+    {brands.map(brand => {
+      const group = byBrand.get(brand)!.sort((a, b) => a.model.localeCompare(b.model, 'en', { numeric: true }));
+      return <details class="brand-group">
+        <summary>{brand} <span>({group.length})</span></summary>
+        <ul>
+          {group.map(review => {
+            const fit = buyingDetail(review.bestFor);
+            const veto = buyingDetail(review.avoidIf) ?? evergreenVeto[review.slug];
+            return (
+              <li data-model-entry={brand + ' ' + review.model + ' ' + review.sku + ' ' + review.slug.split('/')[2]}>
+                <h3><a href={base + review.slug}>{review.model}</a></h3>
+                {fit && <p><strong>Good fit</strong> {fit}</p>}
+                {veto && <p><strong>Reconsider if</strong> {veto}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      </details>;
+    })}
+  </div>
+</section>
+
+<script>
+  const index = document.getElementById('model-decisions');
+  if (index) {
+    const search = index.querySelector<HTMLElement>('[data-model-search]')!;
+    const input = search.querySelector('input')!;
+    const count = search.querySelector<HTMLElement>('[data-model-count]')!;
+    const groups = Array.from(index.querySelectorAll<HTMLDetailsElement>('.brand-group'));
+    const entries = groups.map(group => Array.from(group.querySelectorAll<HTMLElement>('[data-model-entry]')));
+    const normalize = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
+    const names = entries.map(items => items.map(item => normalize(item.dataset.modelEntry || '')));
+    let previousOpen: boolean[] | null = null;
+    search.hidden = false;
+    input.addEventListener('input', () => {
+      const query = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+      if (query.length && !previousOpen) previousOpen = groups.map(group => group.open);
+      let total = 0;
+      groups.forEach((group, i) => {
+        let matches = 0;
+        entries[i].forEach((item, j) => {
+          const visible = query.every(term => names[i][j].includes(term));
+          item.hidden = !visible;
+          if (visible) matches++;
+        });
+        group.hidden = matches === 0;
+        group.open = query.length ? matches > 0 : previousOpen?.[i] ?? group.open;
+        total += matches;
+      });
+      if (!query.length) previousOpen = null;
+      count.textContent = total === 0 ? 'No matching models. Try a shorter name or just the brand.' : total === 1 ? '1 model' : total + ' models';
+    });
+  }
+</script>
+
+<style>
+  .model-index { color: inherit; }
+  .search { margin-block: 1.25rem .75rem; }
+  .search label { display: block; font-weight: 700; margin-bottom: .3rem; }
+  .search input { font: inherit; width: min(100%, 28rem); min-height: 2.75rem; border: 1px solid #9d8976; border-radius: .4rem; padding: .5rem .7rem; color: #33261d; background: white; }
+  .search p { margin: .35rem 0; }
+  .brand-group { border-bottom: 1px solid #cdbfac; }
+  .brand-group summary { cursor: pointer; font-weight: 700; padding: .75rem .2rem; }
+  .brand-group summary span { font-weight: 400; }
+  .brand-group ul { margin: 0; padding: 0 0 .8rem; list-style: none; }
+  .brand-group li { padding: .75rem 0 .75rem 1rem; }
+  .brand-group li + li { border-top: 1px solid #e8ded1; }
+  .brand-group h3 { font-size: 1.05rem; margin: 0; }
+  .brand-group p { margin: .25rem 0; }
+  .brand-group p strong { margin-right: .3rem; }
+  .model-index :focus-visible { outline: 3px solid #265b81; outline-offset: 3px; }
+  .model-index [hidden] { display: none; }
+</style>
