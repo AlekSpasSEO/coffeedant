@@ -2,10 +2,14 @@
 import { journalEntries } from '../data/journal-catalog';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const featuredStories = ['istanbul-coffeehouses', 'coffee-colonial-world', 'fermentation-frontier'].map((id) => {
+const featuredStories = [
+  { id: 'istanbul-coffeehouses' },
+  { id: 'coffee-colonial-world', thumbnail: 'mocha-harbor' },
+  { id: 'fermentation-frontier' },
+].map(({ id, thumbnail = id }) => {
   const entry = journalEntries.find((story) => story.id === id);
   if (!entry) throw new Error(`Featured story missing from the Journal: ${id}`);
-  return { ...entry, thumbnail: `${base}journal/home/${id}.webp` };
+  return { ...entry, thumbnail: `${base}journal/home/${thumbnail}.webp` };
 });
 ---
 
