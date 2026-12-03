@@ -160,6 +160,44 @@ productionRegions['www.coffeedant.com'] = 'us';
     };
     if (choice === 'denied' || nativeBrowserOptOut) applyChoice('denied');
     else resolveRegionalDefault();
+    const amazonMarketplaces = new Map(Object.entries({
+      'amazon.com': 'US', 'amazon.co.uk': 'UK', 'amazon.de': 'DE', 'amazon.ca': 'CA',
+      'amazon.com.au': 'AU', 'amazon.fr': 'FR', 'amazon.it': 'IT', 'amazon.es': 'ES',
+      'amazon.nl': 'NL', 'amazon.com.be': 'BE', 'amazon.ie': 'IE', 'amazon.pl': 'PL',
+      'amazon.se': 'SE', 'amazon.co.jp': 'JP', 'amazon.in': 'IN', 'amazon.sg': 'SG',
+      'amazon.com.br': 'BR', 'amazon.com.mx': 'MX', 'amazon.com.tr': 'TR', 'amazon.ae': 'AE',
+      'amazon.sa': 'SA', 'amazon.eg': 'EG', 'amazon.co.za': 'ZA',
+    }));
+    // The December 2 destination audit resolved these exact published short links to tagged US products.
+    const auditedShortLinks = new Set(['3NkCleW', '4cdohP2', '4q9WFhq', '4qebn7y', '4sB8GNM']);
+    const trackAmazonLink = (event) => {
+      if (effectiveChoice() !== 'granted' || event.defaultPrevented) return;
+      if (event.button !== (event.type === 'auxclick' ? 1 : 0)) return;
+      const anchor = event.target?.closest?.('a[href]');
+      if (!anchor || !['https:', 'http:'].includes(anchor.protocol)) return;
+      const host = anchor.hostname;
+      const path = anchor.pathname;
+      let marketplace = amazonMarketplaces.get(host.replace(/^(?:www|smile|m)\./, ''));
+      let destinationType = 'other';
+      if (host === 'amzn.to' || host === 'a.co') {
+        const audited = host === 'amzn.to' && auditedShortLinks.has(path.slice(1));
+        if (!audited && !anchor.relList.contains('sponsored')) return;
+        marketplace = audited ? 'US' : 'unknown';
+        destinationType = audited ? 'product' : 'unknown';
+      } else {
+        if (!marketplace || !new URLSearchParams(anchor.search).get('tag')?.trim()) return;
+        if (/\/(?:dp|gp\/product|gp\/aw\/d)\/[A-Z0-9]{10}(?:\/|$)/i.test(path)) destinationType = 'product';
+        else if (/^\/(?:s|gp\/search|gp\/aw\/s)(?:\/|$)/.test(path)) destinationType = 'search';
+      }
+      // GA4 attaches the source page_location to the event automatically.
+      window.gtag('event', 'amazon_affiliate_click', {
+        link_url: anchor.href, link_domain: host,
+        amazon_marketplace: marketplace, amazon_destination_type: destinationType,
+      });
+    };
+    // Native keyboard activation emits click. Middle-click emits auxclick. Both bubble from late-rendered cards.
+    document.addEventListener('click', trackAmazonLink);
+    document.addEventListener('auxclick', trackAmazonLink);
     const machineFinderActions = new Set(['start', 'complete', 'no_match', 'compare', 'review_click', 'price_click', 'partner_click']);
     document.addEventListener('coffeedant:machine-finder', (event) => {
       const action = event?.detail?.action;

@@ -66,7 +66,7 @@ export type MachineReviewData = {
   article: {
     methodology: string;
     sections: Array<{ id: string; eyebrow: string; title: string; html: string }>;
-    sources: Array<{ id: string; label: string; href: string; note: string }>;
+    sources: Array<{ id: string; label: string; href: string; note: string; affiliate?: boolean }>;
     finalTitle: string; finalVerdict: string[];
   };
   video: { id: string; title: string; creator: string; published: string; note: string };

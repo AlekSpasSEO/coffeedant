@@ -57,7 +57,7 @@ const dedicaSources: Source[] = [
   { id: 'dedica-owner-repair', label: 'r/espresso: long-owned Dedica repair discussion', href: 'https://www.reddit.com/r/espresso/comments/1j7p0pz/is_my_machine_repairable_delonghi_dedica/', note: 'Owner pool three: a repair question after roughly eight to nine years. One machine does not establish a lifespan or failure rate.' },
   { id: 'dedica-owner-bestbuy', label: 'Best Buy: Dedica EC685 buyer-review pool', href: 'https://www.bestbuy.com/product/delonghi-dedica-espresso-machine-white/J7G8ZGSFV2/sku/6307923/reviews', note: 'Distinct US retailer owner pool for footprint, cleaning and expectation themes. Incentivized and individual reviews are not treated as representative.' },
   { id: 'dedica-owner-walmart', label: 'Walmart: Dedica EC685 buyer-review pool', href: 'https://www.walmart.com/ip/De-Longhi-15-Bar-Stainless-Steel-Espresso-and-Cappuccino-Machine/40440289', note: 'Distinct retailer owner pool with long-running beginner-use feedback; listing variants and self-selected reviews limit inference.' },
-  { id: 'dedica-retailer', label: 'Amazon US: EC685M retailer listing', href: 'https://amzn.to/4cdohP2', note: 'Affiliate retailer route inherited from the legacy Coffeedant review; price and seller can change.' },
+  { id: 'dedica-retailer', label: 'Amazon US: EC685M retailer listing', href: 'https://www.amazon.com/dp/B072WZL4ZT?tag=coffeedant03-20', affiliate: true, note: 'Affiliate listing for the stainless steel Dedica Deluxe EC685M. Check the current seller and price on Amazon.' },
   { id: 'dedica-legacy', label: 'Coffeedant legacy Dedica article', href: 'https://coffeedant.com/espresso-machine/delonghi-dedica/', note: 'Previous Coffeedant page used for continuity of scope and internal product identity, not treated as independent evidence.' },
 ];
 
@@ -189,7 +189,7 @@ export const delonghiDedicaReview = review({
   basisDisclosure,
   price: { label: 'US legacy-stock snapshot', msrp: '$248.85', numeric: '248.85', currency: 'USD', typical: 'Seller, condition and warranty now vary', checked: 'September 15, 2026' },
   links: [
-    { label: 'Check Amazon price', href: 'https://amzn.to/4cdohP2', note: 'Affiliate link · verify EC685M and seller', affiliate: true, primary: true },
+    { label: 'Check Amazon price', href: 'https://www.amazon.com/dp/B072WZL4ZT?tag=coffeedant03-20', note: 'Affiliate link · verify EC685M and seller', affiliate: true, primary: true },
     { label: 'Open De\'Longhi support', href: 'https://www.delonghi.com/en-us/s/EC685M', note: 'Official US model support' },
   ],
   facts: [
@@ -252,7 +252,7 @@ const arteSources: Source[] = [
   { id: 'arte-owner-grinder', label: 'r/espresso: La Specialista Arte grinder-access discussion', href: 'https://www.reddit.com/r/espresso/comments/16a8cnq/delonghi_specialista_arte/', note: 'Owner pool three: anecdotal grinder-access concerns.' },
   { id: 'arte-owner-bestbuy', label: 'Best Buy: La Specialista Arte EC9155MB buyer-review pool', href: 'https://www.bestbuy.com/site/reviews/delonghi-la-specialista-arte-ec9155mb-espresso-machine-stainless-steel-black/6513287', note: 'Distinct US retailer pool with learning-curve and longer-use reports. Incentivized and self-selected entries remain anecdotal.' },
   { id: 'arte-owner-productreview', label: 'ProductReview Australia: La Specialista Arte EC9155 owner pool', href: 'https://www.productreview.com.au/listings/delonghi-la-specialista-arte-ec9155', note: 'Distinct regional review and Q&A pool for owner routines and fault questions; it does not define the US package or failure rate.' },
-  { id: 'arte-retailer', label: 'Amazon US: La Specialista Arte listing', href: 'https://amzn.to/3NkCleW', note: 'Affiliate retailer route preserved from the legacy review. Confirm EC9155MB, not EC9255, and verify price, seller and accessories.' },
+  { id: 'arte-retailer', label: 'Amazon US: La Specialista Arte listing', href: 'https://www.amazon.com/dp/B099YT9MYG?tag=coffeedant03-20', affiliate: true, note: 'Affiliate listing for the La Specialista Arte EC9155MB. Check the current seller and included accessories on Amazon.' },
   { id: 'arte-evo', label: "Tom's Guide: La Specialista Arte Evo review", href: 'https://www.tomsguide.com/home/coffee-makers/delonghi-la-specialista-arte-evo-review', note: 'Later EC9255 comparison only; its cold program is excluded.' },
 ];
 
@@ -394,7 +394,7 @@ export const delonghiLaSpecialistaArteReview = review({
   basisDisclosure,
   price: { label: 'US retailer snapshot', msrp: '$699.95', numeric: '699.95', currency: 'USD', typical: 'EC9155MB availability varies; sales may be lower', checked: 'September 15, 2026' },
   links: [
-    { label: 'Check Amazon price', href: 'https://amzn.to/3NkCleW', note: 'Affiliate link · verify EC9155MB', affiliate: true, primary: true },
+    { label: 'Check Amazon price', href: 'https://www.amazon.com/dp/B099YT9MYG?tag=coffeedant03-20', note: 'Affiliate link · verify EC9155MB', affiliate: true, primary: true },
     { label: 'Open De\'Longhi support', href: 'https://www.delonghi.com/en-us/s/EC9155MB', note: 'Official US exact-model page' },
   ],
   facts: [
@@ -456,7 +456,7 @@ const magnificaSources: Source[] = [
   { id: 'magnifica-owner-reddit', label: 'r/superautomatic: Magnifica Evo owner discussion', href: 'https://www.reddit.com/r/superautomatic/comments/1en7jtd/delonghi_magnifica_evo_review/', note: 'Owner/community pool one: setup and performance discussion. Measurements in user posts were not adopted as Coffeedant findings.' },
   { id: 'magnifica-owner-costco', label: 'Costco: Magnifica Evo buyer-review pool', href: 'https://www.costco.com/delonghi-magnifica-evo-automatic-espresso-machine-with-lattecrema-system.product.4000066539.html', note: 'Owner pool two; retailer bundle can differ.' },
   { id: 'magnifica-owner-bestbuy', label: 'Best Buy: Magnifica Evo ECAM29084SB buyer reviews', href: 'https://www.bestbuy.com/site/delonghi-magnifica-evo-coffee-and-espresso-machine-silver/6513285.p', note: 'Owner pool three; individual reports remain anecdotal.' },
-  { id: 'magnifica-retailer', label: 'Amazon US: Magnifica Evo listing', href: 'https://amzn.to/4q9WFhq', note: 'Affiliate retailer route preserved from the legacy Coffeedant article; verify ECAM29084SB, seller, price and bundle.' },
+  { id: 'magnifica-retailer', label: 'Amazon US: Magnifica Evo listing', href: 'https://www.amazon.com/dp/B0B38KRTV6?tag=coffeedant03-20', affiliate: true, note: 'Affiliate listing for the Magnifica Evo ECAM29084SB with the automatic LatteCrema carafe.' },
 ];
 
 const magnificaSections: Section[] = [
@@ -598,7 +598,7 @@ export const delonghiMagnificaEvoReview = review({
   basisDisclosure,
   price: { label: "De'Longhi US price", msrp: '$899.95', numeric: '899.95', currency: 'USD', typical: 'Direct price; sales and retailer bundles vary', checked: 'September 15, 2026' },
   links: [
-    { label: 'Check Amazon price', href: 'https://amzn.to/4q9WFhq', note: 'Affiliate link · verify ECAM29084SB', affiliate: true, primary: true },
+    { label: 'Check Amazon price', href: 'https://www.amazon.com/dp/B0B38KRTV6?tag=coffeedant03-20', note: 'Affiliate link · verify ECAM29084SB', affiliate: true, primary: true },
     { label: "Check De'Longhi price", href: 'https://www.delonghi.com/en-us/p/magnifica-evo-magnifica-evo-espresso-machine--automatic-milk-frother/ECAM29084SB.html?pid=0132250155', note: 'Official US store' },
   ],
   facts: [

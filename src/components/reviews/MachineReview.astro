@@ -305,7 +305,7 @@ const schema = {
         <header class="review-section-heading"><p class="review-overline">Check the evidence</p><h2 id="sources-title">Sources and further reading</h2></header>
         <div class="review-section-body">
           <ol class="review-source-list">
-            {review.article.sources.map((source) => <li id={source.id}><a href={source.href} target="_blank" rel={isCommunityHref(source.href) ? 'ugc noopener' : 'noopener'}>{source.label} <span aria-hidden="true">↗</span></a><p>{source.note}</p></li>)}
+            {review.article.sources.map((source) => <li id={source.id}><a href={source.href} target="_blank" rel={source.affiliate ? 'sponsored nofollow noopener' : isCommunityHref(source.href) ? 'ugc noopener' : 'noopener'}>{source.label} <span aria-hidden="true">↗</span></a><p>{source.note}</p></li>)}
             {selectedVideo && !review.article.sources.some(source => source.href.includes(selectedVideo.id)) && <li data-video-source><a href={`https://www.youtube.com/watch?v=${selectedVideo.id}`} target="_blank" rel="noopener">{selectedVideo.title} · {selectedVideo.creator}</a><p>{selectedVideo.summary}</p></li>}
           </ol>
         </div>
