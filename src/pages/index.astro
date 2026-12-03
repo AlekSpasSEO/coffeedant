@@ -4,8 +4,6 @@ import HomeMachineGuide from '../components/HomeMachineGuide.astro';
 import HomeReviewPicks from '../components/HomeReviewPicks.astro';
 import HomeBrandDirectory from '../components/HomeBrandDirectory.astro';
 import HomeJournalFeatures from '../components/HomeJournalFeatures.astro';
-
-const base = import.meta.env.BASE_URL;
 ---
 
 <HomeLayout
@@ -20,56 +18,6 @@ const base = import.meta.env.BASE_URL;
     <HomeBrandDirectory />
 
     <HomeJournalFeatures />
-
-    <section class="section guides" aria-labelledby="guides-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">02 / Field guides</span>
-          <h2 id="guides-title">Choose with context.</h2>
-          <p>Clear comparisons for the decisions that actually change what ends up in your cup.</p>
-          <a href={`${base}guide/`}>Explore all practical guides →</a>
-        </div>
-
-        <div class="guide-grid">
-          <a class="guide-card" href={`${base}espresso-machine/`}>
-            <span class="guide-kicker">Start here · Buying guide</span>
-            <h3>Espresso machines, decoded</h3>
-            <p>Automatic, semi-automatic, single boiler, dual boiler. See what each choice means in daily use.</p>
-          </a>
-          <a class="guide-card" href={`${base}espresso-machine/built-in-grinder/`}>
-            <span class="guide-kicker">Roundup · All-in-one</span>
-            <h3>Best machines with a grinder</h3>
-            <p>When the all-in-one route makes sense, and where it forces a compromise.</p>
-          </a>
-          <a class="guide-card" href={`${base}guide/conical-vs-flat-burr-grinders/`}>
-            <span class="guide-kicker">Explainer · Grinders</span>
-            <h3>Conical vs. flat burrs</h3>
-            <p>A practical look at taste, workflow, retention, and value.</p>
-          </a>
-          <a class="guide-card" href={`${base}coffee-beans/`}>
-            <span class="guide-kicker">Coffee beans · Reviews</span>
-            <h3>Choose the coffee, too</h3>
-            <p>Compare roast, changing origins, freshness and brew fit with research-led bean reviews.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="method-title">
-      <div class="shell method-grid">
-        <div>
-          <p class="eyebrow">How we judge gear</p>
-          <h2 id="method-title">Useful beats impressive.</h2>
-          <p>A great machine is one that fits your drinks, patience, counter, and budget. Specs matter only when they improve the routine.</p>
-        </div>
-        <ol class="method-list">
-          <li><div><strong>Start with the routine</strong><span>Drink preference, volume, experience, and available time.</span></div></li>
-          <li><div><strong>Translate the hardware</strong><span>Heat-up, temperature control, grinder quality, steam, and cleanup.</span></div></li>
-          <li><div><strong>Name the trade-offs</strong><span>Every recommendation includes who should skip it and why.</span></div></li>
-          <li><div><strong>Compare the whole setup</strong><span>The finder accounts for a separate grinder when you need one, so you can budget for the way you actually make coffee.</span></div></li>
-        </ol>
-      </div>
-    </section>
   </main>
 
 </HomeLayout>
