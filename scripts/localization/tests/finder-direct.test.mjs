@@ -84,22 +84,12 @@ test('refreshed coffee hub retains complete source qualifications and historical
  }
 });
 
-test('homepage CSS badge uses an extracted translated attribute rather than hardcoded English content',async()=>{
+test('homepage embeds the full finder without a hardcoded English CSS badge',async()=>{
  const page=await readFile(path.join(root,'src/pages/index.astro'),'utf8');
  const css=await readFile(path.join(root,'src/styles/home.css'),'utf8');
- assert(page.includes('data-label="60-sec shortlist"'));
+ assert(page.includes('<CoffeeFinder variant="full" />'));
  assert(css.includes('content: attr(data-label)'));
  assert(!css.includes('content: "60-sec shortlist"'));
- const source=await readJson(path.join(root,'localization/authored/shared-promo-batch-6.source.json'));
- assert.equal(source.snapshotHash,digest(JSON.stringify(source.segments)));
- assert.equal(source.segments.length,1);
- assert.equal(source.segments[0].kind,'attribute');
- for(const id of ['nl','de','fr']){
-  const entry=(await loadCache(id)).segments[source.segments[0].id];
-  assert.equal(entry.source,'60-sec shortlist');
-  assert.notEqual(entry.text,entry.source);
-  assert.equal(validateTranslation(entry.source,entry.text),entry.text);
- }
 });
 
 for(const batch of [3,4,5,7])test(`Manufacturer own-page snapshot ${batch} is complete in all three caches, without implying catalog completeness`,async()=>{
