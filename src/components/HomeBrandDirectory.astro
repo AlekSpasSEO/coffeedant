@@ -1,0 +1,180 @@
+---
+import { homeBrandDirectory } from '../lib/home-brand-directory';
+import { homeBrandIdentities } from '../data/home-brand-identities';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = (path: string) => /^(?:https?:)?\/\//.test(path) ? path : base + path.replace(/^\//, '');
+const rating = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const totalReviews = homeBrandDirectory.reduce((sum, brand) => sum + brand.reviewCount, 0);
+const brands = [...homeBrandDirectory].sort((a, b) => b.reviewCount - a.reviewCount || a.name.localeCompare(b.name, 'en'));
+---
+
+<section class="brand-shelf" id="reviewed-brands" aria-labelledby="home-brands-title">
+  <div class="brand-sheet">
+    <header class="brand-intro">
+      <div>
+        <h2 id="home-brands-title">Reviews by brand</h2>
+        <p>Browse our most-reviewed brands first, or find a favorite by name. Prices are dated references. Each average includes every scored review for that brand.</p>
+      </div>
+      <div class="brand-search" role="search" aria-label="Brand directory" hidden>
+        <label for="home-brand-query">Find a brand</label>
+        <div class="brand-input">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
+          <input id="home-brand-query" type="search" placeholder="Search brands" aria-controls="home-brand-list" autocomplete="off" />
+          <button type="button" data-clear-brand hidden>Clear</button>
+        </div>
+      </div>
+    </header>
+    <p class="brand-tally" role="status" aria-live="polite" aria-atomic="true" data-brand-count>
+      {homeBrandDirectory.length} brands · {totalReviews} reviews
+    </p>
+
+    <ul class="brand-cards" id="home-brand-list">
+      {brands.map((brand) => {
+        const identity = homeBrandIdentities[brand.slug];
+        const yearLabel = identity?.yearLabel ?? 'Founded';
+        return (
+          <li class="brand-card" data-name={brand.name} data-review-count={brand.reviewCount} id={`brand-${brand.slug}`}>
+            <article aria-labelledby={`maker-${brand.slug}`}>
+              <header class="maker">
+                {identity?.logo && <span class="maker-mark"><img src={url(identity.logo)} width="64" height="64" alt="" loading="lazy" decoding="async" /></span>}
+                <div>
+                  <h3 id={`maker-${brand.slug}`}>{brand.name}</h3>
+                  {identity?.year
+                    ? <a class="maker-year" href={identity.yearSource} aria-label={`${brand.name} history: ${yearLabel} ${identity.year}`}>{yearLabel} {identity.year}</a>
+                    : <span class="maker-year">Founding year unverified</span>}
+                </div>
+              </header>
+              <dl class="maker-figures">
+                <div><dt>Reviews</dt><dd>{brand.reviewCount}</dd></div>
+                <div>
+                  <dt>Avg. rating{brand.scoredCount > 0 && brand.scoredCount < brand.reviewCount && ` (${brand.scoredCount} scored)`}</dt>
+                  <dd>{brand.averageScore === null ? <span class="missing-score">Unscored</span> : <>{rating.format(brand.averageScore)}<small>/5</small></>}</dd>
+                </div>
+              </dl>
+              <div class="maker-range">
+                <span>Price range{brand.pricedCount > 0 && brand.pricedCount < brand.reviewCount && ` · ${brand.pricedCount} priced`}</span>
+                <strong>{brand.pricedCount ? brand.priceRange : 'Unavailable'}</strong>
+              </div>
+              <ul class="maker-picks" style={`--picks: ${brand.picks.length}`} aria-label={brand.reviewCount > 3 ? `Our picks from ${brand.name}` : `All ${brand.name} reviews`}>
+                {brand.picks.map((pick) => (
+                  <li>
+                    <a class="maker-pick" href={url(pick.path)} aria-label={`Read our ${brand.name} ${pick.name} review`}>
+                      {pick.image && <img class="item-image" src={url(pick.image)} width="160" height="140" loading="lazy" decoding="async" alt="" />}
+                      <div class="item-detail">
+                        {brand.reviewCount > 3 && <span class="item-role">{pick.role}</span>}
+                        <strong class="item-name">{pick.name}</strong>
+                        <span class="item-score">{pick.score === null ? 'Unscored' : <><span aria-hidden="true">★</span> {rating.format(pick.score)}/5</>}</span>
+                        <span class="item-price" title={pick.priceChecked ? `Price documented ${pick.priceChecked}` : undefined}>{pick.price}</span>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="brand-empty" hidden>No brands match your search. Try another name.</p>
+  </div>
+</section>
+
+<script>
+  const directory = document.querySelector<HTMLElement>('.brand-shelf');
+  if (directory) {
+    const search = directory.querySelector<HTMLElement>('.brand-search')!;
+    const input = search.querySelector<HTMLInputElement>('input')!;
+    const clear = search.querySelector<HTMLButtonElement>('button')!;
+    const tally = directory.querySelector<HTMLElement>('[data-brand-count]')!;
+    const empty = directory.querySelector<HTMLElement>('.brand-empty')!;
+    const normalize = (value: string) => value.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    const cards = [...directory.querySelectorAll<HTMLElement>('.brand-card')].map((card) => ({
+      card, name: normalize(card.dataset.name!), reviews: Number(card.dataset.reviewCount),
+    }));
+    const filter = () => {
+      const query = normalize(input.value);
+      let brands = 0, reviews = 0;
+      for (const entry of cards) {
+        entry.card.hidden = !entry.name.includes(query);
+        if (!entry.card.hidden) { brands++; reviews += entry.reviews; }
+      }
+      tally.textContent = `${brands} ${brands === 1 ? 'brand' : 'brands'} · ${reviews} ${reviews === 1 ? 'review' : 'reviews'}`;
+      clear.hidden = !input.value;
+      empty.hidden = brands !== 0;
+    };
+    search.hidden = false;
+    input.addEventListener('input', filter);
+    clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
+    if (input.value) filter();
+  }
+</script>
+
+<style>
+  .brand-shelf { --sheet-ink: #25221a; --rule: #d5d0c2; color: var(--sheet-ink); background: #fffefa; padding-block: clamp(2.4rem, 5vw, 4.6rem); scroll-margin-top: 5rem; }
+  .brand-sheet { width: min(calc(100% - 48px), 1440px); margin-inline: auto; }
+  .brand-intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem 2rem; }
+  .brand-intro h2 { margin: 0; font-size: clamp(2.2rem, 4.2vw, 3.65rem); letter-spacing: -.055em; line-height: 1.04; }
+  .brand-intro p { margin: .65rem 0 0; max-width: 62ch; color: #575043; font-size: 1rem; line-height: 1.5; }
+  .brand-search { width: min(100%, 16.5rem); }
+  .brand-search label { display: block; margin-bottom: .35rem; font-size: .88rem; font-weight: 700; }
+  .brand-input { display: flex; align-items: center; gap: .55rem; padding-inline: .75rem; border: 1px solid #a49b87; border-radius: 3px; background: white; }
+  .brand-input svg { flex: none; }
+  .brand-input:focus-within { outline: 2px solid #243cce; outline-offset: 1px; }
+  .brand-input input { width: 100%; min-width: 0; height: 44px; padding: 0; border: 0; outline: 0; background: transparent; font: inherit; color: inherit; }
+  .brand-input input::-webkit-search-cancel-button { display: none; }
+  .brand-input button { min-height: 44px; padding: 0 .2rem; border: none; color: #263aa5; background: transparent; cursor: pointer; font-size: .875rem; }
+  .brand-tally { margin: 1.55rem 0 .8rem; padding-top: .65rem; border-top: 2px solid var(--sheet-ink); color: #65583e; font-size: .87rem; font-weight: 650; }
+  .brand-cards, .maker-picks { margin: 0; padding: 0; list-style: none; }
+  .brand-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.05rem; align-items: stretch; }
+  .brand-card { min-width: 0; padding: clamp(.75rem, 1.15vw, 1.15rem); border: 1px solid var(--rule); border-top: 2px solid #74664c; border-radius: 2px; background: #fff; scroll-margin-top: 6.5rem; }
+  .brand-shelf [hidden] { display: none; }
+  .maker { display: flex; min-height: 3.6rem; align-items: center; gap: .75rem; }
+  .maker-mark { display: grid; flex: none; place-items: center; width: clamp(2.6rem, 3.7vw, 3.4rem); aspect-ratio: 1; padding: .38rem; border: 1px solid var(--rule); border-radius: 50%; overflow: hidden; background: white; }
+  .maker-mark img { width: 100%; height: 100%; object-fit: contain; }
+  .maker h3 { margin: 0; font: 700 clamp(1.12rem, 1.46vw, 1.55rem)/1.07 Georgia, 'Times New Roman', serif; letter-spacing: -.04em; overflow-wrap: anywhere; }
+  .maker-year { color: #6a604f; font-size: .79rem; line-height: 1.3; text-decoration: underline dotted; text-underline-offset: .2em; }
+  .maker-figures { display: grid; grid-template-columns: 1fr 1fr; margin: .9rem 0 0; padding-top: .7rem; border-top: 1px solid var(--rule); }
+  .maker-figures dt, .maker-range > span { margin: 0; color: #695f4e; font-size: .79rem; line-height: 1.25; }
+  .maker-figures dd { margin: .1rem 0 0; font-size: 1.35rem; font-weight: 750; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .maker-figures small { color: #695f4e; font-size: .85rem; font-weight: 500; }
+  .missing-score { font-size: .94rem; }
+  .maker-range { display: flex; min-height: 2.6rem; flex-wrap: wrap; align-items: baseline; gap: .12rem .42rem; align-content: center; margin-bottom: .5rem; padding-block: .3rem; border-bottom: 1px solid var(--rule); }
+  .maker-range strong { font-weight: 650; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  .maker-picks { display: grid; grid-template-columns: repeat(var(--picks), minmax(0, 1fr)); gap: .55rem; }
+  .maker-picks li { min-width: 0; }
+  .maker-pick { display: flex; height: 100%; flex-direction: column; text-decoration: none; color: inherit; }
+  .item-image { width: 100%; height: clamp(4.25rem, 6.2vw, 6rem); object-fit: contain; padding: .32rem .05rem; }
+  .item-detail { display: flex; flex: 1; flex-direction: column; align-items: flex-start; overflow-wrap: anywhere; }
+  .item-role { margin: .32rem 0 .2rem; color: #8a4329; font-size: .78rem; font-weight: 700; line-height: 1.2; }
+  .item-name { margin-bottom: .4rem; font-size: .91rem; line-height: 1.22; font-weight: 700; text-decoration: underline; text-decoration-color: #b3aa97; text-underline-offset: .16em; }
+  .maker-pick:hover .item-name, .maker-pick:focus-visible .item-name { color: #243cce; text-decoration-color: currentColor; }
+  .item-score, .item-price { color: #504c43; font-size: .8rem; line-height: 1.33; }
+  .item-score { margin-top: auto; }
+  .item-score > span { color: #95521d; }
+  .item-price { color: #25221a; font-weight: 650; }
+  .brand-empty { margin: 0; padding: 1.25rem; border: 1px solid var(--rule); }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .brand-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .brand-sheet { width: min(calc(100% - 28px), 38rem); }
+    .brand-cards, .maker-picks { grid-template-columns: 1fr; }
+    .brand-intro { align-items: start; }
+    .brand-search { width: 100%; }
+    .brand-card { padding: 1rem; }
+    .maker-mark { width: 3.25rem; }
+    .maker h3 { font-size: 1.48rem; }
+    .maker-figures { margin-top: .75rem; }
+    .maker-range { margin-bottom: .15rem; }
+    .maker-picks { gap: 0; }
+    .maker-picks li + li { border-top: 1px solid #ede9df; }
+    .maker-pick { display: grid; grid-template-columns: 4.55rem 1fr; gap: .85rem; align-items: center; min-height: 5rem; padding-block: .4rem; }
+    .item-image { height: 4.5rem; }
+    .item-detail { display: block; }
+    .item-role, .item-name { display: block; }
+    .item-role { margin: 0 0 .16rem; }
+    .item-name { margin: 0 0 .18rem; font-size: 1rem; }
+    .item-price { margin-left: .7rem; }
+  }
+</style>
