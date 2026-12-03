@@ -73,8 +73,15 @@ for (const route of migratedLegacyPaths) {
   }
 
   const scopeNodes = scopes.flatMap((scope) => descendants(scope, []));
-  // The editorial image cap does not include the separately disclosed shopping banners.
-  const imageCounts = articles.map((article) => descendants(article, []).filter((node) => node.tagName === 'img' && !isAmazonBannerImage(node)).length);
+  const imageCounts = articles.map((article) => {
+    const images = descendants(article, []).filter((node) => node.tagName === 'img' && !isAmazonBannerImage(node));
+    // A homepage brand card has one identity mark in addition to its editorial product images.
+    const isDirectoryCard = route === '/' && hasClass(article.parentNode, 'brand-card')
+      && attribute(article.parentNode.parentNode, 'id') === 'home-brand-list';
+    const hasBrandMark = isDirectoryCard && images.some((image) => hasClass(image.parentNode, 'maker-mark')
+      && /\/images\/brand-marks\//.test(attribute(image, 'src')));
+    return images.length - Number(hasBrandMark);
+  });
   const images = imageCounts.length ? Math.max(...imageCounts) : 0;
   const faqDropdowns = scopeNodes.filter(isFaqDropdown).length;
   const redditElements = scopeNodes.filter((node) => (
