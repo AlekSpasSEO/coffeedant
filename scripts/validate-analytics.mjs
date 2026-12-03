@@ -122,7 +122,7 @@ const run = ({ hostname = 'coffeedant.com', choice, savedAt = Date.now(), gpc = 
 };
 // Exercise the built bootstrap with new DOM targets on every action. The fake document never navigates or loads Google.
 const amazonRun = run();
-const affiliateEvents = () => amazonRun.window.dataLayer.filter(args => args[1] === 'amazon_affiliate_click');
+const amazonEvents = () => amazonRun.window.dataLayer.filter(args => ['amazon_affiliate_click', 'amazon_reference_click'].includes(args[1]));
 const activate = (href, { type = 'click', button = 0, sponsored = false, ...options } = {}) => {
   const url = new URL(href);
   url.relList = { contains: name => sponsored && name === 'sponsored' };
@@ -134,10 +134,10 @@ const productUrl = 'https://www.amazon.com/Coffee-Maker/dp/B000000001?tag=exampl
 activate(productUrl);
 await amazonRun.resolveRegion('opt-in');
 activate(productUrl);
-assert.equal(affiliateEvents().length, 0, 'Blocked while consent is pending or ungranted');
+assert.equal(amazonEvents().length, 0, 'Blocked while consent is pending or ungranted');
 amazonRun.buttons[0].handlers.click();
 amazonRun.repeatBootstrap();
-for (const [href, options, marketplace, destination] of [
+for (const [href, options, marketplace, destination, eventName = 'amazon_affiliate_click'] of [
   [productUrl, {}, 'US', 'product'],
   ['https://www.amazon.co.uk/s?k=machine&tag=example-21', { type: 'auxclick', button: 1 }, 'UK', 'search'],
   ['https://www.amazon.co.uk/gp/search?keywords=coffee&tag=example-21', {}, 'UK', 'search'],
@@ -146,26 +146,32 @@ for (const [href, options, marketplace, destination] of [
   ['https://www.amazon.com/b?node=123&tag=example-20', {}, 'US', 'other'],
   ['https://amzn.to/4sB8GNM', {}, 'US', 'product'],
   ['https://amzn.to/unverified', { sponsored: true }, 'unknown', 'unknown'],
+  ['https://www.amazon.com/dp/B000000001', {}, 'US', 'product', 'amazon_reference_click'],
+  ['https://www.amazon.de/s?k=espresso', {}, 'DE', 'search', 'amazon_reference_click'],
+  ['https://www.amazon.com/product-reviews/B000000001', {}, 'US', 'other', 'amazon_reference_click'],
+  ['https://amzn.to/unverified', {}, 'unknown', 'unknown', 'amazon_reference_click'],
 ]) {
-  const before = affiliateEvents().length;
+  const before = amazonEvents().length;
   activate(href, options);
-  assert.equal(affiliateEvents().length, before + 1, 'Exactly one event per native link activation');
-  assert.deepEqual({ ...affiliateEvents().at(-1)[2] }, {
+  assert.equal(amazonEvents().length, before + 1, 'Exactly one event per native link activation');
+  assert.equal(amazonEvents().at(-1)[1], eventName);
+  assert.deepEqual({ ...amazonEvents().at(-1)[2] }, {
     link_url: href, link_domain: new URL(href).hostname,
     amazon_marketplace: marketplace, amazon_destination_type: destination,
   });
 }
-const recorded = affiliateEvents().length;
+const recorded = amazonEvents().length;
 for (const [href, options] of [
   [productUrl, { type: 'auxclick', button: 2 }], [productUrl, { button: 1 }],
-  [productUrl, { defaultPrevented: true }], ['https://www.amazon.com/dp/B000000001', {}],
+  [productUrl, { defaultPrevented: true }],
   ['https://coffeedant.com/?tag=example-20', {}], ['https://amazon.com.example.org/?tag=example-20', {}],
-  ['https://amzn.to/unverified', {}], ['https://example.org/', { sponsored: true }],
+  ['https://example.org/', { sponsored: true }],
 ]) activate(href, options);
 amazonRun.dispatch('click', { button: 0, target: { closest: () => null } });
 amazonRun.storageEvent('denied');
 activate(productUrl);
-assert.equal(affiliateEvents().length, recorded, 'Ignore canceled, secondary, untagged or unrelated actions and respect withdrawn consent');
+activate('https://www.amazon.com/dp/B000000001');
+assert.equal(amazonEvents().length, recorded, 'Ignore canceled, secondary or unrelated actions and respect withdrawn consent');
 for (const buttonIndex of [0, 1]) {
   const initial = run();
   await initial.resolveRegion('opt-in');
