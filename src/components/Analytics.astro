@@ -179,18 +179,20 @@ productionRegions['www.coffeedant.com'] = 'us';
       const path = anchor.pathname;
       let marketplace = amazonMarketplaces.get(host.replace(/^(?:www|smile|m)\./, ''));
       let destinationType = 'other';
+      let affiliate;
       if (host === 'amzn.to' || host === 'a.co') {
         const audited = host === 'amzn.to' && auditedShortLinks.has(path.slice(1));
-        if (!audited && !anchor.relList.contains('sponsored')) return;
+        affiliate = audited || anchor.relList.contains('sponsored');
         marketplace = audited ? 'US' : 'unknown';
         destinationType = audited ? 'product' : 'unknown';
       } else {
-        if (!marketplace || !new URLSearchParams(anchor.search).get('tag')?.trim()) return;
+        if (!marketplace) return;
+        affiliate = Boolean(new URLSearchParams(anchor.search).get('tag')?.trim());
         if (/\/(?:dp|gp\/product|gp\/aw\/d)\/[A-Z0-9]{10}(?:\/|$)/i.test(path)) destinationType = 'product';
         else if (/^\/(?:s|gp\/search|gp\/aw\/s)(?:\/|$)/.test(path)) destinationType = 'search';
       }
       // GA4 attaches the source page_location to the event automatically.
-      window.gtag('event', 'amazon_affiliate_click', {
+      window.gtag('event', affiliate ? 'amazon_affiliate_click' : 'amazon_reference_click', {
         link_url: anchor.href, link_domain: host,
         amazon_marketplace: marketplace, amazon_destination_type: destinationType,
       });
