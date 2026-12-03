@@ -11,4 +11,16 @@ const artwork:Record<string,{hero:string,alt:string}>={
  'water-hidden-ingredient':{hero:'water',alt:'Illustrated glasses of water with refracted light beside espresso'},
  'freshness-clock':{hero:'freshness',alt:'Illustrated sealed coffee bag beside whole beans and ground coffee'},
 };
-export const stories = [...history, ...trends, ...guides].map((story,index)=>({...story,media:existingMedia[story.id as keyof typeof existingMedia],hero:artwork[story.id]?.hero??story.hero,heroAlt:artwork[story.id]?.alt??story.heroAlt,heroCaption:'Original AI-assisted artwork by Coffeedant. Illustrative reconstruction; it documents no actual facility, visit or test.',number:String(index+1).padStart(2,'0'),minutes:Math.max(5,Math.ceil(story.sections.flatMap(section=>section.paragraphs).join(' ').replace(/<[^>]*>/g,'').split(/\s+/).length/210))}));
+export const stories = [...history, ...trends, ...guides].map((story, index) => ({
+  heroWidth: 1536,
+  heroHeight: 1024,
+  ...story,
+  media: existingMedia[story.id as keyof typeof existingMedia],
+  hero: artwork[story.id]?.hero ?? story.hero,
+  heroAlt: artwork[story.id]?.alt ?? story.heroAlt,
+  heroCaption: story.id === 'istanbul-coffeehouses'
+    ? story.heroCaption
+    : 'Original AI-assisted artwork by Coffeedant. Illustrative reconstruction; it documents no actual facility, visit or test.',
+  number: String(index + 1).padStart(2, '0'),
+  minutes: Math.max(5, Math.ceil(story.sections.flatMap(section => section.paragraphs).join(' ').replace(/<[^>]*>/g, '').split(/\s+/).length / 210)),
+}));

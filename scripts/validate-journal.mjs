@@ -109,7 +109,27 @@ for(const [oldRoute,newRoute] of Object.entries(journalRedirects)){
  const nodes=read(oldRoute);const refresh=nodes.find(n=>n.tagName==='meta'&&attr(n,'http-equiv')==='refresh');assert.ok(attr(refresh,'content').endsWith(newRoute));assert.ok(nodes.some(n=>n.tagName==='meta'&&attr(n,'name')==='robots'&&attr(n,'content')==='noindex'));
 }
 for(const [from,to,status] of redirects){if(status==='301')assert.ok(!journalRedirects[to],`${from}: Journal redirect chain`);}
-const homepage=read('/');assert.ok(homepage.some(n=>attr(n,'data-journal-home-link')!==undefined&&routeOf(attr(n,'href'))==='/journal/'));assert.equal(homepage.filter(n=>attr(n,'data-reader')).length,0);
+const homepage = read('/');
+const journalFeature = homepage.find(node => hasClass(node, 'journal-home-entry'));
+assert.ok(journalFeature, 'Homepage Journal section');
+const featureLinks = walk(journalFeature).filter(node => node.tagName === 'a');
+assert.ok(featureLinks.some(link => attr(link, 'data-journal-home-link') !== undefined && routeOf(attr(link, 'href')) === '/journal/'));
+const featuredArticles = featureLinks.filter(link => editorialRoutes.includes(routeOf(attr(link, 'href'))));
+assert.equal(featuredArticles.length, 3, 'Homepage features three editorial stories');
+assert.equal(new Set(featuredArticles.map(link => attr(link, 'href'))).size, 3, 'Each story has a distinct destination');
+for (const link of featuredArticles) {
+  const route = routeOf(attr(link, 'href'));
+  const card = walk(link);
+  const title = card.find(node => node.tagName === 'h3');
+  assert.ok(title && text(title).trim(), route + ': homepage card title');
+  const articleTitle = read(route).find(node => node.tagName === 'h1');
+  assert.equal(text(title).trim(), text(articleTitle).trim(), route + ': card matches article title');
+  assert.ok(card.some(node => node.tagName === 'p' && text(node).trim()), route + ': homepage card description');
+  const image = card.find(node => node.tagName === 'img');
+  assert.ok(attr(image, 'alt') && attr(image, 'src'), route + ': homepage card image');
+  assert.ok(fs.existsSync(path.join('dist', routeOf(attr(image, 'src')))), route + ': card image is built');
+}
+assert.equal(homepage.filter(n=>attr(n,'data-reader')).length,0);
 assert.equal(Object.keys(migration.guides).length, 8, 'Eight equipment roundups remain in their product category');
 const systems=JSON.parse(fs.readFileSync('src/data/buying-guide-schematic-evidence.json','utf8'));
 const owners=JSON.parse(fs.readFileSync('src/data/buying-guide-owner-evidence.json','utf8'));

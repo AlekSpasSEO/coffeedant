@@ -1,0 +1,148 @@
+---
+import { journalEntries } from '../data/journal-catalog';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const featuredStories = ['istanbul-coffeehouses', 'coffee-colonial-world', 'fermentation-frontier'].map((id) => {
+  const entry = journalEntries.find((story) => story.id === id);
+  if (!entry) throw new Error(`Featured story missing from the Journal: ${id}`);
+  return { ...entry, thumbnail: `${base}journal/home/${id}.webp` };
+});
+---
+
+<section class="journal-home-entry" aria-labelledby="journal-home-title">
+  <div class="shell">
+    <div class="journal-heading">
+      <h2 id="journal-home-title">Coffeedant <em>Journal</em></h2>
+      <a href={`${base}journal/`} data-journal-home-link>Explore the Journal <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="journal-stories">
+      {featuredStories.map((story, index) => (
+        <article class:list={['journal-story', { 'lead-story': index === 0 }]}>
+          <a class="journal-story-link" href={`${base}${story.path.slice(1)}`} aria-labelledby={`home-${story.id}`}>
+            <img
+              src={story.thumbnail}
+              srcset={`${story.thumbnail} 640w, ${base}${story.image} ${story.imageWidth}w`}
+              sizes={index === 0
+                ? '(max-width: 600px) calc(100vw - 28px), (max-width: 1260px) 50vw, 620px'
+                : '(max-width: 600px) calc(100vw - 28px), (max-width: 850px) 50vw, (max-width: 1260px) 17vw, 205px'}
+              alt={story.imageAlt}
+              width={story.imageWidth}
+              height={story.imageHeight}
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="journal-story-copy">
+              <span class="journal-story-meta">{story.category} · {story.minutes} min read</span>
+              <h3 id={`home-${story.id}`}>{story.title}</h3>
+              <p>{story.dek}</p>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .journal-home-entry {
+    padding-block: clamp(2.4rem, 5vw, 4.5rem);
+    color: #fffefa;
+    background: #172c23;
+  }
+  .journal-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1.5rem;
+    margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+    padding-bottom: .9rem;
+    border-bottom: 1px solid #768178;
+  }
+  .journal-heading h2,
+  .journal-story h3 {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -.04em;
+  }
+  .journal-heading h2 { font-size: clamp(2.45rem, 5.1vw, 4.4rem); line-height: 1.12; }
+  .journal-heading a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    min-height: 44px;
+    font-size: .95rem;
+    font-weight: 700;
+    text-decoration-color: #f3da00;
+    text-underline-offset: .28em;
+  }
+  .journal-heading a span { color: #f3da00; }
+  .journal-stories {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 1.5rem clamp(1.65rem, 3.4vw, 3.15rem);
+  }
+  .journal-story:last-child {
+    border-top: 1px solid #56675e;
+    padding-top: 1.5rem;
+  }
+  .journal-story-link {
+    display: grid;
+    grid-template-columns: minmax(0, .62fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 1.9vw, 1.5rem);
+    color: inherit;
+    text-decoration: none;
+  }
+  .journal-story img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  .lead-story { grid-row: span 2; }
+  .lead-story .journal-story-link { display: block; }
+  .lead-story img { aspect-ratio: 1.65; object-position: 50% 54%; }
+  .lead-story .journal-story-copy { margin-top: 1.1rem; }
+  .journal-story-meta {
+    display: block;
+    margin-bottom: .5rem;
+    color: #f3da00;
+    font-size: .68rem;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  .journal-story h3 { font-size: clamp(1.45rem, 2.25vw, 2.05rem); line-height: 1.12; }
+  .lead-story h3 { font-size: clamp(2rem, 3.25vw, 3.1rem); }
+  .journal-story p { margin: .65rem 0 0; color: #ccd6ce; font-size: 1rem; line-height: 1.52; }
+  .journal-story-link:hover h3,
+  .journal-story-link:focus-visible h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+  .journal-home-entry a:focus-visible { outline: 3px solid #f3da00; outline-offset: 5px; }
+  @media (max-width: 850px) {
+    .journal-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lead-story { grid-column: 1 / -1; grid-row: auto; }
+    .lead-story .journal-story-link { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .lead-story img { aspect-ratio: 4 / 3; }
+    .lead-story .journal-story-copy { margin-top: 0; }
+    .journal-story-link { display: block; }
+    .journal-story img { aspect-ratio: 1.65; }
+    .journal-story-copy { margin-top: .85rem; }
+    .journal-story:last-child { border: 0; padding: 0; }
+  }
+  @media (max-width: 600px) {
+    .journal-stories { grid-template-columns: 1fr; gap: 1.4rem; }
+    .journal-story-link,
+    .lead-story .journal-story-link { display: block; }
+    .lead-story img { aspect-ratio: 4 / 3; }
+    .lead-story .journal-story-copy { margin-top: .85rem; }
+    .journal-story h3 { font-size: 1.65rem; }
+    .lead-story h3 { font-size: 2rem; }
+  }
+  @media print {
+    .journal-home-entry { display: none; }
+  }
+</style>

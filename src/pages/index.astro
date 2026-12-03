@@ -4,7 +4,7 @@ import CoffeeFinder from '../components/CoffeeFinder.astro';
 import HomeMachineGuide from '../components/HomeMachineGuide.astro';
 import HomeReviewPicks from '../components/HomeReviewPicks.astro';
 import HomeBrandDirectory from '../components/HomeBrandDirectory.astro';
-import '../styles/journal.css';
+import HomeJournalFeatures from '../components/HomeJournalFeatures.astro';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -20,12 +20,7 @@ const base = import.meta.env.BASE_URL;
     <HomeReviewPicks />
     <HomeBrandDirectory />
 
-    <section class="journal-home-entry" aria-labelledby="journal-home-title">
-      <div class="shell">
-        <div><span class="journal-label">Coffeedant Journal · Volume 01</span><h2 id="journal-home-title">There’s a world<br/>in your cup.</h2><p>Step inside Istanbul’s early coffeehouses, trace coffee through colonial trade and explore how fermentation is changing what reaches the cup.</p><a href={`${base}journal/`} data-journal-home-link>Explore the Journal ↗</a></div>
-        <img src={`${base}journal/history.webp`} width="1536" height="1024" alt="Original illustrated reconstruction of an Ottoman coffeehouse" loading="lazy" />
-      </div>
-    </section>
+    <HomeJournalFeatures />
     <CoffeeFinder variant="full" />
 
     <section class="section guides" aria-labelledby="guides-title">
