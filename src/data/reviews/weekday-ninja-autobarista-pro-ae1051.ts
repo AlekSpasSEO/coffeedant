@@ -18,7 +18,7 @@ const profile:UpgradeReviewProfile = {
   key:'ninja-autobarista-pro-ae1051-us-20261204', slug:'/espresso-machine/ninja-autobarista-pro-ae1051/', productId:'CD-EM-000257',
   brand:'Ninja', model:'AutoBarista Pro AE1051', sku:'US stainless steel AE1051, 120 V', brandPath:'/espresso-machine/',
   category:'Fully automatic espresso, drip and rapid cold-coffee machine with two swappable bean hoppers',
-  title:'Ninja AutoBarista Pro AE1051 review: two hoppers, thirteen presets and the calibration cost',
+  title:'Ninja AutoBarista Pro AE1051 review: two hoppers, one grinder',
   description:'Research-led US Ninja AutoBarista Pro AE1051 review of its two hoppers, GrindIQ, espresso and milk workflow, exact warranty and independent mixed results.',
   overview:'The US AE1051 makes a persuasive convenience pitch: automatic grinding and brewing, two swappable 340 g hoppers, an 80 oz water tank and a milk jug that the wand froths for you. It also asks for calibration shots when a new coffee arrives, consumes counter depth and still leaves pouring and cleaning to the owner. Independent reviewers agree that setup is approachable but disagree on the cup, especially cold drinks. Treat the official thirteen presets as menu choices, not thirteen proven brewing methods.',
   verdictLabel:'A useful two-bean automatic station if the extra drink modes earn their upkeep',
