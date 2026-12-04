@@ -1,159 +1,215 @@
 ---
+import machines from '../data/commercial-machine-manifest.json';
 import { modernReviews } from '../data/review-registry';
 import { getReviewOverallScore } from '../data/reviews';
 
+// Model clusters in the Dec 3 Keyword Planner workbook. Family-level searches
+// and the unconfirmed base VertuoPlus offer do not identify an orderable model.
+// The commercial manifest maps each eligible machine to its published review.
+const selections = [
+  { id: 'breville-barista-express', searches: 233850, copy: 'Grind fresh beans, tamp by hand and learn to steam milk on one machine.' },
+  { id: 'nespresso-essenza-mini', searches: 45190, copy: 'Two buttons for espresso and lungo. The slim body fits a narrow counter.' },
+  { id: 'nespresso-vertuo-next', searches: 44940, copy: 'Brew a single espresso or a whole carafe by changing the Vertuo capsule.' },
+  { id: 'breville-barista-express-impress', searches: 40630, copy: 'Pull a lever for an even tamp. The grinder adjusts the next dose for you.' },
+  { id: 'breville-barista-touch', searches: 39730, copy: 'Choose a latte on the touchscreen. You tamp the coffee and the wand steams the milk.' },
+];
+
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const picks = [
-  {
-    slug: 'ecm-synchronika',
-    fit: 'For back-to-back lattes',
-    verdict: 'Pull a shot while you steam milk for the next latte. Allow room for a separate grinder alongside the 49 cm-deep machine.',
-  },
-  {
-    slug: 'rocket-r-nine-one',
-    fit: 'For fine-tuning espresso',
-    verdict: 'Change the pressure by hand as a shot pours, then save the settings for tomorrow. At 47.4 kg, the Rocket needs a permanent spot.',
-  },
-  {
-    slug: 'breville-oracle-jet-bes985',
-    fit: 'For guided espresso',
-    verdict: 'The Jet grinds, doses and tamps for you. You move the portafilter to pull your shot, then let the wand texture the milk.',
-  },
-].map((pick) => {
-  const path = `espresso-machine/${pick.slug}/`;
-  const review = modernReviews.find((item) => item.slug === `/${path}`);
-  if (!review) throw new Error(`Featured review missing from registry: /${path}`);
+const number = new Intl.NumberFormat('en-US');
+const picks = selections.map(({ id, searches, copy }) => {
+  const machine = machines.models.find((entry) => entry.id === id);
+  const path = machine?.reviewPath || machine?.draftPath;
+  if (!machine || !path || machine.offerCondition !== 'standalone') {
+    throw new Error(`Featured machine needs a review and a matching standalone offer: ${id}`);
+  }
+  const slug = path.split('/').filter(Boolean).at(-1);
+  const review = modernReviews.find((entry) => entry.slug === path);
   return {
-    ...pick,
-    href: `${base}${path}`,
-    name: `${review.brand} ${review.model}`,
-    score: getReviewOverallScore(review.evaluation)?.toFixed(1),
-    // These optimized photos are drawn from the matching review's hero image.
-    image: `${base}images/home-picks/${pick.slug}.webp`,
+    brand: machine.brand,
+    name: machine.name,
+    model: machine.name.slice(machine.brand.length).trim(),
+    href: base + path.slice(1),
+    image: `${base}images/home-picks/${slug}.webp`,
+    score: review && getReviewOverallScore(review.evaluation)?.toFixed(1),
+    searches: number.format(searches),
+    copy,
   };
 });
----
 
+// Product photography: Breville US product pages BES870, BES876, BES880 and
+// BEC220 (black), and Nespresso US /order/machines/vertuo/vertuo-next-white-gold.
+---
 <section class="review-picks" aria-labelledby="home-review-title">
   <div class="shell">
-    <h2 id="home-review-title">Our top 3 espresso machine reviews</h2>
-    <ul class="pick-list">
-      {picks.map((pick) => (
+    <header class="pick-heading">
+      <h2 id="home-review-title">Top 5 espresso machines by search</h2>
+      <p>We ranked reviewed models with a verified standalone offer on Amazon.com on December 3, 2026. Figures are average monthly U.S. Google searches across terms for each model, November 2025–October 2026.</p>
+    </header>
+    <ol class="pick-list" role="list">
+      {picks.map((pick, index) => (
         <li class="pick">
-          <div class="pick-photo">
-            <img src={pick.image} alt="" width="410" height="460" loading="lazy" decoding="async" />
+          <div class="pick-progress" aria-hidden="true">
+            {picks.map((_, step) => <span class:list={[{ current: step === index }]} />)}
           </div>
-          <div class="pick-content">
-            <div class="pick-meta">
-              <span>{pick.fit}</span>
-              {pick.score && <span class="pick-score" aria-label={`Editorial rating ${pick.score} out of 5`}><span aria-hidden="true">★</span> {pick.score}/5</span>}
+          <div class="pick-rank">
+            <strong aria-label={`Search rank ${index + 1}`}>#{index + 1}</strong>
+            <span aria-label={`${pick.searches} average monthly U.S. searches`}>{pick.searches}/mo</span>
+          </div>
+          <img class="pick-photo" src={pick.image} alt="" width="640" height="800" loading="lazy" decoding="async" />
+          <div class="pick-caption">
+            <h3><span>{pick.brand}</span> {pick.model}</h3>
+            <p>{pick.copy}</p>
+            <div class="pick-actions">
+              <a class="pick-link" href={pick.href} aria-label={`Read our ${pick.name} review`}>Read review <span aria-hidden="true">↗</span></a>
+              {pick.score && <span class="pick-score" aria-label={`Editorial rating ${pick.score} out of 5`}>★ {pick.score}/5</span>}
             </div>
-            <h3>{pick.name}</h3>
-            <p>{pick.verdict}</p>
-            <a class="pick-link" href={pick.href} aria-label={`Read the review of ${pick.name}`}>Read the review</a>
           </div>
         </li>
       ))}
-    </ul>
+    </ol>
   </div>
 </section>
 
 <style>
   .review-picks {
-    color: #201e19;
-    background: #fbf8ef;
-    padding-block: clamp(1.8rem, 2.9vw, 2.6rem) clamp(2.5rem, 5vw, 4.5rem);
-    border-block: 1px solid #c2b9a8;
+    padding-block: clamp(2.25rem, 4.2vw, 4.25rem);
+    background: #f6f3eb;
+    color: #201c18;
+    border-block: 1px solid #d5cdc1;
   }
-  .review-picks h2 {
-    margin: 0 0 clamp(1.25rem, 2vw, 1.7rem);
-    font-size: clamp(2rem, 3.8vw, 3rem);
-    line-height: 1.04;
+  .pick-heading {
+    display: flex;
+    gap: 1rem 3rem;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: clamp(1.25rem, 2.1vw, 2rem);
+  }
+  .pick-heading h2 {
+    max-width: 23ch;
+    margin: 0;
+    font-size: clamp(2rem, 4.1vw, 3.7rem);
+    line-height: 1.03;
     letter-spacing: -.06em;
     text-wrap: balance;
   }
+  .pick-heading p {
+    max-width: 43ch;
+    margin: 0;
+    line-height: 1.46;
+    color: #554f43;
+  }
   .pick-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 2vw, 1.65rem);
-    list-style: none;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(.5rem, 1.2vw, 1.2rem);
     margin: 0;
     padding: 0;
+    list-style: none;
   }
   .pick {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #c9c2b3;
+    border-radius: .5rem;
+    padding: clamp(.65rem, 1.1vw, 1rem);
+  }
+  .pick-progress { display: flex; gap: 3px; }
+  .pick-progress span { flex: 1; height: 3px; border-radius: 1rem; background: #dddbe6; }
+  .pick-progress .current { background: #293bb3; }
+  .pick-rank {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem;
+    padding-top: .42rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .pick-rank strong {
+    color: #293bb3;
+    font: italic 700 clamp(1.15rem, 2vw, 1.75rem)/1 Georgia, serif;
+  }
+  .pick-rank > span {
+    font-size: clamp(.69rem, .95vw, .84rem);
+    color: #514e46;
+    line-height: 1.4;
   }
   .pick-photo {
-    position: relative;
-    aspect-ratio: 1.82;
-    background: #ede8db;
-    border-block: 1px solid #cec5b4;
-  }
-  .pick-photo img {
-    position: absolute;
-    inset: 0;
     width: 100%;
-    height: 100%;
-    padding: clamp(.8rem, 1.5vw, 1.35rem);
+    height: auto;
+    aspect-ratio: 4 / 5;
     object-fit: contain;
-    mix-blend-mode: multiply;
+    display: block;
+    background: white;
   }
-  .pick-content {
+  .pick-caption {
     display: flex;
     flex: 1;
     flex-direction: column;
-    align-items: flex-start;
-    padding-top: 1.05rem;
+    align-items: start;
   }
-  .pick-meta {
-    display: flex;
-    width: 100%;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: .18rem .6rem;
-    color: #854329;
-    font-size: .82rem;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-  .pick-score { color: #4c493e; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .pick-score > span { color: #854329; }
   .pick h3 {
-    margin: .36rem 0 .45rem;
-    font: 700 clamp(1.45rem, 2.3vw, 2.1rem)/1.1 Georgia, 'Times New Roman', serif;
+    margin: .15rem 0 .45rem;
+    font: 700 clamp(1.25rem, 1.85vw, 1.85rem)/1.05 Georgia, 'Times New Roman', serif;
     letter-spacing: -.045em;
     text-wrap: balance;
   }
-  .pick p { margin: 0 0 .6rem; color: #423e34; line-height: 1.5; }
+  .pick h3 span {
+    display: block;
+    margin-bottom: .32rem;
+    font: 750 .69rem/1.2 var(--global-body-font-family, system-ui);
+    letter-spacing: .075em;
+    text-transform: uppercase;
+    color: #61594c;
+  }
+  .pick-caption p {
+    margin: 0 0 .7rem;
+    color: #504a40;
+    font-size: clamp(.85rem, 1.02vw, 1rem);
+    line-height: 1.45;
+  }
+  .pick-actions {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 .4rem;
+    border-top: 1px solid #dfdbd1;
+  }
   .pick-link {
     display: inline-flex;
-    min-height: 44px;
-    margin-top: auto;
+    gap: .22em;
     align-items: center;
-    color: inherit;
-    font-size: .93rem;
-    font-weight: 700;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: .24em;
+    min-height: 44px;
+    color: #2536a3;
+    font-size: .87rem;
+    font-weight: 720;
+    text-decoration: underline;
+    text-underline-offset: .2em;
   }
-  .pick-link::after { content: ''; position: absolute; inset: 0; }
-  .pick:hover .pick-link { color: #854329; }
-  .pick-link:focus-visible::after { outline: 3px solid #2548b2; outline-offset: 4px; }
+  .pick-link::after { content: ''; position: absolute; inset: 0; border-radius: .5rem; }
+  .pick:focus-within, .pick:hover { border-color: #293bb3; }
+  .pick-link:focus-visible::after { outline: 3px solid #293bb3; outline-offset: 3px; }
+  .pick-score { color: #69451f; font-size: .78rem; font-weight: 650; white-space: nowrap; }
+  @media (max-width: 1000px) {
+    .pick-heading { display: block; }
+    .pick-heading h2 { max-width: 28ch; }
+    .pick-heading p { margin-top: .6rem; max-width: 70ch; }
+  }
+  @media (min-width: 701px) and (max-width: 1100px) {
+    .pick-actions { min-height: 4rem; flex-direction: column; align-items: start; justify-content: start; }
+  }
   @media (max-width: 700px) {
-    .pick-list { grid-template-columns: 1fr; gap: 1.3rem; }
-    .pick { display: grid; grid-template-columns: minmax(88px, .56fr) 1fr; gap: clamp(.85rem, 3vw, 1.3rem); }
-    .pick-photo { min-height: 9rem; aspect-ratio: auto; }
-    .pick-photo img { padding: .5rem; }
-    .pick-content { padding-block: .4rem 0; }
-    .pick p { margin-bottom: .15rem; font-size: 1rem; }
-    .pick-meta { justify-content: flex-start; }
-    .pick h3 { margin-block: .34rem .4rem; }
-  }
-  @media (max-width: 370px) {
-    .pick { grid-template-columns: minmax(74px, .43fr) 1fr; }
+    .pick-list { grid-template-columns: 1fr; gap: 1rem; }
+    .pick { width: min(100%, 26rem); margin-inline: auto; padding: 1.05rem; }
+    .pick-rank strong { font-size: 1.75rem; }
+    .pick-rank > span, .pick-link { font-size: .95rem; }
+    .pick h3 { font-size: 2rem; }
+    .pick-caption p { font-size: 1rem; }
+    .pick-score { font-size: .85rem; }
   }
 </style>

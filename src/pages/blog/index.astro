@@ -1,3 +1,117 @@
 ---
-return Astro.redirect(`${import.meta.env.BASE_URL}guide/`,301);
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import { beanBuyingGuides } from '../../data/bean-buying-guide-links';
+import { homeCoffeeArticles } from '../../data/home-featured-reading';
+import { journalEntries, migratedGuideEntries } from '../../data/journal-catalog';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const href = (path: string) => base + path.replace(/^\//, '');
+const description = 'Find coffee beans for your brewer, explore roast and flavor, and learn to make better lattes, Americanos and espresso at home.';
+const cover = journalEntries.find(story => story.id === 'fermentation-frontier')!;
+const allReads = [
+  ...homeCoffeeArticles,
+  {path: '/guide/water-hidden-ingredient/', title: 'How water changes the taste of coffee'},
+  {path: '/guide/freshness-clock/', title: 'How long do coffee beans stay fresh?'},
+  ...migratedGuideEntries,
+  ...journalEntries,
+  ...beanBuyingGuides.map(guide => ({path: '/coffee-beans/' + guide.slug + '/', title: guide.title})),
+];
+const titleFor = (path: string) => {
+  const entry = allReads.find(article => article.path === path);
+  if (!entry) throw new Error('Missing coffee blog article ' + path);
+  return {path, title: entry.title};
+};
+const beanPaths = (topic: 'flavor' | 'brewer') => beanBuyingGuides
+  .filter(guide => guide.topic === topic)
+  .map(guide => '/coffee-beans/' + guide.slug + '/');
+const topics = [
+  {
+    id: 'drinks-and-brewing',
+    title: 'Drinks & brewing',
+    description: 'Work on your next drink, from weighing the dose to balancing espresso and milk.',
+    reads: [
+      '/guide/latte-at-home/', '/guide/dark-roast-americano/', '/guide/espresso-techniques/',
+      '/guide/espresso-dosing/', '/guide/golden-ratio-espresso/', '/guide/ground-distribution/',
+      '/guide/espresso-tamp-guide/', '/guide/water-hidden-ingredient/', '/guide/freshness-clock/',
+    ].map(titleFor),
+  },
+  {
+    id: 'coffee-types-and-flavors',
+    title: 'Coffee types & flavors',
+    description: 'Explore light roasts, robusta and decaf, or choose a bag for the flavors you like in a shot.',
+    reads: [
+      '/guide/nordic-style-coffee/', '/journal/robusta-reconsidered/', '/journal/decaf-renaissance/',
+      ...beanPaths('flavor'),
+    ].map(titleFor),
+  },
+  {
+    id: 'beans-by-brewer',
+    title: 'Beans by brewer',
+    description: 'Start with the brewer on your counter and find a coffee that works well in it.',
+    reads: beanPaths('brewer').map(titleFor),
+  },
+];
 ---
+<HomeLayout title="Coffee Blog | Beans, Drinks & Brewing Methods | Coffeedant" description={description}
+  canonicalPath="/blog/" image={cover.image} imageAlt={cover.imageAlt}>
+  <main id="main-content" class="blog-library shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href={base}>Home</a><span aria-hidden="true"> / </span>Coffee blog</nav>
+    <header class="blog-head">
+      <div>
+        <h1>Coffee blog</h1>
+        <p>Find beans for your moka pot, make a latte with the tools you own or work out why a light roast tastes sour.</p>
+      </div>
+      <a class="cover-link" href={href(cover.path)}>
+        <img src={href('/journal/home/fermentation-frontier.webp')}
+          srcset={href('/journal/home/fermentation-frontier.webp') + ' 640w, ' + href(cover.image) + ' ' + cover.imageWidth + 'w'}
+          sizes="(max-width: 700px) calc(100vw - 28px), (max-width: 1260px) 46vw, 565px"
+          width={cover.imageWidth} height={cover.imageHeight} alt={cover.imageAlt} fetchpriority="high" />
+        <strong>{cover.title} <span aria-hidden="true">↗</span></strong>
+      </a>
+    </header>
+    <nav class="blog-nav" aria-label="Coffee blog topics">{topics.map(topic =>
+      <a href={'#' + topic.id}>{topic.title} <span aria-hidden="true">↓</span></a>
+    )}</nav>
+    {topics.map(topic => (
+      <section class="blog-topic" id={topic.id} aria-labelledby={topic.id + '-heading'}>
+        <div>
+          <h2 id={topic.id + '-heading'}>{topic.title}</h2>
+          <p>{topic.description}</p>
+        </div>
+        <ul>{topic.reads.map(read => <li><a href={href(read.path)}>{read.title} <span aria-hidden="true">↗</span></a></li>)}</ul>
+      </section>
+    ))}
+  </main>
+</HomeLayout>
+
+<style>
+  .blog-library { color: #27251e; padding-block: 1.25rem clamp(2.5rem, 5vw, 5rem); }
+  .breadcrumb { display: flex; align-items: center; gap: .5rem; font-size: .9rem; color: #514c41; }
+  .blog-head { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); margin: 1.5rem 0 clamp(1.9rem, 4vw, 3rem); }
+  .blog-head h1 { margin: 0; font-size: clamp(3.2rem, 7vw, 6.5rem); line-height: .98; letter-spacing: -.071em; }
+  .blog-head p { margin: 1rem 0 0; max-width: 38ch; color: #4d483d; font-size: clamp(1.12rem, 1.9vw, 1.5rem); line-height: 1.45; }
+  .cover-link { display: block; text-decoration: none; }
+  .cover-link img { display: block; width: 100%; height: auto; aspect-ratio: 2.15 / 1; object-fit: cover; }
+  .cover-link strong { display: inline-block; margin-top: .5rem; font-family: Georgia, serif; font-weight: 500; font-size: clamp(1.2rem, 1.75vw, 1.5rem); line-height: 1.2; }
+  .blog-library a { text-underline-offset: .18em; }
+  .blog-library a:focus-visible { outline: 3px solid #2840b9; outline-offset: 3px; }
+  .cover-link:hover strong, .blog-topic li a:hover { color: #293ca4; text-decoration: underline; }
+  .blog-nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; border-block: 1px solid #88816e; }
+  .blog-nav a { display: inline-flex; align-items: center; gap: .45rem; min-height: 46px; font-weight: 700; }
+  .blog-topic { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.75fr); gap: clamp(1rem, 4.2vw, 4rem); padding-block: clamp(1.8rem, 4vw, 3.25rem); border-bottom: 1px solid #b7b1a1; scroll-margin-top: 7rem; }
+  .blog-topic h2 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.65rem); letter-spacing: -.055em; line-height: 1.05; }
+  .blog-topic p { max-width: 35ch; margin: .65rem 0 0; color: #514c41; line-height: 1.48; }
+  .blog-topic ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; align-self: start; list-style: none; padding: 0; margin: 0; }
+  .blog-topic li { border-top: 1px solid #d4cebd; }
+  .blog-topic li a { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; min-height: 44px; padding: .7rem 0; text-decoration: none; font-weight: 650; line-height: 1.32; }
+  .blog-topic li a span { font-weight: 400; color: #716958; }
+  @media (max-width: 700px) {
+    .blog-head, .blog-topic { grid-template-columns: 1fr; gap: 1.2rem; }
+    .blog-nav { gap: 0 1rem; }
+    .blog-head p { max-width: 50ch; }
+    .blog-topic p { max-width: 50ch; }
+  }
+  @media (max-width: 440px) {
+    .blog-topic ul { grid-template-columns: 1fr; }
+  }
+</style>

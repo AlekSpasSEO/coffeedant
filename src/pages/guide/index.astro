@@ -3,6 +3,7 @@ import HomeLayout from '../../layouts/HomeLayout.astro';
 import { guides } from '../../data/home-espresso-guides/index.mjs';
 import { migratedGuideEntries } from '../../data/journal-catalog';
 import { buyingGuides } from '../../data/buying-guides';
+import { beanBuyingGuides } from '../../data/bean-buying-guide-links';
 import '../../styles/home-espresso-guides.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -43,22 +44,7 @@ const buyingSections = [
     ['best-grinders-for-espresso-and-pour-over','Grinders for espresso and pour-over'],
     ['best-grinders-for-switching-regular-and-decaf','Grinders for switching between regular and decaf'],
   ])},
-  { id:'bean-buying-guides', title:'Coffee bean buying guides', links: directory('coffee-beans', [
-    ['best-espresso-beans-with-brew-recipes','Espresso beans with brew recipes'],
-    ['best-coffee-beans-for-espresso-and-drip','Beans for espresso and drip'],
-    ['best-coffee-beans-for-milk-drinks','Beans for milk drinks'],
-    ['best-coffee-beans-for-superautomatic-machines','Beans for superautomatic machines'],
-    ['best-chocolate-forward-espresso-beans','Chocolate-forward espresso beans'],
-    ['best-fruit-forward-espresso-beans','Fruit-forward espresso beans'],
-    ['best-dark-roast-coffee-beans','Dark-roast coffee beans'],
-    ['best-decaf-coffee-beans-by-brew-method','Decaf beans by brewing method'],
-    ['best-coffee-beans-for-moka-pot','Beans for a moka pot'],
-    ['best-coffee-beans-for-aeropress','Beans for AeroPress'],
-    ['best-pour-over-coffee-beans-by-flavor','Pour-over beans by flavor'],
-    ['best-coffee-beans-for-automatic-drip','Beans for automatic drip'],
-    ['best-coffee-beans-for-french-press','Beans for a French press'],
-    ['best-coffee-beans-for-cold-brew','Beans for cold brew'],
-  ])},
+  { id:'bean-buying-guides', title:'Coffee bean buying guides', links: directory('coffee-beans', beanBuyingGuides.map(({slug,title}) => [slug,title]))},
 ];
 const sections = [...articleSections,...buyingSections];
 const catalogue = sections.flatMap(group => group.links);

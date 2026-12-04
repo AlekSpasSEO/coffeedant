@@ -1,0 +1,167 @@
+---
+import { homeCoffeeArticles, homeMachineGuides } from '../data/home-featured-reading';
+
+interface Props {
+  category: 'guides' | 'blog';
+}
+
+const { category } = Astro.props;
+const guides = category === 'guides';
+const id = guides ? 'featured-espresso-guides' : 'featured-coffee-articles';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = (path: string) => base + path.replace(/^\//, '');
+const [lead, ...coffeeArticles] = homeCoffeeArticles;
+---
+
+<section id={id} class:list={['featured-reading', category]} aria-labelledby={id + '-title'}>
+  <div class="shell">
+    <header class="reading-header">
+      <h2 id={id + '-title'}>{guides ? 'Espresso machine guides' : 'Coffee beans & brewing'}</h2>
+      <a class="hub-link" href={url(guides ? '/guides/' : '/blog/')}>
+        {guides ? 'Browse all guides' : 'Visit the coffee blog'} <span aria-hidden="true">→</span>
+      </a>
+    </header>
+    {guides ? (
+      <div class="guide-layout">
+        <img class="guide-photo" src={url('/images/products/ascaso-espresso-setup-gear.jpg')}
+          alt="A portafilter, tamper, scale and milk pitcher laid out for making espresso"
+          width="960" height="627" loading="lazy" decoding="async" />
+        <ul class="guide-links">
+          {homeMachineGuides.map(story => (
+            <li><a class="story-link" href={url(story.path)}>
+              <div><h3>{story.title}</h3><p>{story.description}</p></div>
+              <span class="story-arrow" aria-hidden="true">↗</span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <div class="coffee-layout">
+        <article class="coffee-lead">
+          <a class="lead-link" href={url(lead.path)}>
+            <img src={url('/journal/documentary/decaf-latte-trading-post-coffee-roasters-2025-03-09-jpg.webp')}
+              alt="A finished latte at Trading Post Coffee Roasters in Brighton"
+              width="1500" height="1129" loading="lazy" decoding="async" />
+            <h3>{lead.title} <span aria-hidden="true">↗</span></h3>
+            <p>{lead.description}</p>
+          </a>
+        </article>
+        <ul class="coffee-links">
+          {coffeeArticles.map(story => (
+            <li><a class="story-link" href={url(story.path)}>
+              <div><h3>{story.title}</h3><p>{story.description}</p></div>
+              <span class="story-arrow" aria-hidden="true">↗</span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .featured-reading {
+    padding-block: clamp(2.75rem, 5vw, 5rem);
+    color: #26251e;
+  }
+  .guides { background: #f2f1e9; }
+  .blog { background: #fffefa; }
+  .reading-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .3rem 1.75rem;
+    margin-block-end: clamp(1.2rem, 2.5vw, 2rem);
+  }
+  .reading-header h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4.3vw, 3.75rem);
+    letter-spacing: -.06em;
+    line-height: 1.03;
+  }
+  .featured-reading a:focus-visible {
+    outline: 3px solid #2840b9;
+    outline-offset: 4px;
+  }
+  .hub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+    min-height: 44px;
+    color: #273ca4;
+    font-weight: 700;
+    text-underline-offset: .23em;
+  }
+  .guide-layout,
+  .coffee-layout {
+    display: grid;
+    align-items: start;
+    gap: clamp(1.4rem, 3vw, 3rem);
+  }
+  .guide-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .guide-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: 24rem;
+    object-fit: cover;
+  }
+  .guide-links, .coffee-links { list-style: none; padding: 0; margin: 0; }
+  .story-link {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: clamp(.85rem, 1.5vw, 1.25rem);
+    border-top: 1px solid #b6b1a2;
+  }
+  .story-link, .lead-link { color: inherit; text-decoration: none; }
+  .story-link:hover h3, .lead-link:hover h3 {
+    color: #2339a4;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .15em;
+  }
+  .story-link h3, .lead-link h3 {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    letter-spacing: -.035em;
+    line-height: 1.12;
+  }
+  .guide-links h3 { font-size: clamp(1.4rem, 2.25vw, 2rem); }
+  .featured-reading p {
+    max-width: 64ch;
+    margin: .42rem 0 0;
+    color: #514d44;
+    font-size: 1rem;
+    line-height: 1.48;
+  }
+  .story-arrow {
+    color: #615b4c;
+    font-size: 1.15rem;
+  }
+  .coffee-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .lead-link { display: block; }
+  .lead-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+  .lead-link h3 {
+    margin-top: .9rem;
+    font-size: clamp(1.75rem, 3.4vw, 3rem);
+  }
+  .lead-link h3 span { font: 500 .52em/1 Arial, sans-serif; vertical-align: middle; }
+  .coffee-links h3 { font-size: clamp(1.3rem, 1.9vw, 1.65rem); }
+  .coffee-links .story-link { padding-block: .85rem; }
+  @media (max-width: 700px) {
+    .guide-layout, .coffee-layout { grid-template-columns: 1fr; gap: 1.15rem; }
+    .guide-photo { height: auto; aspect-ratio: 2.3 / 1; }
+    .reading-header { margin-bottom: 1rem; }
+    .lead-link img { aspect-ratio: 1.8 / 1; }
+  }
+</style>

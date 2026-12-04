@@ -66,9 +66,11 @@
 /blog/ground-distribution /guide/ground-distribution/ 301
 /blog/nordic-style-coffee/ /guide/nordic-style-coffee/ 301
 /blog/nordic-style-coffee /guide/nordic-style-coffee/ 301
-/blog/ /guide/ 301
-/blog /guide/ 301
-/blog/* /journal/:splat 301
+/blog/:slug/ /journal/:slug/ 301
+/blog/:slug /journal/:slug/ 301
+/blog/:slug/* /journal/:slug/:splat 301
+/guides/ /guide/ 301
+/guides /guide/ 301
 
 # Restore buying-guide canonicals and redirect their temporary Journal URLs.
 /journal/espresso-machines-for-beginners/ /espresso-machine/beginners/ 301

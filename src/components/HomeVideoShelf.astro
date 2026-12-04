@@ -1,0 +1,112 @@
+---
+import { featuredVideos } from '../lib/home-videos';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+// The dev router enforces the site's trailing slash. Static hosts serve the filename.
+const searchEndpoint = base + 'video-search.json' + (import.meta.env.DEV ? '/' : '');
+---
+<section id="coffee-videos" aria-labelledby="home-videos-heading" data-endpoint={searchEndpoint} data-base={base}>
+  <div class="shell video-shell">
+    <header class="video-header">
+      <h2 id="home-videos-heading">Coffee videos</h2>
+      <a class="all-videos" href={base + 'videos/'}>All videos <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="video-tools">
+      <form role="search" aria-label="Coffee videos" hidden>
+        <label class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <span class="sr-only">Search videos by machine, coffee or channel</span>
+          <input type="search" autocomplete="off" placeholder="Search by machine, coffee or channel" />
+        </label>
+        <button type="reset" hidden>Clear</button>
+      </form>
+      <p data-status role="status" aria-live="polite" aria-atomic="true">{featuredVideos.length} featured videos</p>
+    </div>
+    <ul class="video-queue" aria-label="Videos">
+      {featuredVideos.map(video => (
+        <li class="video-entry" data-id={video.id}>
+          <div class="video-stage">
+            <a class="video-poster" href={base + video.path.slice(1)} aria-label={'Play ' + video.title}>
+              <img src={'https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg'} width="480" height="360" loading="lazy" decoding="async" alt="" />
+              <span class="play-symbol" aria-hidden="true">▶</span>
+              <span class="video-time" hidden={!video.time}>{video.time}</span>
+            </a>
+          </div>
+          <div class="video-copy">
+            <h3><a href={base + video.path.slice(1)}>{video.title}</a></h3>
+            <p class="video-credit">{video.credit}</p>
+            <p class="video-disclosure" hidden={!video.disclosure}>{video.disclosure}</p>
+            <div class="player-tools" hidden>
+              <a class="youtube" href={'https://www.youtube.com/watch?v=' + video.id} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+              <button class="close-video" type="button">Close player</button>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="video-retry" hidden>Retry video search</button>
+    <div class="video-pages" aria-label="Video result pages" hidden>
+      <button type="button" data-prev>← Previous</button>
+      <button type="button" data-next>Next →</button>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/home-video-shelf';
+</script>
+<style>
+  #coffee-videos { background:#172922; color:#fffdf6; padding-block:clamp(2.7rem,5vw,5.3rem); scroll-margin-top:5rem; }
+  .video-shell { max-width:92rem; }
+  .video-header,.video-tools,.player-tools,.video-pages,form,.search-box { display:flex; align-items:center; gap:1rem; }
+  .video-header,.video-tools { justify-content:space-between; }
+  .video-header { padding-bottom:1.15rem; border-bottom:1px solid #607067; }
+  h2,h3,p { margin:0; }
+  h2 { font-size:clamp(2rem,4.1vw,3.7rem); line-height:1; letter-spacing:-.055em; color:inherit; }
+  .all-videos { color:inherit; font-weight:750; text-underline-offset:.26em; white-space:nowrap; }
+  .video-tools { flex-wrap:wrap; margin:1.2rem 0 1.5rem; }
+  form { flex:1 1 22rem; max-width:37rem; gap:.4rem; }
+  .search-box { flex:1; min-width:0; gap:.6rem; padding-left:.9rem; background:#fffef9; color:#172922; border-radius:.2rem; }
+  .search-box svg { flex:none; }
+  input { width:100%; min-width:0; height:2.85rem; padding:0 .65rem 0 0; border:0; background:transparent; color:inherit; font:inherit; font-size:.95rem; }
+  .search-box:focus-within { outline:3px solid #ffe69e; outline-offset:3px; }
+  input:focus { outline:0; }
+  input::placeholder { color:#536158; opacity:1; }
+  [data-status],.video-credit,.video-disclosure { color:#c5d2c9; line-height:1.45; }
+  [data-status] { font-size:.88rem; }
+  .video-queue { padding:0; margin:0; list-style:none; display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); column-gap:clamp(1.4rem,3vw,3.3rem); row-gap:1rem; align-items:start; }
+  .video-entry { min-width:0; display:grid; grid-template-columns:minmax(6rem,.85fr) minmax(0,1.45fr); gap:.85rem; align-items:start; grid-column:2; }
+  .video-entry:first-child { grid-column:1; grid-row:1 / span 4; display:block; }
+  .video-stage { aspect-ratio:16/9; position:relative; background:#0a1510; overflow:hidden; border-radius:.16rem; }
+  .video-poster { display:block; height:100%; width:100%; color:white; }
+  .video-poster img { display:block; width:100%; height:100%; object-fit:cover; }
+  .video-stage :global(iframe) { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .play-symbol,.video-time { position:absolute; background:#14221eee; color:white; }
+  .play-symbol { left:.4rem; bottom:.4rem; display:grid; place-items:center; width:1.55rem; height:1.25rem; border:1px solid #ffffff9c; border-radius:.22rem; font:700 .68rem/1 sans-serif; }
+  .video-entry:first-child .play-symbol { left:50%; top:50%; bottom:auto; transform:translate(-50%,-50%); width:3.9rem; height:2.8rem; font-size:1.35rem; border-radius:.6rem; }
+  .video-poster:hover .play-symbol,.video-poster:focus .play-symbol { background:#fffef9; color:#172922; }
+  .video-time { bottom:.35rem; right:.35rem; padding:.2rem .3rem; border-radius:.15rem; font:700 .74rem/1 system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+  h3 { font-family:inherit; font-weight:750; font-size:clamp(.97rem,1.2vw,1.12rem); line-height:1.24; letter-spacing:-.02em; }
+  h3 a { color:inherit; text-decoration:none; }
+  h3 a:hover { text-decoration:underline; }
+  .video-entry:first-child h3 { margin-top:.95rem; font-size:clamp(1.3rem,2.1vw,2.05rem); }
+  .video-credit { margin-top:.36rem; font-size:.85rem; }
+  .video-disclosure { font-size:.76rem; margin-top:.35rem; }
+  .video-entry:not(:first-child) .video-disclosure { display:none; }
+  .player-tools { margin-top:.7rem; flex-wrap:wrap; font-size:.8rem; }
+  .player-tools a { color:inherit; text-underline-offset:.2rem; }
+  button { min-height:2.75rem; padding:.45rem .85rem; border:1px solid #81928a; border-radius:.18rem; color:#fffdf6; background:transparent; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; }
+  button:enabled:hover { background:#334b40; }
+  button:disabled { opacity:.48; cursor:default; }
+  .video-pages { margin-top:1.2rem; justify-content:flex-end; }
+  a:focus-visible,button:focus-visible { outline:3px solid #ffe69e; outline-offset:3px; }
+  .video-poster:focus-visible { outline-offset:-4px; }
+  [hidden] { display:none!important; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+  @media(max-width:760px) {
+    .video-queue { display:flex; flex-direction:column; }
+    .video-entry { width:100%; grid-template-columns:minmax(6rem,.65fr) minmax(0,1.35fr); max-width:100%; }
+    .video-entry:first-child { padding-bottom:1rem; border-bottom:1px solid #607067; }
+    .video-tools { align-items:flex-start; gap:.6rem; }
+    .video-header { gap:.6rem; }
+    .video-pages { justify-content:space-between; }
+  }
+</style>

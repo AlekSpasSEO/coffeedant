@@ -8,7 +8,7 @@ test('blog and guide links preserve queries and section anchors',()=>{
 });
 test('preview links retain the GitHub Pages base',()=>{
  assert.equal(rewriteJournalHref('/coffeedant/blog/espresso-dosing/#guide'),'/coffeedant/guide/espresso-dosing/#guide');
- assert.equal(rewriteJournalHref('https://alekspasseo.github.io/coffeedant/blog/'),'https://alekspasseo.github.io/coffeedant/guide/');
+ assert.equal(rewriteJournalHref('https://alekspasseo.github.io/coffeedant/blog/'),'https://alekspasseo.github.io/coffeedant/blog/');
 });
 test('external sources, assets and product reviews are not migrated',()=>{
  for(const href of ['https://example.com/blog/espresso-dosing/','https://coffeedant.com.evil.example/blog/espresso-dosing/','/espresso-machine/breville-bambino/','/journal/documentary/americano-cup.webp','#guide','mailto:ace@growthradical.com'])assert.equal(rewriteJournalHref(href),href);
@@ -23,7 +23,7 @@ test('restored buying-guide canonicals are not redirected into the Journal',()=>
  assert.equal(rewriteJournalHref('/coffeedant/journal/budget-espresso-machines-under-500/'),'/coffeedant/espresso-machine/cheap-budget-under-500/');
 });
 
-test('each practical article and the former blog index go straight to their final canonical', () => {
+test('practical articles resolve to their canonicals and the blog keeps its own hub', () => {
   const oldBlog = ['conical-vs-flat-burr-grinders', 'espresso-dosing', 'espresso-tamp-guide', 'espresso-techniques', 'golden-ratio-espresso', 'ground-distribution', 'nordic-style-coffee'];
   const practicalFeatures = ['dark-roast-americano', 'water-hidden-ingredient', 'freshness-clock'];
   for (const slug of [...oldBlog, ...practicalFeatures]) {
@@ -38,7 +38,7 @@ test('each practical article and the former blog index go straight to their fina
     assert.equal(rewriteJournalHref(final), final);
     assert.equal(journalRedirects[final], undefined);
   }
-  assert.equal(rewriteJournalHref('/blog/'), '/guide/');
+  assert.equal(rewriteJournalHref('/blog/'), '/blog/');
 });
 
 test('reported features retain their Journal permalinks', () => {

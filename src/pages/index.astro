@@ -4,6 +4,8 @@ import HomeMachineGuide from '../components/HomeMachineGuide.astro';
 import HomeReviewPicks from '../components/HomeReviewPicks.astro';
 import HomeBrandDirectory from '../components/HomeBrandDirectory.astro';
 import HomeBeanDirectory from '../components/HomeBeanDirectory.astro';
+import HomeFeaturedReading from '../components/HomeFeaturedReading.astro';
+import HomeVideoShelf from '../components/HomeVideoShelf.astro';
 import HomeJournalFeatures from '../components/HomeJournalFeatures.astro';
 ---
 
@@ -17,10 +19,13 @@ import HomeJournalFeatures from '../components/HomeJournalFeatures.astro';
     <HomeMachineGuide />
     <HomeReviewPicks />
     <HomeBrandDirectory />
+    <HomeFeaturedReading category="guides" />
     <HomeBrandDirectory category="grinder" />
+    <HomeFeaturedReading category="blog" />
     <HomeBeanDirectory />
 
     <HomeJournalFeatures />
+    <HomeVideoShelf />
   </main>
 
 </HomeLayout>
