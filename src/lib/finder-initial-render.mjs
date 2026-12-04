@@ -16,7 +16,7 @@ export const compareFinderItems = (a, b) => {
 export const renderFinderCard = (item, base = '/', compact = false, ui = {}, locale = 'en-US') => {
   const href = escape(sitePath(base, item.path));
   const workflow = ui[`workflow:${item.workflow}`] ?? item.workflow.replace('-', ' ');
-  const media = compact ? '' : `<a class="coffee-finder-result-media" href="${href}"><img src="${escape(sitePath(base, item.image))}" alt="${escape(item.imageAlt)}" width="320" height="260" loading="lazy" decoding="async"></a>`;
+  const media = compact || !item.image ? '' : `<a class="coffee-finder-result-media" href="${href}"><img src="${escape(sitePath(base, item.image))}" alt="${escape(item.imageAlt)}" width="320" height="260" loading="lazy" decoding="async"></a>`;
   const rating = compact || item.rating == null ? '' : `<span>${escape(new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(item.rating))}/5 Coffeedant</span>`;
   const amazon = item.amazonHref ? `<a class="coffee-finder-result-amazon" href="${escape(item.amazonHref)}" target="_blank" rel="nofollow sponsored noopener">${escape(item.amazonLabel)} ↗</a>` : '';
   const note = item.amazonNote ? `<p class="coffee-finder-result-purchase-note">${escape(item.amazonNote)}</p>` : '';

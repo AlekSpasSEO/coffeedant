@@ -5,7 +5,8 @@ import { bambinoReview, getReviewOverallScore, type MachineReviewData } from '..
 import { getReviewRouteDefinition } from '../data/review-routes';
 import { proXPath, silviaPath } from '../data/reviews/rancilio-buying-audit';
 import { duoPath, unoPath } from '../data/reviews/ascaso-buying-audit';
-import { getReviewPurchaseLinks } from './amazon-affiliate';
+import { getReviewPurchaseLinks, tagVerifiedAmazonUsListing } from './amazon-affiliate';
+import { getResearchEditions, type MachineReviewDraft } from '../data/review-drafts';
 import { getProductVideos, getVideoWatchPath, type ProductVideo } from './product-videos';
 import finderInterface from '../../localization/interface.json';
 
@@ -237,10 +238,36 @@ const toFinderItem = (review: MachineReviewData): CoffeeFinderItem => {
   };
 };
 
+const researchFinderItem = (review: MachineReviewDraft): CoffeeFinderItem => {
+  const workflowByFormat: Record<string,CoffeeFinderWorkflow> = { semi: 'hands-on', integrated: 'guided', automatic: 'one-touch', combo: 'hands-on', capsule: 'capsule', lever: 'manual', travel: 'manual', commercial: 'commercial' };
+  const workflow = workflowByFormat[review.format];
+  const identity = [review.model, review.category, ...review.facts.map(fact => fact.value)].join(' ');
+  const capsuleOrPod = review.format === 'capsule' || ['wacaco-minipresso-ns','ninja-espresso-coffee-barista-system','outin-nano'].includes(review.id);
+  const grinder: CoffeeFinderGrinder = ['guided','one-touch'].includes(workflow) ? 'built-in' : capsuleOrPod ? 'not-needed' : 'separate';
+  const milkFeature = /LatteGo|LatteCrema|automatic milk|milk carafe|Aeroccino|AutoFroth|Café Barista|CoffeeHouse|Frothing and heating/i.test(identity);
+  const coffeeOnly = /JURA (?:E4|ENA 4)\b|Baristina|Wacaco|OutIn Nano|EspressoGC/i.test(review.model);
+  const drink: CoffeeFinderDrink = milkFeature ? 'milk' : coffeeOnly || workflow === 'capsule' ? 'espresso' : 'mixed';
+  const footprint: CoffeeFinderFootprint = workflow === 'commercial' || /GIGA 10|La Specialista Maestro|Combo|Combination/.test(review.model) ? 'large' :
+    workflow === 'manual' || /Dedica|Bambino|Essenza Mini|Vertuo Pop|Pixie|Inissia|Baristina|ENA [48]/.test(review.model) ? 'compact' : 'standard';
+  const limited = review.offerCondition === 'used or pre-owned';
+  return {
+    brand: canonicalBrand(review.brand), model: review.model, path: review.slug,
+    image: review.photo?.path || '', imageAlt: review.photo?.alt || '',
+    description: finderDescription(review.verdict), bestFor: review.verdict,
+    amazonHref: tagVerifiedAmazonUsListing(review.offerUrl), amazonLabel: limited ? 'Check used offer on Amazon' : review.offerCondition === 'bundle' ? 'Check bundle on Amazon' : 'Shop on Amazon',
+    priceLabel: 'Check current US price', priceUsd: null, priceCurrency: 'USD', rating: null,
+    workflow, grinder, drink, footprint, experience: inferExperience(identity,workflow),
+    volume: workflow === 'commercial' ? 'six-plus' : ['one-touch','guided'].includes(workflow) ? 'three-five' : 'one-two',
+    availability: limited ? 'limited' : 'catalog', availabilityLabel: limited ? 'Used offer; check condition' : 'Current Coffeedant review',
+    updated: review.published,
+  };
+};
+
 export const getCoffeeFinderCatalog = () => {
   const reviews = [...modernReviews, bambinoReview]
     .filter((review) => getReviewRouteDefinition(review.slug)?.family === 'espresso-machine');
-  const items = reviews.map(toFinderItem).sort((a, b) => (
+  const editions = getResearchEditions(new Set(reviews.map(review => review.slug)));
+  const items = [...reviews.map(toFinderItem), ...editions.map(researchFinderItem)].sort((a, b) => (
     a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model)
   ));
 

@@ -12,7 +12,8 @@ const hasClass = (node, name) => (attr(node, 'class') ?? '').split(/\s+/).includ
 const base = process.env.CF_PAGES === '1' ? '/' : '/coffeedant/';
 const route = (href) => `/${href.slice(base.length)}`;
 const manifest = JSON.parse(read('src/data/review-batch-manifest.json'));
-const expected = [...manifest.map((review) => review.slug), '/espresso-machine/breville-bambino/'];
+const editions = new Map(JSON.parse(read('src/data/review-drafts/machines.json')).map(review=>[review.slug,review]));
+const expected = [...new Set([...manifest.map((review) => review.slug), '/espresso-machine/breville-bambino/',...editions.keys()])];
 const home = nodes(parse(read('dist/index.html')));
 const menu = home.find((node) => attr(node, 'id') === 'brands-menu');
 assert.ok(menu, 'homepage has the Brands menu');
@@ -44,7 +45,11 @@ for (const [path, brand] of links) {
   const subject = reviewSubject(schemas);
   assert.ok(subject, `${path}: review subject`);
   if (subject['@type'] === 'Thing') {
-    assert.ok(subject.name.startsWith(`${brand} `), `${path}: correct subject brand`);
+    const edition=editions.get(path);
+    if (edition) {
+      assert.equal(edition.model,subject.name,`${path}: research edition subject`);
+      assert.equal(edition.brand.toLowerCase(),brand.toLowerCase(),`${path}: research edition brand`);
+    } else assert.ok(subject.name.startsWith(`${brand} `), `${path}: correct subject brand`);
   } else {
     assert.equal(brand.toLowerCase(), (subject.brand.name ?? subject.brand).toLowerCase(), `${path}: correct brand`);
   }

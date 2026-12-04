@@ -1,0 +1,13 @@
+---
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import {comparisonModels} from '../../lib/comparison-catalog';
+import {comparisonRoot,machineDirectory} from '../../lib/comparison-paths.mjs';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const brands=[...new Set(comparisonModels.map(m=>m.brand))].sort((a,b)=>a.localeCompare(b,'en'));
+const title='Espresso machine comparisons', description='Choose a machine to compare brewing systems, milk preparation, daily ownership and US buying options in Coffeedant’s head-to-head articles.';
+---
+<HomeLayout title={title+' | Coffeedant'} description={description} canonicalPath={comparisonRoot}>
+<link rel="stylesheet" href={base+'/styles/machine-comparisons.css'}/>
+<main id="main-content" class="cmp-hub"><nav aria-label="Breadcrumb"><a href={base+'/espresso-machine/'}>Espresso machines</a></nav><h1>{title}</h1><p class="cmp-intro">Choose your first machine, then select another model for a side-by-side comparison.</p>
+<div class="cmp-brand-list">{brands.map(brand=><section><h2>{brand}</h2><ul>{comparisonModels.filter(m=>m.brand===brand).map(m=><li><a href={base+machineDirectory(m.id)}>{m.name}</a></li>)}</ul></section>)}</div>
+</main></HomeLayout>

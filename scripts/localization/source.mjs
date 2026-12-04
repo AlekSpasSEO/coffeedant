@@ -9,7 +9,7 @@ export const prepareRegionalDocument = (document) => {
   const policy = /^https:\/\/(?:www\.)?coffeedant\.com\/(?:privacy-policy|tos)\/$/.test(attr(canonical ?? {}, 'href') ?? '');
   for (const node of walk(document)) {
     // Release the guided workflow in English first without changing regional translation coverage.
-    if (attr(node, 'data-machine-workflow') !== undefined) {
+    if (attr(node, 'data-machine-workflow') !== undefined || attr(node,'data-us-machine-lineup') !== undefined) {
       detach(node); continue;
     }
     // Finder snapshots are generated from the catalog, not authored article
@@ -63,6 +63,7 @@ export const collectSource = async (directory = path.join(root, 'dist')) => {
   const pages = [];
   for (const file of await htmlFiles(directory)) {
     const sourcePath = routeFromFile(file, directory);
+    if (sourcePath.startsWith('/comparisons/')) continue; // US assortment; comparison articles use the main site's Pages Function.
     if(journalRedirects[sourcePath])continue; // Redirects are not translation/content pages.
     const document = prepareRegionalDocument(parseHtml(await readFile(file, 'utf8')));
     const pageSlots = [...slots(document), ...documentJson(document).flatMap(({ value }) => jsonSlots(value))];

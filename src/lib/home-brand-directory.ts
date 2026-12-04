@@ -1,4 +1,4 @@
-import { espressoBrandNavigation, grinderBrandNavigation, type BrandDirectoryCategory } from '../data/brand-navigation';
+import { espressoBrandNavigation, grinderBrandNavigation, type BrandDirectoryCategory, type NavigationReview } from '../data/brand-navigation';
 import { equipmentPriceMerchants } from '../data/home-brand-price-sources';
 import { homeBrandSelections } from '../data/home-brand-selections';
 import equipmentPrices from '../data/home-equipment-prices.json';
@@ -125,7 +125,12 @@ function pickReview(review: DirectoryReview, role: string): HomeBrandPick {
   };
 }
 
-function directoryReview(review: MachineReviewData): DirectoryReview {
+function directoryReview(review: NavigationReview): DirectoryReview {
+  if ('researchEdition' in review) return {
+    path:review.slug,name:review.model,image:review.photo?.path??'',score:null,price:null,
+    beginnerFit:/beginner|first.machine|one.touch/i.test(review.verdict),
+    automatic:review.format==='automatic',valueScore:0,advancedScore:0
+  };
   return {
     path: review.slug, name: review.model, image: review.image,
     score: getReviewOverallScore(review.evaluation), price: equipmentPrice(review),

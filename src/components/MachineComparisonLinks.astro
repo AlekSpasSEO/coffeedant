@@ -1,0 +1,48 @@
+---
+import {comparisonModels,modelsForBrand} from '../lib/comparison-catalog';
+import {comparisonRoot,machineDirectory,pairPath,pairs} from '../lib/comparison-paths.mjs';
+import {comparisonRows} from '../lib/comparison-article.mjs';
+const {brand,paths=[],group='',heading='Compare these machines'}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const picks=paths.map((path:string)=>comparisonModels.find(m=>m.path===path)).filter(Boolean);
+let models=brand?modelsForBrand(brand):[...new Set(picks)];
+if (group==='/espresso-machine/built-in-grinder/'||group==='/espresso-machine/without-grinder/'||group==='/espresso-machine/superautomatic/') {
+  const format=group.includes('/built-in-')?'integrated':group.includes('/without-')?'separate':'automatic';
+  const matches=(m)=>format==='automatic'?m.brewClass==='automatic':format==='integrated'?['integrated','automatic'].includes(m.brewClass):m.brewClass==='separate';
+  models=[...new Set([...picks.filter(matches),...comparisonModels.filter(matches)])];
+}
+const combinations=[...pairs(models)];
+const tableModels=models.slice(0,5);
+const examples=[...pairs(tableModels)].slice(0,6);
+// Give each preview a different opponent when the lineup permits it.
+const previews=tableModels.slice(0,3).flatMap((a,index)=>tableModels[index+1]?[[a,tableModels[index+1]]]:[]);
+const previewPaths=new Set(previews.map(([a,b])=>pairPath(a.id,b.id)));
+const otherPairs=(combinations.length<=30?combinations:examples).filter(([a,b])=>!previewPaths.has(pairPath(a.id,b.id)));
+function previewRows(a,b) {
+  const rows=comparisonRows(a,b);
+  const differences=rows.filter(([,x,y])=>x&&y&&x!==y);
+  const selected=differences.filter(([label])=>!['Machine type','Workflow'].includes(label)).slice(0,3);
+  if (!selected.length) selected.push(...differences.slice(0,2));
+  selected.push(['Who it suits',a.fit||a.verdict,b.fit||b.verdict]);
+  return selected;
+}
+---
+{models.length>0 && <section class="cmp-module" data-us-machine-lineup aria-label={heading}>
+  <link rel="stylesheet" href={base+'/styles/machine-comparisons.css'}/>
+  <h2>{heading}</h2>
+  {models.length>1 && <div class="cmp-scroll" role="region" aria-label="Machine comparison table" tabindex="0">
+    <table><caption>{models.length>5?'Selected models from this lineup':'Models in this lineup'}</caption><thead><tr><th scope="col">Machine</th><th scope="col">Machine type</th><th scope="col">Buying consideration</th></tr></thead><tbody>
+    {tableModels.map(m=><tr><th scope="row"><a href={base+m.path}>{m.name}</a></th><td>{m.category}</td><td>{m.fit||m.verdict}</td></tr>)}
+    </tbody></table></div>}
+  {combinations.length>0 && <><h3>Head-to-head comparisons</h3>
+    {previews.map(([a,b],i)=><details class="cmp-matchup" open={i===0}><summary>{a.name} vs {b.name}</summary>
+      <div class="cmp-scroll" role="region" aria-label={a.name+' and '+b.name+' comparison'} tabindex="0">
+        <table><thead><tr><th scope="col">Buying consideration</th><th scope="col">{a.name}</th><th scope="col">{b.name}</th></tr></thead>
+          <tbody>{previewRows(a,b).map(([label,left,right])=><tr><th scope="row">{label}</th><td>{left}</td><td>{right}</td></tr>)}</tbody></table>
+      </div>
+      <p><a href={base+pairPath(a.id,b.id)}>Read the full {a.name} vs {b.name} comparison</a></p>
+    </details>)}
+    {otherPairs.length>0&&<ul class="cmp-pair-links">{otherPairs.map(([a,b])=><li><a href={base+pairPath(a.id,b.id)}>{a.name} vs {b.name}</a></li>)}</>}
+  {models.length===1?<p><a href={base+machineDirectory(models[0].id)}>Compare {models[0].name} with other machines</a></p>:combinations.length>30 && <details><summary>All {models.length} machines and their comparisons</summary><ul class="cmp-pair-links">{models.map(m=><li><a href={base+machineDirectory(m.id)}>{m.name} comparisons</a></li>)}</ul></details>}
+  <p><a href={base+comparisonRoot}>Browse all espresso machine comparisons</a></p>
+</section>}

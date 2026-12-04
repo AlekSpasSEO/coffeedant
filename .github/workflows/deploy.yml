@@ -32,6 +32,8 @@ jobs:
         run: CF_PAGES=1 npm run build
       - name: Validate sitemaps, metadata, schema and accessible media
         run: npm run test:seo && npm run validate:seo
+      - name: Validate production machine comparisons and product links
+        run: npm run validate:comparisons
       - name: Validate complete brand navigation
         run: CF_PAGES=1 npm run validate:brand-navigation
       - name: Validate sitewide analytics and consent
@@ -81,6 +83,8 @@ jobs:
         run: npm run build
       - name: Validate GitHub Pages SEO parity
         run: npm run validate:seo
+      - name: Validate static machine comparison pages
+        run: npm run validate:comparisons
       - name: Validate GitHub Pages brand navigation
         run: npm run validate:brand-navigation
       - name: Validate modern reviews

@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
+import MachineComparisonLinks from '../../components/MachineComparisonLinks.astro';
 import { espressoBrandNavigation, grinderBrandNavigation } from '../../data/brand-navigation';
 import { homeBrandIdentities } from '../../data/home-brand-identities';
 
@@ -36,6 +37,7 @@ const description = `Browse Coffeedant’s ${heading}. Read our assessment of ea
         </li>
       ))}
     </ul>
+    {family==='espresso machine' && <MachineComparisonLinks brand={brand.name} heading={'Compare '+brand.name+' machines'}/>}
   </main>
 </HomeLayout>
 

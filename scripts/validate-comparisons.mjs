@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir, access } from 'node:fs/promises';
+import path from 'node:path';
+import { build } from 'esbuild';
+import { parse } from 'parse5';
+import { readModels } from './comparison-assets.mjs';
+import { renderPair,composeArticle } from '../src/lib/comparison-article.mjs';
+import { pairPath,pairs,pairFromSlug } from '../src/lib/comparison-paths.mjs';
+
+const directory=path.resolve(process.argv[2]??'dist');
+const root='https://coffeedant.com';
+const data=path.join(directory,'comparison-assets');
+const get=(name)=>readFile(path.join(directory,name),'utf8');
+const [models,shell,sitemap,manifest,editions]=await Promise.all([readModels(directory),get('comparison-assets/shell.txt'),get('sitemap-comparisons.xml'),readFile('src/data/commercial-machine-manifest.json','utf8').then(JSON.parse),readFile('src/data/review-drafts/machines.json','utf8').then(JSON.parse)]);
+const completed=new Set(editions.map(r=>r.slug));
+const expected=manifest.models.filter(m=>m.reviewPath||completed.has(m.draftPath)).map(m=>m.id).sort();
+const ids=new Set(models.map(m=>m.id));
+assert.deepEqual([...ids].sort(),expected,'Every completed commercial review has comparison evidence');
+assert(shell.includes('data-analytics-consent')&&shell.includes('data-analytics-preferences'),'Consent UI and footer control');
+const locs=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]));
+assert.equal(locs.size,models.length*(models.length-1)/2);
+const base=shell.includes('href="/coffeedant/styles/')?'/coffeedant/':'/';
+const material=new Map;
+for(const m of models){
+  assert(m.facts.length&&m.verdict&&m.sources.length, m.id+' lacks review evidence or sources');
+  assert(new URL(m.offer).searchParams.has('tag'),m.id+' affiliate tag');
+  await access(path.join(directory,m.path,'index.html'));
+  for(const film of m.videos){
+    assert(/^[a-zA-Z0-9_-]{11}$/.test(film.id),m.id+' valid video ID');
+    if(film.url.startsWith('/'))await access(path.join(directory,film.url,'index.html'));
+    else {const watch=new URL(film.url);assert(watch.hostname==='www.youtube.com'&&watch.searchParams.get('v')===film.id,m.id+' attributed exact video');}
+  }
+  if(m.image && !/^https:/.test(m.image.url))await access(path.join(directory,m.image.url));
+  material.set(m.id,await get('comparisons/machines/'+m.id+'/index.html'));
+}
+for(const [a,b] of pairs(models)){
+  const route=pairPath(a.id,b.id);
+  assert(locs.has(root+route),route);
+  assert.deepEqual(new Set(pairFromSlug(route.split('/')[2],ids)),new Set([a.id,b.id]));
+  assert(material.get(a.id).includes('href="'+base+route.slice(1)+'"')&&material.get(b.id).includes('href="'+base+route.slice(1)+'"'),route+' not linked from both indexes');
+  const {head,body}=renderPair(a,b,base);
+  assert(head.includes('rel="canonical" href="'+root+route+'"'),route+' canonical');
+  assert.equal((body.match(/rel="sponsored nofollow noopener"/g)||[]).length,2,route+' purchase links');
+  assert.equal((body.match(/When to choose the /g)||[]).length,2,route+' buyer choices');
+  assert(body.includes('<table>')&&body.includes('Full reviews and sources'),route+' article sections');
+}
+const grouped=await get('espresso-machine/built-in-grinder/index.html');
+const module=grouped.match(/<section[^>]*class="cmp-module"[\s\S]*?<\/section>/)?.[0]??'';
+assert(module.includes('/comparisons/'),'Built-in guide has a comparison module');
+assert(!module.includes('breville-dynamic-duo')&&!module.includes('breville-bambino')&&!module.includes('rancilio-silvia'),'No separate-grinder models on the integrated grinder guide');
+for (const [label,html] of [['integrated grinder guide',grouped],['De’Longhi brand',await get('de-longhi/index.html')]]) {
+  const previews=[...html.matchAll(/<details[^>]*class="cmp-matchup"[^>]*>([\s\S]*?)<\/details>/g)].map(x=>x[1]);
+  assert(previews.length>0 && previews.length<=3,label+' has compact pair previews');
+  for (const preview of previews) assert(preview.includes('<table>') && preview.includes('Read the full ') && preview.includes('/comparisons/'),label+' pair table and full article');
+}
+const {outputFiles}=await build({entryPoints:['functions/comparisons/[pair].js'],bundle:true,platform:'browser',format:'esm',write:false});
+const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
+const byId=new Map(models.map(m=>[m.id,m]));
+const env={ASSETS:{fetch:async url=>{
+  const file=new URL(url).pathname.split('/').at(-1);
+  if(file==='shell.txt')return new Response(shell);
+  const value=byId.get(file.replace(/\.json$/,''));
+  return value?Response.json(value):new Response(null,{status:404});
+}}};
+const invoke=(slug,method='GET',slash='/')=>onRequest({request:new Request(root+'/comparisons/'+slug+slash,{method}),params:{pair:slug},env,next:()=>new Response('Site 404',{status:404})});
+const [a,b]=models;
+const slug=pairPath(a.id,b.id).split('/')[2];
+const result=await invoke(slug);
+assert.equal(result.status,200);const html=await result.text();
+assert.equal(html,composeArticle(shell,renderPair(a,b)));
+const tree=parse(html),walk=n=>[n,...(n.childNodes??[]).flatMap(walk)],nodes=walk(tree),attr=(n,k)=>n.attrs?.find(x=>x.name===k)?.value;
+assert.equal(nodes.filter(n=>n.tagName==='h1').length,1);
+assert.equal(nodes.filter(n=>n.tagName==='link'&&attr(n,'rel')==='canonical').length,1);
+assert.equal(nodes.filter(n=>n.tagName==='main').length,1);
+const ld=nodes.filter(n=>n.tagName==='script'&&attr(n,'type')==='application/ld+json').map(n=>JSON.parse(n.childNodes[0].value));
+const graph=ld.flatMap(g=>g['@graph']??[g]);
+for(const type of ['Organization','WebSite','WebPage','Article','BreadcrumbList'])assert(graph.some(n=>n['@type']===type),type+' entity');
+const pageTitle=nodes.find(n=>n.tagName==='title').childNodes[0].value;
+for(const attribute of ['og:title','twitter:title'])assert.equal(attr(nodes.find(n=>n.tagName==='meta'&&(attr(n,'name')===attribute||attr(n,'property')===attribute)),'content'),pageTitle);
+if(base!=='/') {
+  const folders=(await readdir(path.join(directory,'comparisons'),{withFileTypes:true})).filter(f=>f.isDirectory()&&f.name!=='machines');
+  assert.deepEqual(new Set(folders.map(f=>root+'/comparisons/'+f.name+'/')),locs,'Every GitHub Pages comparison is mirrored');
+  const mirror=await get('comparisons/'+slug+'/index.html');
+  assert(mirror.includes('href="/coffeedant'+a.path+'"')&&mirror.includes('href="/coffeedant'+b.path+'"'),'Mirror review links use the deployment base');
+  assert(mirror.includes('rel="canonical" href="'+root+pairPath(a.id,b.id)+'"'),'Mirror canonical uses production host');
+}
+assert.equal((await invoke(b.id+'-'+a.id)).headers.get('Location'),root+pairPath(a.id,b.id));
+assert.equal((await invoke(slug,'GET','')).status,308);
+assert.equal(await (await invoke(slug,'HEAD')).text(),'');
+assert.equal((await invoke(slug,'POST')).status,405);
+assert.equal((await invoke('unknown-model')).status,404);
+assert.equal((await invoke(a.id+'-'+a.id)).status,404);
+console.log(JSON.stringify({models:models.length,pairs:locs.size,images:models.filter(m=>m.image).length,videos:models.filter(m=>m.videos.length).length,verified:'all pair URLs, source evidence, dual recommendations, tagged offers, directories and Pages Function responses'}));

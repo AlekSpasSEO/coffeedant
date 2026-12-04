@@ -31,13 +31,13 @@ test('browser opt-outs win and callers cannot spoof regional eligibility', async
   assert.equal((await analyticsConsentResponse(spoof).json()).mode, 'opt-in');
 });
 
-test('HEAD is empty, unsupported methods fail and only the endpoint invokes Pages Functions', async () => {
+test('HEAD is empty, unsupported methods fail and only consent and comparisons invoke Pages Functions', async () => {
   assert.equal(await analyticsConsentResponse(request('US', { method: 'HEAD' })).text(), '');
   const response = analyticsConsentResponse(request('US', { method: 'POST' }));
   assert.equal(response.status, 405);
   assert.equal(response.headers.get('Allow'), 'GET, HEAD');
   assert.deepEqual(JSON.parse(fs.readFileSync(new URL('../../public/_routes.json', import.meta.url))), {
-    version: 1, include: ['/api/analytics-consent', '/api/analytics-consent/'], exclude: [],
+    version: 1, include: ['/api/analytics-consent', '/api/analytics-consent/', '/comparisons/*'], exclude: [],
   });
 });
 

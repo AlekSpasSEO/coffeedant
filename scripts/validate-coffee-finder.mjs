@@ -7,6 +7,8 @@ const json = async path => JSON.parse(await readFile(new URL(path, root), 'utf8'
 const catalog = await json('dist/coffee-finder.json');
 const manifest = await json('src/data/review-batch-manifest.json');
 const expected = new Set(manifest.filter(r => r.slug.startsWith('/espresso-machine/')).map(r => r.slug));
+const research = new Map((await json('src/data/review-drafts/machines.json')).map(edition => [edition.slug, edition]));
+for (const path of research.keys()) expected.add(path);
 expected.add('/espresso-machine/breville-bambino/');
 assert.equal(catalog.machineCount, catalog.items.length, 'reported count');
 assert.deepEqual(new Set(catalog.items.map(r => r.path)), expected, 'eligible canonical reviews');
@@ -24,7 +26,11 @@ for (const item of catalog.items) {
   assert.ok(item.priceCurrency === 'USD' || item.priceUsd === null, `${item.path}: no silent currency conversion`);
   assert.ok(item.priceUsd === null || (Number.isFinite(item.priceUsd) && item.priceUsd > 0), `${item.path}: price`);
   assert.ok(item.rating === null || item.rating > 0 && item.rating <= 5, `${item.path}: score bounds`);
-  assert.ok(item.image && item.imageAlt && item.model, `${item.path}: identity and media`);
+  assert.ok(item.model, `${item.path}: identity`);
+  if (research.has(item.path) && !research.get(item.path).photo && !manifest.some(legacy => legacy.slug === item.path)) {
+    assert.equal(item.image, '', `${item.path}: no unverified product image`);
+    assert.equal(item.imageAlt, '', `${item.path}: no orphan image alternative`);
+  } else assert.ok(item.image && item.imageAlt, `${item.path}: identified media`);
   assert.ok(!['guided', 'one-touch'].includes(item.workflow) || item.grinder === 'built-in', `${item.path}: integrated workflow`);
 }
 // Hardware fixtures catch comparison-copy contamination, rather than asserting a fixed catalog size.

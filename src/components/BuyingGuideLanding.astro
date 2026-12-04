@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
+import MachineComparisonLinks from './MachineComparisonLinks.astro';
 import CoffeeFinder from './CoffeeFinder.astro';
 import { decisionGuides, machineFacts } from '../data/catalog';
 
@@ -152,6 +153,7 @@ const principles = mode === 'with' ? [
         </div>
       </div>
     </section>
+    <MachineComparisonLinks group={canonicalPath} paths={picks.map(pick=>pick.path)} heading="Compare the machines in this guide"/>
   </main>
 
 </HomeLayout>

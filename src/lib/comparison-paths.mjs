@@ -1,0 +1,29 @@
+export const comparisonRoot = '/comparisons/';
+export const assetRoot = '/comparison-assets/';
+export const comparisonPublished = '2026-12-04';
+export function comparisonUpdated(a,b) {
+  return [comparisonPublished,a.updated,b.updated].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)).sort().at(-1);
+}
+
+export function pairPath(first, second) {
+  if (first === second) throw new Error('A comparison needs two different machines.');
+  return comparisonRoot + [first, second].sort().join('-') + '/';
+}
+
+export function pairFromSlug(slug, ids) {
+  if (typeof slug !== 'string' || !/^[a-z0-9-]{3,240}$/.test(slug)) return null;
+  for (const left of ids) {
+    if (!slug.startsWith(left + '-')) continue;
+    const right = slug.slice(left.length + 1);
+    if (right !== left && ids.has(right)) return [left, right];
+  }
+  return null;
+}
+
+export function machineDirectory(id) { return comparisonRoot + 'machines/' + id + '/'; }
+
+export function* pairs(models) {
+  for (const [index, left] of models.entries()) {
+    for (let j = index + 1; j < models.length; j++) yield [left, models[j]];
+  }
+}

@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
+import MachineComparisonLinks from '../../components/MachineComparisonLinks.astro';
 import '../../styles/review.css';
 import '../../styles/beans.css';
 import '../../styles/bean-guides.css';
@@ -60,6 +61,7 @@ const schema = {'@context':'https://schema.org','@graph':[
       <section class="review-section" id="sources"><header class="review-section-heading"><p class="review-overline">Evidence</p><h2>Sources checked December 2, 2026</h2></header><ol class="review-source-list">{sources.map((s,i)=><li id={'s'+(i+1)}><a href={s[1]} target="_blank" rel="noopener">{s[0]} ↗</a><p>{s[2]} Checked December 2, 2026.</p></li>)}</ol></section>
       <section class="final-verdict"><p class="review-overline">The choice</p><h2>Start with the drink menu</h2><p>Choose Rivelia for a focused regular/decaf espresso household that wants a documented clearing step. Choose AutoBarista Pro if drip and rapid cold drinks will earn their counter space. Keep a separate brewing path when caffeine carryover cannot be accepted.</p><a class="review-buy-button review-buy-button-dark" href={local('/espresso-machine/')}>Explore espresso machines →</a></section>
     </article>
+    <MachineComparisonLinks paths={picks.map(pick=>pick.href)} heading="Compare the machines in this guide"/>
   </div></main>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
 </HomeLayout>

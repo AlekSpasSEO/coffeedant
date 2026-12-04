@@ -1,0 +1,105 @@
+---
+import type { MachineReviewDraft } from '../../data/review-drafts';
+import { tagVerifiedAmazonUsListing } from '../../lib/amazon-affiliate';
+import { machineDirectory, pairPath } from '../../lib/comparison-paths.mjs';
+import manifest from '../../data/commercial-machine-manifest.json';
+const { draft } = Astro.props as { draft: MachineReviewDraft };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = `https://coffeedant.com${draft.slug}`;
+const author = { '@type': 'Organization', '@id': 'https://coffeedant.com/#organization', name: 'Coffeedant', url: 'https://coffeedant.com/about/' };
+const schema = {
+  '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', '@id': canonical + '#article', headline: draft.model + ' review', description: draft.verdict, genre: 'Research-led product review', url: canonical, author, publisher: author, inLanguage: 'en-US', datePublished: draft.published, dateModified: draft.published, about: { '@id': canonical + '#machine' }, citation: draft.sources.map(source => source.url) },
+    { '@type': 'Thing', '@id': canonical + '#machine', name: draft.model, identifier: draft.sku || undefined, sameAs: draft.sourceUrl },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Espresso machines', item: 'https://coffeedant.com/espresso-machine/' }, { '@type': 'ListItem', position: 2, name: draft.model, item: canonical }] }
+  ]
+};
+const offerLabel = draft.offerCondition === 'used or pre-owned' ? 'Check used offer on Amazon US' : draft.offerCondition === 'bundle' ? 'Check bundle on Amazon US' : 'Check price on Amazon US';
+const taggedOffer = tagVerifiedAmazonUsListing(draft.offerUrl);
+const alternative = manifest.models.find(model => [model.reviewPath, model.draftPath].includes(draft.alternative.path));
+const alternativePair = alternative ? pairPath(draft.id, alternative.id) : null;
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
+<main id="main-content" class="draft-page" data-research-edition>
+  <article>
+    <nav class="review-breadcrumbs" aria-label="Breadcrumb">
+      <a href={`${base}/`}>Home</a><span aria-hidden="true">/</span>
+      <a href={`${base}/espresso-machine/`}>Espresso machines</a>
+    </nav>
+    <header>
+      <p class="eyebrow">{draft.category}</p>
+      <h1>{draft.model} review</h1>
+      <p class="verdict">{draft.verdict}</p>
+      <p class="byline"><a href={`${base}/about/`}>Coffeedant editorial team</a> · <time datetime={draft.published}>December 4, 2026</time> · US edition</p>
+    </header>
+    <div class="body-grid">
+      <div class="article-copy">
+        {draft.sections.map(section => <section>
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+        </section>)}
+        <section>
+          <h2>{draft.question.question}</h2>
+          <p>{draft.question.answer}</p>
+        </section>
+        {draft.video && <section class="research-video">
+          <h2>Video overview</h2>
+          <p><a href={draft.video.url} rel="noopener">{draft.video.title}</a></p>
+          <p class="video-credit">Video by {draft.video.creator} on YouTube.</p>
+        </section>}
+        <section class="research-compare">
+          <h2>Compare your options</h2>
+          {alternativePair && <p><a href={base + alternativePair}>{draft.model} vs. {draft.alternative.name}</a></p>}
+          <p><a href={`${base}${draft.alternative.path}`}>{draft.alternative.name} review</a></p>
+          <p><a href={base + machineDirectory(draft.id)}>All {draft.model} comparisons</a></p>
+        </section>
+        <section class="sources" id="methodology">
+          <h2>How we researched this review</h2>
+          <p>We checked the manufacturer’s product records for the controls, brewing method and model details used here. Our buying advice follows from those documented features. We did not run a Coffeedant taste test or measure this machine’s performance.</p>
+          <ul>{draft.sources.map(source => <li><a href={source.url} rel="noopener">{source.label}</a></li>)}</ul>
+        </section>
+      </div>
+      <aside aria-label="Machine details">
+        {draft.photo && <figure><img src={`${base}/${draft.photo.path}`} width={draft.photo.width} height={draft.photo.height} alt={draft.photo.alt} loading="eager" decoding="async" /><figcaption>Manufacturer photo from <a href={draft.photo.sourceUrl}>{draft.brand}</a>.</figcaption></figure>}
+        <h2>At a glance</h2>
+        <dl>
+          <dt>Machine type</dt><dd>{draft.category}</dd>
+          {draft.sku && <><dt>Model reference</dt><dd>{draft.sku}</dd></>}
+          {draft.facts.map(fact => <><dt>{fact.label}</dt><dd>{fact.value}</dd></>)}
+        </dl>
+        <a class="offer-button" href={taggedOffer} target="_blank" rel="sponsored nofollow noopener">{offerLabel} <span aria-hidden="true">↗</span></a>
+        <p class="disclosure">As an Amazon Associate, Coffeedant earns from qualifying purchases. Check the seller’s condition, price and availability before ordering.</p>
+      </aside>
+    </div>
+  </article>
+</main>
+
+<style>
+  .draft-page { background: var(--paper); padding: 28px 0 68px; color: var(--ink); }
+  article { width: min(100% - 36px, 1040px); margin-inline: auto; }
+  header { padding: clamp(24px,5vw,52px) 0 clamp(24px,4vw,40px); border-block: 1px solid var(--ink); }
+  .eyebrow { margin: 0 0 .85rem; font-size: .75rem; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; color: var(--green); }
+  h1 { margin: 0 0 1rem; max-width: 22ch; font-size: clamp(2.4rem,6vw,4.35rem); line-height: 1.03; letter-spacing: -.045em; }
+  .verdict { max-width: 60ch; margin: 1rem 0; font-size: clamp(1.1rem,2vw,1.35rem); line-height: 1.55; }
+  .byline { color: var(--muted); font-size: .85rem; margin-bottom: 0; }
+  .body-grid { display: grid; gap: clamp(25px,6vw,76px); grid-template-columns: minmax(0,1fr) minmax(220px,28%); padding-top: 36px; align-items: start; }
+  .article-copy section + section { margin-top: 2rem; }
+  h2 { font-size: clamp(1.3rem,2.2vw,1.8rem); line-height: 1.2; margin: 0 0 .8rem; letter-spacing: -.025em; }
+  .article-copy p, li { line-height: 1.65; }
+  .article-copy p { margin: .65rem 0; }
+  .research-compare { padding: 1rem 0; border-block: 1px solid var(--line); }
+  .video-credit { color: var(--muted); font-size: .85rem; }
+  .offer-button { display: inline-block; margin-top: 1.3rem; background: var(--ink); color: white; padding: .75rem .9rem; font-size: .87rem; font-weight: 700; text-decoration: none; line-height: 1.4; }
+  .offer-button:hover { background: var(--green); }
+  .disclosure { margin-bottom: 0; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+  aside { border-top: 4px solid var(--green); padding: 18px; background: #f3f1e8; }
+  figure { margin: 0 0 1.2rem; }
+  figure img { display: block; width: 100%; height: auto; max-height: 350px; object-fit: contain; background: white; }
+  figcaption { color: var(--muted); margin-top: .35rem; font-size: .72rem; }
+  dl { margin: 0; }
+  dt { font-size: .75rem; font-weight: 700; color: var(--muted); margin: 1rem 0 .25rem; }
+  dd { margin: 0; line-height: 1.45; }
+  ul { padding-left: 1.3rem; }
+  a { overflow-wrap: anywhere; text-underline-offset: .15em; }
+  @media (max-width: 700px) { .body-grid { grid-template-columns: 1fr; } aside { grid-row: 1; } }
+</style>

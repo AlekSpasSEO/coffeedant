@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
+import MachineComparisonLinks from '../../components/MachineComparisonLinks.astro';
 import '../../styles/review.css';
 import '../../styles/beans.css';
 import '../../styles/bean-guides.css';
@@ -56,6 +57,7 @@ const schema = {'@context':'https://schema.org','@graph':[
       <section class="review-section" id="sources"><header class="review-section-heading"><p class="review-overline">Attributable evidence</p><h2>Sources checked November 12, 2026</h2></header><div class="review-section-body"><ol>{sources.map((s,i)=><li id={'s'+(i+1)}><a href={s[1]} rel="noopener">{s[0]} ↗</a> — {s[2]} Checked November 12, 2026.</li>)}</ol></div></section>
       <section class="final-verdict"><p class="review-overline">The useful upgrade</p><h2>Three formats are the reason to buy either</h2><p>Choose ES601 when espresso, drip and rapid cold coffee are the real requirement. Choose ES701 when plain hot water, lever tamp and larger milk service are also routine. If most cups are espresso, start from an espresso-focused machine instead of paying for modes that will not be used.</p><a class="review-buy-button review-buy-button-dark" href={local('/espresso-machine/')}>Explore all machine reviews →</a></section>
     </article>
+    <MachineComparisonLinks paths={picks.map(pick=>pick.slug)} heading="Compare the machines in this guide"/>
   </div></main>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </HomeLayout>

@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
+import MachineComparisonLinks from './MachineComparisonLinks.astro';
 import { espressoBrandNavigation } from '../data/brand-navigation';
 import '../styles/buying-guide.css';
 
@@ -59,6 +60,7 @@ const reviewLinks = [
         ))}
       </div>
     </section>
+    <MachineComparisonLinks brand={brand} heading={'Compare '+brand+' machines'}/>
     <slot />
     <footer class="buying-guide-evidence"><slot name="sources" /></footer>
   </main>

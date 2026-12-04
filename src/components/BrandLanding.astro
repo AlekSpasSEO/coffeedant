@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
+import MachineComparisonLinks from './MachineComparisonLinks.astro';
 import CoffeeFinder from './CoffeeFinder.astro';
 import type { Brand } from '../data/catalog';
 import { brandDetails, brands } from '../data/catalog';
@@ -162,5 +163,6 @@ const comparableBrands = [brand, ...brands
         <a class="block-link" href={`${base}espresso-machine/`}>Open the machine guide →</a>
       </div>
     </section>
+    <MachineComparisonLinks brand={brand.name} heading={'Compare '+brand.name+' machines'}/>
   </main>
 </HomeLayout>

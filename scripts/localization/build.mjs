@@ -29,6 +29,7 @@ export const rewriteInternalUrl = (value, routes, edition, partial = false) => {
   if (!value || /^(?:#|mailto:|tel:|data:|javascript:)/i.test(value)) return value;
   const url = new URL(value, sourceOrigin);
   if (![sourceOrigin, 'https://www.coffeedant.com'].includes(url.origin)) return value;
+  if (url.pathname.startsWith('/comparisons/')) return new URL(url.pathname+url.search+url.hash,sourceOrigin).href;
   // Assets remain on the current host, editorial links use the stable route registry.
   if (!routes.has(url.pathname)) {
     if (partial && (url.pathname.endsWith('/') || !path.posix.extname(url.pathname))) return url.href;

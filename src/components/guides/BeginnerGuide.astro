@@ -1,5 +1,6 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
+import MachineComparisonLinks from '../MachineComparisonLinks.astro';
 import CoffeeFinder from '../CoffeeFinder.astro';
 import ProductFieldGuide from './ProductFieldGuide.astro';
 import ownerEvidence from '../../data/buying-guide-owner-evidence.json';
@@ -213,6 +214,7 @@ const labels = guide.labels ?? defaultLabels;
 
       <footer class="review-meta-footer"><span>Published <time datetime={guide.published}>{formatDate(guide.published)}</time></span><span>Updated <time datetime={guide.updated}>{formatDate(guide.updated)}</time></span><a href={`${base}espresso-machine/`}>{labels.footerLabel}</a></footer>
     </div>
+    <MachineComparisonLinks group={guide.canonicalPath} paths={guide.picks.map(pick=>pick.href)} heading="Compare the machines in this guide"/>
   </main>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   <script>

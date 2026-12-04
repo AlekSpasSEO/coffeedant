@@ -1,0 +1,18 @@
+---
+import HomeLayout from '../../../layouts/HomeLayout.astro';
+import {comparisonModels} from '../../../lib/comparison-catalog';
+import {comparisonRoot,machineDirectory,pairPath} from '../../../lib/comparison-paths.mjs';
+export function getStaticPaths() {
+  return comparisonModels.map(model=>({params:{id:model.id},props:{model}}));
+}
+const {model}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const others=comparisonModels.filter(other=>other.id!==model.id);
+const brands=[...new Set(others.map(m=>m.brand))].sort((a,b)=>Number(b===model.brand)-Number(a===model.brand)||a.localeCompare(b,'en'));
+const title=model.name+' comparisons';
+---
+<HomeLayout title={title+' | Coffeedant'} description={'Choose another espresso machine to compare with the '+model.name+'. Browse side-by-side specifications, buying trade-offs and full reviews.'} canonicalPath={machineDirectory(model.id)}>
+<link rel="stylesheet" href={base+'/styles/machine-comparisons.css'}/>
+<main id="main-content" class="cmp-hub"><nav aria-label="Breadcrumb"><a href={base+comparisonRoot}>Machine comparisons</a></nav><h1>{title}</h1><p class="cmp-intro">Compare the <a href={base+model.path}>{model.name}</a> with another machine.</p>
+<div class="cmp-brand-list">{brands.map(brand=><section><h2>{brand}</h2><ul>{others.filter(m=>m.brand===brand).map(m=><li><a href={base+pairPath(model.id,m.id)} aria-label={model.name+' vs '+m.name}>{m.name}</a></li>)}</ul></section>)}</div>
+</main></HomeLayout>

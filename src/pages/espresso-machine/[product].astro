@@ -1,21 +1,29 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
 import MachineReview from '../../components/reviews/MachineReview.astro';
+import MachineDraft from '../../components/reviews/MachineDraft.astro';
 import type { MachineReviewData } from '../../data/reviews';
+import { getResearchEditions, type MachineReviewDraft } from '../../data/review-drafts';
 import { getModernReviewsByRouteFamily } from '../../data/review-registry';
 import '../../styles/review.css';
 
 export function getStaticPaths() {
-  return getModernReviewsByRouteFamily('espresso-machine').map((review) => ({
+  const published = getModernReviewsByRouteFamily('espresso-machine');
+  const drafts = getResearchEditions(new Set(published.map(review => review.slug)));
+  const publishedPaths = published.map((review) => ({
     params: { product: review.slug.split('/').filter(Boolean).at(-1) },
     props: { review },
   }));
+  return [...publishedPaths, ...drafts.map(draft => ({
+    params: { product: draft.slug.split('/').filter(Boolean).at(-1) },
+    props: { draft },
+  }))];
 }
 
-const { review } = Astro.props as { review: MachineReviewData };
+const { review, draft } = Astro.props as { review?: MachineReviewData; draft?: MachineReviewDraft };
 ---
 
-<HomeLayout
+{review && <HomeLayout
   title={`${review.title} | Coffeedant`}
   description={review.description}
   canonicalPath={review.slug}
@@ -26,4 +34,16 @@ const { review } = Astro.props as { review: MachineReviewData };
   updated={review.updated}
 >
   <MachineReview review={review} />
-</HomeLayout>
+</HomeLayout>}
+{draft && <HomeLayout
+  title={`${draft.model} review | Coffeedant`}
+  description={draft.verdict}
+  canonicalPath={draft.slug}
+  image={draft.photo?.path}
+  imageAlt={draft.photo?.alt}
+  ogType="article"
+  published={draft.published}
+  updated={draft.published}
+>
+  <MachineDraft draft={draft} />
+</HomeLayout>}

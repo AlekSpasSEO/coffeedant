@@ -1,0 +1,14 @@
+---
+import ComparisonShell from '../../components/ComparisonShell.astro';
+import { comparisonModels } from '../../lib/comparison-catalog';
+import { pairs } from '../../lib/comparison-paths.mjs';
+import { renderPair } from '../../lib/comparison-article.mjs';
+// Cloudflare serves the same HTML at request time. Astro dev needs its own route.
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return [...pairs(comparisonModels)].map(([a,b])=>({params:{pair:a.id+'-'+b.id},props:{a,b}}));
+}
+const {a,b}=Astro.props;
+const article=renderPair(a,b,import.meta.env.BASE_URL);
+---
+<ComparisonShell {...article}/>

@@ -18,7 +18,12 @@ const append = (parent, html) => { for (const n of parseFragment(html).childNode
 const remove = n => { n.parentNode.childNodes = n.parentNode.childNodes.filter(v => v !== n); };
 const hasType = (n, type) => [n['@type']].flat().includes(type);
 export const graph = document => walk(document).filter(n => n.tagName === 'script' && attr(n, 'type') === 'application/ld+json').flatMap(n => { const value = JSON.parse(text(n)); return value['@graph'] ?? [value]; });
-export const files = async dir => (await Promise.all((await readdir(dir, { withFileTypes: true })).map(n => n.isDirectory() ? files(path.join(dir, n.name)) : n.name.endsWith('.html') ? [path.join(dir, n.name)] : []))).flat().sort();
+export const files = async dir => {
+  const entries=await readdir(dir,{withFileTypes:true});
+  // Pair HTML is owned by the comparison sitemap and its dedicated validator on both hosts.
+  const staticPages=path.basename(dir)==='comparisons'?entries.filter(n=>!n.isDirectory()||n.name==='machines'):entries;
+  return (await Promise.all(staticPages.map(n=>n.isDirectory()?files(path.join(dir,n.name)):n.name.endsWith('.html')?[path.join(dir,n.name)]:[]))).flat().sort();
+};
 export const routeFromFile = (file, dir) => { const relative = path.relative(dir, file).replaceAll('\\', '/'); return relative === '404.html' ? '/404/' : relative === 'index.html' ? '/' : `/${relative.replace(/\/index\.html$/, '').replace(/\.html$/, '')}/`; };
 const ancestor = (n, predicate) => { for (let p = n.parentNode; p; p = p.parentNode) if (predicate(p)) return p; };
 const classHas = (n, pattern) => pattern.test(attr(n, 'class') ?? '');
@@ -194,8 +199,11 @@ export const buildSeo = async (directory = path.join(root, 'dist'), options = {}
   // Preserve the historical full sitemap endpoint for existing submissions.
   await writeFile(path.join(directory, 'sitemap.xml'), sitemapXml(pages));
   const lastmod = pages.map(p => p.lastmod).sort().at(-1);
-  await writeFile(path.join(directory, 'sitemap_index.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['post', 'page', 'video'].map(kind => `<sitemap><loc>${siteOrigin}/${kind}-sitemap.xml</loc><lastmod>${lastmod}</lastmod></sitemap>`).join('')}</sitemapindex>\n`);
-  await writeFile(path.join(directory, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap_index.xml\nSitemap: ${siteOrigin}/sitemap.xml\nSitemap: ${siteOrigin}/post-sitemap.xml\nSitemap: ${siteOrigin}/page-sitemap.xml\nSitemap: ${siteOrigin}/video-sitemap.xml\n`);
+  const hasComparisons = siteOrigin === origin && (await readdir(directory)).includes('sitemap-comparisons.xml');
+  const comparisonIndex = hasComparisons ? '<sitemap><loc>'+siteOrigin+'/sitemap-comparisons.xml</loc></sitemap>' : '';
+  const comparisonRobots = hasComparisons ? 'Sitemap: '+siteOrigin+'/sitemap-comparisons.xml\n' : '';
+  await writeFile(path.join(directory, 'sitemap_index.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['post', 'page', 'video'].map(kind => `<sitemap><loc>${siteOrigin}/${kind}-sitemap.xml</loc><lastmod>${lastmod}</lastmod></sitemap>`).join('')}${comparisonIndex}</sitemapindex>\n`);
+  await writeFile(path.join(directory, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteOrigin}/sitemap_index.xml\nSitemap: ${siteOrigin}/sitemap.xml\nSitemap: ${siteOrigin}/post-sitemap.xml\nSitemap: ${siteOrigin}/page-sitemap.xml\nSitemap: ${siteOrigin}/video-sitemap.xml\n${comparisonRobots}`);
   const lines = ['# Coffeedant', '', '> Research-led coffee equipment reviews, buying guides and brewing education.', '', 'Coffeedant is an editorial publisher. Product identity, regional versions, sourcing, publication dates and methodology are documented on individual pages. Research-led assessments are not claims of physical testing. Prices and availability are dated and should be verified with the seller. Images and videos belong to their credited creators; illustrations are labelled.', '', '## Site information'];
   const sections = [ ['Site information', pages.filter(p => /\/(?:about|testing|contact|privacy-policy|tos)\/$/.test(new URL(p.url).pathname))], ['Libraries and tools', pages.filter(p => !p.post && !/\/(?:about|testing|contact|privacy-policy|tos)\/$/.test(new URL(p.url).pathname))], ['Reviews and articles', pages.filter(p => p.post)] ];
   lines.pop();

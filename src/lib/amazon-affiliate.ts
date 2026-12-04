@@ -6,6 +6,14 @@ import amazonOfferData from '../data/amazon-offers.json';
 // not API credentials. Keep this centralized so the storefront can be changed
 // without rewriting every review record.
 const AMAZON_ASSOCIATE_TAG = 'coffeedant03-20';
+export function tagVerifiedAmazonUsListing(href: string) {
+  const url = new URL(href);
+  if (url.protocol !== 'https:' || !['www.amazon.com','amazon.com'].includes(url.hostname) || !/^\/dp\/[A-Z0-9]{10}\/?$/.test(url.pathname)) {
+    throw new Error('A verified Amazon US product listing is required.');
+  }
+  url.searchParams.set('tag', AMAZON_ASSOCIATE_TAG);
+  return url.toString();
+}
 const OFFER_FRESHNESS_HOURS = 24;
 
 type AmazonCatalogProduct = {
