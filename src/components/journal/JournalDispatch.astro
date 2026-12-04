@@ -63,6 +63,17 @@ const schema = { '@context': 'https://schema.org', '@graph': [
   </main>
 </HomeLayout>
 <style>
+  .reader-hero-shade { background: linear-gradient(to top, rgb(14 25 15 / 35%), transparent 75%); }
+  .reader-hero-copy { isolation: isolate; }
+  .reader-hero-copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -.85rem -1rem;
+    background: rgb(12 25 18 / 92%);
+    box-shadow: 0 0 1.4rem .25rem rgb(12 25 18 / 52%);
+    pointer-events: none;
+  }
   .reader-rail nav a { font-size: .8rem; line-height: 1.55; color: inherit; }
   .reader-caption a, .dispatch-notes a { text-decoration: underline; text-underline-offset: .15em; }
   .dispatch-notes { white-space: nowrap; }
