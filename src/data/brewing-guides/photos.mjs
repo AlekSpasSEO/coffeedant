@@ -43,5 +43,52 @@ export default {
     "caption": "Set the cone on a mug large enough to hold the finished brew. A second vessel catches the filter rinse. Photo by GorillaWarfare (CC BY-SA 1.0), resized and converted to WebP.",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee_pour_over_using_Hario_cone_2.jpg",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0"
+  },
+  "turkish-coffee": {
+    "src": "/images/brewing-guides/turkish-coffee.webp",
+    "width": 880,
+    "height": 1019,
+    "alt": "Coffee pouring from a copper cezve into a small white cup",
+    "caption": "Pour close to the cup so the foam travels with the coffee. Photo by Müslüm Bayburs (uploaded by Eaeeae) (CC BY-SA 3.0), resized and converted to WebP.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:T%C3%BCrk_Kahvesi_-_Bakir_Cezve.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "moka-pot": {
+    "src": "/images/brewing-guides/moka-pot.webp",
+    "width": 880,
+    "height": 1011,
+    "alt": "Aluminum Moka Express with a black handle and hinged lid",
+    "caption": "The lower chamber, funnel basket and upper collector each have a different job. Photo by Bialetti Industrie (CC BY-SA 4.0), resized and converted to WebP.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moka_Express_Bialetti.png",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "milk-frother": {
+    "src": "/images/brewing-guides/milk-frother.webp",
+    "width": 880,
+    "height": 1173,
+    "alt": "A hand-pumped milk frother with its mesh plunger beside the jug",
+    "caption": "The mesh on a manual milk frother breaks up bubbles as it passes through the milk. A clean French press works on the same principle. Photo by Lymantria (CC BY-SA 3.0), resized and converted to WebP.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melkklopper.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "aeropress": {
+    "src": "/images/brewing-guides/aeropress.webp",
+    "width": 880,
+    "height": 1320,
+    "alt": "Hands pressing down on an upright AeroPress coffee maker",
+    "creditUrl": "https://craftcoffeespot.com/",
+    "creditLabel": "Craft Coffee Spot",
+    "caption": "Center the upright brewer on a sturdy vessel before applying gentle downward pressure. Photo by Craft Coffee Spot (CC BY 2.0), resized and converted to WebP.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brewing_Coffee_with_AeroPress.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "burr-grinder": {
+    "src": "/images/brewing-guides/burr-grinder.webp",
+    "width": 880,
+    "height": 1173,
+    "alt": "Baratza Encore burr grinder with its hopper and grounds bin fitted",
+    "caption": "On an Encore, the hopper comes off to give access to the removable upper ring burr. Photo by massage-techniques (CC BY-SA 2.0), resized and converted to WebP.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baratza_Encore_burr_coffee_grinder_and_coffee_beans.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   }
 };

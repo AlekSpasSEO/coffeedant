@@ -1,0 +1,115 @@
+{
+  "id": "where-is-coffee-grown",
+  "rank": 8,
+  "date": "2026-12-04",
+  "title": "Where Is Coffee Grown? Reading the Coffee Belt One Farm at a Time",
+  "dek": "Coffee is grown across the tropical Americas, Africa and Asia. Colombia, Brazil and Laos show how much the familiar coffee-belt map leaves out.",
+  "category": "Coffee landscapes",
+  "standfirst": "A map of the coffee belt tells you roughly where to look. It cannot tell you which side of a mountain gets the rain, what trees a farmer put in the ground or how a picker reaches a steep row of coffee. The information gets better as the scale gets smaller. Start with the countries on a production map and finish with one photographed plot in Cachipay, Colombia.",
+  "photo": {
+    "src": "journal/dispatches/cachipay-coffee-plantation.webp",
+    "width": 853,
+    "height": 1280,
+    "alt": "Green coffee plants growing beneath taller trees on a plantation in Cachipay, Colombia",
+    "caption": "Coffee growing among taller trees in Cachipay, in Colombia’s Cundinamarca department.",
+    "credit": "Felipe Quijano / Wikimedia Commons",
+    "source": "https://commons.wikimedia.org/wiki/File:Coffee_plantation_in_Cachipay,_Colombia.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "sections": [
+    {
+      "title": "The belt is a starting point",
+      "paragraphs": [
+        "Most commercial coffee cultivation takes place in a broad tropical band around the equator, often called the coffee belt. Examples stretch from Brazil and Colombia in South America through Central America, from Ethiopia into other parts of Africa, and across Asia to Vietnam, Indonesia and beyond. The USDA’s production tables organize the crop by producing country. They show where a commercial harvest enters national statistics. They do not claim that every hectare within a producing country is suitable for trees.",
+        "Latitude is only one way of describing a place. Temperature changes with elevation. Rainfall can vary across a ridge and across the year. A farm also needs soil and drainage that suit the crop, a way to bring in the harvest and a place to process it. A band drawn around the globe cannot resolve those differences. The same stretch of latitude can include coastal settlements, dry country and relatively cool mountain farms."
+      ],
+      "evidence": [
+        1,
+        2
+      ]
+    },
+    {
+      "title": "Climb a plateau in Laos",
+      "paragraphs": [
+        "The Food and Agriculture Organization’s Arabica manual for Laos begins its account of planting sites on the Bolaven Plateau. It describes a coffee-growing area spanning roughly 600 to 1,300 metres above sea level at about 15 degrees north. Read those two numbers together. The latitude barely changes as you travel across the plateau, but a difference of several hundred metres in elevation can substantially change the growing environment.",
+        "The manual also recounts experiments with Arabica, Robusta and Liberica. Disease and the prices growers could obtain helped shape which trees remained important. That history puts a useful limit on geographical explanations. Weather may allow several species to grow in a district. What farmers actually plant depends on the choices available to them, including disease resistance and whether a buyer will pay enough to make a particular planting worthwhile."
+      ],
+      "evidence": [
+        2
+      ]
+    },
+    {
+      "title": "Brazil contains several answers",
+      "paragraphs": [
+        "If a bag says Brazil, it identifies an enormous producing country whose crop includes both Arabica and canephora coffee. The Brazilian crop agency Conab records concentrations of Arabica planting in Minas Gerais and of conilon, a canephora coffee, in Espírito Santo. A single color filling in the country on a world map conceals those important differences. A state name makes the label more informative before you have learned anything about an individual farm.",
+        "Crop reports can narrow the map further by tracking varieties, seasons and weather in different states. Their job is to estimate a harvest. A roaster’s job when naming a lot is different. A bag may give the farm, a cooperative or a municipality in addition to the country. It is worth keeping all of those names when you find a coffee you like. “Brazil” covers many more future purchases than the one lot you actually drank."
+      ],
+      "evidence": [
+        1,
+        3
+      ]
+    },
+    {
+      "title": "A Colombian landscape has boundaries",
+      "paragraphs": [
+        "UNESCO’s Coffee Cultural Landscape of Colombia comprises six farming landscapes and eighteen urban centers on the foothills of the western and central ranges of the Andes. Its account ties small plots on steep terrain to particular settlements, architecture and generations of work. The designation marks a specific living landscape. Its boundary is much smaller than the area in which Colombians grow coffee.",
+        "Compare the photograph at the head of this article. The photographer identifies the plantation as being in Cachipay, in Cundinamarca. The USDA’s Colombia report maps production over a broader group of departments than the World Heritage property covers. Calling the photograph Colombian is accurate. Captioning it as a photograph of the UNESCO property would silently move the farm. A country, a protected landscape and a locality need to be read at their own scales."
+      ],
+      "evidence": [
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Bring the map back to the bag",
+      "paragraphs": [
+        "There are three helpful questions to ask of an origin label. Which country supplied the crop? Is there a more specific region, cooperative or farm? And does the elevation describe a particular plot, a range across several farms or an entire district? These details can help you find another coffee from the same people. An altitude number alone cannot predict a flavor or guarantee how well the cherries were picked and processed.",
+        "The place a species grew wild, the place a particular crop grew and the place a roaster works may be thousands of miles apart. For the everyday question “Where was my coffee grown?”, look for the producer and locality. If all you have is the country, that is still a real answer. It simply leaves the more interesting part of the map to explore another time."
+      ],
+      "evidence": [
+        1,
+        2,
+        4,
+        5
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA Foreign Agricultural Service · Coffee production by country",
+      "url": "https://fas.usda.gov/data/production/commodity/0711100",
+      "note": "The production database distinguishes producing countries and marketing years."
+    },
+    {
+      "title": "FAO · Arabica coffee manual for Lao PDR, plant and site selection",
+      "url": "https://www.fao.org/4/ae939e/ae939e03.htm",
+      "note": "The manual documents the Bolaven Plateau, planting history, elevation and conditions relevant to siting a crop."
+    },
+    {
+      "title": "Conab · Acompanhamento da Safra Brasileira de Café",
+      "url": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-cafe/4o-levantamento-de-cafe-safra-2025/boletim-cafe-dezembro-2025",
+      "note": "Brazil’s national crop agency describes the concentration of Arabica and conilon in its producing states."
+    },
+    {
+      "title": "UNESCO World Heritage Centre · Coffee Cultural Landscape of Colombia",
+      "url": "https://whc.unesco.org/en/list/1121/",
+      "note": "The property description identifies the landscape, settlements and distinct parts of the Andes covered by the inscription."
+    },
+    {
+      "title": "USDA Foreign Agricultural Service · Colombia Coffee Annual, 2024",
+      "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Coffee+Annual_Bogota_Colombia_CO2024-0007.pdf",
+      "note": "Figure 3 maps the country’s producing departments beyond the boundaries of the World Heritage property."
+    }
+  ],
+  "related": [
+    {
+      "title": "Where Do Coffee Beans Come From? Inside the Coffee Cherry",
+      "path": "/journal/where-do-coffee-beans-come-from/"
+    },
+    {
+      "title": "What Is Vietnamese Coffee? The Story Beneath the Phin",
+      "path": "/journal/what-is-vietnamese-coffee/"
+    }
+  ]
+}

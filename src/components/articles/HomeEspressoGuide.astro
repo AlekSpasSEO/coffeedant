@@ -50,7 +50,7 @@ const schema = {
           <p class="eg-by"><a href={href('/about/')}>Coffeedant editorial team</a> · <time datetime={published}>{displayDate}</time></p>
           {isWorthIt && <div class="eg-actions"><a class="eg-action" href="#need-quiz">Take the espresso quiz <span aria-hidden="true">↓</span></a><a href="#model-guide">Look up a specific machine</a></div>}
         </div>
-        <figure><img src={href(image.src)} alt={image.alt} width={image.width ?? 800} height={image.height ?? 600} fetchpriority="high" /><figcaption>{image.caption} {image.sourceUrl && <a href={image.sourceUrl}>Original image</a>} {image.licenseUrl && <a href={image.licenseUrl}>License</a>}</figcaption></figure>
+        <figure><img src={href(image.src)} alt={image.alt} width={image.width ?? 800} height={image.height ?? 600} fetchpriority="high" /><figcaption>{image.caption} {image.creditUrl && <a href={image.creditUrl}>{image.creditLabel}</a>} {image.sourceUrl && <a href={image.sourceUrl}>Original image</a>} {image.licenseUrl && <a href={image.licenseUrl}>License</a>}</figcaption></figure>
       </header>
       <div class="eg-columns">
         <aside><nav class="eg-nav" aria-label="In this guide"><p>In this guide</p><ol>

@@ -37,7 +37,7 @@ const guideRoutes = [...homeRoutes, ...brewingRoutes.keys(), ...movedRoutes];
 const sorted = values => [...values].sort();
 assert.equal(enrichedArticles.size, 7);
 assert.equal(movedRoutes.length, 10);
-assert.equal(dispatches.size, 5);
+assert.equal(dispatches.size, 10);
 assert.equal(journalCards.length, editorialRoutes.length);
 const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
