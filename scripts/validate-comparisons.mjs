@@ -21,7 +21,12 @@ const locs=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>matc
 assert.equal(locs.size,models.length*(models.length-1)/2);
 const base=shell.includes('href="/coffeedant/styles/')?'/coffeedant/':'/';
 const material=new Map;
+const redirectRules = (await get('_redirects')).split(/\r?\n/).map(line => line.trim().split(/\s+/));
+const redirectRoutes = new Set(redirectRules
+  .filter(([, , status]) => /^30[1278]$/.test(status))
+  .map(([source]) => source));
 for(const m of models){
+  assert(!redirectRoutes.has(m.path), m.id+' review route redirects to another page');
   assert(m.facts.length&&m.verdict&&m.sources.length, m.id+' lacks review evidence or sources');
   assert(new URL(m.offer).searchParams.has('tag'),m.id+' affiliate tag');
   await access(path.join(directory,m.path,'index.html'));
