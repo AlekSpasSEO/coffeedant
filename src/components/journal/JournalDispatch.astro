@@ -39,7 +39,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
           <div class="reader-meta">Coffeedant editorial desk · {readingMinutes(story)} min read · <time datetime={story.date}>{displayDate}</time></div>
         </div>
       </div>
-      <p class="reader-caption">{photo.caption} <a href={photo.source}>{photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a></p>
+      <p class="reader-caption">{photo.caption} <a href={photo.source}>{photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a> · Resized and converted to WebP.</p>
       <div class="reader-layout">
         <aside class="reader-rail"><span class="journal-label">Inside the story</span><nav aria-label="Story chapters">
           {story.sections.map((section, i) => <a href={`#chapter-${i + 1}`}>{section.title}</a>)}

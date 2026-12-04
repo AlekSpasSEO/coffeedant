@@ -176,4 +176,4 @@ for(const route of Object.values(migration.guides)){
  for(const image of content.filter(n=>n.tagName==='img'&&!/^https:\/\//.test(attr(n,'src')??''))){const source=(attr(image,'src')??'').replace(/^\/coffeedant\//,'/').replace(/^\//,'');assert.ok(fs.existsSync(path.join('dist',source)),source);}
  for(const feedback of content.filter(n=>attr(n,'data-owner-feedback')!==undefined))assert.ok(article.citation.includes(attr(feedback,'data-source-url')));
 }
-console.log('Journal and guide validation passed for seven editorials, fifteen guides, eight equipment roundups, article media, reader evidence, canonicals, aliases and the sitemap.');
+console.log(`Journal and guide validation passed for ${editorialRoutes.length} editorials, the guide directory, article media, reader evidence, canonicals, aliases and the sitemap.`);
