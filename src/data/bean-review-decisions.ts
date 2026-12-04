@@ -397,6 +397,13 @@ const decisions: Record<string, BeanDecision> = {
     finalTitle: 'A medium espresso for a deliberate fruit preference',
     finalVerdict: 'Tigerwalk makes sense when its current cherry, lime and chocolate brief sounds better than a purely dark espresso. Start with a roast-dated whole-bean bag and the roaster’s measured shot, then decide using your own cup. The online origin and price snapshot cannot guarantee the next lot or delivered total.',
   },
+  'equator-tk-espresso': {
+    headings: ['A Keller collaboration with current three-country sourcing', 'Chocolate leads but citrus remains a choice', 'Equator publishes an 18 g first shot', 'Let the roast date control order size', 'The per-bag Ment’or gift is stated, not a taste score', 'Compare TK with Dipsea, Tigerwalk and Jaguar'],
+    trialTitle: 'Try the 12 oz bag in your ordinary espresso drink',
+    trial: 'Check the ROASTED ON date and use Equator’s 18 g to 37.8 g espresso start if your basket fits. Record the grinder and beverage mass, then try the straight shot and the milk drink you usually make. Decide whether the chocolate-and-fruit direction earns a repeat order before buying two or five pounds. Confirm the current Ment’or terms if the giveback influences the choice.',
+    finalTitle: 'A small-bag test of the cup and the cause',
+    finalVerdict: 'TK Espresso offers a current medium-roast chocolate, citrus and cherry brief with a defined first shot and stated Ment’or contribution. The chef association cannot predict the delivered lot’s flavor or freshness. Buy a roast-dated small bag, judge the usual cup and recheck terms before treating the blend as a bulk staple.',
+  },
   'onyx-decaf-colombia-inza-san-antonio': {
     headings: ['A named regional decaf with a stale harvest field', 'Fruit and sugar are Onyx’s targets', 'Kalita and espresso have separate starts', 'Inspect the actual roast date and lot', 'Value lies in the process and two-method guidance', 'Choose another decaf for a quieter milk base'],
     trialTitle: 'Try one dated bag in the drink you make most',

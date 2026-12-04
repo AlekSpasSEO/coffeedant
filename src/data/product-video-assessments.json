@@ -1293,6 +1293,12 @@
     "pendingVideoIds": [],
     "note": "Exact Tigerwalk video search found a 2012 retailer tasting and an older equipment comparison, but neither establishes the current three-origin whole-bean recipe or complete eligible metadata for a current-lot evaluation. No VideoObject is embedded; written roaster and dated owner evidence is attributed separately."
   },
+  "/coffee-beans/equator-tk-espresso/": {
+    "checkedAt": "2026-12-04",
+    "status": "no-suitable-third-party-video",
+    "pendingVideoIds": [],
+    "note": "Exact TK Espresso video searches returned the roaster listing and unrelated machine reviews, with no verified embeddable independent current-product video. No VideoObject is embedded; the written review attributes dated maker, owner and catalog evidence."
+  },
   "/espresso-machine/ninja-luxe-cafe-mini-es301/": {
     "checkedAt": "2026-11-12",
     "status": "selected",
