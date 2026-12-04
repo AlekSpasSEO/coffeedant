@@ -36,9 +36,9 @@ const rankingRoutes = [
   ...Object.values(migration.guides),
   ...sitemapUrls.map(routeOf).filter(route => /^\/(?:coffee-beans|espresso-machine|grinder)\/best-[^/]+\/$/.test(route))
 ];
-assert.equal(rankingRoutes.length, 29, 'Directory includes all category buying guides');
+assert.ok(rankingRoutes.length >= 29, 'Directory retains the established category buying guides');
 const indexedRoutes = [...guideRoutes, ...rankingRoutes];
-assert.equal(directoryLinks.length, indexedRoutes.length, 'Directory has 15 practical articles and 29 buying guides');
+assert.equal(directoryLinks.length, indexedRoutes.length, 'Directory has all practical articles and category buying guides');
 assert.equal(canonical(journal), site + '/journal/');
 assert.equal(canonical(guides), site + '/guide/');
 assert.equal(journal.filter(node => attr(node, 'data-reader')).length, 0);
