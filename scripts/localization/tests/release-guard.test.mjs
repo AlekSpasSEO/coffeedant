@@ -68,6 +68,16 @@ test('a mismatched source route registry is not mistaken for an ordinary transla
   assert.throws(() => assertRegionalPublication([report]), error => error.exitCode === 1);
 });
 
+test('an explicit Journal to Guide source migration preserves the published regional route', () => {
+  const report = inspect({
+    pages: [page('old', '/guide/espresso-dosing/')], ready: [],
+    routes: { old: { path: '/journal/espresso-doseren/', sourcePath: '/journal/espresso-dosing/' } },
+    published: { old: '/journal/espresso-doseren/' },
+  });
+  assert.equal(report.deferredPages[0].reason, 'current-source-not-fully-translated');
+  assert.throws(() => assertRegionalPublication([report]), error => error.exitCode === 42);
+});
+
 test('one regressing edition defers the atomic bundle without mutating saved release metadata', () => {
   const published = Object.freeze({ old: '/bestaande-route/' });
   const ready = inspect({ pages: [page('old', '/old/')], routes: { old: { path: '/bestaande-route/' } }, published });
