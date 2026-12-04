@@ -163,6 +163,7 @@ export const buildRegional = async (editionId, options = {}) => {
     const labeledDates = new Set(walk(document).filter((node) => node.tagName === 'time'
       && /^(?:Published|Updated)\s/i.test(textContent(node).trim())));
     translateDom(document, cache);
+    const needsQuizLink = page.sourcePath === '/espresso-machine/' && !walk(document).some(node => attr(node, 'id') === 'coffee-finder');
     const head = walk(document).find((node) => node.tagName === 'head');
     appendHtml(head, `<script id="coffeedant-localization" type="application/json">${JSON.stringify({ ui, locale: edition.locale }).replaceAll('<', '\\u003c')}</script>`);
     setAttr(walk(document).find((node) => node.tagName === 'html'), 'lang', edition.locale);
@@ -177,6 +178,14 @@ export const buildRegional = async (editionId, options = {}) => {
         if (node.tagName === 'link' && attr(node, 'rel') === 'canonical' && entry.name === 'href') entry.value = `https://${edition.host}${routes.get(page.sourcePath)}`;
         if (node.tagName === 'meta' && attr(node, 'property') === 'og:url' && entry.name === 'content') entry.value = `https://${edition.host}${routes.get(page.sourcePath)}`;
         if (node.tagName === 'meta' && attr(node, 'property') === 'og:locale' && entry.name === 'content') entry.value = edition.locale.replace('-', '_');
+      }
+      if (needsQuizLink && node.tagName === 'a' && (attr(node, 'class') ?? '').split(/\s+/).includes('quiz-action')) {
+        // Keep incoming regional finder bookmarks usable when the English-only quiz is removed.
+        setAttr(node, 'id', 'coffee-finder');
+        setAttr(node, 'href', sourceOrigin + '/espresso-machine/#coffee-finder');
+        setAttr(node, 'hreflang', 'en-US');
+        const label = walk(node).find(child => child.tagName === 'small');
+        if (label) label.childNodes = [{ nodeName: '#text', value: ui.sourceVersion, parentNode: label }];
       }
       if (node.tagName === 'time' && attr(node, 'datetime') && !labeledDates.has(node)) {
         const date = new Date(attr(node, 'datetime'));

@@ -3,8 +3,8 @@ import { getHomeBrandDirectory } from '../lib/home-brand-directory';
 import type { BrandDirectoryCategory } from '../data/brand-navigation';
 import { homeBrandIdentities } from '../data/home-brand-identities';
 
-interface Props { category?: BrandDirectoryCategory }
-const { category = 'espresso-machine' } = Astro.props;
+interface Props { category?: BrandDirectoryCategory; catalogAnchor?: boolean }
+const { category = 'espresso-machine', catalogAnchor = false } = Astro.props;
 const isGrinder = category === 'grinder';
 const prefix = isGrinder ? 'grinder-' : '';
 const sectionId = isGrinder ? 'grinder-brands' : 'reviewed-brands';
@@ -21,7 +21,7 @@ const brands = directory.sort((a, b) => b.reviewCount - a.reviewCount || a.name.
 ---
 
 <section class="brand-shelf" id={sectionId} data-brand-category={category} aria-labelledby={titleId}>
-  <div class="brand-sheet">
+  <div class="brand-sheet" id={catalogAnchor ? 'machine-catalog' : undefined}>
     <header class="brand-intro">
       <div>
         <h2 id={titleId}>{family} reviews by brand</h2>
@@ -160,6 +160,7 @@ const brands = directory.sort((a, b) => b.reviewCount - a.reviewCount || a.name.
 </script>
 
 <style>
+  #machine-catalog { scroll-margin-top: 6.5rem; }
   .brand-shelf { --sheet-ink: #25221a; --rule: #d5d0c2; color: var(--sheet-ink); background: #fffefa; padding-block: clamp(2.4rem, 5vw, 4.6rem); scroll-margin-top: 5rem; }
   .brand-sheet { width: min(calc(100% - 48px), 1440px); margin-inline: auto; }
   .brand-intro { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem 2rem; }

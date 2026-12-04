@@ -1,11 +1,13 @@
 ---
 interface Props {
   base?: string;
+  standalone?: boolean;
   subject?: { path: string; name: string };
 }
 
-const { base: baseUrl = import.meta.env.BASE_URL, subject } = Astro.props;
+const { base: baseUrl = import.meta.env.BASE_URL, subject, standalone = false } = Astro.props;
 const base = baseUrl.replace(/\/?$/, '/');
+const catalogUrl = base + 'coffee-finder.json' + (import.meta.env.DEV ? '/' : '');
 const contactUrl = `${base}contact/`;
 const catalogLink = subject ? `${base}espresso-machine/#machine-catalog` : '#machine-catalog';
 
@@ -56,12 +58,13 @@ const priorities = [
 ---
 
 <section
-  class:list={['machine-workflow', { 'machine-workflow-review': subject }]}
+  id={standalone ? 'coffee-finder' : undefined}
+  class:list={['machine-workflow', { 'machine-workflow-review': subject, 'machine-workflow-standalone': standalone, shell: standalone }]}
   data-machine-workflow
   data-workflow-subject={subject?.path}
   data-workflow-subject-name={subject?.name}
   data-base={base}
-  data-catalog={`${base}coffee-finder.json`}
+  data-catalog={catalogUrl}
   aria-labelledby="machine-workflow-title"
 >
   <header class="workflow-header">
@@ -70,13 +73,13 @@ const priorities = [
       <h2 id="machine-workflow-title">{subject ? `Is the ${subject.name} the right espresso machine for you? Let's find out!` : 'Find the right espresso setup for your routine.'}</h2>
       <p>{subject ? 'Tell us how you make coffee. See how this machine fits your routine, what to watch for, and which alternatives might suit you.' : 'Tell us what you make, what you already own, and what would make mornings easier. We’ll match your answers to our reviewed machines and suggest what to read next.'}</p>
     </div>
-    {!subject && <a class="workflow-catalog-link" href={catalogLink}>Browse all machines <span aria-hidden="true">↓</span></a>}
+    {!subject && <a class="workflow-catalog-link" href={catalogLink}>Browse machines by brand <span aria-hidden="true">↓</span></a>}
   </header>
 
   <div class="workflow-panel">
     <noscript>
       <style is:inline>[data-workflow-form] { display: none; }</style>
-      <p class="workflow-fallback">Enable JavaScript for guided recommendations, or <a href={catalogLink}>browse the machine catalog</a>.</p>
+      <p class="workflow-fallback">Enable JavaScript for guided recommendations, or <a href={catalogLink}>browse machines by brand</a>.</p>
     </noscript>
     {subject && <button type="button" class="workflow-start" data-workflow-start hidden>Check my match <span aria-hidden="true">→</span></button>}
     <form data-workflow-form hidden={Boolean(subject)}>
@@ -198,7 +201,7 @@ const priorities = [
     <div class="workflow-results" data-workflow-results hidden></div>
   </div>
 
-  {!subject && <aside class="workflow-partner" aria-labelledby="workflow-partner-title">
+  {!subject && !standalone && <aside class="workflow-partner" aria-labelledby="workflow-partner-title">
     <div>
       <h3 id="workflow-partner-title">Sell or review coffee equipment?</h3>
       <p>Offer a branded finder with your machine catalog, buying advice and product or review links.</p>
@@ -222,6 +225,7 @@ const priorities = [
     background: var(--white, #fff);
   }
 
+  .machine-workflow-standalone { margin: clamp(2rem, 4vw, 4rem) auto; scroll-margin-top: 6.5rem; }
   .machine-workflow [hidden] { display: none; }
   .machine-workflow-review { margin: 0; min-width: 0; }
   .machine-workflow-review :is(.workflow-header, .workflow-panel) { padding: clamp(16px, 2.4vw, 30px); }

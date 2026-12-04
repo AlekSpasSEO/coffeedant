@@ -3,6 +3,8 @@ import EspressoGuideIcon, { type IconName } from './EspressoGuideIcon.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const machines = `${base}espresso-machine/`;
+interface Props { allMachinesHref?: string }
+const { allMachinesHref = machines } = Astro.props;
 type Guide = [slug: string, label: string, icon: IconName];
 const guides: Guide[] = [
   ['cheap-budget-under-500', 'Under $500', 'budget'],
@@ -25,7 +27,7 @@ const guides: Guide[] = [
       <p class="cover-kicker">Independent espresso guides</p>
       <h1 id="home-machine-title"><span>Find <em>your</em></span> <span>espresso</span> <span>machine.</span></h1>
       <p class="machine-lede">One espresso before work or four lattes back to back? Tell us what you drink and what you want to spend. We’ll shortlist machines that fit your routine and your counter.</p>
-      <a class="all-machines" href={machines}>All espresso machines</a>
+      <a class="all-machines" href={allMachinesHref}>All espresso machines</a>
     </header>
 
     <nav class="guide-index" aria-labelledby="guide-index-title">

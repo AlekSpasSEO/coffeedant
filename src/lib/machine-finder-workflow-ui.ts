@@ -370,7 +370,7 @@ function initialize(root: HTMLElement) {
     if (grinders && answers.budget) grinders.append(element('p', 'Check the grinder’s current price against what remains in your setup budget.', 'workflow-result-note'));
     for (const section of [reading, watch, grinders]) if (section) results!.append(section);
     const actions = element('div', undefined, 'workflow-result-actions');
-    actions.append(edit, link('Browse all machines', catalogLink));
+    actions.append(edit, link('Browse machines by brand', catalogLink));
     results!.append(actions);
     const categories = makeResources('Complete your coffee setup', finderProductCategories, base, 'categories');
     if (categories) results!.append(categories);
@@ -438,7 +438,7 @@ function initialize(root: HTMLElement) {
       showResults(matches, priceCoverageLimited, preferences, subject);
       track(matches.some((match: Match) => match.eligible) || subject ? 'complete' : 'no_match');
     } catch {
-      status.replaceChildren('The guided finder could not load. Try again or ', link('browse the machine catalog', catalogLink), '.');
+      status.replaceChildren('The guided finder could not load. Try again or ', link('browse machines by brand', catalogLink), '.');
     } finally {
       next.disabled = false;
       back.disabled = false;

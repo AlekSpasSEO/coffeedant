@@ -179,6 +179,12 @@ test('complete preview build translates metadata, JSON, finder, canonical URLs a
   const finder = { generatedAt: '2026-10-13T10:00:00Z', cadenceDays: 14, machineCount: 1, brands: ['Breville'], items: [{ brand: 'Breville', model: 'Bambino', path: '/review/', image: '/photo.jpg', imageAlt: 'Breville machine photo', description: 'A compact Breville machine.', bestFor: 'Small kitchens', priceUsd: 500, priceCurrency: 'USD', priceLabel: '$500', amazonHref: 'https://www.amazon.com/dp/B000000001', amazonLabel: 'Shop Amazon', availability: 'current', availabilityLabel: 'In stock' }] };
   try {
     await mkdir(path.join(directory, 'review'));
+    await mkdir(path.join(directory, 'espresso-machine'));
+    await writeFile(path.join(directory, 'espresso-machine/index.html'), `<html><head><title>Machine guide</title></head><body>
+      <header><a href="/espresso-machine/#coffee-finder">Find my machine</a></header>
+      <a class="quiz-action" href="/espresso-machine/#coffee-finder"><strong>Machine finder</strong><small>Seven questions</small></a>
+      <section id="coffee-finder" data-machine-workflow>US quiz for a $500 machine</section>
+      <section id="machine-catalog">Brands</section></body></html>`);
     await writeFile(path.join(directory, 'index.html'), '<html lang="en"><head><title>Coffeedant homepage</title><meta name="description" content="Find a machine"><link rel="canonical" href="https://coffeedant.com/"></head><body><a href="/review/#ratings">Read review</a></body></html>');
     await writeFile(path.join(directory, 'review/index.html'), '<html lang="en"><head><title>Breville review</title><link rel="canonical" href="https://coffeedant.com/review/"><script type="application/ld+json">{"@type":"Article","headline":"Breville review","inLanguage":"en-US","url":"https://coffeedant.com/review/","offers":{"price":500,"priceCurrency":"USD"}}</script></head><body><h1>Breville review</h1><p>PID 9 bar.</p><time datetime="2026-10-13">Published 13 October 2026</time><time datetime="2026-10-13">Updated 13 October 2026</time><time datetime="2026-10-13">October 13, 2026</time><div class="review-price">$500</div><a rel="sponsored" href="https://www.amazon.com/dp/B000000001">Buy Amazon</a><section data-coffee-finder data-exclude-path="/review/"></section></body></html>');
     await writeFile(path.join(directory, 'coffee-finder.json'), JSON.stringify(finder));
@@ -189,12 +195,19 @@ test('complete preview build translates metadata, JSON, finder, canonical URLs a
       if (segment.source === 'Published 13 October 2026') cache.segments[segment.id].text = 'Veröffentlicht am 13. Oktober 2026';
       if (segment.source === 'Updated 13 October 2026') cache.segments[segment.id].text = 'Aktualisiert am 13. Oktober 2026';
     }
-    assert(source.pages.length === 2 && source.segments.length > 10);
+    assert(source.pages.length === 3 && source.segments.length > 10);
     const localized = regionalFinder(finder, cache, validatedRoutes(source, cache), getEdition('de'), undefined, { offers: {} }, now);
     assert.equal(localized.items[0].amazonHref, ''); assert.equal(localized.items[0].priceUsd, null);
     assert.equal(localized.items[0].priceAmount, null); assert.equal(localized.items[0].availability, 'limited');
     const output = await buildRegional('de', { preview: true, sourceDirectory: directory, source, cache, markets: { markets: {} }, releases: { editions: {} }, offers: { offers: {} } });
     const html = await readFile(path.join(output, 'testbericht/index.html'), 'utf8');
+    const hub = walk(parseHtml(await readFile(path.join(output, 'espresso-machine/index.html'), 'utf8')));
+    const [finderLink] = hub.filter(node => attr(node, 'id') === 'coffee-finder');
+    assert.equal(attr(finderLink, 'href'), 'https://coffeedant.com/espresso-machine/#coffee-finder');
+    assert.equal(attr(finderLink, 'hreflang'), 'en-US');
+    assert(textContent(finderLink).includes('DE US source version'));
+    assert(hub.some(node => attr(node, 'href') === 'https://de.coffeedant.com/espresso-machine/#coffee-finder'));
+    assert(!hub.some(node => attr(node, 'data-machine-workflow') !== undefined));
     assert(html.includes('lang="de-DE"')); assert(html.includes('https://de.coffeedant.com/testbericht/'));
     assert(html.includes('DE Breville review')); assert(!html.includes('"priceCurrency":"USD"'));
     assert(!html.includes('https://www.amazon.com/dp/')); assert(html.includes('noindex, nofollow'));
