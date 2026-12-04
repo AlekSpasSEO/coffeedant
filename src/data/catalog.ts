@@ -178,6 +178,7 @@ export const decisionGuides = [
   { path: '/espresso-machine/best-espresso-machines-for-back-to-back-milk-drinks/', label: 'Milk-drink routine', title: 'Back-to-back milk drinks', note: 'Compare dual boilers for manual and assisted household service.', tone: 'paper' },
   { path: '/espresso-machine/best-espresso-machines-for-espresso-drip-cold-coffee/', label: 'Three drink formats', title: 'Espresso, drip and cold coffee', note: 'Compare exact US machines by drink modes and Pro extras.', tone: 'paper' },
   { path: '/espresso-machine/best-bean-switching-superautomatic-espresso-machines/', label: 'Regular and decaf', title: 'Bean-switching superautomatics', note: 'Compare exact US machines with swappable hoppers for two bean choices.', tone: 'paper' },
+  { path: '/espresso-machine/best-espresso-machines-for-americanos/', label: 'Americano routine', title: 'Espresso plus hot water', note: 'Compare one-touch, guided portafilter and assisted hot-water workflows.', tone: 'paper' },
 ];
 
 export const machinePagesForBrand = (brand: Brand, pages: any[]) => [...new Map(pages
