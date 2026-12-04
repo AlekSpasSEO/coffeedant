@@ -141222,16 +141222,96 @@
     "page:5e52c5b1fe6155a74a9c": {
       "sourcePath": "/espresso-machine/rok-espressogc/",
       "path": "/espresso-maschine/rok-espressogc/"
+    },
+    "page:dfd682d945cdf170296c": {
+      "sourcePath": "/brands/mr-coffee/",
+      "path": "/marken/mr-coffee/"
+    },
+    "page:65ba74b3176f7d8b9c3d": {
+      "sourcePath": "/brands/nivona/",
+      "path": "/marken/nivona/"
+    },
+    "page:0d313cac44f5e8de0df5": {
+      "sourcePath": "/brands/nuova-simonelli/",
+      "path": "/marken/nuova-simonelli/"
+    },
+    "page:c2e6bbc7b1e4177acb14": {
+      "sourcePath": "/brands/outin/",
+      "path": "/marken/outin/"
+    },
+    "page:21f4eed04890402033fc": {
+      "sourcePath": "/brands/rok/",
+      "path": "/marken/rok/"
+    },
+    "page:0ea600f59b355e7f5729": {
+      "sourcePath": "/brands/saeco/",
+      "path": "/marken/saeco/"
+    },
+    "page:014e8e1c52e664cddf2d": {
+      "sourcePath": "/brands/siemens/",
+      "path": "/marken/siemens/"
+    },
+    "page:d30a02eceee366dec4db": {
+      "sourcePath": "/brands/slayer/",
+      "path": "/marken/slayer/"
+    },
+    "page:5f409295610027ca8df2": {
+      "sourcePath": "/brands/solis/",
+      "path": "/marken/solis/"
+    },
+    "page:ab18cd9ce7d7b9cf06dc": {
+      "sourcePath": "/brands/terra-kaffe/",
+      "path": "/marken/terra-kaffe/"
+    },
+    "page:995753ac6e81ff8edcc7": {
+      "sourcePath": "/brands/timemore/grinders/",
+      "path": "/marken/timemore/mahler/"
+    },
+    "page:e5d068672471039104a7": {
+      "sourcePath": "/brands/turin/",
+      "path": "/marken/turin/"
+    },
+    "page:a0c3b85f4ba01819fd7c": {
+      "sourcePath": "/brands/vbm/",
+      "path": "/marken/vbm/"
+    },
+    "page:8d259977594009bed6c2": {
+      "sourcePath": "/brands/wacaco/",
+      "path": "/marken/wacaco/"
+    },
+    "page:e6a4fd69cca083ba0347": {
+      "sourcePath": "/coffee-beans/best-coffee-beans-for-superautomatic-machines/",
+      "path": "/kaffeebohnen/beste-kaffeebohnen-fur-superautomatische-maschinen/"
+    },
+    "page:cc20813b6173d024f8a1": {
+      "sourcePath": "/coffee-beans/equator-boutique-crenn-espresso/",
+      "path": "/kaffeebohnen/equator-boutique-crenn-espresso/"
+    },
+    "page:aa566ed15dd9b3ec6248": {
+      "sourcePath": "/coffee-beans/equator-decaf-espresso/",
+      "path": "/kaffeebohnen/equator-decaf-espresso/"
+    },
+    "page:e9d03f797754cd44f2da": {
+      "sourcePath": "/coffee-beans/equator-decaf-eye-of-the-tiger-espresso/",
+      "path": "/kaffeebohnen/equator-decaf-eye-of-the-tiger-espresso/"
+    },
+    "page:f63350b0c26fe79c9f2b": {
+      "sourcePath": "/coffee-beans/equator-tigerwalk-espresso/",
+      "path": "/kaffeebohnen/equator-tigerwalk-espresso/"
+    },
+    "page:092014845ca0bd20f698": {
+      "sourcePath": "/coffee-beans/equator-tk-espresso/",
+      "path": "/kaffeebohnen/equator-tk-espresso/"
     }
   },
   "lastModel": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
   "lastUsage": {
-    "prompt_tokens": 2912,
-    "completion_tokens": 2318,
-    "total_tokens": 5230,
+    "prompt_tokens": 1239,
+    "completion_tokens": 582,
+    "total_tokens": 1821,
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "neurons": 552.39501953125
+    "neurons": 152.23794555664062
   }
 }
