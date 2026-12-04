@@ -404,6 +404,27 @@ const decisions: Record<string, BeanDecision> = {
     finalTitle: 'A small-bag test of the cup and the cause',
     finalVerdict: 'TK Espresso offers a current medium-roast chocolate, citrus and cherry brief with a defined first shot and stated Ment’or contribution. The chef association cannot predict the delivered lot’s flavor or freshness. Buy a roast-dated small bag, judge the usual cup and recheck terms before treating the blend as a bulk staple.',
   },
+  'equator-decaf-eye-of-the-tiger-espresso': {
+    headings: ['A changing three-country decaf', 'The brighter Equator decaf choice', 'A 19 g espresso start for a suitable basket', 'Check the lot, roast date and process', 'Use the first small bag to learn your pace', 'Compare against the darker Decaf Espresso'],
+    trialTitle: 'Test the current lot in the drink you repeat',
+    trial: 'Select the exact decaf whole-bean bag, inspect the delivered label and ROASTED ON date, and confirm the current Mountain Water statement. If the basket fits 19 g, start near Equator’s 45.6 g output and record the grinder and cup. Compare a straight shot and your ordinary milk drink before choosing a larger size. The page, an older bag image and an old owner report are three different time snapshots.',
+    finalTitle: 'A bright decaf for a dated small-bag trial',
+    finalVerdict: 'Decaf Eye of the Tiger offers a current medium-light spice-and-fruit brief and a clear espresso starting point. Its seasonal recipe and older pack-photo notes make the delivered lot decisive. Start with 12 oz whole bean, verify process and roast date, then judge the daily cup before a bulk order.',
+  },
+  'equator-boutique-crenn-espresso': {
+    headings: ['A dark espresso distinct from Atelier Crenn', 'Equator targets hazelnut, chocolate and apricot', 'An 18 g to 36 g first shot', 'Read the current bag and donation terms', 'Value the LYRIC gift separately from the cup', 'Choose a roast before a chef story'],
+    trialTitle: 'Let one roast-dated bag earn the repeat order',
+    trial: 'Choose the exact Boutique Crenn 12 oz whole-bean bag and inspect its date and marks. Begin with Equator’s 18 g to 36 g espresso example if the basket fits, then taste the straight shot and the milk drink you normally make. Recheck current origins and LYRIC terms before considering 2 lb or 5 lb; an older collaboration article names a different beneficiary.',
+    finalTitle: 'Dark espresso with a stated LYRIC contribution',
+    finalVerdict: 'Boutique Crenn combines Equator’s current dark chocolate-and-hazelnut brief, a defined first shot and a stated per-bag LYRIC gift. The chef connection and certification marks do not predict the delivered cup. Try a fresh 12 oz whole-bean bag and verify present components and donation terms before repeating.',
+  },
+  'equator-decaf-espresso': {
+    headings: ['Brazil and Colombia in the current darker decaf', 'The roast preference divides owners', 'Equator gives an 18 g to 39.6 g first shot', 'Read the roast date and Mountain Water claim', 'Count drinks actually finished, not theoretical doses', 'Try the lighter Eye of the Tiger if needed'],
+    trialTitle: 'Compare a straight shot and your usual milk drink',
+    trial: 'Order the exact Decaf Espresso 12 oz whole-bean bag, inspect its ROASTED ON date and process statement, and start near the roaster’s 18 g to 39.6 g target if your basket fits. Record one straight shot and your usual finished drink. If the medium-dark profile is welcome and the bag is finished fresh, then evaluate a larger size; otherwise compare the lighter Decaf Eye of the Tiger.',
+    finalTitle: 'A darker decaf to test before subscribing',
+    finalVerdict: 'Equator Decaf Espresso gives a current medium-dark chocolate-and-nut brief, Mountain Water statement and clear espresso start. Owner reactions show why a small bag is the right first decision. Confirm the process and roast date on delivery, judge the actual daily cup, and treat zero-caffeine claims as unverified.',
+  },
   'onyx-decaf-colombia-inza-san-antonio': {
     headings: ['A named regional decaf with a stale harvest field', 'Fruit and sugar are Onyx’s targets', 'Kalita and espresso have separate starts', 'Inspect the actual roast date and lot', 'Value lies in the process and two-method guidance', 'Choose another decaf for a quieter milk base'],
     trialTitle: 'Try one dated bag in the drink you make most',
