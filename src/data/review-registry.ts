@@ -87,6 +87,7 @@ import { weekdayBaratzaVarioWPlusReviews } from './reviews/weekday-baratza-vario
 import { weekdayNinjaEs601Reviews } from './reviews/weekday-ninja-luxe-cafe-premier-es601';
 import { weekdayNinjaEs301Reviews } from './reviews/weekday-ninja-luxe-cafe-mini-es301';
 import { weekdayNinjaEs701Reviews } from './reviews/weekday-ninja-luxe-cafe-pro-es701';
+import { weekdayNinjaAutobaristaProAe1051Reviews } from './reviews/weekday-ninja-autobarista-pro-ae1051';
 import { weekdayFellowSeries1Reviews } from './reviews/weekday-fellow-espresso-series-1';
 import { weekdayFellowOpus2Reviews } from './reviews/weekday-fellow-opus-2';
 import { weekdayBrevilleOracleDualBoilerBes995Reviews } from './reviews/weekday-breville-oracle-dual-boiler-bes995';
@@ -222,6 +223,7 @@ const candidates: MachineReviewData[] = [
   ...weekdayNinjaEs601Reviews,
   ...weekdayNinjaEs301Reviews,
   ...weekdayNinjaEs701Reviews,
+  ...weekdayNinjaAutobaristaProAe1051Reviews,
   ...weekdayFellowSeries1Reviews,
   ...weekdayFellowOpus2Reviews,
   ...weekdayBrevilleOracleDualBoilerBes995Reviews,

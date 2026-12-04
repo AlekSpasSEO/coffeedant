@@ -33,6 +33,14 @@ const retailerProductMedia = (
 }));
 
 export const reviewMediaUpgrades: Record<string, ReviewMediaSeed[]> = {
+  '/espresso-machine/ninja-autobarista-pro-ae1051/': [
+    ...officialProductMedia('SharkNinja US AutoBarista comparison', 'https://www.sharkninja.com/kitchen/beverage-machines/espresso-machines/fully-automatic-espresso-machines', [
+      { src:'https://assets.sharkninja.com/image/upload/v1779465522/Global/NPD/AE%20Series/PLP-EspressoMachines/US/06-CompareChart/NJA-EspressoMachines-CompareChart-PLP-04.png', alt:'SharkNinja US comparison graphic showing AutoBarista model distinctions', caption:'The maker comparison helps identify the Pro feature set; it does not establish drink quality or the delivered machine’s condition.', width:1200, height:1200 },
+    ]),
+    ...officialProductMedia('Ninja Ireland AE1051UK product gallery', 'https://www.ninjakitchen.ie/products/ninja-autobarista-pro-automatic-espresso-machine-ae1051uk', [
+      { src:'https://www.ninjakitchen.ie/cdn/shop/files/AE1051_Gallery_Component_PDP_Desktop_07.avif?v=1779881460&width=1946', alt:'Ninja official regional gallery showing two AutoBarista Pro swappable bean hoppers', caption:'Regional manufacturer media illustrates the physical hopper exchange. US package, electrical and warranty facts come from the exact AE1051 listing, not this image.', width:1946, height:1946 },
+    ]),
+  ],
   '/espresso-machine/turin-legato-v2/': officialProductMedia(
     'Turin Legato V2 official US product gallery',
     'https://www.turingrinders.com/products/turin%E2%84%A2-legato%E2%84%A2-v2-espresso-machine',
