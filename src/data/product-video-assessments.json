@@ -1299,6 +1299,24 @@
     "pendingVideoIds": [],
     "note": "Exact TK Espresso video searches returned the roaster listing and unrelated machine reviews, with no verified embeddable independent current-product video. No VideoObject is embedded; the written review attributes dated maker, owner and catalog evidence."
   },
+  "/coffee-beans/equator-decaf-eye-of-the-tiger-espresso/": {
+    "checkedAt": "2026-12-04",
+    "status": "no-suitable-third-party-video",
+    "pendingVideoIds": [],
+    "note": "Exact-product video search did not yield a verified embeddable independent review of the current seasonal decaf lot. Older retailer and general Equator videos cannot establish this formulation; no VideoObject is embedded."
+  },
+  "/coffee-beans/equator-boutique-crenn-espresso/": {
+    "checkedAt": "2026-12-04",
+    "status": "no-suitable-third-party-video",
+    "pendingVideoIds": [],
+    "note": "Exact Boutique Crenn video search did not yield a verified embeddable independent review with reliable product identity and publication metadata. Chef and general Equator footage is not a current-bag evaluation; no VideoObject is embedded."
+  },
+  "/coffee-beans/equator-decaf-espresso/": {
+    "checkedAt": "2026-12-04",
+    "status": "no-suitable-third-party-video",
+    "pendingVideoIds": [],
+    "note": "Exact Decaf Espresso video search did not yield a verified embeddable independent review of the current Brazil-Colombia bag. General decaf and machine videos are not a product-specific tasting; no VideoObject is embedded."
+  },
   "/espresso-machine/ninja-luxe-cafe-mini-es301/": {
     "checkedAt": "2026-11-12",
     "status": "selected",
