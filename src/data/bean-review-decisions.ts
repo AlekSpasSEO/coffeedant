@@ -390,6 +390,13 @@ const decisions: Record<string, BeanDecision> = {
     finalTitle: 'A cold-brew-specific trial with identity caveats',
     finalVerdict: 'Onyx Cold Brew has a clear cold-extraction purpose and a cocoa-date roaster brief. Its current origin and caffeine metadata conflict, so begin with a small roast-dated US bag and a repeatable brew instead of relying on a fixed cultivar, decaf assumption or unverified per-cup value.',
   },
+  'equator-tigerwalk-espresso': {
+    headings: ['Three origins on the current café blend', 'Decide whether citrus belongs in your espresso', 'Start with Equator’s measured shot', 'A dated small bag before bulk', 'Delivered cost depends on the order', 'Jaguar and Dipsea change the roast direction'],
+    trialTitle: 'Give the usual drink one small-bag trial',
+    trial: 'Check the ROASTED ON date on a 12 oz whole-bean bag, record your basket dose and try Equator’s espresso start if the basket fits. Judge the straight shot and then your usual milk drink before changing bags or ordering bulk. If cherry and lime make that daily drink more interesting, consider a repeat order; if the fruit is unwelcome, compare Jaguar or Dipsea rather than trying to force Tigerwalk into a dark-roast profile.',
+    finalTitle: 'A medium espresso for a deliberate fruit preference',
+    finalVerdict: 'Tigerwalk makes sense when its current cherry, lime and chocolate brief sounds better than a purely dark espresso. Start with a roast-dated whole-bean bag and the roaster’s measured shot, then decide using your own cup. The online origin and price snapshot cannot guarantee the next lot or delivered total.',
+  },
   'onyx-decaf-colombia-inza-san-antonio': {
     headings: ['A named regional decaf with a stale harvest field', 'Fruit and sugar are Onyx’s targets', 'Kalita and espresso have separate starts', 'Inspect the actual roast date and lot', 'Value lies in the process and two-method guidance', 'Choose another decaf for a quieter milk base'],
     trialTitle: 'Try one dated bag in the drink you make most',
