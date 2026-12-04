@@ -1,3 +1,5 @@
+import { journalDestination } from '../migrate-journal-links.mjs';
+
 // A current-source translation gap must not remove a previously published URL.
 // The regional bundle is separate from the English build: rejecting this bundle
 // leaves Cloudflare's previous successful regional deployment in service.
@@ -10,9 +12,11 @@ export function inspectRegionalPublication({ edition, source, selected, cache, p
     const page = sourceById.get(id);
     const selectedPage = selectedById.get(id);
     const currentPath = cache.routes[id]?.path ?? null;
+    const registeredSource = cache.routes[id]?.sourcePath;
+    const sourceMigrated = Boolean(page && registeredSource && journalDestination(registeredSource) === page.sourcePath);
     const reason = !page ? 'source-page-removed'
       : currentPath !== publishedPath ? 'published-route-would-change'
-      : cache.routes[id]?.sourcePath !== page.sourcePath ? 'published-route-registry-mismatch'
+      : registeredSource !== page.sourcePath && !sourceMigrated ? 'published-route-registry-mismatch'
       : !selectedPage ? 'current-source-not-fully-translated'
       : null;
     if (reason) deferredPages.push({ id, sourcePath: page?.sourcePath ?? null, publishedPath, currentPath, reason });

@@ -77,7 +77,7 @@ for (const route of migratedLegacyPaths) {
     const images = descendants(article, []).filter((node) => node.tagName === 'img' && !isAmazonBannerImage(node));
     // A homepage brand card has one identity mark in addition to its editorial product images.
     const isDirectoryCard = route === '/' && hasClass(article.parentNode, 'brand-card')
-      && attribute(article.parentNode.parentNode, 'id') === 'home-brand-list';
+      && ['home-brand-list', 'home-grinder-brand-list'].includes(attribute(article.parentNode.parentNode, 'id'));
     const hasBrandMark = isDirectoryCard && images.some((image) => hasClass(image.parentNode, 'maker-mark')
       && /\/images\/brand-marks\//.test(attribute(image, 'src')));
     return images.length - Number(hasBrandMark);

@@ -84,10 +84,12 @@ test('refreshed coffee hub retains complete source qualifications and historical
  }
 });
 
-test('homepage embeds the full finder without a hardcoded English CSS badge',async()=>{
+test('homepage links to the full finder without a hardcoded English CSS badge',async()=>{
  const page=await readFile(path.join(root,'src/pages/index.astro'),'utf8');
+ const guide=await readFile(path.join(root,'src/components/HomeMachineGuide.astro'),'utf8');
  const css=await readFile(path.join(root,'src/styles/home.css'),'utf8');
- assert(page.includes('<CoffeeFinder variant="full" />'));
+ assert(page.includes('<HomeMachineGuide />'));
+ assert(guide.includes('#coffee-finder'));
  assert(css.includes('content: attr(data-label)'));
  assert(!css.includes('content: "60-sec shortlist"'));
 });
