@@ -8,8 +8,9 @@ import '../../styles/home-espresso-guides.css';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const href = (path: string) => base + path.replace(/^\//, '');
-const description = 'Choose espresso equipment, improve your shot, make milk drinks and keep beans fresh. Browse practical coffee guides and buying guides for machines, grinders and beans.';
+const description = 'Find a coffee recipe for your brewer, a fix for your next espresso shot, or advice on choosing a machine, grinder and beans for home.';
 const articleGroups = [
+  { id: 'brewing-methods', title: 'Brew coffee at home', slugs: guides.filter(guide => guide.brewingMethod).map(guide => guide.slug) },
   { id: 'choose-your-equipment', title: 'Choose your equipment', slugs: ['is-an-espresso-machine-worth-it','first-espresso-setup-budget','espresso-machine-types','do-you-need-an-espresso-grinder','conical-vs-flat-burr-grinders'] },
   { id: 'prepare-espresso', title: 'Prepare a better shot', slugs: ['espresso-techniques','espresso-dosing','golden-ratio-espresso','ground-distribution','espresso-tamp-guide'] },
   { id: 'brew-and-store', title: 'Brew, taste and store coffee', slugs: ['latte-at-home','dark-roast-americano','water-hidden-ingredient','freshness-clock','nordic-style-coffee'] },
@@ -57,7 +58,7 @@ const schema = {'@context':'https://schema.org','@type':'CollectionPage',url:'ht
   <main id="main-content" class="eg-wrap guide-library">
     <nav class="eg-crumb" aria-label="Breadcrumb"><a href={base}>Home</a><span aria-hidden="true">/</span>Guides</nav>
     <header>
-      <div><h1>Coffee guides</h1><p class="eg-deck">Choose a machine, practice the shot or work on the drink you make every morning. If you have a purchase in mind, browse machines, grinders and beans by the job you need them to do.</p></div>
+      <div><h1>Coffee guides</h1><p class="eg-deck">Find the quantities for your brewer and what to change if the first cup tastes off. For espresso, start with the shot you want to improve or the equipment you’re considering.</p></div>
       <figure><img src={href(cover.src)} alt={cover.alt} width="960" height="627" fetchpriority="high" />
         <figcaption class="eg-credit">{cover.caption} {cover.sourceUrl && <a href={cover.sourceUrl}>Original image</a>} {cover.licenseUrl && <a href={cover.licenseUrl}>License</a>}</figcaption>
       </figure>
@@ -65,7 +66,7 @@ const schema = {'@context':'https://schema.org','@type':'CollectionPage',url:'ht
     <nav class="topic-links" aria-label="Guide topics">{sections.map(section=><a href={'#'+section.id}>{section.title}</a>)}</nav>
     <div class="find-guide" hidden data-guide-filter>
       <label for="guide-search">Search the guides</label>
-      <input id="guide-search" type="search" placeholder="Try milk, grinders or freshness" aria-controls="guide-results"/>
+      <input id="guide-search" type="search" placeholder="Try cold brew, espresso or grinders" aria-controls="guide-results"/>
       <span data-guide-count aria-live="polite" aria-atomic="true"></span>
     </div>
     <div id="guide-results">

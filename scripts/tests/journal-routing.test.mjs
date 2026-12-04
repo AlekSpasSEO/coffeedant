@@ -23,7 +23,7 @@ test('restored buying-guide canonicals are not redirected into the Journal',()=>
  assert.equal(rewriteJournalHref('/coffeedant/journal/budget-espresso-machines-under-500/'),'/coffeedant/espresso-machine/cheap-budget-under-500/');
 });
 
-test('practical articles resolve to their canonicals and the blog keeps its own hub', () => {
+test('each former practical article goes straight to its final canonical', () => {
   const oldBlog = ['conical-vs-flat-burr-grinders', 'espresso-dosing', 'espresso-tamp-guide', 'espresso-techniques', 'golden-ratio-espresso', 'ground-distribution', 'nordic-style-coffee'];
   const practicalFeatures = ['dark-roast-americano', 'water-hidden-ingredient', 'freshness-clock'];
   for (const slug of [...oldBlog, ...practicalFeatures]) {
@@ -38,7 +38,10 @@ test('practical articles resolve to their canonicals and the blog keeps its own 
     assert.equal(rewriteJournalHref(final), final);
     assert.equal(journalRedirects[final], undefined);
   }
-  assert.equal(rewriteJournalHref('/blog/'), '/blog/');
+});
+
+test('the restored Blog and its new stories keep their own URLs', () => {
+  for (const path of ['/blog/', '/blog/a-new-coffee-question/?from=menu']) assert.equal(rewriteJournalHref(path), path);
 });
 
 test('reported features retain their Journal permalinks', () => {

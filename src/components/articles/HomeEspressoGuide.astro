@@ -13,38 +13,41 @@ const site = 'https://coffeedant.com';
 const canonical = site + route;
 const isWorthIt = guide.slug === 'is-an-espresso-machine-worth-it';
 const { image, video } = guide;
-const videoId = new URL(video.url).searchParams.get('v');
-if (!videoId || !/^[\w-]{11}$/.test(videoId)) throw new Error('Unknown guide video URL: ' + video.url);
+const published = guide.published ?? guideDate;
+const displayDate = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(published));
+const hubName = guide.brewingMethod ? 'Coffee guides' : 'Home espresso guides';
+const videoId = video && new URL(video.url).searchParams.get('v');
+if (video && (!videoId || !/^[\w-]{11}$/.test(videoId))) throw new Error('Unknown guide video URL: ' + video.url);
 const player = 'https://www.youtube-nocookie.com/embed/' + videoId;
 const thumbnail = 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg';
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Article', '@id': canonical + '#article', headline: guide.title, description: guide.description,
-      datePublished: guideDate, dateModified: guideDate, inLanguage: 'en-US', articleSection: 'Home espresso guides',
+      datePublished: published, dateModified: published, inLanguage: 'en-US', articleSection: hubName,
       mainEntityOfPage: canonical, image: new URL(image.src,site).href,
       author: { '@type':'Organization', name:'Coffeedant', url:site + '/about/' },
       publisher: { '@type':'Organization', name:'Coffeedant', url: site },
-      video: { '@id': canonical + '#lesson' }, citation: guide.sources.map(source => source.href) },
-    { '@type': 'VideoObject', '@id': canonical + '#lesson', name:video.title, description:video.caption,
+      ...(video && { video: { '@id': canonical + '#lesson' } }), citation: guide.sources.map(source => source.href) },
+    ...(video ? [{ '@type': 'VideoObject', '@id': canonical + '#lesson', name:video.title, description:video.caption,
       thumbnailUrl:thumbnail, embedUrl:player, url:video.url, uploadDate:video.uploadDate ?? video.published,
-      duration:video.duration, creator:{ '@type':video.creator === 'Whole Latte Love' ? 'Organization' : 'Person', name:video.creator } },
+      duration:video.duration, creator:{ '@type':video.creator === 'Whole Latte Love' ? 'Organization' : 'Person', name:video.creator } }] : []),
     { '@type':'BreadcrumbList', itemListElement:[
       { '@type':'ListItem', position:1, name:'Home', item:site + '/' },
-      { '@type':'ListItem', position:2, name:'Home espresso guides', item:site + '/guide/' },
+      { '@type':'ListItem', position:2, name:hubName, item:site + '/guide/' },
       { '@type':'ListItem', position:3, name:guide.title, item:canonical }
     ] }
   ]
 };
 ---
-<HomeLayout title={guide.seoTitle + ' | Coffeedant'} description={guide.description} canonicalPath={route} image={image.src} imageAlt={image.alt} ogType="article" published={guideDate} updated={guideDate}>
+<HomeLayout title={guide.seoTitle + ' | Coffeedant'} description={guide.description} canonicalPath={route} image={image.src} imageAlt={image.alt} ogType="article" published={published} updated={published}>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
   <main id="main-content" class="eg-wrap">
-    <nav class="eg-crumb" aria-label="Breadcrumb"><a href={base}>Home</a><span aria-hidden="true">/</span><a href={href('/guide/')}>Home espresso guides</a></nav>
+    <nav class="eg-crumb" aria-label="Breadcrumb"><a href={base}>Home</a><span aria-hidden="true">/</span><a href={href('/guide/')}>{hubName}</a></nav>
     <article>
       <header class="eg-lead">
         <div><h1>{guide.title}</h1><p class="eg-deck">{guide.intro}</p>
-          <p class="eg-by"><a href={href('/about/')}>Coffeedant editorial team</a> · <time datetime={guideDate}>December 3, 2026</time></p>
+          <p class="eg-by"><a href={href('/about/')}>Coffeedant editorial team</a> · <time datetime={published}>{displayDate}</time></p>
           {isWorthIt && <div class="eg-actions"><a class="eg-action" href="#need-quiz">Take the espresso quiz <span aria-hidden="true">↓</span></a><a href="#model-guide">Look up a specific machine</a></div>}
         </div>
         <figure><img src={href(image.src)} alt={image.alt} width={image.width ?? 800} height={image.height ?? 600} fetchpriority="high" /><figcaption>{image.caption} {image.sourceUrl && <a href={image.sourceUrl}>Original image</a>} {image.licenseUrl && <a href={image.licenseUrl}>License</a>}</figcaption></figure>
@@ -54,7 +57,7 @@ const schema = {
           {isWorthIt && <li><a href="#need-quiz">Do you need a machine? Take the quiz</a></li>}
           {guide.sections.map(section => <li><a href={'#'+section.id}>{section.title}</a></li>)}
           {isWorthIt && <li><a href="#model-guide">Look up your model</a></li>}
-          <li><a href="#video-lesson">Video lesson</a></li><li><a href="#reader-faq">Reader questions</a></li><li><a href="#sources">Sources</a></li>
+          {video && <li><a href="#video-lesson">Video lesson</a></li>}<li><a href="#reader-faq">Reader questions</a></li><li><a href="#sources">Sources</a></li>
         </ol></nav></aside>
         <div class="eg-body">
           {isWorthIt && <div id="need-quiz"><EspressoWorthQuiz /></div>}
@@ -67,11 +70,11 @@ const schema = {
             {section.links?.length > 0 && <ul class="eg-links">{section.links.map(link => <li><a href={href(link.href)}>{link.text}</a></li>)}</ul>}
           </section>)}
           {isWorthIt && <div id="model-guide"><EspressoWorthModels /></div>}
-          <section class="eg-section" id="video-lesson"><h2>Watch the technique</h2>
+          {video && <section class="eg-section" id="video-lesson"><h2>Watch the technique</h2>
             <div class="eg-video" data-guide-video={player}><a href={video.url} data-play aria-label={'Play ' + video.title + ' by ' + video.creator}><img src={thumbnail} width="480" height="360" alt="" loading="lazy" /><span aria-hidden="true">▶</span></a></div>
             <h3>{video.title}</h3><p>{video.caption}</p><a href={video.url}>Watch on YouTube · {video.creator}</a>
-          </section>
-          <section class="eg-section" id="reader-faq"><h2>Reader questions</h2>{readerQuestions[guide.slug].map(([question,answer]) => <div class="eg-faq"><h3>{question}</h3><p>{answer}</p></div>)}</section>
+          </section>}
+          <section class="eg-section" id="reader-faq"><h2>Reader questions</h2>{(guide.questions ?? readerQuestions[guide.slug]).map(([question,answer]) => <div class="eg-faq"><h3>{question}</h3><p>{answer}</p></div>)}</section>
           <section class="eg-section" id="sources"><h2>Sources and further reading</h2><ul>{guide.sources.map(link => <li><a href={href(link.href)}>{link.text}</a></li>)}</ul></section>
           {guide.related?.length > 0 && <nav class="eg-related" aria-label="Related guides"><h2>Read next</h2><ul>{guide.related.map(link => <li><a href={href(link.href)}>{link.text}</a></li>)}</ul></nav>}
         </div>

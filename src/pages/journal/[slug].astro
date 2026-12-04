@@ -1,16 +1,19 @@
 ---
 import StoryArticle from '../../components/journal/StoryArticle.astro';
+import JournalDispatch from '../../components/journal/JournalDispatch.astro';
+import {dispatches} from '../../data/journal-dispatches';
 import {stories} from '../../data/journal';
 import migration from '../../data/journal-route-migration.json';
 import {storyPath} from '../../lib/journal-routes';
 
 export function getStaticPaths() {
  return [
+  ...dispatches.map(dispatch=>({params:{slug:dispatch.id},props:{dispatch}})),
   ...stories.filter(story=>storyPath(story.id).startsWith('/journal/')).map(story=>({params:{slug:story.id},props:{story}})),
   ...Object.entries({...migration.practical,...migration.guides}).map(([source,destination])=>({params:{slug:source.split('/').filter(Boolean).at(-1)},props:{redirect:destination}})),
  ];
 }
-const {story, redirect}=Astro.props;
+const {story, dispatch, redirect}=Astro.props;
 if(redirect)return Astro.redirect(`${import.meta.env.BASE_URL}${redirect.replace(/^\//,'')}`,301);
 ---
-<StoryArticle story={story}/>
+{dispatch ? <JournalDispatch story={dispatch}/> : <StoryArticle story={story}/>}

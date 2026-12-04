@@ -3,6 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {parse} from 'parse5';
 import {journalRedirects,rewriteJournalHref} from './migrate-journal-links.mjs';
+import {guides as practicalGuides} from '../src/data/home-espresso-guides/index.mjs';
 const walk=n=>[n,...(n.childNodes??[]).flatMap(walk)];
 const attr=(n,key)=>n?.attrs?.find(a=>a.name===key)?.value;
 const text=n=>n.nodeName==='#text'?n.value:(n.childNodes??[]).map(text).join(' ');
@@ -21,15 +22,23 @@ const guideResults = guides.find(node => attr(node, 'id') === 'guide-results');
 assert.ok(guideResults, 'Guide directory');
 const directoryLinks = walk(guideResults).filter(node => attr(node, 'data-entry') !== undefined)
   .map(node => node.childNodes.find(child => child.tagName === 'a'));
-const editorialRoutes = ['istanbul-coffeehouses', 'coffeehouse-public-life', 'coffee-colonial-world', 'kopi-luwak', 'robusta-reconsidered', 'decaf-renaissance', 'fermentation-frontier'].map(slug => '/journal/' + slug + '/');
+const historicRoutes = ['istanbul-coffeehouses', 'coffeehouse-public-life', 'coffee-colonial-world', 'kopi-luwak', 'robusta-reconsidered', 'decaf-renaissance', 'fermentation-frontier'].map(slug => '/journal/' + slug + '/');
+const dispatchDir = 'src/data/journal-dispatches';
+const dispatches = new Map(fs.readdirSync(dispatchDir).filter(file => file.endsWith('.json')).map(file => {
+ const record = JSON.parse(fs.readFileSync(path.join(dispatchDir, file), 'utf8'));
+ return [`/journal/${record.id}/`, record];
+}));
+const editorialRoutes = [...historicRoutes, ...dispatches.keys()];
 const homeRoutes = ['is-an-espresso-machine-worth-it', 'latte-at-home', 'first-espresso-setup-budget', 'do-you-need-an-espresso-grinder', 'espresso-machine-types'].map(slug => '/guide/' + slug + '/');
 const movedRoutes = Object.values(migration.practical);
 const enrichedArticles = new Set(Object.values(migration.blogs));
-const guideRoutes = [...homeRoutes, ...movedRoutes];
+const brewingRoutes = new Map(practicalGuides.filter(guide => guide.brewingMethod).map(guide => ['/guide/' + guide.slug + '/', guide]));
+const guideRoutes = [...homeRoutes, ...brewingRoutes.keys(), ...movedRoutes];
 const sorted = values => [...values].sort();
 assert.equal(enrichedArticles.size, 7);
 assert.equal(movedRoutes.length, 10);
-assert.equal(journalCards.length, 7);
+assert.equal(dispatches.size, 5);
+assert.equal(journalCards.length, editorialRoutes.length);
 const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const rankingRoutes = [
@@ -42,7 +51,7 @@ assert.equal(directoryLinks.length, indexedRoutes.length, 'Directory has all pra
 assert.equal(canonical(journal), site + '/journal/');
 assert.equal(canonical(guides), site + '/guide/');
 assert.equal(journal.filter(node => attr(node, 'data-reader')).length, 0);
-assert.equal(graph(journal).find(node => node['@type'] === 'ItemList')?.numberOfItems, 7);
+assert.equal(graph(journal).find(node => node['@type'] === 'ItemList')?.numberOfItems, editorialRoutes.length);
 assert.equal(graph(journal).filter(node => node['@type'] === 'Article').length, 0);
 assert.deepEqual(sorted(journalCards.map(card => routeOf(attr(card, 'href')))), sorted(editorialRoutes));
 assert.deepEqual(sorted(directoryLinks.map(link => routeOf(attr(link, 'href')))), sorted(indexedRoutes));
@@ -72,7 +81,29 @@ for(const route of [...editorialRoutes, ...guideRoutes]){
  for(const n of nodes.filter(n=>n.tagName==='a'))assert.equal(rewriteJournalHref(attr(n,'href')),attr(n,'href'),`${route}: obsolete internal link`);
  for(const button of content.filter(n=>attr(n,'data-chapter')))assert.ok(ids.includes(attr(button,'data-chapter')));
  assert.ok(schema.some(node => node['@type'] === 'BreadcrumbList' && node.itemListElement.some(item => item.item === site + parent)), route + ': breadcrumb links to its library');
- if (homeRoutes.includes(route)) {
+ if (dispatches.has(route)) {
+  const record = dispatches.get(route);
+  assert.equal(content.filter(node => attr(node, 'data-dispatch') === record.id).length, 1);
+  assert.equal(article.datePublished, record.date);
+  assert.deepEqual(article.citation, record.sources.map(source => source.url));
+  assert.ok(new Set(article.citation).size >= 3, route + ': distinct research sources');
+  const sections = content.filter(node => hasClass(node, 'reader-section'));
+  assert.equal(sections.length, record.sections.length);
+  for (const chapter of record.sections) {
+   assert.ok(chapter.evidence.length && chapter.evidence.every(number => record.sources[number - 1]), route + ': chapter evidence');
+  }
+  for (const link of record.related) assert.ok(fs.existsSync(output(link.path)), route + ': related page ' + link.path);
+  assert.ok(fs.existsSync(path.join('dist', record.photo.src)), route + ': credited cover image');
+ } else if (brewingRoutes.has(route)) {
+  const guide = brewingRoutes.get(route);
+  assert.equal(article.datePublished, guide.published);
+  assert.deepEqual(article.citation, guide.sources.map(source => source.href));
+  assert.ok(content.some(node => hasClass(node, 'eg-steps')), route + ': ordered preparation');
+  assert.ok(content.some(node => node.tagName === 'table'), route + ': quantities or troubleshooting');
+  assert.ok(fs.existsSync(path.join('dist', guide.image.src)), route + ': credited cover image');
+  assert.ok(content.some(node => attr(node, 'href') === guide.image.sourceUrl));
+  for (const link of guide.related) assert.ok(fs.existsSync(output(link.href)), route + ': related guide ' + link.href);
+ } else if (homeRoutes.includes(route)) {
   assert.ok(content.some(node => hasClass(node, 'eg-body')), route + ': modern guide layout');
   assert.ok(content.some(node => attr(node, 'data-guide-video')), route + ': video lesson retained');
   assert.ok(content.some(node => hasClass(node, 'eg-faq')), route + ': reader questions');

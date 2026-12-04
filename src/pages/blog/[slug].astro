@@ -1,6 +1,46 @@
 ---
-import {upgradedBlogArticles} from '../../data/blog-articles';
-import {journalPath} from '../../lib/journal-routes';
-export function getStaticPaths(){return upgradedBlogArticles.map(article=>({params:{slug:article.slug}}));}
-return Astro.redirect(import.meta.env.BASE_URL+journalPath(`/blog/${Astro.params.slug}/`).slice(1),301);
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import { blogArticles } from '../../data/informational-blog';
+import migration from '../../data/journal-route-migration.json';
+import '../../styles/informational-blog.css';
+
+export function getStaticPaths() {
+  const current = blogArticles.map(article => ({ params: { slug: article.slug } }));
+  const archived = Object.keys(migration.blogs).map(path => ({ params: { slug: path.split('/')[2] } }));
+  return [...current, ...archived];
+}
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const path = `/blog/${Astro.params.slug}/`;
+const redirect = (migration.blogs as Record<string, string>)[path];
+if (redirect) return Astro.redirect(`${base}${redirect.slice(1)}`, 301);
+const article = blogArticles.find(entry => entry.path === path)!;
+const { Content, photo } = article;
+const origin = 'https://coffeedant.com';
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'BlogPosting', '@id': `${origin}${path}#article`, mainEntityOfPage: `${origin}${path}`, headline: article.title,
+    description: article.description, articleSection: article.category, datePublished: article.published, image: `${origin}/${photo.src}`,
+    author: { '@type': 'Organization', name: 'Coffeedant', url: `${origin}/about/` }, publisher: { '@type': 'Organization', name: 'Coffeedant', url: origin } },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Coffeedant', item: `${origin}/` },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: `${origin}/blog/` },
+    { '@type': 'ListItem', position: 3, name: article.title, item: `${origin}${path}` },
+  ] },
+] };
+const dateLabel = new Date(`${article.published}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
+<HomeLayout title={`${article.title} | Coffeedant`} description={article.description} canonicalPath={path} image={photo.src} imageAlt={photo.alt} ogType="article" published={article.published}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <main id="main-content" class="cb-shell cb-story">
+    <nav class="cb-crumbs" aria-label="Breadcrumb"><a href={base}>Coffeedant</a><span aria-hidden="true">/</span><a href={`${base}blog/`}>Blog</a></nav>
+    <article>
+      <header class="cb-head"><p class="cb-tag">{article.category}</p><h1>{article.title}</h1><p class="cb-dek">{article.description}</p>
+        <p class="cb-byline"><a href={`${base}about/`}>Coffeedant</a><span aria-hidden="true"> · </span><time datetime={article.published}>{dateLabel}</time></p>
+      </header>
+      <figure class="cb-photo"><img src={`${base}${photo.src}`} alt={photo.alt} width={photo.width} height={photo.height} fetchpriority="high" />
+        <figcaption>{article.caption} <a href={photo.sourceUrl}>{photo.credit}</a> · <a href={photo.licenseUrl}>{photo.license}</a>. Resized and converted to WebP.</figcaption>
+      </figure>
+      <div class="cb-copy"><Content /></div>
+    </article>
+    <nav class="cb-foot" aria-label="More coffee questions"><a href={`${base}blog/`}>All coffee questions</a><a href={`${base}guide/`}>Browse the brewing guides</a><a href={`${base}journal/`}>Read the Journal</a></nav>
+  </main>
+</HomeLayout>

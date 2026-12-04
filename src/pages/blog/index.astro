@@ -1,6 +1,7 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
 import { beanBuyingGuides } from '../../data/bean-buying-guide-links';
+import { blogArticles } from '../../data/informational-blog';
 import { homeCoffeeArticles } from '../../data/home-featured-reading';
 import { journalEntries, migratedGuideEntries } from '../../data/journal-catalog';
 
@@ -25,6 +26,12 @@ const beanPaths = (topic: 'flavor' | 'brewer') => beanBuyingGuides
   .filter(guide => guide.topic === topic)
   .map(guide => '/coffee-beans/' + guide.slug + '/');
 const topics = [
+  {
+    id: 'coffee-questions',
+    title: 'Coffee questions, answered',
+    description: 'Find out how much caffeine a shot contains, what goes into an Americano or a flat white, and how to tell a latte from a cappuccino.',
+    reads: blogArticles.map(article => ({path: article.path, title: article.title})),
+  },
   {
     id: 'drinks-and-brewing',
     title: 'Drinks & brewing',
@@ -51,9 +58,17 @@ const topics = [
     reads: beanPaths('brewer').map(titleFor),
   },
 ];
+const origin = 'https://coffeedant.com';
+const reads = topics.flatMap(topic => topic.reads);
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'CollectionPage', '@id': origin + '/blog/', name: 'Coffeedant Blog', url: origin + '/blog/', description, hasPart: reads.map(read => ({'@id': origin + read.path})) },
+  { '@type': 'ItemList', numberOfItems: reads.length, itemListElement: reads.map((article, i) => ({'@type': 'ListItem', position: i + 1, name: article.title, url: origin + article.path})) },
+  { '@type': 'BreadcrumbList', itemListElement: [{'@type': 'ListItem', position: 1, name: 'Coffeedant', item: origin + '/'}, {'@type': 'ListItem', position: 2, name: 'Blog', item: origin + '/blog/'}] }
+] };
 ---
 <HomeLayout title="Coffee Blog | Beans, Drinks & Brewing Methods | Coffeedant" description={description}
   canonicalPath="/blog/" image={cover.image} imageAlt={cover.imageAlt}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <main id="main-content" class="blog-library shell">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href={base}>Home</a><span aria-hidden="true"> / </span>Coffee blog</nav>
     <header class="blog-head">

@@ -3,8 +3,9 @@ import latte from './latte.mjs';
 import budget from './budget.mjs';
 import grinder from './grinder.mjs';
 import types from './types.mjs';
+import { brewingGuides } from '../brewing-guides/index.mjs';
 
-export const guides = [worthIt, latte, budget, grinder, types];
+export const guides = [worthIt, latte, budget, grinder, types, ...brewingGuides];
 export const guideDate = '2026-12-03';
 
 export const readerQuestions = {
