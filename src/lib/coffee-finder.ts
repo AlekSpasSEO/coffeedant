@@ -109,6 +109,7 @@ const finderIdentityOverrides: Record<string, Partial<Pick<CoffeeFinderItem, 'wo
   '/espresso-machine/melitta-cafina-xt6-bes870/': { grinder: 'built-in' },
   '/espresso-machine/melitta-cafina-xt7/': { grinder: 'built-in' },
   '/espresso-machine/delonghi-rivelia-exam44055b/': { workflow: 'one-touch', grinder: 'built-in', experience: 'beginner', footprint: 'standard' },
+  '/espresso-machine/ninja-autobarista-pro-ae1051/': { workflow: 'one-touch', grinder: 'built-in', drink: 'mixed', experience: 'beginner', footprint: 'large' },
   // The BES995's substantial body and hopper access make it a large integrated station;
   // the US text and gallery disagree about which dimension axis is 17.9 inches.
   '/espresso-machine/breville-oracle-dual-boiler-bes995/': { footprint: 'large' },
