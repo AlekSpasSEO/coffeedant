@@ -1317,6 +1317,36 @@
     "pendingVideoIds": [],
     "note": "Exact Decaf Espresso video search did not yield a verified embeddable independent review of the current Brazil-Colombia bag. General decaf and machine videos are not a product-specific tasting; no VideoObject is embedded."
   },
+  "/coffee-beans/peets-luminosa/": {
+    "checkedAt": "2026-12-07",
+    "status": "no-suitable-third-party-video",
+    "pendingVideoIds": [],
+    "note": "The independent 2023 Luminosa video concerns the older Colombia formulation. It cannot demonstrate the current Colombia-Ethiopia 16 oz bag, so no VideoObject is embedded."
+  },
+  "/coffee-beans/peets-cafe-domingo/": {
+    "checkedAt": "2026-12-07",
+    "status": "no-suitable-third-party-video",
+    "pendingVideoIds": [],
+    "note": "An independent 2021 tasting video is historical and lacks verified current whole-bean blend identity and complete embed metadata. It is cited as bounded context in the review, without a VideoObject."
+  },
+  "/coffee-beans/peets-house-blend/": {
+    "checkedAt": "2026-12-07",
+    "status": "no-suitable-third-party-video",
+    "pendingVideoIds": [],
+    "note": "An independent written French-press sample is available, but no verified embeddable independent video of the current 16 oz House Blend bag passed the exact-product provenance gate."
+  },
+  "/coffee-beans/peets-espresso-forte/": {
+    "checkedAt": "2026-12-07",
+    "status": "no-suitable-third-party-video",
+    "pendingVideoIds": [],
+    "note": "Current Peet's café espresso promotion and general espresso clips are not an independent review of the exact 16 oz whole-bean Espresso Forte bag. No suitable VideoObject was selected."
+  },
+  "/coffee-beans/peets-garuda-blend/": {
+    "checkedAt": "2026-12-07",
+    "status": "no-suitable-third-party-video",
+    "pendingVideoIds": [],
+    "note": "Historical written Garuda tasting and subscriber accounts cannot verify today's formulation, and no current exact-bag independent video with full provenance was established. No VideoObject is embedded."
+  },
   "/espresso-machine/ninja-luxe-cafe-mini-es301/": {
     "checkedAt": "2026-11-12",
     "status": "selected",
