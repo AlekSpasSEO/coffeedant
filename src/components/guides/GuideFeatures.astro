@@ -1,0 +1,94 @@
+---
+import setupGuide from '../../data/home-espresso-guides/budget.mjs';
+import journalEvidence from '../../data/journal-guide-enrichment.json';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const href = (path: string) => base + path.replace(/^\//, '');
+const coolingPhoto = journalEvidence['nordic-style-coffee'].images[0];
+
+// Worldwide web impressions for the 56 published guides, Oct 1–Dec 2, 2026:
+// 2,630; 1,275 (706 + 569 from the two former Nordic guide URLs); 1,009.
+// Source: pages-by-quarter.csv, Q4, grouped by the journal migration map.
+const featured = [
+  {
+    path: '/espresso-machine/beginners/',
+    title: 'Best espresso machines for beginners',
+    description: 'Decide who will grind, tamp and steam the milk. Compare four first machines and work out how much to set aside for a grinder.',
+    image: { ...setupGuide.image, width: 960, height: 627, credit: 'TheHolyCessna553', license: 'CC0' },
+  },
+  {
+    path: '/guide/nordic-style-coffee/',
+    title: 'How to brew Nordic-style coffee',
+    description: 'Explore what light roasting brings out in the cup, then adjust your grind and water temperature to bring the sweetness forward.',
+    image: coolingPhoto,
+  },
+  {
+    path: '/espresso-machine/built-in-grinder/',
+    title: 'Best espresso machines with a built-in grinder',
+    description: 'Compare hands-on, assisted and one-touch machines. See which steps each one handles for you, from grinding the beans to frothing milk.',
+    image: {
+      src: '/images/home-picks/breville-barista-express-impress-bes876.webp',
+      alt: 'Breville Barista Express Impress with a bean hopper, tamping lever and steam wand',
+      width: 640, height: 800, credit: 'Breville',
+      sourceUrl: 'https://www.breville.com/en-us/product/bes876', license: '', licenseUrl: '',
+    },
+    productPhoto: true,
+  },
+];
+---
+
+<section id="top-guides" class="top-guides" aria-labelledby="top-guides-title">
+  <div class="shell">
+    <header>
+      <h2 id="top-guides-title">Top 3 coffee guides</h2>
+      <p>These guides appeared most often in Google Search worldwide from October 1 to December 2, 2026.</p>
+    </header>
+    <ol role="list">
+      {featured.map(guide => (
+        <li>
+          <figure>
+            <img class:list={[{ product: guide.productPhoto }]} src={href(guide.image.src)} alt={guide.image.alt}
+              width={guide.image.width} height={guide.image.height} loading="lazy" decoding="async" />
+            <figcaption>
+              Photo by <a href={guide.image.sourceUrl}>{guide.image.credit}</a>
+              {guide.image.license && <> · <a href={guide.image.licenseUrl}>{guide.image.license}</a></>}
+            </figcaption>
+          </figure>
+          <h3><a href={href(guide.path)}>{guide.title}<span aria-hidden="true"> ↗</span></a></h3>
+          <p>{guide.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .top-guides {
+    color: #211e19;
+    background: #f2efe6;
+    border-block: 1px solid #d6d0c1;
+    padding-block: clamp(2.75rem, 5vw, 4.8rem);
+    scroll-margin-top: 6rem;
+  }
+  header { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .65rem 2rem; margin-bottom: clamp(1.4rem, 2.5vw, 2.25rem); }
+  h2 { margin: 0; font-size: clamp(2rem, 4.3vw, 3.75rem); letter-spacing: -.06em; line-height: 1.05; }
+  header p { max-width: 43ch; margin: 0; color: #595347; font-size: .94rem; line-height: 1.45; }
+  ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.15rem, 2.7vw, 2.6rem); list-style: none; margin: 0; padding: 0; }
+  li { position: relative; min-width: 0; border-top: 2px solid #2a261f; }
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: white; }
+  .product { object-fit: contain; }
+  figcaption { position: relative; z-index: 1; width: fit-content; margin-top: .4rem; color: #5b5348; font-size: .75rem; line-height: 1.4; }
+  figcaption a { color: inherit; text-decoration: underline; text-underline-offset: .14em; }
+  h3 { margin: .72rem 0 .55rem; font: 600 clamp(1.5rem, 2.5vw, 2.35rem)/1.08 Georgia, 'Times New Roman', serif; letter-spacing: -.042em; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  h3 a:hover, h3 a:focus-visible { color: #283baa; text-decoration: underline; text-underline-offset: .12em; }
+  h3 span { font: .68em/1 Arial, sans-serif; color: #6e503a; white-space: nowrap; }
+  a:focus-visible { outline: 3px solid #283baa; outline-offset: 3px; }
+  li p { margin: 0; color: #4c463e; font-size: 1rem; line-height: 1.5; }
+  @media (max-width: 700px) {
+    ol { grid-template-columns: minmax(0, 1fr); gap: 1.9rem; }
+    img { aspect-ratio: 16 / 9; }
+  }
+</style>

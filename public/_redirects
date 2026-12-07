@@ -66,8 +66,9 @@
 /blog/ground-distribution /guide/ground-distribution/ 301
 /blog/nordic-style-coffee/ /guide/nordic-style-coffee/ 301
 /blog/nordic-style-coffee /guide/nordic-style-coffee/ 301
-/guides/ /guide/ 301
-/guides /guide/ 301
+# Serve the new hub to readers whose browser cached the former /guides/ redirect.
+/guide/ /guides/ 200
+/guide /guides/ 301
 # Keep known Journal aliases working alongside the restored Blog.
 /blog/dark-roast-americano/ /guide/dark-roast-americano/ 301
 /blog/dark-roast-americano /guide/dark-roast-americano/ 301

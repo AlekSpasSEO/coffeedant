@@ -11,7 +11,7 @@ const visibleStories = embedded ? editorialStories : stories.filter(story=>story
 const libraryVisible = !selectedStory;
 const categories = Array.from(new Set(journalEntries.map(entry => entry.category)));
 const isGuide = selectedStory && storyPath(selectedStory).startsWith('/guide/');
-const collection = isGuide ? '/guide/' : '/journal/';
+const collection = isGuide ? '/guides/' : '/journal/';
 const nextEntry = (id: string) => {
   const issue = isGuide ? stories.filter(story => storyPath(story.id).startsWith('/guide/')) : editorialStories;
   return issue[(issue.findIndex(story => story.id === id) + 1) % issue.length];
@@ -21,10 +21,10 @@ const href = (path:string) => /^https?:\/\//i.test(path)?path:`${base}${path.rep
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const image = (hero:string) => `${base}journal/${hero}.webp`;
 ---
-<div class="journal" data-journal data-embedded={embedded ? 'true' : 'false'} data-initial-story={selectedStory} data-guide-library={href('/guide/')} data-guide-bookmarks={libraryVisible ? JSON.stringify(Object.fromEntries(migratedGuideEntries.map(entry=>[entry.id,href(entry.path)]))) : undefined}>
+<div class="journal" data-journal data-embedded={embedded ? 'true' : 'false'} data-initial-story={selectedStory} data-guide-library={href('/guides/')} data-guide-bookmarks={libraryVisible ? JSON.stringify(Object.fromEntries(migratedGuideEntries.map(entry=>[entry.id,href(entry.path)]))) : undefined}>
  {libraryVisible && <div class="journal-library" data-library>
   <div class="journal-masthead"><span class="journal-label">Coffeedant / Journal</span><span>December 2026</span>{embedded && <button type="button" data-close-journal aria-label="Close Journal">Close ×</button>}</div>
-  <section class="journal-intro"><div><p class="journal-label">For the endlessly curious.</p><h1 tabIndex="-1">There’s a world<br/>in your <em>cup.</em></h1></div><div class="journal-intro-note"><p>Visit a Miami coffee window, follow a cherry through the mill or open the patent for an early espresso machine. Explore the farms, coffeehouses and family tables behind the cup.</p><a href={href('/guide/')}>Looking for brewing and buying guides? →</a></div></section>
+  <section class="journal-intro"><div><p class="journal-label">For the endlessly curious.</p><h1 tabIndex="-1">There’s a world<br/>in your <em>cup.</em></h1></div><div class="journal-intro-note"><p>Visit a Miami coffee window, follow a cherry through the mill or open the patent for an early espresso machine. Explore the farms, coffeehouses and family tables behind the cup.</p><a href={href('/guides/')}>Looking for brewing and buying guides? →</a></div></section>
   <a class="journal-cover" href={href(openingEntry.path)} data-story={openingEntry.id}><img src={href(openingEntry.image)} width={openingEntry.imageWidth} height={openingEntry.imageHeight} alt={openingEntry.imageAlt} loading={embedded ? 'lazy':'eager'} fetchpriority={embedded?'auto':'high'}/><span class="cover-shade"></span><span class="cover-copy"><span class="journal-label">The opening story / History</span><strong>The city that<br/>learned to gather.</strong><span>Istanbul, c. 1554–55. A drink becomes a place.</span><span class="cover-cta">Enter the story <b>↗</b></span></span><span class="cover-index">01 / {journalEntries.length.toString().padStart(2,'0')}</span></a>
   <div class="journal-toolbar"><div class="journal-filters" aria-label="Filter stories">{['All stories',...categories].map((category,i)=><button type="button" data-filter={category} aria-pressed={i===0?'true':'false'}>{category}</button>)}</div><label class="journal-search"><span class="sr-only">Search the Journal</span><input type="search" data-journal-search placeholder="Find a story…" aria-label="Search stories"/><span aria-hidden="true">⌕</span></label></div>
   <p class="journal-results" aria-live="polite" data-result-count>Showing {journalEntries.length} stories</p>

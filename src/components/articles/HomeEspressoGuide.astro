@@ -34,7 +34,7 @@ const schema = {
       duration:video.duration, creator:{ '@type':video.creator === 'Whole Latte Love' ? 'Organization' : 'Person', name:video.creator } }] : []),
     { '@type':'BreadcrumbList', itemListElement:[
       { '@type':'ListItem', position:1, name:'Home', item:site + '/' },
-      { '@type':'ListItem', position:2, name:hubName, item:site + '/guide/' },
+      { '@type':'ListItem', position:2, name:hubName, item:site + '/guides/' },
       { '@type':'ListItem', position:3, name:guide.title, item:canonical }
     ] }
   ]
@@ -43,7 +43,7 @@ const schema = {
 <HomeLayout title={guide.seoTitle + ' | Coffeedant'} description={guide.description} canonicalPath={route} image={image.src} imageAlt={image.alt} ogType="article" published={published} updated={published}>
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
   <main id="main-content" class="eg-wrap">
-    <nav class="eg-crumb" aria-label="Breadcrumb"><a href={base}>Home</a><span aria-hidden="true">/</span><a href={href('/guide/')}>{hubName}</a></nav>
+    <nav class="eg-crumb" aria-label="Breadcrumb"><a href={base}>Home</a><span aria-hidden="true">/</span><a href={href('/guides/')}>{hubName}</a></nav>
     <article>
       <header class="eg-lead">
         <div><h1>{guide.title}</h1><p class="eg-deck">{guide.intro}</p>

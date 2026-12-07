@@ -1,4 +1,28 @@
 ---
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-return Astro.redirect(base + 'guide/', 301);
+import HomeLayout from '../../layouts/HomeLayout.astro';
+import GuideHero from '../../components/guides/GuideHero.astro';
+import GuideFeatures from '../../components/guides/GuideFeatures.astro';
+import GuideDirectory from '../../components/guides/GuideDirectory.astro';
+import { guideDirectory } from '../../lib/guide-directory';
+
+const canonicalPath = '/guides/';
+const description = 'Find coffee buying guides, recipes and troubleshooting advice. Search all Coffeedant guides or browse espresso machines, grinders, coffee beans and brewing methods.';
+const collection = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  url: 'https://coffeedant.com' + canonicalPath,
+  name: 'Coffee guides',
+  description,
+  hasPart: guideDirectory.map(({ path, title }) => ({
+    '@type': 'Article', headline: title, url: 'https://coffeedant.com' + path,
+  })),
+};
 ---
+<HomeLayout title="Coffee Guides for Espresso, Grinders, Beans & Brewing | Coffeedant" description={description} canonicalPath={canonicalPath}>
+  <script type="application/ld+json" set:html={JSON.stringify(collection).replace(/</g, '\\u003c')} />
+  <main id="main-content">
+    <GuideHero />
+    <GuideFeatures />
+    <GuideDirectory />
+  </main>
+</HomeLayout>

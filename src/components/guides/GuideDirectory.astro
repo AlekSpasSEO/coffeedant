@@ -1,0 +1,179 @@
+---
+import { guideDirectory, guideTopics } from '../../lib/guide-directory';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const topicOptions = [{ id: '', label: 'All guides' }, ...guideTopics];
+const legacyAnchors = [
+  ['brewing-methods', 'brewing-methods'],
+  ['choose-your-equipment', ''],
+  ['prepare-espresso', 'espresso-machines'],
+  ['brew-and-store', ''],
+  ['machine-buying-guides', 'espresso-machines'],
+  ['grinder-buying-guides', 'grinders'],
+  ['bean-buying-guides', 'coffee-beans'],
+];
+---
+
+<section class="guide-directory" id="guide-directory" aria-labelledby="directory-title">
+  {legacyAnchors.map(([id, topic]) => <span class="legacy-anchor" id={id} data-legacy-topic={topic} aria-hidden="true"></span>)}
+  <div class="shell">
+    <div class="directory-heading">
+      <h2 id="directory-title">Browse all guides</h2>
+      <div class="search-field" data-search-control hidden>
+        <label for="guide-search">Search guides</label>
+        <div class="search-box">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input id="guide-search" type="search" autocomplete="off" enterkeyhint="search"
+            placeholder="Try pour-over, decaf or grinder care" aria-controls="guide-results" />
+        </div>
+      </div>
+    </div>
+    <div class="topic-list" role="group" aria-label="Browse guides by topic" data-topic-controls hidden>
+      {topicOptions.map(({ id, label }) => (
+        <button type="button" data-topic={id} aria-pressed={id === '' ? 'true' : 'false'} aria-controls="guide-results">{label}</button>
+      ))}
+    </div>
+    <div class="result-bar">
+      <p role="status" aria-live="polite" aria-atomic="true" data-guide-count>{guideDirectory.length} guides</p>
+      <button hidden type="button" data-guide-clear>Clear filters</button>
+    </div>
+    <ul class="guide-cards" id="guide-results" role="list">
+      {guideDirectory.map(guide => (
+        <li data-entry data-guide-card data-topics={guide.topics.join(' ')} data-keywords={guide.keywords}>
+          <a href={base + guide.path.replace(/^\//, '')} class="guide-link">
+            <span class="card-topics">{guideTopics.filter(topic => guide.topics.includes(topic.id)).map(topic => topic.label).join(' · ')}</span>
+            <h3>{guide.title}</h3>
+            {guide.description && <p>{guide.description}</p>}
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="empty-state" hidden data-guide-empty>No guides match. Try a shorter search or choose another topic.</p>
+  </div>
+</section>
+
+<script>
+  const directory = document.getElementById('guide-directory');
+  if (directory) {
+    const input = directory.querySelector<HTMLInputElement>('#guide-search')!;
+    const count = directory.querySelector<HTMLElement>('[data-guide-count]')!;
+    const clear = directory.querySelector<HTMLButtonElement>('[data-guide-clear]')!;
+    const empty = directory.querySelector<HTMLElement>('[data-guide-empty]')!;
+    const buttons = [...directory.querySelectorAll<HTMLButtonElement>('button[data-topic]')];
+    const normalize = (text: string) => text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const cards = [...directory.querySelectorAll<HTMLElement>('[data-guide-card]')].map(element => ({
+      element,
+      topics: element.dataset.topics!.split(' '),
+      text: normalize([element.querySelector('.card-topics')?.textContent, element.querySelector('h3')?.textContent,
+        element.querySelector('p')?.textContent, element.dataset.keywords, element.querySelector('a')?.pathname].join(' ')),
+    }));
+    let topic = '';
+    let editingQuery = false;
+
+    function render() {
+      const terms = normalize(input.value).split(' ').filter(Boolean);
+      let matches = 0;
+      for (const card of cards) {
+        const match = (!topic || card.topics.includes(topic)) && terms.every(term => card.text.includes(term));
+        card.element.hidden = !match;
+        if (match) matches++;
+      }
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.topic === topic));
+      count.textContent = matches === cards.length ? `${matches} guides` : `${matches} of ${cards.length} guides`;
+      clear.hidden = !topic && !input.value;
+      empty.hidden = matches > 0;
+    }
+
+    // Keep one Back step for a search, rather than one for every keystroke.
+    function writeLocation(replace: boolean) {
+      const url = new URL(window.location.href);
+      if (topic) url.searchParams.set('topic', topic);
+      else url.searchParams.delete('topic');
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
+      url.hash = 'guide-directory';
+      if (url.href === window.location.href) return;
+      if (replace) history.replaceState(history.state, '', url);
+      else history.pushState(history.state, '', url);
+    }
+
+    function readLocation() {
+      const url = new URL(window.location.href);
+      const oldAnchor = document.getElementById(url.hash.slice(1))?.dataset.legacyTopic;
+      const requestedTopic = url.searchParams.get('topic') ?? oldAnchor;
+      topic = buttons.find(button => button.dataset.topic === requestedTopic)?.dataset.topic ?? '';
+      input.value = url.searchParams.get('q') ?? '';
+      editingQuery = false;
+      render();
+    }
+
+    input.addEventListener('input', () => {
+      render();
+      writeLocation(editingQuery);
+      editingQuery = true;
+    });
+    input.addEventListener('blur', () => { editingQuery = false; });
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        topic = button.dataset.topic!;
+        editingQuery = false;
+        writeLocation(false);
+        render();
+      });
+    }
+    clear.addEventListener('click', () => {
+      topic = input.value = '';
+      editingQuery = false;
+      writeLocation(false);
+      render();
+      input.focus({ preventScroll: true });
+    });
+    window.addEventListener('popstate', readLocation);
+    window.addEventListener('hashchange', readLocation);
+    window.addEventListener('pageshow', readLocation);
+    readLocation();
+    directory.querySelectorAll<HTMLElement>('[data-search-control], [data-topic-controls]').forEach(control => { control.hidden = false; });
+  }
+</script>
+
+<style>
+  .guide-directory { position: relative; color: #25221b; background: #f5f2e9; padding-block: clamp(2.8rem, 5vw, 5rem); }
+  .guide-directory, .legacy-anchor, #guide-search, #guide-results { scroll-margin-top: 6rem; }
+  .legacy-anchor { position: absolute; top: 0; }
+  .directory-heading { display: flex; align-items: end; justify-content: space-between; gap: 1.1rem 2rem; }
+  .directory-heading h2 { margin: 0; font-size: clamp(2.35rem, 5vw, 4.3rem); line-height: 1; letter-spacing: -.065em; }
+  .search-field { flex: 0 1 26rem; min-width: 0; }
+  .search-field label { display: block; margin-bottom: .3rem; font-size: .92rem; font-weight: 700; }
+  .search-box { display: flex; align-items: center; border: 1px solid #786e5f; background: #fffefa; }
+  .search-box svg { flex: none; margin-left: .85rem; color: #59503f; }
+  .search-box input { min-width: 0; width: 100%; min-height: 3rem; padding: .55rem .7rem; border: 0; color: inherit; background: transparent; font: inherit; font-size: 1rem; }
+  .topic-list { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.45rem; }
+  .topic-list button { min-height: 44px; padding: .45rem .95rem; border: 1px solid #a49a87; border-radius: 2rem; font: inherit; font-size: .92rem; font-weight: 700; color: inherit; background: #fffefa; cursor: pointer; }
+  .topic-list button:hover { border-color: #393421; background: #f6ebba; }
+  .topic-list button[aria-pressed="true"] { background: #21251d; border-color: #21251d; color: #fff; }
+  .result-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.4rem; margin-top: 1.2rem; border-top: 2px solid #302b20; }
+  .result-bar p { margin: 0; color: #554c3a; font-size: .92rem; font-weight: 700; }
+  .result-bar button { min-height: 44px; padding: .25rem .15rem; border: 0; font: inherit; font-size: .92rem; color: #2235a5; text-decoration: underline; text-underline-offset: .17em; background: transparent; cursor: pointer; }
+  .guide-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin: 0; padding: 0; list-style: none; }
+  .guide-cards li { min-width: 0; }
+  .guide-link { position: relative; display: block; height: 100%; padding: clamp(1rem, 1.6vw, 1.5rem); border: 1px solid #d0c8b7; background: #fffefa; color: inherit; text-decoration: none; }
+  .card-topics { display: block; padding-right: 1.5rem; font-size: .78rem; font-weight: 700; line-height: 1.4; color: #85502d; }
+  .guide-link h3 { margin: .55rem 0 0; font: 600 clamp(1.25rem, 1.75vw, 1.65rem)/1.16 Georgia, 'Times New Roman', serif; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .guide-link p { margin: .5rem 0 0; font-size: .94rem; line-height: 1.5; color: #544f43; }
+  .card-arrow { position: absolute; top: clamp(1rem, 1.6vw, 1.5rem); right: clamp(1rem, 1.6vw, 1.5rem); font-size: 1.08rem; line-height: 1; }
+  .guide-link:hover, .guide-link:focus-visible { border-color: #38341f; }
+  .guide-link:hover h3, .guide-link:focus-visible h3 { color: #263aa7; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .14em; }
+  .guide-directory :focus-visible { outline: 2px solid #243cce; outline-offset: 3px; }
+  .empty-state { margin: 0; padding: 1.45rem; border: 1px solid #c4bba8; background: #fffefa; }
+  .guide-directory [hidden] { display: none; }
+  @media (max-width: 900px) { .guide-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 650px) {
+    .directory-heading { display: block; }
+    .search-field { margin-top: 1.15rem; }
+    .guide-cards { grid-template-columns: 1fr; }
+    .topic-list { margin-top: .85rem; }
+    .topic-list button { padding-inline: .8rem; }
+  }
+</style>

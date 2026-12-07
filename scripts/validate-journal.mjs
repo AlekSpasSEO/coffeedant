@@ -16,7 +16,7 @@ const routeOf=url=>new URL(url,'https://coffeedant.com').pathname.replace(/^\/co
 const site = 'https://coffeedant.com';
 const migration = JSON.parse(fs.readFileSync('src/data/journal-route-migration.json', 'utf8'));
 const journal = read('/journal/');
-const guides = read('/guide/');
+const guides = read('/guides/');
 const journalCards = journal.filter(node => hasClass(node, 'journal-card'));
 const guideResults = guides.find(node => attr(node, 'id') === 'guide-results');
 assert.ok(guideResults, 'Guide directory');
@@ -48,8 +48,19 @@ const rankingRoutes = [
 assert.ok(rankingRoutes.length >= 29, 'Directory retains the established category buying guides');
 const indexedRoutes = [...guideRoutes, ...rankingRoutes];
 assert.equal(directoryLinks.length, indexedRoutes.length, 'Directory has all practical articles and category buying guides');
+const guideSections = guides.find(node => node.tagName === 'main').childNodes.filter(node => node.tagName === 'section');
+assert.deepEqual(guideSections.map(node => attr(node, 'aria-labelledby')), ['guides-title', 'top-guides-title', 'directory-title']);
+const featuredLinks = walk(guideSections[1]).filter(node => node.tagName === 'h3')
+  .map(heading => routeOf(attr(walk(heading).find(node => node.tagName === 'a'), 'href')));
+assert.equal(new Set(featuredLinks).size, 3, 'Three distinct featured guides');
+assert.ok(featuredLinks.every(route => indexedRoutes.includes(route)), 'Each featured guide belongs to the directory');
+const topics = ['', 'espresso-machines', 'grinders', 'coffee-beans', 'brewing-methods'];
+const controls = guides.filter(node => node.tagName === 'button' && attr(node, 'data-topic') !== undefined);
+assert.deepEqual(controls.map(node => attr(node, 'data-topic')), topics);
+assert.ok(guides.some(node => attr(node, 'id') === 'guide-search' && attr(node, 'aria-controls') === 'guide-results'));
 assert.equal(canonical(journal), site + '/journal/');
-assert.equal(canonical(guides), site + '/guide/');
+assert.equal(canonical(guides), site + '/guides/');
+assert.ok(sitemapUrls.includes(site + '/guides/') && !sitemapUrls.includes(site + '/guide/'));
 assert.equal(journal.filter(node => attr(node, 'data-reader')).length, 0);
 assert.equal(graph(journal).find(node => node['@type'] === 'ItemList')?.numberOfItems, editorialRoutes.length);
 assert.equal(graph(journal).filter(node => node['@type'] === 'Article').length, 0);
@@ -70,7 +81,7 @@ const media=JSON.parse(fs.readFileSync('src/data/journal-existing-media.json','u
 const redirects=fs.readFileSync('public/_redirects','utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')).map(l=>l.trim().split(/\s+/));
 assert.equal(new Set(sitemapUrls).size,sitemapUrls.length);
 for(const route of [...editorialRoutes, ...guideRoutes]){
- const parent = route.startsWith('/journal/') ? '/journal/' : '/guide/';
+ const parent = route.startsWith('/journal/') ? '/journal/' : '/guides/';
  const nodes=read(route);const schema=graph(nodes);const article=schema.find(n=>n['@type']==='Article');
  const main=nodes.find(n=>n.tagName==='main');assert.ok(main);const content=walk(main);
  assert.equal(canonical(nodes),`https://coffeedant.com${route}`);

@@ -1,0 +1,63 @@
+---
+import EspressoGuideIcon, { type IconName } from '../EspressoGuideIcon.astro';
+import { guideTopics } from '../../lib/guide-directory';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const details: Record<string, { icon: IconName; detail: string }> = {
+  'espresso-machines': { icon: 'automatic', detail: 'First setups, steam wands and upgrades' },
+  grinders: { icon: 'grinder', detail: 'Burrs, grind settings and cleaning' },
+  'coffee-beans': { icon: 'beans', detail: 'Roast, flavor and freshness' },
+  'brewing-methods': { icon: 'press', detail: 'Recipes, ratios and technique' },
+};
+---
+<section class="guide-cover" aria-labelledby="guides-title">
+  <div class="shell cover-grid">
+    <div class="cover-copy">
+      <h1 id="guides-title">Coffee guides for <em>your</em> next cup.</h1>
+      <p>Buying your first espresso machine? Trying to get a sweeter shot from the one you own? Find a buying guide, a recipe or a fix for the coffee you make at home.</p>
+      <div class="cover-actions">
+        <a class="search-action" href="#guide-search"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>Search all guides</a>
+        <a class="picks-action" href="#top-guides">See the top three <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <nav class="cover-topics" aria-labelledby="cover-topics-title">
+      <h2 id="cover-topics-title">Browse by topic</h2>
+      <ul>
+        {guideTopics.map(({id, label}) => (
+          <li><a href={base + 'guides/?topic=' + id + '#guide-directory'}>
+            <EspressoGuideIcon name={details[id].icon} />
+            <span><strong>{label}</strong><small>{details[id].detail}</small></span>
+            <b aria-hidden="true">→</b>
+          </a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>
+<style>
+  .guide-cover { padding-block: clamp(2rem,5vw,5.25rem); background: #fffefa; }
+  .cover-grid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(2rem,7vw,6.5rem); align-items: center; }
+  .cover-copy h1 { max-width: 11ch; margin: 0; font: 900 clamp(3.3rem,6.5vw,6.4rem)/.98 'Arial Black','Helvetica Neue',Arial,sans-serif; letter-spacing: -.072em; color: #1b1a17; }
+  .cover-copy em { display: inline-block; padding: 0 .13em .06em .07em; background: #243cce; color: #fff; transform: rotate(-3deg); font: italic 1.03em/.85 Georgia,serif; letter-spacing: -.06em; }
+  .cover-copy p { max-width: 47ch; margin: 1.3rem 0 0; color: #494338; font-size: clamp(1rem,1.35vw,1.18rem); line-height: 1.5; }
+  .cover-actions { display: flex; gap: .7rem 1.4rem; align-items: center; flex-wrap: wrap; margin-top: 1.55rem; }
+  .cover-actions a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 750; }
+  .search-action { padding: .62rem 1.07rem; background: #243cce; color: white; border: 1px solid #162583; box-shadow: 3px 3px 0 #252117; text-decoration: none; }
+  .search-action:hover { background: #192d9e; }
+  .picks-action { text-underline-offset: .2em; }
+  .cover-topics h2 { margin: 0 0 .65rem; font-size: clamp(1.3rem,2.3vw,1.85rem); line-height: 1.1; letter-spacing: -.045em; }
+  .cover-topics ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid #28251e; }
+  .cover-topics li { border-bottom: 1px solid #c8c1ae; }
+  .cover-topics a { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: .85rem; padding: .7rem .55rem; color: #252117; text-decoration: none; }
+  .cover-topics strong, .cover-topics small { display: block; }
+  .cover-topics strong { font-size: 1.08rem; line-height: 1.25; }
+  .cover-topics small { font-size: .88rem; color: #595347; margin-top: .13rem; }
+  .cover-topics b { color: #243cce; font-size: 1.35rem; }
+  .cover-topics a:hover, .cover-topics a:focus-visible { background: #fff4b2; }
+  .guide-cover a:focus-visible { outline: 3px solid #243cce; outline-offset: 3px; }
+  @media (max-width: 710px) {
+    .cover-grid { grid-template-columns: minmax(0,1fr); gap: 1.9rem; }
+    .cover-copy h1 { max-width: 13ch; }
+    .cover-topics a { padding-block: .6rem; }
+  }
+</style>

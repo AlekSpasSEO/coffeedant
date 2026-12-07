@@ -16,7 +16,7 @@ const attr = (node, name) => node.attrs?.find((a) => a.name === name)?.value;
 const htmlFiles = files(dist);
 let redirectCount=0;
 let bootstrap;
-const redirectTargets = {...journalRedirects, '/guides/': '/guide/'};
+const redirectTargets = {...journalRedirects, '/guide/': '/guides/'};
 for (const file of htmlFiles) {
   const nodes = descendants(parse(fs.readFileSync(file, 'utf8')));
   const route=`/${path.relative(dist,path.dirname(file)).split(path.sep).join('/')}/`;
