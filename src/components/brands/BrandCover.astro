@@ -1,0 +1,150 @@
+---
+import { formatBrandPriceDate, type BrandPage } from '../../lib/brand-page';
+import { brandPickImageSources } from '../../data/brand-pick-images';
+
+interface Props {
+  page: BrandPage;
+  directoryId: string;
+  finderHref?: string;
+  compareHref?: string;
+}
+
+const { page, directoryId, finderHref, compareHref } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (value: string) => value.startsWith('/') ? base + value : value;
+const reviewCount = page.reviews.length;
+const single = reviewCount === 1;
+const families = [...new Set(page.reviews.map(review => review.family))];
+const family = families.length === 1 ? families[0] : page.scope;
+const noun = family === 'grinder' ? 'grinder' : family === 'coffee-machine' ? 'brewer' : family === 'espresso-machine' ? 'espresso machine' : '';
+const familyName = noun ? noun + ' ' : '';
+const reviewLabel = single ? '1 review' : reviewCount + ' reviews';
+const pickHeading = single ? 'The reviewed model' : reviewCount <= 3 ? 'Choose by routine' : 'Three ways to start';
+const intro = page.summary || (!single && (family === 'grinder'
+  ? 'Weigh each dose or leave beans in the hopper? Compare how these grinders handle your morning coffee and your next change of beans.'
+  : family === 'coffee-machine'
+    ? 'Compare serving sizes, brewing steps and cleanup for the cups you make most often.'
+    : 'Start with the drinks you make and the steps you want to do yourself. Each review explains where a model fits into that routine.'));
+---
+
+<section class="brand-cover" aria-labelledby="brand-cover-title">
+  <div class="shell">
+    <nav class="brand-crumb" aria-label="Breadcrumb">
+      <a href={href('/brands/')}>Equipment brands</a><span aria-hidden="true">/</span><span aria-current="page">{page.name}</span>
+    </nav>
+    <div class="cover-top">
+      <div class="identity">
+        {page.logo && <img src={href(page.logo)} width="56" height="56" alt="" decoding="async" />}
+        <div>
+          <p>{page.name} {familyName}reviews</p>
+          {(page.country || page.founded) && <div class="heritage">
+            {page.country && <span>{page.country}</span>}
+            {page.founded && <a href={page.foundedSource}>{page.foundedLabel} {page.founded}</a>}
+          </div>}
+        </div>
+      </div>
+      <h1 id="brand-cover-title">{single ? 'Does' : 'Which'} {page.name}{!single && noun ? ' ' + noun : ''} {single ? 'fit' : 'fits'} <em>your</em> routine?</h1>
+      <div class="cover-intro">
+        {intro && <p>{intro}</p>}
+        <nav class="cover-actions" aria-label={page.name + ' review tools'}>
+          <a class="primary-action" href={single ? href(page.reviews[0].path) : '#' + directoryId}>{single ? 'Read the review' : 'Browse ' + reviewLabel}<span aria-hidden="true">{single ? '↗' : '↓'}</span></a>
+          {finderHref && <a class="text-action" href={href(finderHref)}>Use the finder <span aria-hidden="true">↓</span></a>}
+          {compareHref && <a class="text-action" href={href(compareHref)}>Compare models <span aria-hidden="true">↓</span></a>}
+        </nav>
+      </div>
+    </div>
+    {page.picks.length > 0 && <div class="brand-routes" aria-labelledby="brand-routes-title">
+      <div class="routes-heading">
+        <h2 id="brand-routes-title">{pickHeading}</h2>
+        {single && <span>{reviewLabel}</span>}
+      </div>
+      <ul class:list={['routes-list', { 'single-route': single, 'two-routes': page.picks.length === 2 }]} role="list">
+        {page.picks.map(({review, label, reason}, index) => (
+          <li class:list={['route-card', {'without-photo': !review.image}]}>
+            {review.image && <figure class="route-image">
+              <img src={href(review.image)} width="440" height="315" alt={page.name + ' ' + review.name} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+              {brandPickImageSources[review.path] && <figcaption class="photo-credit">Photo by <a href={brandPickImageSources[review.path].page}>{brandPickImageSources[review.path].maker}</a></figcaption>}
+            </figure>}
+            <div class="route-content">
+              <p class="route-label">{label}</p>
+              <h3><a href={href(review.path)}>{review.name}</a></h3>
+              <p class="route-reason">{reason}</p>
+              <div class="route-meta">
+                {typeof review.score === 'number' && <span class="route-score" aria-label={'Editorial rating ' + review.score.toFixed(1) + ' out of five'}><span aria-hidden="true">★</span> {review.score.toFixed(1)}/5</span>}
+                {review.priceChecked && review.price && <span class="route-price">{review.price}<small>Reference price · <time datetime={review.priceChecked}>{formatBrandPriceDate(review.priceChecked)}</time></small></span>}
+              </div>
+              <span class="review-cta" aria-hidden="true">Read review <b>↗</b></span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>}
+  </div>
+</section>
+
+<style>
+  .brand-cover { background: #fffefa; color: #211f1b; padding: 1.35rem 0 clamp(2.25rem, 4vw, 4rem); }
+  .brand-crumb { display: flex; align-items: baseline; flex-wrap: wrap; gap: .6rem; margin-bottom: clamp(1.3rem, 2.3vw, 2rem); font-size: .86rem; line-height: 1.4; color: #5b544b; }
+  .brand-crumb a, .heritage a, .text-action { text-underline-offset: .2em; }
+  .cover-top { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,.85fr); gap: .95rem clamp(1.8rem,6vw,6rem); align-items: end; }
+  .identity { grid-column: 1 / -1; display: flex; align-items: center; gap: .78rem; }
+  .identity img { flex: none; width: 50px; height: 50px; border: 1px solid #d6cebf; border-radius: 50%; padding: 7px; background: white; object-fit: contain; }
+  .identity p { margin: 0; font-size: .86rem; line-height: 1.3; color: #824021; font-weight: 760; }
+  .heritage { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .75rem; margin-top: .1rem; color: #60584a; font-size: .8rem; line-height: 1.35; }
+  h1 { max-width: 18ch; margin: 0; font: 900 clamp(2.8rem, 5.35vw, 5.3rem)/1.02 'Arial Black','Helvetica Neue',Arial,sans-serif; letter-spacing: -.072em; text-wrap: balance; overflow-wrap: anywhere; }
+  h1 em { display: inline-block; background: #243cce; color: #fff; padding: 0 .11em .065em .06em; transform: rotate(-3deg); font: italic 1.03em/.85 Georgia,'Times New Roman',serif; letter-spacing: -.065em; }
+  .cover-intro > p { max-width: 45ch; margin: 0; color: #4d473f; font-size: clamp(1rem,1.25vw,1.15rem); line-height: 1.5; }
+  .cover-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem 1.2rem; }
+  .cover-intro > p + .cover-actions { margin-top: 1rem; }
+  .cover-actions a { display: inline-flex; min-height: 44px; align-items: center; gap: .5rem; font-size: .95rem; line-height: 1.3; font-weight: 760; }
+  .primary-action { padding: .65rem 1.05rem; background: #243cce; color: white; border: 1px solid #18298c; box-shadow: 3px 3px #28231a; text-decoration: none; }
+  .primary-action:hover { background: #172eab; }
+  .text-action:hover, .brand-crumb a:hover, .heritage a:hover { color: #243cce; }
+  .brand-routes { margin-top: clamp(2rem,4vw,3.6rem); }
+  .routes-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; border-top: 2px solid #2e2a23; padding: .8rem 0 .9rem; }
+  .routes-heading h2 { margin: 0; font-size: clamp(1.55rem,2.5vw,2.3rem); line-height: 1.05; letter-spacing: -.055em; }
+  .routes-heading > span { color: #655c4c; font-size: .9rem; }
+  .routes-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.65rem,1.5vw,1.3rem); }
+  .two-routes { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .single-route { grid-template-columns: minmax(0,1fr); }
+  .route-card { position: relative; display: flex; flex-flow: column; min-width: 0; border: 1px solid #cfc7b7; background: #fbf9f2; }
+  .route-image { position: relative; display: grid; place-items: center; min-width: 0; margin: 0; padding: clamp(.8rem,1.75vw,1.4rem); background: white; border-bottom: 1px solid #e3dccd; }
+  .photo-credit { position: absolute; right: .4rem; bottom: .13rem; z-index: 1; background: rgba(255,255,255,.92); color: #5d574f; font-size: .65rem; line-height: 1.3; }
+  .photo-credit a { text-underline-offset: .12em; }
+  .route-card.without-photo { border-top: 3px solid #243cce; }
+  .route-image img { width: 100%; height: clamp(8rem,12.6vw,12rem); object-fit: contain; }
+  .route-content { display: flex; flex-direction: column; flex: 1; align-items: start; padding: clamp(1rem,1.6vw,1.5rem); }
+  .route-label { margin: 0 0 .48rem; font-size: .82rem; font-weight: 750; line-height: 1.35; color: #874629; }
+  h3 { margin: 0; font: 600 clamp(1.35rem,2.3vw,2.05rem)/1.08 Georgia, 'Times New Roman', serif; letter-spacing: -.043em; overflow-wrap: anywhere; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  .route-reason { margin: .65rem 0 1rem; line-height: 1.47; color: #4f493f; font-size: .98rem; }
+  .route-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1rem; margin-top: auto; font-variant-numeric: tabular-nums; }
+  .route-score, .route-price { color: #342e24; font-size: .9rem; line-height: 1.4; font-weight: 750; }
+  .route-score > span { color: #93481b; }
+  .route-price small { display: block; margin-top: .05rem; font-size: .74rem; line-height: 1.35; color: #655e55; font-weight: 500; }
+  .review-cta { display: inline-flex; gap: .35rem; align-items: center; margin-top: .85rem; color: #243c9c; font-weight: 750; font-size: .93rem; text-decoration: underline; text-underline-offset: .2em; }
+  .review-cta b { font-size: 1.05em; }
+  .route-card:hover { border-color: #625342; }
+  .route-card:hover h3 a, h3 a:focus-visible { color: #243c9c; text-decoration: underline; text-underline-offset: .12em; }
+  .brand-cover a:focus-visible { outline: 3px solid #243cce; outline-offset: 3px; }
+  .route-card:focus-within { outline: 3px solid #243cce; outline-offset: 2px; }
+  .single-route .route-card:not(.without-photo) { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
+  .single-route .route-image { border-bottom: 0; border-right: 1px solid #e3dccd; }
+  .single-route .route-image img { height: clamp(10.5rem,19vw,16.5rem); }
+  .single-route .route-content { align-self: center; }
+  @media (max-width: 800px) {
+    .cover-top { grid-template-columns: minmax(0,1fr); }
+    h1 { max-width: 19ch; }
+    .cover-intro > p { max-width: 58ch; }
+    .routes-list { gap: .65rem; }
+  }
+  @media (max-width: 670px) {
+    .brand-cover { padding-top: .9rem; }
+    .routes-list, .two-routes { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+    .single-route .route-card:not(.without-photo) { display: flex; }
+    .single-route .route-image { border-right: 0; border-bottom: 1px solid #e3dccd; }
+    .route-image img, .single-route .route-image img { height: 10rem; }
+    .single-route .route-content { align-self: stretch; }
+  }
+</style>

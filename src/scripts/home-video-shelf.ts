@@ -23,9 +23,14 @@ function setupShelf(root: HTMLElement) {
     .replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   function loadLibrary() {
     if (!indexRequest) {
-      indexRequest = fetch(root.dataset.endpoint!).then(async response => {
+      const local = root.querySelector('[data-brand-video-list]');
+      const library: Promise<ShelfVideo[]> = local
+        ? Promise.resolve().then(() => JSON.parse(local.textContent!))
+        : fetch(root.dataset.endpoint!).then(response => {
         if (!response.ok) throw new Error('Video library unavailable');
-        const records: ShelfVideo[] = await response.json();
+        return response.json();
+      });
+      indexRequest = library.then(records => {
         return records.map(video => ({ video, words: normalize([video.title, video.credit, video.topics].join(' ')) }));
       }).catch(error => {
         indexRequest = undefined;
@@ -145,6 +150,6 @@ function setupShelf(root: HTMLElement) {
   previous.addEventListener('click', () => { page--; renderPage(); });
   next.addEventListener('click', () => { page++; renderPage(); });
   window.addEventListener('pagehide', () => stopPlayer());
-  form.hidden = false;
+  form.hidden = root.hasAttribute('data-single-video');
 }
 document.querySelectorAll<HTMLElement>('[data-video-shelf]').forEach(setupShelf);

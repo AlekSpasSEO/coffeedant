@@ -1,197 +1,209 @@
 ---
 import HomeLayout from '../../layouts/HomeLayout.astro';
-import a from '../../data/pages-a.json';
-import b from '../../data/pages-b.json';
-import { brands, machinePagesForBrand } from '../../data/catalog';
-import { modernReviews } from '../../data/review-registry';
+import { brands } from '../../data/catalog';
 import { brandNavigation } from '../../data/brand-navigation';
+import { homeBrandIdentities } from '../../data/home-brand-identities';
+import { getReviewRouteDefinition } from '../../data/review-routes';
 
-const base = import.meta.env.BASE_URL;
-const pages = [...a, ...b, ...modernReviews.map((review) => ({ path: review.slug, title: review.title }))];
-const mappedBrands = brands.map((brand) => ({
-  ...brand,
-  count: machinePagesForBrand(brand, pages).length,
-  workflow: brand.position < 35 ? 'easy' : brand.position > 70 ? 'control' : 'balanced',
-  tiers: [brand.range.startsWith('$–') ? 'entry' : '', brand.range.includes('$$') ? 'mid' : '', brand.range.includes('$$$') ? 'premium' : ''].filter(Boolean).join(' '),
-}));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (path: string) => base + '/' + path.replace(/^\/+/, '');
+const equipment = { 'espresso-machine': 'Espresso machines', grinder: 'Grinders', 'coffee-machine': 'Coffee makers' };
+const styles = { easy: 'Convenience first', balanced: 'Balanced', control: 'Hands-on' };
+const priceTiers = { entry: 'Entry level', mid: 'Mid-range', premium: 'Premium' };
+const editorial = new Map(brands.map(brand => [brand.slug, brand]));
+const directory = brandNavigation.map(brand => {
+  const profile = editorial.get(brand.slug);
+  const workflow = profile && (profile.position < 35 ? 'easy' : profile.position > 70 ? 'control' : 'balanced');
+  const levels = (profile?.range.match(/\$+/g) ?? []).map(level => level.length);
+  const low = Math.min(...levels), high = Math.max(...levels);
+  const tiers = [low === 1 && 'entry', low <= 2 && high >= 2 && 'mid', high >= 3 && 'premium'].filter(Boolean);
+  const models = brand.reviews.map(review => {
+    const family = getReviewRouteDefinition(review.slug)?.family;
+    if (!family) throw new Error('Missing equipment family for ' + review.slug);
+    return {path: review.slug, name: review.model, family};
+  });
+  const families = [...new Set(models.map(model => model.family))];
+  return { ...brand, models, families, workflow, tiers, profile, logo: homeBrandIdentities[brand.slug]?.logo };
+});
+const totalReviews = directory.reduce((total, brand) => total + brand.models.length, 0);
+const shortcuts = ['breville', 'de-longhi', 'krups'].map(slug => directory.find(brand => brand.slug === slug)!);
+const description = 'Find equipment reviews by brand or model. Browse espresso machines, coffee makers and grinders, then compare the reviewed models from each manufacturer.';
+const schema = {'@context':'https://schema.org','@type':'CollectionPage',url:'https://coffeedant.com/brands/',name:'Coffee equipment brands',description,
+  hasPart:directory.map(brand=>({'@type':'WebPage',url:'https://coffeedant.com'+brand.path,name:brand.name+' equipment reviews'}))};
 ---
-<HomeLayout
-  title={`Coffee Equipment Brands: Browse ${brandNavigation.length} Manufacturers | Coffeedant`}
-  description="Compare espresso machine brands by workflow, price position, strengths, and trade-offs, then browse every Coffeedant review by manufacturer."
-  canonicalPath="/brands/"
->
-  <main id="main-content">
-    <section class="hub-hero">
-      <div class="shell hub-hero-grid">
-        <div>
-          <p class="eyebrow">{brandNavigation.length} manufacturers · one useful map</p>
-          <h1>Brands without the fan club.</h1>
-          <p class="hero-copy">Start with the workflow you want. Then find the manufacturers that build around it.</p>
-        </div>
-        <div class="hub-stamp"><strong>{brandNavigation.reduce((sum, brand) => sum + brand.reviews.length, 0)}</strong><span>equipment reviews organized</span></div>
+<HomeLayout title={`Coffee Equipment Brands: Browse ${directory.length} Manufacturers | Coffeedant`} description={description} canonicalPath="/brands/">
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  <main id="main-content" class="brand-library">
+    <section class="library-cover" aria-labelledby="brands-heading">
+      <div class="shell cover-layout">
+        <header>
+          <h1 id="brands-heading">Find your coffee equipment <em>by brand.</em></h1>
+          <p>Shopping for your first machine or looking up a model you already own? Explore {totalReviews} equipment reviews from {directory.length} brands.</p>
+          <a class="browse-link" href="#brand-directory-title">Browse all brands <span aria-hidden="true">↓</span></a>
+        </header>
+        <nav class="featured-makers" aria-label="Featured brand guides">
+          <h2>Featured brand guides</h2>
+          <ul>{shortcuts.map(brand => <li><a href={href(brand.path)}>
+            {brand.logo && <img src={href(brand.logo)} width="48" height="48" alt="" />}
+            <span><strong>{brand.name}</strong><small>{brand.models.length} reviews</small></span><b aria-hidden="true">→</b>
+          </a></li>)}</ul>
+        </nav>
       </div>
     </section>
 
-    <section class="section section-compact brand-finder" aria-labelledby="brand-finder-title">
+    <section class="makers" aria-labelledby="brand-directory-title">
       <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">01 / Find your lane</span>
-          <h2 id="brand-finder-title">Filter by ownership style.</h2>
-          <p>Use brands as a second filter after you know how involved you want to be.</p>
-        </div>
-        <form class="brand-filter-controls">
-          <fieldset>
-            <legend>Workflow</legend>
-            <label><input type="radio" name="brand-workflow" value="all" checked /><span>All</span></label>
-            <label><input type="radio" name="brand-workflow" value="easy" /><span>Easy</span></label>
-            <label><input type="radio" name="brand-workflow" value="balanced" /><span>Balanced</span></label>
-            <label><input type="radio" name="brand-workflow" value="control" /><span>Control</span></label>
-          </fieldset>
-          <fieldset>
-            <legend>Price position</legend>
-            <label><input type="radio" name="brand-tier" value="all" checked /><span>All</span></label>
-            <label><input type="radio" name="brand-tier" value="entry" /><span>Entry</span></label>
-            <label><input type="radio" name="brand-tier" value="mid" /><span>Mid</span></label>
-            <label><input type="radio" name="brand-tier" value="premium" /><span>Premium</span></label>
-          </fieldset>
+        <h2 id="brand-directory-title">Equipment brand directory</h2>
+        <form id="brand-directory-filters" role="search" aria-label="Filter equipment brands" hidden>
+          <label>Brand or model<input type="search" name="query" aria-controls="maker-cards" placeholder="Try Gaggia, Bambino or K-Ultra" autocomplete="off" /></label>
+          <label>Equipment type<select name="family" aria-controls="maker-cards">
+            <option value="">All equipment</option>{Object.entries(equipment).map(([id, label]) => <option value={id}>{label}</option>)}
+          </select></label>
+          <label>Espresso workflow<select name="workflow" aria-controls="maker-cards">
+            <option value="">Any workflow</option>{Object.entries(styles).map(([id, label]) => <option value={id}>{label}</option>)}
+          </select></label>
+          <label>Espresso price tier<select name="tier" aria-controls="maker-cards">
+            <option value="">Any price tier</option>{Object.entries(priceTiers).map(([id, label]) => <option value={id}>{label}</option>)}
+          </select></label>
         </form>
-        <div class="brand-filter-result"><strong id="brand-filter-count" data-label-one="brand" data-label-many="brands">{mappedBrands.length} brands</strong><span>matching this ownership style</span></div>
-        <div class="brand-filter-list">
-          {mappedBrands.map((brand) => (
-            <a href={`${base}${brand.path.replace(/^\//, '')}`} data-workflow={brand.workflow} data-tiers={brand.tiers}>
-              <strong>{brand.name}</strong><span>{brand.bestFor}</span><b>→</b>
+        <div class="status-row">
+          <p role="status" aria-live="polite" aria-atomic="true" id="brand-filter-count">{directory.length} brands · {totalReviews} reviews</p>
+          <button type="reset" form="brand-directory-filters" data-clear hidden>Clear filters</button>
+        </div>
+        <ul class="maker-cards" id="maker-cards" role="list">
+          {directory.map(brand => <li class="maker-card" data-maker={brand.name} data-workflow={brand.workflow || ''} data-tiers={brand.tiers.join(' ')}>
+            <a class="maker-title-link" href={href(brand.path)}>
+              <span class="maker-logo">{brand.logo ? <img src={href(brand.logo)} width="64" height="64" loading="lazy" decoding="async" alt="" /> : <b aria-hidden="true">{brand.name.slice(0,1)}</b>}</span>
+              <h3>{brand.name}</h3><span aria-hidden="true" class="arrow">↗</span>
             </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact" aria-labelledby="brand-map-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">02 / Brand map</span>
-          <h2 id="brand-map-title">Convenience to control.</h2>
-          <p>This is a workflow map, not a quality ranking. The right end asks more of you and gives more back.</p>
-        </div>
-        <div class="brand-map-head"><span>Push-button ease</span><span>Hands-on control</span></div>
-        <div class="brand-map">
-          {mappedBrands.slice().sort((x, y) => x.position - y.position).map((brand) => (
-            <a href={`${base}${brand.path.replace(/^\//, '')}`} class="brand-map-row">
-              <strong>{brand.name}</strong>
-              <span class="brand-map-track"><i style={`width: ${brand.position}%`}></i><b style={`left: ${brand.position}%`}></b></span>
-              <span>{brand.count} reviews</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact" aria-labelledby="brand-logic-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">03 / Three brand families</span>
-          <h2 id="brand-logic-title">What are you paying for?</h2>
-          <p>Most manufacturers make one of these promises. Some successfully bridge two.</p>
-        </div>
-        <div class="principle-grid brand-family-grid">
-          <article><span>Easy</span><h3>Fewer daily decisions</h3><p>Grinding, dosing, brewing, and milk are coordinated for speed and repeatability.</p><small>Jura · Philips · Bosch</small></article>
-          <article><span>Balanced</span><h3>Guidance with control</h3><p>The machine removes awkward steps but still lets the user shape extraction and milk.</p><small>Breville · De'Longhi · Gaggia</small></article>
-          <article><span>Control</span><h3>Hardware that gets out of the way</h3><p>The grinder and user lead. The machine supplies stable heat, pressure, and steam.</p><small>ECM · Profitec · Lelit</small></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact comparison-section" aria-labelledby="brand-table-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">04 / Comparison table</span>
-          <h2 id="brand-table-title">All brands at a glance.</h2>
-          <p>Use this to build a small consideration set, then open the detailed brand pages.</p>
-        </div>
-        <div class="table-scroll">
-          <table class="comparison-table brand-comparison-table" aria-label="Espresso machine brand comparison">
-            <thead><tr><th>Brand</th><th>Primary system</th><th>Price</th><th>Best for</th><th>Reviews</th></tr></thead>
-            <tbody>{mappedBrands.map((brand) => (
-              <tr>
-                <th scope="row" data-label="Brand"><a href={`${base}${brand.path.replace(/^\//, '')}`}>{brand.name} →</a></th>
-                <td data-label="Primary system">{brand.system}</td>
-                <td data-label="Price">{brand.range}</td>
-                <td data-label="Best for">{brand.bestFor}</td>
-                <td data-label="Reviews">{brand.count}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section guides" aria-labelledby="brand-directory-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">05 / Directory</span>
-          <h2 id="brand-directory-title">Choose a manufacturer.</h2>
-          <p>Browse every brand and its reviews, with detailed brand guides where available.</p>
-        </div>
-        <div class="brand-directory">
-          {brandNavigation.map((brand, index) => (
-            <a href={`${base}${brand.path.replace(/^\//, '')}`}>
-              <span class="brand-directory-number">{String(index + 1).padStart(2, '0')}</span>
-              <div><strong>{brand.name}</strong>{brand.country && <small>{brand.country}</small>}</div>
-              <p>{brand.hasGuide ? 'Brand guide' : 'Reviews'}</p>
-              <b>{brand.reviews.length}</b>
-              <i aria-hidden="true">→</i>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-    <section class="section section-compact" aria-labelledby="brand-reviews-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">06 / Reviews</span>
-          <h2 id="brand-reviews-title">Every review by brand.</h2>
-          <p>Explore espresso machines, coffee makers and grinders from each manufacturer.</p>
-        </div>
-        <div class="brand-review-directory">
-          {brandNavigation.map((brand) => (
-            <section id={`reviews-${brand.slug}`} aria-labelledby={`reviews-title-${brand.slug}`}>
-              <h3 id={`reviews-title-${brand.slug}`}>{brand.name}</h3>
-              <ul>{brand.reviews.map((review) => (
-                <li><a href={`${base}${review.slug.replace(/^\//, '')}`}>{review.model}</a></li>
-              ))}</ul>
-            </section>
-          ))}
-        </div>
+            <p class="maker-type">{brand.families.map(family=>equipment[family]).join(' · ')}</p>
+            {brand.workflow && brand.profile && <p class="maker-position">{styles[brand.workflow]} <span aria-hidden="true">·</span> <span aria-label={`Espresso price position ${brand.profile.range}`}>{brand.profile.range}</span></p>}
+            <details id={`reviews-${brand.slug}`} class="maker-models">
+              <summary id={`reviews-title-${brand.slug}`}><span>See {brand.models.length === 1 ? '1 review' : brand.models.length + ' reviews'}</span></summary>
+              <ul>{brand.models.map(model => <li data-family={model.family}><a href={href(model.path)}>{model.name}</a></li>)}</ul>
+            </details>
+          </li>)}
+        </ul>
+        <p class="empty-state" data-empty hidden>No brands match. Try another model name or clear a filter.</p>
       </div>
     </section>
   </main>
-
-  <script>
-    const brandFilter = document.querySelector<HTMLFormElement>('.brand-filter-controls');
-    const brandCards = Array.from(document.querySelectorAll<HTMLElement>('.brand-filter-list > a'));
-    const brandCount = document.querySelector<HTMLElement>('#brand-filter-count');
-
-    const applyBrandFilter = () => {
-      const workflow = brandFilter?.querySelector<HTMLInputElement>('input[name="brand-workflow"]:checked')?.value ?? 'all';
-      const tier = brandFilter?.querySelector<HTMLInputElement>('input[name="brand-tier"]:checked')?.value ?? 'all';
-      let visible = 0;
-      brandCards.forEach((card) => {
-        const workflowMatch = workflow === 'all' || card.dataset.workflow === workflow;
-        const tierMatch = tier === 'all' || card.dataset.tiers?.split(' ').includes(tier);
-        card.hidden = !(workflowMatch && tierMatch);
-        if (!card.hidden && card.closest('.brand-filter-list')) visible += 1;
-      });
-      if (brandCount) brandCount.textContent = `${visible} ${visible === 1 ? brandCount.dataset.labelOne ?? 'brand' : brandCount.dataset.labelMany ?? 'brands'}`;
-    };
-
-    brandFilter?.addEventListener('change', applyBrandFilter);
-  </script>
 </HomeLayout>
 
+<script>
+  const scope = document.querySelector<HTMLElement>('.brand-library');
+  const form = scope?.querySelector<HTMLFormElement>('#brand-directory-filters');
+  if (scope && form) {
+    const search = form.elements.namedItem('query') as HTMLInputElement;
+    const family = form.elements.namedItem('family') as HTMLSelectElement;
+    const workflow = form.elements.namedItem('workflow') as HTMLSelectElement;
+    const tier = form.elements.namedItem('tier') as HTMLSelectElement;
+    const clear = scope.querySelector<HTMLButtonElement>('[data-clear]')!;
+    const empty = scope.querySelector<HTMLElement>('[data-empty]')!;
+    const status = scope.querySelector<HTMLElement>('#brand-filter-count')!;
+    const normalize = (v: string) => v.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+    const cards = [...scope.querySelectorAll<HTMLElement>('[data-maker]')].map(element => ({
+      element, name: normalize(element.dataset.maker!), list: element.querySelector('details')!, label: element.querySelector('summary span')!,
+      models: [...element.querySelectorAll<HTMLElement>('[data-family]')].map(row => ({row, family: row.dataset.family, name: normalize(row.textContent ?? '')})),
+    }));
+    function apply() {
+      const otherEquipment = family.value !== '' && family.value !== 'espresso-machine';
+      workflow.disabled = tier.disabled = otherEquipment;
+      if (otherEquipment) workflow.value = tier.value = '';
+      const terms = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+      let brands = 0, reviews = 0;
+      for (const card of cards) {
+        const styleMatch = !workflow.value || card.element.dataset.workflow === workflow.value;
+        const tierMatch = !tier.value || card.element.dataset.tiers!.split(' ').includes(tier.value);
+        let shown = 0;
+        for (const model of card.models) {
+          const matched = styleMatch && tierMatch && (!family.value || family.value === model.family) &&
+            terms.every(term => card.name.includes(term) || model.name.includes(term) || (card.name + model.name).includes(term));
+          model.row.hidden = !matched;
+          if (matched) shown++;
+        }
+        card.element.hidden = shown === 0;
+        if (shown) brands++;
+        reviews += shown;
+        const matching = shown < card.models.length ? ' matching' : '';
+        card.label.textContent = `See ${shown}${matching} ${shown === 1 ? 'review' : 'reviews'}`;
+      }
+      status.textContent = `${brands} ${brands === 1 ? 'brand' : 'brands'} · ${reviews} ${reviews === 1 ? 'review' : 'reviews'}`;
+      clear.hidden = !(search.value || family.value || workflow.value || tier.value);
+      empty.hidden = brands !== 0;
+    }
+    function restoreBookmark() {
+      const target = cards.find(card => '#' + card.list.id === location.hash);
+      if (!target) return;
+      if (target.element.hidden || target.models.some(model => model.row.hidden)) {
+        search.value = family.value = workflow.value = tier.value = '';
+        apply();
+      }
+      target.list.open = true;
+      target.list.scrollIntoView({block:'start'});
+    }
+    // This directory filters its static model lists in place, including on Enter.
+    form.addEventListener('submit', event => { event.preventDefault(); apply(); });
+    search.addEventListener('input', apply);
+    form.addEventListener('change', apply);
+    form.addEventListener('reset', () => {
+      requestAnimationFrame(() => { apply(); search.focus({preventScroll:true}); });
+    });
+    window.addEventListener('hashchange', restoreBookmark);
+    form.hidden = false;
+    apply();
+    restoreBookmark();
+  }
+</script>
+
 <style>
-  .brand-review-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
-  .brand-review-directory section { border-top: 2px solid currentColor; padding-top: 16px; scroll-margin-top: 100px; }
-  .brand-review-directory h3 { margin: 0 0 12px; }
-  .brand-review-directory ul { margin: 0; padding-left: 20px; }
-  .brand-review-directory a { display: inline-block; padding: 8px 0; }
+  .brand-library { background: #fffefa; color: #242119; }
+  .brand-library [hidden] { display: none; }
+  .library-cover { padding-block: clamp(2rem,5vw,5.1rem); }
+  .cover-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(16rem,.75fr); gap:clamp(2rem,7vw,6.5rem); align-items:center; }
+  .cover-layout h1 { max-width:13.4ch; margin:0; font:900 clamp(3.15rem,6.6vw,6.3rem)/.98 'Arial Black','Helvetica Neue',Arial,sans-serif; letter-spacing:-.072em; }
+  .cover-layout h1 em { display:inline-block; padding:.02em .12em .09em .07em; background:#243cce; color:#fff; transform:rotate(-2.5deg); font:italic 1em/.86 Georgia,serif; letter-spacing:-.06em; }
+  .cover-layout header p { max-width:48ch; margin:1.25rem 0; color:#514b3f; font-size:clamp(1rem,1.4vw,1.16rem); }
+  .browse-link { display:inline-flex; align-items:center; gap:.65rem; min-height:44px; padding:.5rem 1rem; background:#243cce; color:white; box-shadow:3px 3px 0 #252117; font-weight:750; text-decoration:none; }
+  .featured-makers h2 { margin:0 0 .65rem; font-size:clamp(1.4rem,2.35vw,1.9rem); letter-spacing:-.05em; }
+  .featured-makers ul { padding:0; margin:0; list-style:none; border-top:2px solid #322d21; }
+  .featured-makers li { border-bottom:1px solid #c7beab; }
+  .featured-makers a { display:flex; align-items:center; gap:.8rem; padding:.55rem .35rem; min-height:52px; color:inherit; text-decoration:none; }
+  .featured-makers a:hover { background:#f6f0dd; }
+  .featured-makers img, .maker-logo img { object-fit:contain; }
+  .featured-makers img { padding:.2rem; }
+  .featured-makers strong,.featured-makers small { display:block; line-height:1.3; }
+  .featured-makers small { color:#5b5244; font-size:.81rem; }
+  .featured-makers b, .arrow { margin-left:auto; color:#263aad; }
+  .makers { background:#f4f1e8; border-top:1px solid #d3ccbc; padding-block:clamp(2.2rem,5vw,4.5rem); }
+  .makers h2 { margin:0; font-size:clamp(2.1rem,4.2vw,3.6rem); line-height:1.08; letter-spacing:-.06em; }
+  #brand-directory-title, .maker-models { scroll-margin-top:6rem; }
+  #brand-directory-filters { display:grid; grid-template-columns:minmax(14rem,1.4fr) repeat(3,minmax(0,1fr)); gap:.7rem; margin:1.4rem 0; }
+  #brand-directory-filters[hidden] { display:none; }
+  #brand-directory-filters label { display:grid; gap:.3rem; font-size:.9rem; font-weight:700; }
+  #brand-directory-filters select,#brand-directory-filters input { min-width:0; width:100%; height:46px; padding:.5rem .65rem; border:1px solid #a09785; border-radius:2px; background:#fffefa; color:inherit; font:400 .98rem/1.35 'Helvetica Neue',Arial,sans-serif; }
+  #brand-directory-filters select:disabled { color:#777167; background:#eae7df; border-color:#ccc5b7; }
+  .status-row { display:flex; justify-content:space-between; align-items:center; min-height:49px; margin-top:1rem; border-top:2px solid #373223; }
+  .status-row p { margin:0; font-size:.93rem; font-weight:700; color:#514735; }
+  .status-row button { min-height:44px; padding:0 .15rem; background:none; border:none; color:#2036a2; cursor:pointer; text-decoration:underline; font:inherit; font-size:.93rem; }
+  .maker-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; gap:.85rem; margin:0; padding:0; list-style:none; }
+  .maker-card { display:flex; flex-direction:column; min-width:0; padding:clamp(.75rem,1.45vw,1.2rem); border:1px solid #d0c8b8; background:#fffefa; }
+  .maker-title-link { display:flex; align-items:center; gap:.6rem; color:inherit; text-decoration:none; min-height:50px; }
+  .maker-title-link h3 { margin:0; font:600 clamp(1.16rem,1.65vw,1.48rem)/1.12 Georgia,serif; letter-spacing:-.045em; overflow-wrap:anywhere; }
+  .maker-title-link:hover h3 { color:#2338a9; text-decoration:underline; text-underline-offset:.12em; }
+  .maker-logo { display:grid; place-items:center; flex:0 0 48px; width:48px; height:48px; overflow:hidden; padding:5px; border:1px solid #d6d0c2; border-radius:50%; background:white; }
+  .maker-logo img { max-height:100%; width:100%; height:100%; }
+  .arrow { flex:none; font-size:1.15rem; }
+  .maker-type { margin:.65rem 0 .3rem; font-size:.88rem; font-weight:650; color:#514535; }
+  .maker-position { margin:0 0 .35rem; font-size:.82rem; line-height:1.4; color:#635b4e; }
+  .maker-models { margin-top:.4rem; border-top:1px solid #ded7c7; }
+  .maker-models summary { min-height:44px; padding:.64rem 0 .4rem; cursor:pointer; font-size:.89rem; font-weight:700; color:#243aa8; }
+  .maker-models ul { list-style:none; padding:0; }
+  .maker-models li { border-top:1px solid #e0dbcf; }
+  .maker-models a { display:inline-block; min-height:44px; padding:.52rem 0; line-height:1.4; color:#3c3529; text-underline-offset:.15em; overflow-wrap:anywhere; }
+  .empty-state { padding:1rem; border:1px solid #d3cbb9; background:white; }
+  .brand-library :focus-visible { outline:3px solid #243cce; outline-offset:2px; }
+  @media(max-width:990px) { .maker-cards {grid-template-columns:repeat(3,minmax(0,1fr));} #brand-directory-filters {grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media(max-width:750px) { .cover-layout {grid-template-columns:1fr;gap:1.7rem;} .maker-cards {grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media(max-width:560px) { .maker-cards,#brand-directory-filters {grid-template-columns:1fr;} #brand-directory-filters select,#brand-directory-filters input {font-size:1rem;} .maker-logo {width:54px;height:54px;flex-basis:54px;} }
 </style>

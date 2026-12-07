@@ -1,6 +1,8 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const grinders = [
+interface Props { brand?: string; paths?: string[] }
+const { brand, paths } = Astro.props;
+const catalog = [
   { name: '1Zpresso K-Ultra', type: 'Manual', best: 'Travel and quiet precision', compromise: 'Physical effort for every dose', path: '/grinder/1zpresso-k-ultra/', tags: 'manual espresso broad' },
   { name: 'Baratza Encore ESP', type: 'Electric', best: 'An approachable first espresso grinder', compromise: 'Less suited to frequent bean switching', path: '/grinder/baratza-encore-esp/', tags: 'electric espresso value broad' },
   { name: 'Baratza Encore ESP Pro', type: 'Electric', best: 'Stepless espresso and filter adjustment', compromise: 'Auto-stop and grounds spray need a workflow check', path: '/grinder/baratza-encore-esp-pro/', tags: 'electric espresso single-dose broad' },
@@ -11,17 +13,21 @@ const grinders = [
   { name: 'Timemore Sculptor', type: 'Electric', best: 'Low-retention workflow and adjustment', compromise: 'More setup and a higher spend', path: '/grinder/timemore-sculptor/', tags: 'electric espresso single-dose upgrade' },
   { name: 'Mazzer Philos I200D', type: 'Electric', best: 'Burr-choice clarity and front-access cleaning', compromise: 'Large footprint and official US page unavailable at the check', path: '/grinder/mazzer-philos/', tags: 'electric espresso single-dose broad upgrade' },
 ];
+const grinders = paths ? catalog.filter(grinder => paths.includes(grinder.path)) : catalog;
+const showPower = new Set(grinders.map(grinder => grinder.type)).size > 1;
+const priorities = [['value', 'Value'], ['single-dose', 'Single dose'], ['broad', 'Broad use']]
+  .filter(([tag]) => !brand || grinders.some(grinder => grinder.tags.split(' ').includes(tag)));
 ---
 
 <section id="grinder-finder" class="section section-compact grinder-finder" aria-labelledby="grinder-finder-title">
   <div class="shell">
     <div class="section-heading">
-      <h2 id="grinder-finder-title">Coffee grinder finder</h2>
-      <p>Choose hand or electric, then narrow the list by what matters most to you.</p>
+      <h2 id="grinder-finder-title">{brand ? `${brand} grinder finder` : 'Coffee grinder finder'}</h2>
+      <p>{brand ? 'Choose what matters most when you grind your coffee.' : 'Choose hand or electric, then narrow the list by what matters most to you.'}</p>
     </div>
     <form class="catalog-filter-controls grinder-controls">
-      <fieldset><legend>Power</legend><label><input type="radio" name="grinder-power" value="all" checked /><span>All</span></label><label><input type="radio" name="grinder-power" value="manual" /><span>Manual</span></label><label><input type="radio" name="grinder-power" value="electric" /><span>Electric</span></label></fieldset>
-      <fieldset><legend>Priority</legend><label><input type="radio" name="grinder-focus" value="all" checked /><span>All</span></label><label><input type="radio" name="grinder-focus" value="value" /><span>Value</span></label><label><input type="radio" name="grinder-focus" value="single-dose" /><span>Single dose</span></label><label><input type="radio" name="grinder-focus" value="broad" /><span>Broad use</span></label></fieldset>
+      <fieldset hidden={!showPower}><legend>Power</legend><label><input type="radio" name="grinder-power" value="all" checked /><span>All</span></label><label><input type="radio" name="grinder-power" value="manual" /><span>Manual</span></label><label><input type="radio" name="grinder-power" value="electric" /><span>Electric</span></label></fieldset>
+      <fieldset><legend>Priority</legend><label><input type="radio" name="grinder-focus" value="all" checked /><span>All</span></label>{priorities.map(([value,label]) => <label><input type="radio" name="grinder-focus" value={value} /><span>{label}</span></label>)}</fieldset>
     </form>
     <output class="grinder-count" aria-live="polite">Showing all {grinders.length} grinders</output>
     <div class="editorial-card-grid grinder-card-grid">
@@ -64,4 +70,5 @@ const grinders = [
 <style>
   .grinder-count { display: block; margin-top: 1rem; font-weight: 650; }
   #grinder-finder { scroll-margin-top: 6rem; }
+  .grinder-controls [hidden] { display:none; }
 </style>

@@ -1,168 +1,83 @@
 ---
 import HomeLayout from '../layouts/HomeLayout.astro';
-import MachineComparisonLinks from './MachineComparisonLinks.astro';
+import BrandCover from './brands/BrandCover.astro';
+import BrandReviews from './brands/BrandReviews.astro';
+import BrandMatchups from './brands/BrandMatchups.astro';
 import CoffeeFinder from './CoffeeFinder.astro';
-import type { Brand } from '../data/catalog';
-import { brandDetails, brands } from '../data/catalog';
-import { espressoBrandNavigation } from '../data/brand-navigation';
+import GrinderFinder from './GrinderFinder.astro';
+import HomeVideoShelf from './HomeVideoShelf.astro';
+import { getBrandPage, type BrandScope } from '../lib/brand-page';
+import { getBrandMatchups } from '../lib/brand-matchups';
+import { getBrandVideoShelf } from '../lib/home-videos';
+import { brandDetails } from '../data/catalog';
 
-const { brand } = Astro.props as { brand: Brand };
-const base = import.meta.env.BASE_URL;
-const machines = espressoBrandNavigation.find((entry) => entry.slug === brand.slug)?.reviews ?? [];
-const controlLabel = brand.position < 30 ? 'Convenience first' : brand.position > 75 ? 'Control first' : 'Balanced workflow';
-const details = brandDetails[brand.slug];
-const comparableBrands = [brand, ...brands
-  .filter((item) => item.slug !== brand.slug)
-  .sort((a, b) => Math.abs(a.position - brand.position) - Math.abs(b.position - brand.position))
-  .slice(0, 2)];
+interface Props {
+  slug: string; scope?: BrandScope; canonicalPath: string;
+  title?: string; description?: string; image?: string; imageAlt?: string;
+}
+const { slug, scope = 'all', canonicalPath } = Astro.props;
+const page = getBrandPage(slug, scope);
+const families = new Set(page.reviews.map(review => review.family));
+const noun = families.size > 1 ? 'coffee equipment' : families.has('grinder') ? 'coffee grinder'
+  : families.has('coffee-machine') ? 'coffee maker' : 'espresso machine';
+const count = page.reviews.length;
+const title = Astro.props.title ?? `${page.name} ${noun} reviews & buying guide | Coffeedant`;
+const description = Astro.props.description ?? (count === 1
+  ? `Read Coffeedant’s ${page.name} ${page.reviews[0].name} review to see how this ${noun} fits your routine, what it does well and what to check before buying.`
+  : `Choose among ${count} reviewed ${page.name} models. Explore their daily workflows, compare the options and find the full review of each ${noun} model.`);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const formatUrl = (path: string) => base + path;
+const espressoCount = page.reviews.filter(review => review.family === 'espresso-machine').length;
+const grinderCount = page.reviews.filter(review => review.family === 'grinder').length;
+const espressoFinder = espressoCount > 1;
+const grinderFinder = grinderCount > 1;
+const ownership = espressoCount && !Astro.slots.has('default') ? brandDetails[slug] : undefined;
+const matchups = getBrandMatchups(page);
+const videoReviews = [...new Set([...page.picks.map(pick => pick.review), ...page.reviews])];
+const videos = getBrandVideoShelf(videoReviews.map(review => ({path:review.path, name: page.name + ' ' + review.name})));
+const related = [
+  ...(families.has('espresso-machine') ? [{path:'/espresso-machine/', text:'Explore all espresso machines'}] : []),
+  ...(families.has('grinder') ? [{path:'/grinder/', text:'Explore all coffee grinders'}] : []),
+  ...(families.has('coffee-machine') ? [{path:'/coffee-machine/', text:'Explore all coffee makers'}] : []),
+];
+const firstImage = page.picks.find(p => p.review.image)?.review;
+const origin = 'https://coffeedant.com';
+const collection = {
+  '@context':'https://schema.org','@type':'CollectionPage',url:origin + canonicalPath,
+  name:page.name + ' ' + noun + ' reviews', description,
+  hasPart:page.reviews.map(review => ({'@type':'WebPage', url:origin + review.path, name:page.name + ' ' + review.name})),
+};
 ---
-<HomeLayout
-  title={`${brand.name} Espresso Machines: Compare the Lineup | Coffeedant`}
-  description={`${brand.name} espresso machines compared by workflow, price level, strengths, and trade-offs. Browse ${machines.length} Coffeedant reviews.`}
-  canonicalPath={brand.path}
->
+<HomeLayout title={title} description={description} canonicalPath={canonicalPath}
+  image={Astro.props.image ?? firstImage?.image} imageAlt={Astro.props.imageAlt ?? (firstImage && page.name + ' ' + firstImage.name)}>
+  <script type="application/ld+json" set:html={JSON.stringify(collection).replace(/</g, '\\u003c')} />
   <main id="main-content">
-    <section class="hub-hero hub-hero-brand">
-      <div class="shell hub-hero-grid">
-        <div>
-          <a class="back-link" href={`${base}brands/`}>← All brands</a>
-          <p class="eyebrow">{brand.country} · {brand.system}</p>
-          <h1>{brand.name}, mapped.</h1>
-          <p class="hero-copy">{brand.summary}</p>
-        </div>
-        <div class="hero-facts" aria-label={`${brand.name} overview`}>
-          <div><strong>{machines.length}</strong><span>machine reviews</span></div>
-          <div><strong>{brand.range}</strong><span>price position</span></div>
-          <div><strong>{controlLabel}</strong><span>workflow</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact" aria-labelledby="fit-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">01 / Brand fit</span>
-          <h2 id="fit-title">Where {brand.name} sits.</h2>
-          <p>Brand position is useful only when it helps you choose a daily routine.</p>
-        </div>
-
-        <div class="brand-fit-grid">
-          <div class="spectrum-card">
-            <div class="spectrum-labels"><span>Push-button ease</span><span>Hands-on control</span></div>
-            <div class="spectrum-line" aria-label={`${brand.name}: ${controlLabel}`}>
-              <span class="spectrum-marker" style={`left: ${brand.position}%`}><b>{brand.name}</b></span>
-            </div>
-            <p><strong>Best for:</strong> {brand.bestFor}</p>
-          </div>
-          <div class="fit-card fit-card-good">
-            <span class="fit-label">Why it belongs on a shortlist</span>
-            <ul>{brand.strengths.map((strength) => <li>{strength}</li>)}</ul>
-          </div>
-          <div class="fit-card fit-card-skip">
-            <span class="fit-label">The trade-off</span>
-            <p>{brand.tradeoff}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact brand-story" aria-labelledby="brand-story-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">02 / Brand approach</span>
-          <h2 id="brand-story-title">What {brand.name} actually builds for.</h2>
-          <p>The useful brand story is the one that changes ownership, not the one printed in a brochure.</p>
-        </div>
-        <div class="brand-story-grid">
-          <article><span>Design approach</span><p>{details?.approach ?? brand.summary}</p></article>
-          <article><span>Ownership reality</span><p>{details?.ownership ?? `The daily fit comes down to ${brand.bestFor.toLowerCase()}.`}</p></article>
-          <article><span>How to read the range</span><p>{details?.rangeLogic ?? `Start with ${brand.system.toLowerCase()}, then compare the models by routine.`}</p></article>
-        </div>
-      </div>
-    </section>
-
-    <CoffeeFinder
-      variant="banner"
-      brand={brand.name}
-      eyebrow={`${brand.name} Coffee Finder`}
-      heading={`Find the ${brand.name} machine that fits your routine.`}
-      intro={`Start with any constraint. This compact finder searches every ${brand.name} espresso-machine review; the full finder can compare the result with every brand.`}
-    />
-
-    <section class="section section-compact comparison-section" aria-labelledby="brand-compare-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">03 / Nearest alternatives</span>
-          <h2 id="brand-compare-title">Compare the lane.</h2>
-          <p>These brands sit closest on the convenience-to-control map. Similar position does not mean identical ownership.</p>
-        </div>
-        <div class="table-scroll">
-          <table class="comparison-table" aria-label={`${brand.name} and nearby brand alternatives`}>
-            <thead><tr><th>Brand</th><th>System</th><th>Price position</th><th>Best for</th><th></th></tr></thead>
-            <tbody>
-              {comparableBrands.map((item) => (
-                <tr class:list={{ 'current-row': item.slug === brand.slug }}>
-                  <th scope="row" data-label="Brand">{item.name}</th>
-                  <td data-label="System">{item.system}</td>
-                  <td data-label="Price position">{item.range}</td>
-                  <td data-label="Best for">{item.bestFor}</td>
-                  <td data-label="Brand page"><a href={`${base}${item.path.replace(/^\//, '')}`}>{item.slug === brand.slug ? 'Current' : 'Compare →'}</a></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="espresso-machine-reviews" class="section guides" aria-labelledby="models-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">04 / Reviews</span>
-          <h2 id="models-title">The {brand.name} lineup.</h2>
-          <p>Browse every {brand.name} espresso machine we’ve reviewed.</p>
-        </div>
-        {machines.length > 0 ? (
-          <div class="model-index">
-            {machines.map((machine, index) => (
-              <a href={`${base}${machine.slug.replace(/^\//, '')}`}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <strong>{machine.model}</strong>
-                <b aria-hidden="true">→</b>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <div class="empty-panel">
-            <strong>Reviews are being organized.</strong>
-            <p>Use the main machine guide to compare this brand with the rest of the catalog.</p>
-          </div>
-        )}
-      </div>
-    </section>
-
-    <section class="section section-compact" aria-labelledby="brand-check-title">
-      <div class="shell">
-        <div class="section-heading">
-          <span class="section-number">05 / Before you choose</span>
-          <h2 id="brand-check-title">Three checks.</h2>
-          <p>A logo should never make these decisions for you.</p>
-        </div>
-        <div class="principle-grid">
-          <article><span>01</span><h3>Choose the machine family</h3><p>{details?.rangeLogic ?? brand.system}</p></article>
-          <article><span>02</span><h3>Price the full setup</h3><p>Include the grinder, milk accessories, water treatment, cleaning supplies, and realistic service costs.</p></article>
-          <article><span>03</span><h3>Accept the compromise</h3><p>{brand.tradeoff}</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact">
-      <div class="shell next-step">
-        <div><p class="eyebrow">Still comparing?</p><h2>Put the brand second.</h2></div>
-        <p>Start with your routine, then use the brand as a filter. The main guide organizes machines by control, convenience, grinder setup, space, and budget.</p>
-        <a class="block-link" href={`${base}espresso-machine/`}>Open the machine guide →</a>
-      </div>
-    </section>
-    <MachineComparisonLinks brand={brand.name} heading={'Compare '+brand.name+' machines'}/>
+    <BrandCover page={page} directoryId="brand-reviews" finderHref={espressoFinder ? '#brand-finder' : grinderFinder ? '#grinder-finder' : undefined}
+      compareHref={matchups.directories.length ? '#brand-comparisons' : undefined} />
+    {espressoFinder && <div id="brand-finder"><CoffeeFinder variant="banner" brand={page.name} eyebrow="Espresso machine finder"
+      heading={`Narrow your ${page.name} shortlist`} intro="Choose your budget, how you like to make coffee, and the drinks you make most often." /></div>}
+    {grinderFinder && <GrinderFinder brand={page.name} paths={page.reviews.filter(review => review.family === 'grinder').map(review => review.path)} />}
+    <BrandMatchups page={page} matchups={matchups} />
+    <slot />
+    <BrandReviews page={page} />
+    {ownership && <aside class="ownership shell">
+      <details><summary>Owning a {page.name} espresso machine</summary>
+        <p>{ownership.ownership}</p><p>{ownership.rangeLogic}</p>
+      </details>
+    </aside>}
+    {videos.featured.length > 0 && <HomeVideoShelf brand={{name:page.name, videos}} />}
+    <nav class="brand-next shell" aria-label="Explore more equipment">
+      {related.map(link => <a href={formatUrl(link.path)}>{link.text} <span aria-hidden="true">→</span></a>)}
+      <a href={formatUrl('/brands/')}>All equipment brands <span aria-hidden="true">→</span></a>
+    </nav>
   </main>
 </HomeLayout>
+<style>
+  #brand-finder { scroll-margin-top: 6rem; }
+  .ownership { padding-block:1.3rem; }
+  .ownership details { border-block:1px solid #ccc4b3; }
+  .ownership summary { cursor:pointer; font-weight:750; padding:.9rem 0; }
+  .ownership p { max-width:76ch; }
+  .brand-next { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem 2rem; padding-block:1.4rem; }
+  .brand-next a { display:inline-flex; align-items:center; gap:.65rem; min-height:44px; font-weight:700; text-underline-offset:.18em; }
+</style>

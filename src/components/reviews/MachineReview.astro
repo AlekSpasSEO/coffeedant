@@ -3,6 +3,7 @@ import type { MachineReviewData } from '../../data/reviews';
 import { getReviewOverallScore } from '../../data/reviews';
 import { reviewInlineMedia } from '../../data/review-inline-media';
 import { getReviewRouteDefinition } from '../../data/review-routes';
+import { brandPageForReview } from '../../data/brand-navigation';
 import { getReviewPurchaseLinks } from '../../lib/amazon-affiliate';
 import CoffeeFinder from '../CoffeeFinder.astro';
 import ReviewSummary from './ReviewSummary.astro';
@@ -329,7 +330,7 @@ const schema = {
     <footer class="review-meta-footer">
       <span>Published <time datetime={review.published}>{formatDate(review.published)}</time></span>
       <span>Updated <time datetime={review.updated}>{formatDate(review.updated)}</time></span>
-      <a href={`${base}${review.brandPath.replace(/^\//, '')}`}>{guide?.brandLinkLabel ?? (compact ? `Compare both ${review.brand} models` : review.brandLinkLabel ?? `More ${review.brand} reviews`)}</a>
+      <a href={`${base}${(brandPageForReview(review.slug) ?? review.brandPath).replace(/^\//, '')}`}>{guide?.brandLinkLabel ?? `Explore the ${review.brand} lineup`}</a>
     </footer>
   </div>
 </main>

@@ -1,11 +1,13 @@
 ---
 import type { MachineReviewDraft } from '../../data/review-drafts';
+import { brandPageForReview } from '../../data/brand-navigation';
 import { tagVerifiedAmazonUsListing } from '../../lib/amazon-affiliate';
 import { machineDirectory, pairPath } from '../../lib/comparison-paths.mjs';
 import manifest from '../../data/commercial-machine-manifest.json';
 const { draft } = Astro.props as { draft: MachineReviewDraft };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonical = `https://coffeedant.com${draft.slug}`;
+const brandHub = brandPageForReview(draft.slug);
 const author = { '@type': 'Organization', '@id': 'https://coffeedant.com/#organization', name: 'Coffeedant', url: 'https://coffeedant.com/about/' };
 const schema = {
   '@context': 'https://schema.org', '@graph': [
@@ -71,6 +73,7 @@ const alternativePair = alternative ? pairPath(draft.id, alternative.id) : null;
         <p class="disclosure">As an Amazon Associate, Coffeedant earns from qualifying purchases. Check the seller’s condition, price and availability before ordering.</p>
       </aside>
     </div>
+    {brandHub && <p><a href={base + brandHub}>Explore the {draft.brand} lineup →</a></p>}
   </article>
 </main>
 

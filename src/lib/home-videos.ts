@@ -45,6 +45,12 @@ function buildVideoShelf(reviews: typeof products, featuredIds: string[]) {
   return { library: [...videos.values()], featured };
 }
 
+export function getBrandVideoShelf(reviews: Array<{path: string; name: string}>) {
+  const lineup = reviews.map(review => ({slug: review.path, name: review.name}));
+  const firstClips = lineup.flatMap(product => getProductVideos(product.slug).slice(0, 1).map(video => video.id));
+  return buildVideoShelf(lineup, firstClips);
+}
+
 export const coffeeVideoShelf = buildVideoShelf(products, [
   '2aIJAY3SJuU', 'd5niedTxpY4', 'i4hZ5aXYilY', 'FvyJI00Kryw', 'lVuyLaypVAc',
 ]);

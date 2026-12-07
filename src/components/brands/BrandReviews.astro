@@ -1,0 +1,181 @@
+---
+import { formatBrandPriceDate, type BrandPage } from '../../lib/brand-page';
+
+interface Props { page: BrandPage }
+const { page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const familyNames = {
+  'espresso-machine': 'Espresso machines',
+  grinder: 'Grinders',
+  'coffee-machine': 'Coffee makers',
+} as const;
+type Family = keyof typeof familyNames;
+const groups = (Object.keys(familyNames) as Family[]).map(family => ({
+  family,
+  name: familyNames[family],
+  reviews: page.reviews.filter(review => review.family === family),
+})).filter(group => group.reviews.length);
+const useSearch = page.reviews.length > 3;
+const useTopics = groups.length > 1;
+const controls = useSearch || useTopics;
+const imageSrc = (path: string) => /^https?:\/\//i.test(path) ? path : base + '/' + path.replace(/^\/+/, '');
+const title = page.scope === 'grinder' ? `${page.name} grinder reviews` : `All ${page.name} reviews`;
+---
+<section class="brand-reviews" id="brand-reviews" aria-labelledby="brand-reviews-title" data-brand-name={page.name}>
+  <div class="shell">
+    <div class="review-heading">
+      <h2 id="brand-reviews-title">{title}</h2>
+      {useSearch && <div class="review-search" data-review-tools hidden>
+        <label for="brand-review-search">Search {page.name} reviews</label>
+        <div class="review-search-box">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="brand-review-search" placeholder="Model name or feature" aria-controls="brand-review-results" autocomplete="off" />
+        </div>
+      </div>}
+    </div>
+    {useTopics && <div class="review-topics" role="group" aria-label="Equipment type" data-review-tools hidden>
+      <button type="button" data-family="" aria-pressed="true" aria-controls="brand-review-results">All equipment</button>
+      {groups.map(group => <button type="button" data-family={group.family} aria-pressed="false" aria-controls="brand-review-results">{group.name}</button>)}
+    </div>}
+    {controls && <div class="review-feedback" data-review-tools hidden>
+      <span role="status" aria-live="polite" aria-atomic="true" data-review-count></span>
+      <button type="button" data-review-clear hidden>Clear filters</button>
+    </div>}
+    <div id="brand-review-results">
+      {groups.map(group => (
+        <div class="review-group" id={group.family + '-reviews'} data-review-family={group.family} data-family-label={group.name}>
+          {useTopics && <h3 class="group-name">{group.name}</h3>}
+          <ul class="model-grid" role="list">
+            {group.reviews.map(review => (
+              <li data-review-entry data-workflow={review.workflow}>
+                <a class="brand-review-link"
+                  href={base + review.path} aria-label={`Read the ${page.name} ${review.name} review`}>
+                  {review.image && <span class="review-picture"><img src={imageSrc(review.image)} width="152" height="152" alt="" loading="lazy" decoding="async" /></span>}
+                  <span class="review-info">
+                    <strong class="model-name">{review.name}</strong>
+                    <span class="model-category">{review.category || review.workflow}</span>
+                    {review.summary && <span class="model-summary">{review.summary}</span>}
+                    <span class="review-meta">
+                      {review.score != null && <span aria-label={`Rated ${review.score.toFixed(1)} out of 5`}><b aria-hidden="true">★</b> {review.score.toFixed(1)}/5</span>}
+                      {review.priceChecked && <span>{review.price} <small>· <time datetime={review.priceChecked}>{formatBrandPriceDate(review.priceChecked)}</time></small></span>}
+                    </span>
+                    <span class="read-link">Read review <span aria-hidden="true">↗</span></span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {controls && <p class="review-empty" data-review-empty hidden>No reviews match. Try another model name or clear your filters.</p>}
+  </div>
+</section>
+
+<script>
+  const directory = document.getElementById('brand-reviews');
+  if (directory?.querySelector('[data-review-tools]')) {
+    const search = directory.querySelector<HTMLInputElement>('#brand-review-search');
+    const status = directory.querySelector<HTMLElement>('[data-review-count]')!;
+    const clear = directory.querySelector<HTMLButtonElement>('[data-review-clear]')!;
+    const empty = directory.querySelector<HTMLElement>('[data-review-empty]')!;
+    const buttons = [...directory.querySelectorAll<HTMLButtonElement>('button[data-family]')];
+    const normalize = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const groups = [...directory.querySelectorAll<HTMLElement>('[data-review-family]')].map(element => ({
+      element,
+      family: element.dataset.reviewFamily!,
+      entries: [...element.querySelectorAll<HTMLElement>('[data-review-entry]')].map(card => {
+        const fields = ['.model-name', '.model-category', '.model-summary'].map(selector => card.querySelector(selector)?.textContent);
+        return {card, text: normalize([directory.dataset.brandName, element.dataset.familyLabel, card.dataset.workflow,
+          card.querySelector('a')?.pathname, ...fields].join(' '))};
+      }),
+    }));
+    const total = groups.reduce((sum, group) => sum + group.entries.length, 0);
+    let family = '';
+    function update() {
+      const terms = normalize(search?.value || '').split(' ').filter(Boolean);
+      let count = 0;
+      for (const group of groups) {
+        let shown = 0;
+        for (const {card, text} of group.entries) {
+          const match = (!family || group.family === family) && terms.every(term => text.includes(term));
+          card.hidden = !match;
+          if (match) shown++;
+        }
+        group.element.hidden = shown === 0;
+        count += shown;
+      }
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.family === family)));
+      status.textContent = count === total ? `${total} reviews` : `${count} of ${total} reviews`;
+      empty.hidden = count !== 0;
+      clear.hidden = !family && !search?.value;
+    }
+    search?.addEventListener('input', update);
+    buttons.forEach(button => button.addEventListener('click', () => {
+      family = button.dataset.family!;
+      update();
+    }));
+    clear.addEventListener('click', () => {
+      if (search) search.value = '';
+      family = '';
+      update();
+      (search ?? buttons[0])?.focus({preventScroll: true});
+    });
+    // Family bookmarks must reach their complete list even after a local search.
+    function followFamilyAnchor() {
+      const target = groups.find(group => '#' + group.element.id === location.hash);
+      if (!target) return;
+      if (search) search.value = '';
+      family = buttons.length ? target.family : '';
+      update();
+      target.element.scrollIntoView({block: 'start'});
+    }
+    window.addEventListener('hashchange', followFamilyAnchor);
+    directory.querySelectorAll<HTMLElement>('[data-review-tools]').forEach(element => element.hidden = false);
+    update();
+    followFamilyAnchor();
+  }
+</script>
+
+<style>
+  .brand-reviews { padding-block: clamp(2.2rem,4.8vw,4.8rem); background: #fffefa; color: #25221b; }
+  .brand-reviews, .review-group, #brand-review-search { scroll-margin-top: 6rem; }
+  .review-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .9rem 2rem; }
+  .review-heading h2 { margin: 0; flex: 1 1 18rem; font-size: clamp(2rem,4.1vw,3.6rem); line-height: 1.06; letter-spacing: -.057em; }
+  .review-search { flex: 0 1 24rem; }
+  .review-search label { display: block; margin-bottom: .3rem; font-weight: 700; font-size: .92rem; }
+  .review-search-box { display: flex; align-items: center; padding-inline-start: .8rem; border: 1px solid #8c8373; }
+  .review-search-box svg { flex: none; }
+  .review-search-box input { min-width: 0; width: 100%; height: 48px; padding: .45rem .72rem; border: none; background: transparent; color: inherit; font: inherit; }
+  .review-topics { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.25rem; }
+  .review-topics button { min-height: 44px; border: 1px solid #aaa18e; border-radius: 2rem; background: transparent; color: inherit; padding: .4rem .9rem; font: inherit; font-size: .92rem; font-weight: 650; cursor: pointer; }
+  .review-topics button[aria-pressed="true"] { background: #252219; color: #fff; border-color: #252219; }
+  .review-feedback { display: flex; align-items: center; gap: 1rem; justify-content: space-between; min-height: 44px; margin-block: .8rem .2rem; border-top: 2px solid #373225; color: #584e3f; font-size: .92rem; font-weight: 650; }
+  .review-feedback button { min-height: 44px; background: none; color: #2236a6; border: 0; padding: .25rem; cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: .18em; }
+  .review-group { margin-top: 1.15rem; }
+  .group-name { margin: 0 0 .65rem; font-size: 1.21rem; letter-spacing: -.025em; }
+  .model-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin: 0; padding: 0; list-style: none; }
+  .model-grid > li { min-width: 0; }
+  .brand-review-link { display: flex; align-items: flex-start; gap: clamp(.65rem,1.4vw,1.2rem); height: 100%; padding: clamp(.75rem,1.4vw,1.2rem); border: 1px solid #d5cebf; border-radius: 0; background: #fff; color: #25231d; text-decoration: none; font-weight: 400; }
+  .review-picture { flex: 0 0 clamp(64px,7.6vw,104px); aspect-ratio: 1; }
+  .review-picture img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .review-info { display: grid; justify-items: start; gap: .28rem; min-width: 0; }
+  .model-name { font: 600 clamp(1.22rem,1.8vw,1.65rem)/1.15 Georgia,serif; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .model-category { font-size: .81rem; font-weight: 650; color: #755133; }
+  .model-summary { line-height: 1.42; font-size: .95rem; color: #514d44; }
+  .review-meta { display: flex; gap: .25rem .75rem; flex-wrap: wrap; font-size: .88rem; font-weight: 650; }
+  .review-meta b { color: #93511b; }
+  .review-meta small { color: #5b554b; font-size: .8rem; font-weight: 400; }
+  .review-meta:empty, .model-category:empty { display: none; }
+  .read-link { margin-top: .25rem; color: #2539aa; font-weight: 700; font-size: .88rem; text-decoration: underline; text-underline-offset: .18em; }
+  .brand-review-link:hover, .brand-review-link:focus-visible { border-color: #635b48; background: #fffdf7; }
+  .brand-review-link:hover .model-name { color: #2439a6; }
+  .brand-reviews :focus-visible { outline: 3px solid #243cce; outline-offset: 2px; }
+  .review-empty { padding: 1.15rem; border: 1px solid #d4ccbc; }
+  .brand-reviews [hidden] { display: none; }
+  @media (max-width: 760px) {
+    .model-grid { grid-template-columns: 1fr; }
+    .review-heading { display: grid; }
+  }
+</style>

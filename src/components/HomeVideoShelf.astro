@@ -1,8 +1,11 @@
 ---
 import { beanVideoShelf, coffeeVideoShelf, grinderVideoShelf } from '../lib/home-videos';
 
-interface Props { category?: 'grinder' | 'coffee-beans' }
-const { category } = Astro.props;
+interface Props {
+  category?: 'grinder' | 'coffee-beans';
+  brand?: { name: string; videos: typeof coffeeVideoShelf };
+}
+const { category, brand } = Astro.props;
 const shelves = {
   coffee: {
     sectionId: 'coffee-videos', headingId: 'home-videos-heading', heading: 'Coffee videos', videos: coffeeVideoShelf,
@@ -17,13 +20,17 @@ const shelves = {
     searchLabel: 'Search bean videos by coffee, roaster or channel', searchHint: `Search ${beanVideoShelf.library.length} bean videos`,
   },
 };
-const { sectionId, headingId, heading, videos, searchLabel, searchHint } = shelves[category ?? 'coffee'];
+const { sectionId, headingId, heading, videos, searchLabel, searchHint } = brand ? {
+  sectionId: 'brand-videos', headingId: 'brand-videos-title', heading: `${brand.name} video reviews`, videos: brand.videos,
+  searchLabel: `Search ${brand.name} videos by model or channel`, searchHint: 'Search by model or channel',
+} : shelves[category ?? 'coffee'];
 const featuredVideos = videos.featured;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // The dev router enforces the site's trailing slash. Static hosts serve the filename.
 const searchEndpoint = base + (category ? category + '/' : '') + 'video-search.json' + (import.meta.env.DEV ? '/' : '');
 ---
-<section id={sectionId} class="video-shelf" data-video-shelf aria-labelledby={headingId} data-endpoint={searchEndpoint} data-base={base}>
+<section id={sectionId} class="video-shelf" data-video-shelf aria-labelledby={headingId} data-endpoint={brand ? undefined : searchEndpoint} data-base={base} data-single-video={brand && videos.library.length === 1 ? '' : undefined}>
+  {brand && <script type="application/json" data-brand-video-list set:html={JSON.stringify(videos.library).replace(/</g,'\\u003c')} />}
   <div class="shell video-shell">
     <header class="video-header">
       <h2 id={headingId}>{heading}</h2>
@@ -38,7 +45,7 @@ const searchEndpoint = base + (category ? category + '/' : '') + 'video-search.j
         </label>
         <button type="reset" hidden>Clear</button>
       </form>
-      <p data-status role="status" aria-live="polite" aria-atomic="true">{featuredVideos.length} featured videos</p>
+      <p data-status role="status" aria-live="polite" aria-atomic="true">{featuredVideos.length} featured {featuredVideos.length === 1 ? 'video' : 'videos'}</p>
     </div>
     <ul class="video-queue" aria-label="Videos">
       {featuredVideos.map(video => (

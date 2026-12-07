@@ -55,12 +55,36 @@ for (const [path, brand] of links) {
   }
 }
 
-for (const brand of ['Ascaso', 'Rancilio']) {
-  const hub = nodes(parse(read(`dist/${brand.toLowerCase()}/index.html`))).find((node) => node.tagName === 'main');
-  const brandReviews = [...links].filter(([, name]) => name === brand).map(([path]) => path);
-  const hubReviews = nodes(hub).filter((node) => node.tagName === 'a' && hasClass(node, 'buying-guide-button'))
-    .map((node) => attr(node, 'href')).filter((href) => href.startsWith(base)).map(route);
-  assert.deepEqual(hubReviews.sort(), brandReviews.sort(), `${brand} comparison links to every ${brand} review`);
+for (const screen of screens) {
+  const heading = nodes(screen).find(node => hasClass(node, 'cd-brand-screen__heading'));
+  const brand = text(nodes(heading).find(node => node.tagName === 'h2')).trim();
+  const path = route(attr(nodes(heading).find(node => node.tagName === 'a'), 'href'));
+  assert.ok(!path.includes('#'), brand + ' has its own page');
+  const document = nodes(parse(read(`dist${path}index.html`)));
+  assert.equal(attr(document.find(node => attr(node,'rel') === 'canonical'), 'href'), 'https://coffeedant.com' + path);
+  const main = nodes(document.find(node => node.tagName === 'main'));
+  assert.equal(main.filter(node => node.tagName === 'h1').length, 1);
+  const ids = main.map(node => attr(node, 'id')).filter(Boolean);
+  assert.equal(new Set(ids).size, ids.length, brand + ' has unique section targets');
+  const expectedPaths = [...links].filter(([, owner]) => owner === brand).map(([url]) => url).sort();
+  const owned = main.filter(node => hasClass(node, 'brand-review-link')).map(node => route(attr(node,'href')));
+  assert.deepEqual(owned.sort(), expectedPaths, brand + ' has every owned review exactly once in the directory');
+  const cards = main.filter(node => hasClass(node, 'route-card'));
+  const picks = cards.map(card => {
+    const heading = nodes(card).find(node => node.tagName === 'h3');
+    return route(attr(nodes(heading).find(node => node.tagName === 'a'), 'href'));
+  });
+  assert.equal(new Set(picks).size, Math.min(3, owned.length), brand + ' has distinct starting points');
+  assert.ok(picks.every(url => owned.includes(url)), brand + ' features owned models');
+  for (const link of main.filter(node => node.tagName === 'a')) {
+    const href = attr(link, 'href');
+    if (href?.startsWith('#')) assert.ok(ids.includes(href.slice(1)), path + href);
+  }
+  const videoData = main.find(node => attr(node, 'data-brand-video-list') !== undefined);
+  if (videoData) {
+    const library = JSON.parse(text(videoData));
+    assert.ok(library.length && library.every(video => owned.some(url => video.path.startsWith(url + 'video/'))), brand + ' videos match the reviewed models');
+  }
 }
 
 const directory = nodes(parse(read('dist/brands/index.html')));

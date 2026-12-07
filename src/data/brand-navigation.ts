@@ -52,8 +52,14 @@ export const brandNavigation = [...byBrand.values()]
   .sort((a, b) => a.name.localeCompare(b.name, 'en'))
   .map((brand) => ({
     ...brand,
+    path: brand.hasGuide ? brand.path : brand.reviews.every(r => r.slug.startsWith('/grinder/'))
+      ? `/brands/${brand.slug}/grinders/` : `/brands/${brand.slug}/`,
     reviews: brand.reviews.sort((a, b) => a.model.localeCompare(b.model, 'en')),
   }));
+
+const brandPageByReview = new Map(brandNavigation.flatMap(brand => brand.reviews.map(review =>
+  [review.slug, review.slug.startsWith('/grinder/') ? `/brands/${brand.slug}/grinders/` : brand.path] as const)));
+export const brandPageForReview = (path: string) => brandPageByReview.get(path);
 
 export type BrandDirectoryCategory = 'espresso-machine' | 'grinder';
 

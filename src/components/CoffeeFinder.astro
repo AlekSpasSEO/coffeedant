@@ -28,7 +28,7 @@ const {
 };
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const catalogUrl = `${base}coffee-finder.json`;
+const catalogUrl = base + 'coffee-finder.json' + (import.meta.env.DEV ? '/' : '');
 const fullFinderUrl = `${base}espresso-machine/#coffee-finder`;
 const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFinderCatalog(), {
   variant, brand, excludePath, base,

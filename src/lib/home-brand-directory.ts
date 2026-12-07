@@ -114,21 +114,31 @@ function priceSummary(reviews: Pick<DirectoryReview, 'price'>[]) {
   return { priceRange: `${from}${range}${unitSuffix(unit)}${conditionSuffix(condition)}`, pricedCount: amounts.length, priceMin: min, priceMax: max, priceCurrency: currency };
 }
 
-function pickReview(review: Pick<DirectoryReview, 'path' | 'name' | 'image' | 'score' | 'price'>, role: string): HomeBrandPick {
+function reviewCard(review: Pick<DirectoryReview, 'path' | 'name' | 'image' | 'score' | 'price'>): Omit<HomeBrandPick, 'role'> {
   const price = review.price;
-  const photo = `images/brand-picks/${pathSegment(review.path)}.webp`;
+  const slug = pathSegment(review.path);
+  const photo = ['brand-picks', 'home-picks']
+    .map(directory => `images/${directory}/${slug}.webp`)
+    .find(file => existsSync(resolve('public', file)));
   const original = review.image.replace(/^\//, '');
   const hasOriginal = /^https:\/\//.test(review.image) || (original && existsSync(resolve('public', original)));
-  const image = existsSync(resolve('public', photo)) ? `/${photo}` : hasOriginal ? review.image : '';
+  const image = photo ? `/${photo}` : hasOriginal ? review.image : '';
   return {
     path: review.path,
     name: review.name,
-    role,
     score: review.score,
     image,
     price: price ? `${price.from ? 'From ' : ''}${displayAmount(price.amount, price.currency)}${unitSuffix(price.unit)}${conditionSuffix(price.condition)}` : 'Check price',
     priceChecked: price?.checked ?? null,
   };
+}
+
+function pickReview(review: Pick<DirectoryReview, 'path' | 'name' | 'image' | 'score' | 'price'>, role: string): HomeBrandPick {
+  return { ...reviewCard(review), role };
+}
+
+export function getEquipmentReviewCard(review: NavigationReview) {
+  return reviewCard(directoryReview(review));
 }
 
 function directoryReview(review: NavigationReview): DirectoryReview {
