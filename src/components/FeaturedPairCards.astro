@@ -1,0 +1,48 @@
+---
+import type { FeaturedComparisonShelf } from '../lib/featured-comparisons';
+
+interface Props { shelf: FeaturedComparisonShelf }
+const { shelf } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const photo = (url: string) => /^https?:/.test(url) ? url : base + '/' + url.replace(/^\//, '');
+---
+<div class="pair-cards">{shelf.cards.map(({left,right,question,path}) =>
+  <a class="pair-card" href={base + path}>
+    {left.image && right.image && <div class="pair-photos" aria-hidden="true">
+      <img src={photo(left.image.url)} alt="" width="170" height="140" loading="lazy" />
+      <span>vs</span>
+      <img src={photo(right.image.url)} alt="" width="170" height="140" loading="lazy" />
+    </div>}
+    <div class="pair-copy">
+      <h3>{left.name} <i>vs</i> {right.name}</h3>
+      {question && <p>{question}</p>}
+      <span class="pair-action">Compare {shelf.label} <span aria-hidden="true">→</span></span>
+    </div>
+  </a>)}</div>
+
+<style>
+  .pair-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:stretch}
+  .pair-card {display:flex;flex-direction:column;min-width:0;color:inherit;background:#fff;border:1px solid #c9c1b2;text-decoration:none}
+  .pair-card:hover,.pair-card:focus-visible {border-color:#293cba}
+  .pair-photos {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:.8rem;border-bottom:1px solid #dfd9cd;gap:.2rem}
+  .pair-photos img {width:100%;height:clamp(6.5rem,10vw,9rem);object-fit:contain}
+  .pair-photos span,.pair-copy i {font-family:Georgia,serif;font-style:italic;color:#736957}
+  .pair-photos span {font-size:1.15rem}
+  .pair-copy {display:flex;flex:1;flex-direction:column;align-items:start;padding:1.1rem;gap:.65rem}
+  .pair-copy h3 {margin:0;text-wrap:balance;font-size:clamp(1.15rem,1.65vw,1.6rem);line-height:1.15;letter-spacing:-.035em}
+  .pair-copy p {margin:0;color:#534b40;line-height:1.45}
+  .pair-action {margin-top:auto;padding-top:.45rem;color:#293caa;font-weight:700}
+  @media(max-width:760px) {
+    .pair-cards {grid-template-columns:1fr}
+    .pair-card {display:grid;grid-template-columns:minmax(6rem,32%) minmax(0,1fr)}
+    .pair-photos {border:0;border-right:1px solid #dfd9cd;gap:0;padding:.3rem}
+    .pair-copy {grid-column:2}
+    .pair-copy:only-child {grid-column:1/-1}
+    .pair-photos img {height:5rem}
+  }
+  @media(max-width:480px) {
+    .pair-cards {gap:.7rem}
+    .pair-copy {padding:.8rem}
+    .pair-photos span {font-size:.85rem}
+  }
+</style>

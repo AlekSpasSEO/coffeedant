@@ -1,0 +1,102 @@
+---
+import FeaturedPairCards from './FeaturedPairCards.astro';
+import { featuredComparisonShelves } from '../lib/featured-comparisons';
+import { comparisonRoot } from '../lib/comparison-paths.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shelves = featuredComparisonShelves.filter(shelf => shelf.cards.length);
+const panelId = (kind: string) => 'home-matchups-' + kind;
+---
+{shelves.length > 0 && <section id="comparisons" class="home-comparisons" aria-labelledby="home-comparisons-title" data-us-machine-lineup>
+  <div class="shell">
+    <header class="comparison-heading">
+      <h2 id="home-comparisons-title">Featured comparisons</h2>
+      <a class="all-comparisons" href={base + comparisonRoot}>Browse all comparisons <span aria-hidden="true">→</span></a>
+    </header>
+    <nav class="comparison-tabs" aria-label="Comparison categories">
+      {shelves.map(shelf => <a id={panelId(shelf.kind) + '-tab'} href={'#' + panelId(shelf.kind)}>{shelf.tabLabel}</a>)}
+    </nav>
+    {shelves.map(shelf => <section class="comparison-panel" id={panelId(shelf.kind)} aria-labelledby={panelId(shelf.kind) + '-title'}>
+      <h3 class="category-heading" id={panelId(shelf.kind) + '-title'}>{shelf.tabLabel}</h3>
+      <FeaturedPairCards shelf={shelf} />
+    </section>)}
+  </div>
+  <script is:inline>
+    (() => {
+      const section = document.currentScript.closest('section');
+      const tablist = section.querySelector('.comparison-tabs');
+      const tabs = Array.from(tablist.querySelectorAll('a'));
+      const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+      tablist.setAttribute('role', 'tablist');
+      function select(index) {
+        tabs.forEach((tab, i) => {
+          const active = i === index;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          panels[i].hidden = !active;
+        });
+      }
+      tabs.forEach((tab, index) => {
+        const panel = panels[index];
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panel.id);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        tab.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          select(index);
+        });
+        tab.addEventListener('keydown', event => {
+          let next = index;
+          switch (event.key) {
+            case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+            case 'ArrowRight': next = (index + 1) % tabs.length; break;
+            case 'Home': next = 0; break;
+            case 'End': next = tabs.length - 1; break;
+            case ' ': break;
+            default: return;
+          }
+          event.preventDefault();
+          select(next);
+          tabs[next].focus();
+        });
+      });
+      const selectHash = () => {
+        const index = tabs.findIndex(tab => tab.hash === location.hash);
+        if (index >= 0) select(index);
+      };
+      select(0);
+      selectHash();
+      window.addEventListener('hashchange', selectHash);
+    })();
+  </script>
+</section>}
+
+<style>
+  .home-comparisons {
+    padding-block:clamp(2.25rem,4.2vw,4.25rem);
+    scroll-margin-top:5rem;
+    border-bottom:1px solid #d5cdc1;
+    background:#fffefa;
+    color:#211e1a;
+  }
+  .comparison-heading {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 2rem}
+  .comparison-heading h2 {margin:0; font-size:clamp(2rem,4.1vw,3.7rem); line-height:1.04; letter-spacing:-.05em}
+  .all-comparisons {display:inline-flex; align-items:center; gap:.55rem; min-height:44px; color:#26399e; font-weight:750; text-underline-offset:.2em}
+  .comparison-tabs {display:inline-flex; max-width:100%; margin-block:1.2rem 1.5rem; border:1px solid #bcb8ad; background:#f3f2ed}
+  .comparison-tabs a {display:flex; align-items:center; justify-content:center; min-height:46px; padding:.55rem 1.1rem; color:#29251e; font-weight:700; text-align:center; line-height:1.2; text-decoration:none}
+  .comparison-tabs a + a {border-inline-start:1px solid #bcb8ad}
+  .comparison-tabs a:hover {background:#e3e4ec}
+  .comparison-tabs a[aria-selected=true] {color:#fff; background:#293cba; box-shadow:inset 0 -3px 0 #132067}
+  .comparison-tabs a:focus-visible, .all-comparisons:focus-visible {position:relative; outline:3px solid #17231b; outline-offset:3px; z-index:1}
+  .comparison-panel {scroll-margin-top:6rem}
+  .comparison-panel + .comparison-panel {margin-top:2rem}
+  .comparison-panel[role=tabpanel] {margin:0}
+  .comparison-panel[hidden], .comparison-panel[role=tabpanel] > .category-heading {display:none}
+  .category-heading {margin:0 0 1rem; font-size:1.3rem}
+  @media (max-width:540px) {
+    .comparison-tabs {width:100%; display:grid; grid-template-columns:1.25fr .88fr 1fr; margin-block:.65rem 1rem}
+    .comparison-tabs a {padding:.55rem .3rem; font-size:.94rem}
+  }
+</style>

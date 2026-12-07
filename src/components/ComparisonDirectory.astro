@@ -1,59 +1,21 @@
 ---
-import { comparisonModels } from '../lib/comparison-catalog';
-import { comparisonPilots } from '../data/comparison-pilots.mjs';
-import { beanModels, beanFeatured } from '../lib/bean-comparisons';
-import { beanComparisonRoot, beanDirectory, beanPairPath, comparisonRoot, grinderComparisonRoot, grinderDirectory, grinderPairPath, machineDirectory, pairPath } from '../lib/comparison-paths.mjs';
-import { grinderModels, grinderFeatured } from '../lib/grinder-comparisons';
+import { comparisonRoot } from '../lib/comparison-paths.mjs';
+import { comparisonCategories, comparisonShelf, featuredComparisonShelves, type ComparisonKind, type ComparisonModel } from '../lib/featured-comparisons';
 import ComparisonPicker from './ComparisonPicker.astro';
+import FeaturedPairCards from './FeaturedPairCards.astro';
 
-interface Model {
-  id: string; name: string; brand: string; path: string;
-  image?: {url:string; alt:string} | null;
-  rivals: Array<{id:string; name:string}>;
-}
-type Category = 'espresso' | 'grinder' | 'bean';
-interface Props { model?: Model; kind?: Category }
+interface Props { model?: ComparisonModel; kind?: ComparisonKind }
 const { model, kind = 'espresso' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const mixed = !model && kind === 'espresso';
-const categories = {
-  espresso: {
-    models:comparisonModels, features:comparisonPilots, noun:'machine', articles:'machines',
-    label:'Espresso machine', library:'Espresso machines', shelf:'featured-pairs',
-    hub:comparisonRoot, directory:machineDirectory, pair:pairPath,
-  },
-  grinder: {
-    models:grinderModels, features:grinderFeatured, noun:'grinder', articles:'grinders',
-    label:'Grinder', library:'Coffee grinders', shelf:'grinder-comparisons',
-    hub:grinderComparisonRoot, directory:grinderDirectory, pair:grinderPairPath,
-  },
-  bean: {
-    models:beanModels, features:beanFeatured, noun:'coffee', articles:'coffees',
-    label:'Coffee bean', library:'Coffee beans', shelf:'bean-comparisons',
-    hub:beanComparisonRoot, directory:beanDirectory, pair:beanPairPath,
-  },
-};
-const group = categories[kind];
-const models: Model[] = group.models;
+const group = comparisonCategories[kind];
+const models: ComparisonModel[] = group.models;
 const maker = kind === 'bean' ? 'roaster' : 'brand';
 const candidates = models.filter(m => m.id !== model?.id);
 const brands = [...new Set(candidates.map(m => m.brand))].sort((a,b) =>
   Number(b === model?.brand) - Number(a === model?.brand) || a.localeCompare(b, 'en'));
 
-function featuredPairs(catalog: Model[], selections: {left:string; right:string; question:string}[], subject?: Model) {
-  const byId = new Map(catalog.map(m => [m.id, m]));
-  if (!subject) return selections.map(p => ({left:byId.get(p.left)!,right:byId.get(p.right)!,question:p.question}));
-  return subject.rivals.slice(0,3).map(rival => {
-    const other = byId.get(rival.id)!;
-    const feature = selections.find(p => [p.left,p.right].includes(subject.id) && [p.left,p.right].includes(other.id));
-    return {left:subject,right:other,question:feature?.question};
-  });
-}
-const shelves = (mixed ? Object.values(categories) : [group]).map(category => ({
-  id:category.shelf, hub:category.hub, title:model ? 'Alternatives to compare' : 'Featured ' + category.label.toLowerCase() + ' comparisons',
-  label:category.articles, path:category.pair, cards:featuredPairs(category.models,category.features,model),
-}));
-const photo = (m: Model) => m.image && (/^https?:/.test(m.image.url) ? m.image.url : base + '/' + m.image.url.replace(/^\//, ''));
+const shelves = mixed ? featuredComparisonShelves : [comparisonShelf(kind, model)];
 ---
 <main id="main-content" class="comparison-library">
   <div class="shell">
@@ -74,19 +36,7 @@ const photo = (m: Model) => m.image && (/^https?:/.test(m.image.url) ? m.image.u
       <div class="shelf-heading"><h2 id={shelf.id+'-title'}>{shelf.title}</h2>
         {mixed && shelf.hub !== comparisonRoot && <a href={base + shelf.hub}>{shelf.label === 'coffees' ? 'All coffee bean comparisons' : 'All grinder comparisons'} →</a>}
       </div>
-      <div class="pair-cards">{shelf.cards.map(({left,right,question}) =>
-        <a class="pair-card" href={base + shelf.path(left.id,right.id)}>
-          {photo(left) && photo(right) && <div class="pair-photos" aria-hidden="true">
-            <img src={photo(left)!} alt="" width="170" height="140" loading="lazy" />
-            <span>vs</span>
-            <img src={photo(right)!} alt="" width="170" height="140" loading="lazy" />
-          </div>}
-          <div class="pair-copy">
-            <h3>{left.name} <i>vs</i> {right.name}</h3>
-            {question && <p>{question}</p>}
-            <span class="pair-action">Compare {shelf.label} <span aria-hidden="true">→</span></span>
-          </div>
-        </a>)}</div>
+      <FeaturedPairCards shelf={shelf} />
     </section>)}
     <section class="directory" id={group.noun + '-directory'} aria-labelledby="browse-models-title">
       <h2 id="browse-models-title">{model ? 'Find another ' + group.noun + ' by ' + maker : 'Browse ' + group.library.toLowerCase() + ' by ' + maker}</h2>
@@ -107,7 +57,7 @@ const photo = (m: Model) => m.image && (/^https?:/.test(m.image.url) ? m.image.u
   .library-breadcrumb {padding-top:1.25rem;font-size:.88rem}
   .library-breadcrumb a,.library-cover p a {color:#304091;text-underline-offset:.16em}
   .library-cover {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(15rem,.8fr);gap:clamp(1rem,5vw,4.5rem);align-items:end;padding-block:clamp(1.6rem,4vw,3.4rem)}
-  .library-cover h1,.comparison-library h2,.comparison-library h3 {margin:0;line-height:1.04;text-wrap:balance}
+  .library-cover h1,.comparison-library h2 {margin:0;line-height:1.04;text-wrap:balance}
   .library-cover h1 {max-width:17ch;font-size:clamp(2.55rem,5.3vw,5.3rem);letter-spacing:-.062em}
   .library-cover h1 em {color:#293cba;font-family:Georgia,serif;font-weight:500}
   .library-cover p {font-size:clamp(1rem,1.5vw,1.2rem);color:#514b41;line-height:1.6;max-width:45ch;margin:0}
@@ -119,24 +69,13 @@ const photo = (m: Model) => m.image && (/^https?:/.test(m.image.url) ? m.image.u
   .shelf-heading {margin-bottom:1.2rem}
   .comparison-library h2 {font-size:clamp(1.8rem,3.5vw,3rem);letter-spacing:-.05em;margin-bottom:1.25rem}
   .shelf-heading h2 {margin-bottom:0}
-  .pair-cards,.brand-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
-  .pair-cards {align-items:stretch}
-  .pair-card {display:flex;flex-direction:column;min-width:0;color:inherit;background:#fff;border:1px solid #c9c1b2;text-decoration:none}
-  .pair-card:hover,.pair-card:focus-visible {border-color:#293cba}
-  .pair-photos {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:.8rem;border-bottom:1px solid #dfd9cd;gap:.2rem}
-  .pair-photos img {width:100%;height:clamp(6.5rem,10vw,9rem);object-fit:contain}
-  .pair-photos span,.pair-copy i {font-family:Georgia,serif;font-style:italic;color:#736957}
-  .pair-photos span {font-size:1.15rem}
-  .pair-copy {display:flex;flex:1;flex-direction:column;align-items:start;padding:1.1rem;gap:.65rem}
-  .pair-copy h3 {font-size:clamp(1.15rem,1.65vw,1.6rem);line-height:1.15;letter-spacing:-.035em}
-  .pair-copy p {margin:0;color:#534b40;line-height:1.45}
-  .pair-action {margin-top:auto;padding-top:.45rem;color:#293caa;font-weight:700}
+  .brand-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
   .brand-groups {gap:.45rem 1.2rem}
   details {border-top:1px solid #bfb6a5}
   summary {padding:.9rem .2rem;cursor:pointer;font-size:1.03rem;font-weight:720}
   summary small {margin-left:.4rem;color:#6b6357;font-weight:500}
   .brand-groups ul {list-style:none;padding:0 0 .8rem 1rem;margin:0}
   .brand-groups a {display:inline-block;padding:.4rem 0;color:#263893;text-underline-offset:.16em}
-  @media(max-width:760px){.library-cover,.pair-cards{grid-template-columns:1fr}.library-cover{gap:1rem}.brand-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.pair-card{display:grid;grid-template-columns:minmax(6rem,32%) minmax(0,1fr)}.pair-photos{border:0;border-right:1px solid #dfd9cd;gap:0;padding:.3rem}.pair-copy{grid-column:2}.pair-copy:only-child{grid-column:1/-1}.pair-photos img{height:5rem}}
-  @media(max-width:480px){.brand-groups{grid-template-columns:1fr}.pair-cards{gap:.7rem}.pair-copy{padding:.8rem}.pair-photos span{font-size:.85rem}}
+  @media(max-width:760px){.library-cover{grid-template-columns:1fr;gap:1rem}.brand-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:480px){.brand-groups{grid-template-columns:1fr}}
 </style>
