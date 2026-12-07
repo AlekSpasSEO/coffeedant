@@ -1,5 +1,5 @@
-import { shelfVideos } from '../lib/home-videos';
+import { coffeeVideoShelf } from '../lib/home-videos';
 
 export function GET() {
-  return Response.json(shelfVideos);
+  return Response.json(coffeeVideoShelf.library);
 }

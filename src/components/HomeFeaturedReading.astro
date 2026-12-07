@@ -1,33 +1,56 @@
 ---
-import { homeCoffeeArticles, homeMachineGuides } from '../data/home-featured-reading';
+import grinderPhotos from '../data/brewing-guides/photos.mjs';
+import { grinderBlogArticles, grinderBuyingGuides, homeCoffeeArticles, homeMachineGuides } from '../data/home-featured-reading';
 
 interface Props {
   category: 'guides' | 'blog';
+  topic?: 'espresso' | 'grinder';
 }
 
-const { category } = Astro.props;
+const { category, topic = 'espresso' } = Astro.props;
+const grinder = topic === 'grinder';
 const guides = category === 'guides';
-const id = guides ? 'featured-espresso-guides' : 'featured-coffee-articles';
+const [id, heading] = guides
+  ? (grinder ? ['featured-grinder-guides', 'Coffee grinder guides'] : ['featured-espresso-guides', 'Espresso machine guides'])
+  : (grinder ? ['featured-grinder-articles', 'Grinding & brewing articles'] : ['featured-coffee-articles', 'Coffee beans & brewing']);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const url = (path: string) => base + path.replace(/^\//, '');
-const [lead, ...coffeeArticles] = homeCoffeeArticles;
+const guideCards = grinder ? grinderBuyingGuides : homeMachineGuides;
+const [lead, ...coffeeArticles] = grinder ? grinderBlogArticles : homeCoffeeArticles;
+const burrPhoto = grinderPhotos['burr-grinder'];
+const guidePhoto = grinder ? burrPhoto : {
+  src: '/images/products/ascaso-espresso-setup-gear.jpg',
+  alt: 'A portafilter, tamper, scale and milk pitcher laid out for making espresso',
+  width: 960, height: 627,
+};
+const leadPhoto = grinder ? {
+  src: '/journal/documentary/freshness-beans.webp', alt: 'Close-up of whole roasted coffee beans',
+  width: 1500, height: 1125,
+} : {
+  src: '/journal/documentary/decaf-latte-trading-post-coffee-roasters-2025-03-09-jpg.webp',
+  alt: 'A finished latte at Trading Post Coffee Roasters in Brighton', width: 1500, height: 1129,
+};
 ---
 
 <section id={id} class:list={['featured-reading', category]} aria-labelledby={id + '-title'}>
   <div class="shell">
     <header class="reading-header">
-      <h2 id={id + '-title'}>{guides ? 'Espresso machine guides' : 'Coffee beans & brewing'}</h2>
+      <h2 id={id + '-title'}>{heading}</h2>
       <a class="hub-link" href={url(guides ? '/guides/' : '/blog/')}>
         {guides ? 'Browse all guides' : 'Visit the coffee blog'} <span aria-hidden="true">→</span>
       </a>
     </header>
     {guides ? (
       <div class="guide-layout">
-        <img class="guide-photo" src={url('/images/products/ascaso-espresso-setup-gear.jpg')}
-          alt="A portafilter, tamper, scale and milk pitcher laid out for making espresso"
-          width="960" height="627" loading="lazy" decoding="async" />
+        <figure class:list={['guide-figure', {'photo-only': !grinder}]}>
+          <img class="guide-photo" src={url(guidePhoto.src)} alt={guidePhoto.alt}
+            width={guidePhoto.width} height={guidePhoto.height} loading="lazy" decoding="async" />
+          {grinder && <figcaption>
+            <a href={burrPhoto.sourceUrl}>Photo by massage-techniques</a> · <a href={burrPhoto.licenseUrl}>CC BY-SA 2.0</a>
+          </figcaption>}
+        </figure>
         <ul class="guide-links">
-          {homeMachineGuides.map(story => (
+          {guideCards.map(story => (
             <li><a class="story-link" href={url(story.path)}>
               <div><h3>{story.title}</h3><p>{story.description}</p></div>
               <span class="story-arrow" aria-hidden="true">↗</span>
@@ -39,9 +62,8 @@ const [lead, ...coffeeArticles] = homeCoffeeArticles;
       <div class="coffee-layout">
         <article class="coffee-lead">
           <a class="lead-link" href={url(lead.path)}>
-            <img src={url('/journal/documentary/decaf-latte-trading-post-coffee-roasters-2025-03-09-jpg.webp')}
-              alt="A finished latte at Trading Post Coffee Roasters in Brighton"
-              width="1500" height="1129" loading="lazy" decoding="async" />
+            <img src={url(leadPhoto.src)} alt={leadPhoto.alt} width={leadPhoto.width} height={leadPhoto.height}
+              loading="lazy" decoding="async" />
             <h3>{lead.title} <span aria-hidden="true">↗</span></h3>
             <p>{lead.description}</p>
           </a>
@@ -62,6 +84,7 @@ const [lead, ...coffeeArticles] = homeCoffeeArticles;
 <style>
   .featured-reading {
     padding-block: clamp(2.75rem, 5vw, 5rem);
+    scroll-margin-top: 5rem;
     color: #26251e;
   }
   .guides { background: #f2f1e9; }
@@ -100,6 +123,10 @@ const [lead, ...coffeeArticles] = homeCoffeeArticles;
     gap: clamp(1.4rem, 3vw, 3rem);
   }
   .guide-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .guide-figure { margin: 0; min-width: 0; }
+  .guide-figure.photo-only { display: contents; }
+  .guide-figure figcaption { margin-top: .4rem; color: #565045; font-size: .77rem; }
+  .guide-figure figcaption a { color: inherit; text-underline-offset: .14em; }
   .guide-photo {
     display: block;
     width: 100%;

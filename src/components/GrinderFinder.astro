@@ -1,0 +1,67 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const grinders = [
+  { name: '1Zpresso K-Ultra', type: 'Manual', best: 'Travel and quiet precision', compromise: 'Physical effort for every dose', path: '/grinder/1zpresso-k-ultra/', tags: 'manual espresso broad' },
+  { name: 'Baratza Encore ESP', type: 'Electric', best: 'An approachable first espresso grinder', compromise: 'Less suited to frequent bean switching', path: '/grinder/baratza-encore-esp/', tags: 'electric espresso value broad' },
+  { name: 'Baratza Encore ESP Pro', type: 'Electric', best: 'Stepless espresso and filter adjustment', compromise: 'Auto-stop and grounds spray need a workflow check', path: '/grinder/baratza-encore-esp-pro/', tags: 'electric espresso single-dose broad' },
+  { name: 'Baratza Vario W+', type: 'Electric', best: 'Repeated weighed filter doses and occasional espresso', compromise: 'Espresso grounds must transfer from the bin', path: '/grinder/baratza-vario-w-plus/', tags: 'electric espresso broad upgrade' },
+  { name: 'Fellow Opus 2', type: 'Electric', best: 'Side-dial adjustment across espresso and filter', compromise: 'New generation; verify shipping and independent long-term evidence', path: '/grinder/fellow-opus-2/', tags: 'electric espresso single-dose broad value' },
+  { name: 'Eureka Mignon Zero 65 All Purpose', type: 'Electric', best: 'Marked stepless return between espresso and filter', compromise: 'Bellows cannot guarantee zero old grounds in a decaf dose', path: '/grinder/eureka-mignon-zero-65-all-purpose/', tags: 'electric espresso single-dose broad upgrade' },
+  { name: 'Eureka Mignon Specialità 55', type: 'Electric', best: 'Two timed doses for a stable espresso routine', compromise: 'Small multi-turn dial complicates frequent brew-method changes', path: '/grinder/eureka-mignon-specialita/', tags: 'electric espresso upgrade' },
+  { name: 'Timemore Sculptor', type: 'Electric', best: 'Low-retention workflow and adjustment', compromise: 'More setup and a higher spend', path: '/grinder/timemore-sculptor/', tags: 'electric espresso single-dose upgrade' },
+  { name: 'Mazzer Philos I200D', type: 'Electric', best: 'Burr-choice clarity and front-access cleaning', compromise: 'Large footprint and official US page unavailable at the check', path: '/grinder/mazzer-philos/', tags: 'electric espresso single-dose broad upgrade' },
+];
+---
+
+<section id="grinder-finder" class="section section-compact grinder-finder" aria-labelledby="grinder-finder-title">
+  <div class="shell">
+    <div class="section-heading">
+      <h2 id="grinder-finder-title">Coffee grinder finder</h2>
+      <p>Choose hand or electric, then narrow the list by what matters most to you.</p>
+    </div>
+    <form class="catalog-filter-controls grinder-controls">
+      <fieldset><legend>Power</legend><label><input type="radio" name="grinder-power" value="all" checked /><span>All</span></label><label><input type="radio" name="grinder-power" value="manual" /><span>Manual</span></label><label><input type="radio" name="grinder-power" value="electric" /><span>Electric</span></label></fieldset>
+      <fieldset><legend>Priority</legend><label><input type="radio" name="grinder-focus" value="all" checked /><span>All</span></label><label><input type="radio" name="grinder-focus" value="value" /><span>Value</span></label><label><input type="radio" name="grinder-focus" value="single-dose" /><span>Single dose</span></label><label><input type="radio" name="grinder-focus" value="broad" /><span>Broad use</span></label></fieldset>
+    </form>
+    <output class="grinder-count" aria-live="polite">Showing all {grinders.length} grinders</output>
+    <div class="editorial-card-grid grinder-card-grid">
+      {grinders.map((grinder) => (
+        <a href={`${base}${grinder.path.replace(/^\//, '')}`} data-tags={grinder.tags}>
+          <span>{grinder.type}</span><h3>{grinder.name}</h3><p>{grinder.best}</p><small>{grinder.compromise}</small><b>Read review →</b>
+        </a>
+      ))}
+    </div>
+    <p class="filter-empty" hidden>No current review fits both choices. Reset one filter to see the nearest options.</p>
+  </div>
+</section>
+
+<script>
+  const finder = document.querySelector<HTMLElement>('#grinder-finder');
+  if (finder) {
+    const form = finder.querySelector<HTMLFormElement>('.grinder-controls')!;
+    const cards = Array.from(finder.querySelectorAll<HTMLElement>('.grinder-card-grid > a'));
+    const count = finder.querySelector<HTMLOutputElement>('.grinder-count')!;
+    const empty = finder.querySelector<HTMLElement>('.filter-empty')!;
+    function applyFilters() {
+      const filters = new FormData(form);
+      const power = filters.get('grinder-power');
+      const focus = filters.get('grinder-focus');
+      let visible = 0;
+      for (const card of cards) {
+        const tags = card.dataset.tags!.split(' ');
+        card.hidden = (power !== 'all' && !tags.includes(String(power))) ||
+          (focus !== 'all' && !tags.includes(String(focus)));
+        if (!card.hidden) visible++;
+      }
+      count.value = visible === cards.length ? `Showing all ${visible} grinders` : `Showing ${visible} of ${cards.length} grinders`;
+      empty.hidden = visible > 0;
+    }
+    form.addEventListener('change', applyFilters);
+    applyFilters();
+  }
+</script>
+
+<style>
+  .grinder-count { display: block; margin-top: 1rem; font-weight: 650; }
+  #grinder-finder { scroll-margin-top: 6rem; }
+</style>

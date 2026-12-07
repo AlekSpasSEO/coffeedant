@@ -147,5 +147,4 @@ function setupShelf(root: HTMLElement) {
   window.addEventListener('pagehide', () => stopPlayer());
   form.hidden = false;
 }
-const root = document.querySelector<HTMLElement>('#coffee-videos');
-if (root) setupShelf(root);
+document.querySelectorAll<HTMLElement>('[data-video-shelf]').forEach(setupShelf);

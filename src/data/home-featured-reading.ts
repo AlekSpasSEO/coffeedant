@@ -49,3 +49,49 @@ export const homeCoffeeArticles: FeaturedRead[] = [
     description: 'Pick between a fruit-led blend to drink black and a darker roast for a glass with milk.',
   },
 ];
+
+export const grinderBuyingGuides: FeaturedRead[] = [
+  {
+    path: '/guide/do-you-need-an-espresso-grinder/',
+    title: 'Do you need a separate grinder for espresso?',
+    description: 'Start with the basket in your portafilter. Its design helps you decide whether pre-ground coffee will work or you need finer adjustments at home.',
+  },
+  {
+    path: '/grinder/best-grinders-for-espresso-and-pour-over/',
+    title: 'One grinder for espresso and pour-over',
+    description: 'Compare three grinders and see how easily each one returns to yesterday’s espresso setting after brewing a pour-over.',
+  },
+  {
+    path: '/guide/how-to-clean-a-coffee-grinder/',
+    title: 'How to clean an electric burr grinder',
+    description: 'Learn which parts can be washed, where a dry brush belongs and how to refit the upper burr before your next dose.',
+  },
+];
+
+export const grinderBlogArticles: FeaturedRead[] = [
+  {
+    path: '/blog/espresso-vs-brewed-coffee/',
+    title: 'Why espresso and drip need different grinds',
+    description: 'The same beans can make a short shot or a full mug. Follow the water through each brewer to see how pressure and grind size change the cup.',
+  },
+  {
+    path: '/blog/ristretto-vs-espresso/',
+    title: 'What changes when you pull a shorter shot?',
+    description: 'Compare a ristretto and an espresso from the same dose. Taste the difference before you move the grind dial.',
+  },
+  {
+    path: '/blog/light-roast-vs-dark-roast/',
+    title: 'How to taste a light roast beside a dark roast',
+    description: 'Use the same brewer, dose and grind to find out which flavors come from the roast.',
+  },
+  {
+    path: '/blog/what-is-espresso-crema/',
+    title: 'What can crema tell you about a shot?',
+    description: 'Explore how fresh grinding releases gas, why the foam changes as beans age and what to check when espresso tastes off.',
+  },
+  {
+    path: '/blog/cold-brew-vs-iced-coffee/',
+    title: 'Cold brew or coffee brewed hot over ice?',
+    description: 'Compare a cold steep with a hot brew poured over ice, and see how dose and dilution change the strength of each glass.',
+  },
+];

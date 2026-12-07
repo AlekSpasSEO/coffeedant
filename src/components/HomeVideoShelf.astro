@@ -1,21 +1,30 @@
 ---
-import { featuredVideos } from '../lib/home-videos';
+import { coffeeVideoShelf, grinderVideoShelf } from '../lib/home-videos';
+
+interface Props { category?: 'grinder' }
+const isGrinder = Astro.props.category === 'grinder';
+const sectionId = isGrinder ? 'grinder-videos' : 'coffee-videos';
+const headingId = isGrinder ? 'grinder-videos-heading' : 'home-videos-heading';
+const heading = isGrinder ? 'Coffee grinder videos' : 'Coffee videos';
+const { featured: featuredVideos, library } = isGrinder ? grinderVideoShelf : coffeeVideoShelf;
+const searchLabel = isGrinder ? 'Search grinder videos by model or channel' : 'Search videos by machine, coffee or channel';
+const searchHint = isGrinder ? `Search ${library.length} grinder videos` : 'Search by machine, coffee or channel';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // The dev router enforces the site's trailing slash. Static hosts serve the filename.
-const searchEndpoint = base + 'video-search.json' + (import.meta.env.DEV ? '/' : '');
+const searchEndpoint = base + (isGrinder ? 'grinder/video-search.json' : 'video-search.json') + (import.meta.env.DEV ? '/' : '');
 ---
-<section id="coffee-videos" aria-labelledby="home-videos-heading" data-endpoint={searchEndpoint} data-base={base}>
+<section id={sectionId} class="video-shelf" data-video-shelf aria-labelledby={headingId} data-endpoint={searchEndpoint} data-base={base}>
   <div class="shell video-shell">
     <header class="video-header">
-      <h2 id="home-videos-heading">Coffee videos</h2>
-      <a class="all-videos" href={base + 'videos/'}>All videos <span aria-hidden="true">↗</span></a>
+      <h2 id={headingId}>{heading}</h2>
+      <a class="all-videos" href={base + 'videos/'}>{isGrinder ? 'Full video library' : 'All videos'} <span aria-hidden="true">↗</span></a>
     </header>
     <div class="video-tools">
-      <form role="search" aria-label="Coffee videos" hidden>
+      <form role="search" aria-label={heading} hidden>
         <label class="search-box">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-          <span class="sr-only">Search videos by machine, coffee or channel</span>
-          <input type="search" autocomplete="off" placeholder="Search by machine, coffee or channel" />
+          <span class="sr-only">{searchLabel}</span>
+          <input type="search" autocomplete="off" placeholder={searchHint} />
         </label>
         <button type="reset" hidden>Clear</button>
       </form>
@@ -54,7 +63,7 @@ const searchEndpoint = base + 'video-search.json' + (import.meta.env.DEV ? '/' :
   import '../scripts/home-video-shelf';
 </script>
 <style>
-  #coffee-videos { background:#172922; color:#fffdf6; padding-block:clamp(2.7rem,5vw,5.3rem); scroll-margin-top:5rem; }
+  .video-shelf { background:#172922; color:#fffdf6; padding-block:clamp(2.7rem,5vw,5.3rem); scroll-margin-top:5rem; }
   .video-shell { max-width:92rem; }
   .video-header,.video-tools,.player-tools,.video-pages,form,.search-box { display:flex; align-items:center; gap:1rem; }
   .video-header,.video-tools { justify-content:space-between; }

@@ -3,10 +3,15 @@ import machines from '../data/commercial-machine-manifest.json';
 import { modernReviews } from '../data/review-registry';
 import { getReviewOverallScore } from '../data/reviews';
 
+interface Props { category?: 'espresso-machine' | 'grinder' }
+const { category = 'espresso-machine' } = Astro.props;
+const grinders = category === 'grinder';
+const titleId = grinders ? 'grinder-review-title' : 'home-review-title';
+
 // Model clusters in the Dec 3 Keyword Planner workbook. Family-level searches
 // and the unconfirmed base VertuoPlus offer do not identify an orderable model.
 // The commercial manifest maps each eligible machine to its published review.
-const selections = [
+const machineSelections = [
   { id: 'breville-barista-express', searches: 233850, copy: 'Grind fresh beans, tamp by hand and learn to steam milk on one machine.' },
   { id: 'nespresso-essenza-mini', searches: 45190, copy: 'Two buttons for espresso and lungo. The slim body fits a narrow counter.' },
   { id: 'nespresso-vertuo-next', searches: 44940, copy: 'Brew a single espresso or a whole carafe by changing the Vertuo capsule.' },
@@ -14,9 +19,34 @@ const selections = [
   { id: 'breville-barista-touch', searches: 39730, copy: 'Choose a latte on the touchscreen. You tamp the coffee and the wand steams the milk.' },
 ];
 
+// Google Search Console, Web, all countries, Oct 1–Dec 2, 2026 (inclusive).
+// Exact coffeedant.com review URLs in the project's pages-by-quarter.csv export.
+const grinderSelections = [
+  { slug: 'timemore-sculptor', impressions: 1785, copy: 'Single-dose your espresso beans, dial in the grind and use the rotary knocker to clear the chute.' },
+  { slug: '1zpresso-k-ultra', impressions: 462, copy: 'Move from espresso to pour-over with a numbered dial. Each dose takes a little work by hand.' },
+  { slug: 'mazzer-philos', impressions: 390, copy: 'The I200D burrs suit lighter roasts. Front access makes it easier to brush out yesterday’s coffee.' },
+  { slug: 'eureka-mignon-zero-65-all-purpose', impressions: 239, copy: 'Mark your espresso and filter settings on the dial, then use the bellows when you switch beans.' },
+  { slug: 'baratza-encore-esp', impressions: 159, copy: 'Start with the first 20 clicks for espresso. Turn the hopper past 20 for a coarser filter grind.' },
+];
+
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const number = new Intl.NumberFormat('en-US');
-const picks = selections.map(({ id, searches, copy }) => {
+const picks = grinders ? grinderSelections.map(({ slug, impressions, copy }) => {
+  const path = `/grinder/${slug}/`;
+  const review = modernReviews.find(entry => entry.slug === path);
+  if (!review) throw new Error(`Featured grinder needs a published review: ${path}`);
+  return {
+    brand: review.brand,
+    model: review.model,
+    name: `${review.brand} ${review.model}`,
+    href: base + path.slice(1),
+    image: `${base}images/home-picks/${slug}.webp`,
+    score: getReviewOverallScore(review.evaluation)?.toFixed(1),
+    metric: `${number.format(impressions)} impressions`,
+    metricLabel: `${number.format(impressions)} Google Search impressions`,
+    copy,
+  };
+}) : machineSelections.map(({ id, searches, copy }) => {
   const machine = machines.models.find((entry) => entry.id === id);
   const path = machine?.reviewPath || machine?.draftPath;
   if (!machine || !path || machine.offerCondition !== 'standalone') {
@@ -31,19 +61,23 @@ const picks = selections.map(({ id, searches, copy }) => {
     href: base + path.slice(1),
     image: `${base}images/home-picks/${slug}.webp`,
     score: review && getReviewOverallScore(review.evaluation)?.toFixed(1),
-    searches: number.format(searches),
+    metric: `${number.format(searches)}/mo`,
+    metricLabel: `${number.format(searches)} average monthly U.S. searches`,
     copy,
   };
 });
 
-// Product photography: Breville US product pages BES870, BES876, BES880 and
+// Grinder images are locally optimized copies of the manufacturers’ photos in each review.
+// Espresso machine photography: Breville US product pages BES870, BES876, BES880 and
 // BEC220 (black), and Nespresso US /order/machines/vertuo/vertuo-next-white-gold.
 ---
-<section class="review-picks" aria-labelledby="home-review-title">
+<section class="review-picks" aria-labelledby={titleId}>
   <div class="shell">
     <header class="pick-heading">
-      <h2 id="home-review-title">Top 5 espresso machines by search</h2>
-      <p>We ranked reviewed models with a verified standalone offer on Amazon.com on December 3, 2026. Figures are average monthly U.S. Google searches across terms for each model, November 2025–October 2026.</p>
+      <h2 id={titleId}>{grinders ? 'Top 5 grinder reviews in Google Search' : 'Top 5 espresso machines by search'}</h2>
+      <p>{grinders
+        ? 'These reviews appeared most often in Google results from October 1 to December 2, 2026. Counts are worldwide impressions for each Coffeedant review, from Google Search Console.'
+        : 'We ranked reviewed models with a verified standalone offer on Amazon.com on December 3, 2026. Figures are average monthly U.S. Google searches across terms for each model, November 2025–October 2026.'}</p>
     </header>
     <ol class="pick-list" role="list">
       {picks.map((pick, index) => (
@@ -53,7 +87,7 @@ const picks = selections.map(({ id, searches, copy }) => {
           </div>
           <div class="pick-rank">
             <strong aria-label={`Search rank ${index + 1}`}>#{index + 1}</strong>
-            <span aria-label={`${pick.searches} average monthly U.S. searches`}>{pick.searches}/mo</span>
+            <span aria-label={pick.metricLabel}>{pick.metric}</span>
           </div>
           <img class="pick-photo" src={pick.image} alt="" width="640" height="800" loading="lazy" decoding="async" />
           <div class="pick-caption">
