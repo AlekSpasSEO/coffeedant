@@ -1,7 +1,7 @@
 import { comparisonModels } from './comparison-catalog';
 import { comparisonPilots } from '../data/comparison-pilots.mjs';
 import { beanModels, beanFeatured } from './bean-comparisons';
-import { beanComparisonRoot, beanDirectory, beanPairPath, comparisonRoot, grinderComparisonRoot, grinderDirectory, grinderPairPath, machineDirectory, pairPath } from './comparison-paths.mjs';
+import { beanComparisonRoot, beanDirectory, beanPairPath, espressoComparisonRoot, grinderComparisonRoot, grinderDirectory, grinderPairPath, machineDirectory, pairPath } from './comparison-paths.mjs';
 import { grinderModels, grinderFeatured } from './grinder-comparisons';
 
 export interface ComparisonModel {
@@ -17,7 +17,7 @@ export const comparisonCategories = {
   espresso: {
     models:comparisonModels, features:comparisonPilots, noun:'machine', articles:'machines',
     label:'Espresso machine', tabLabel:'Espresso machines', library:'Espresso machines', shelf:'featured-pairs',
-    hub:comparisonRoot, directory:machineDirectory, pair:pairPath,
+    hub:espressoComparisonRoot, directory:machineDirectory, pair:pairPath,
   },
   grinder: {
     models:grinderModels, features:grinderFeatured, noun:'grinder', articles:'grinders',

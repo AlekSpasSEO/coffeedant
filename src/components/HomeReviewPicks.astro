@@ -4,14 +4,21 @@ import { beanReviews } from '../data/bean-reviews';
 import { modernReviews } from '../data/review-registry';
 import { getReviewOverallScore } from '../data/reviews';
 
-interface Props { category?: 'espresso-machine' | 'grinder' | 'coffee-beans' }
-const { category = 'espresso-machine' } = Astro.props;
+import { espressoComparisonRoot, grinderComparisonRoot, beanComparisonRoot } from '../lib/comparison-paths.mjs';
+
+interface Props { category?: 'espresso-machine' | 'grinder' | 'coffee-beans'; showComparisonLink?: boolean }
+const { category = 'espresso-machine', showComparisonLink = true } = Astro.props;
 const headings = {
   'espresso-machine': { id: 'home-review-title', text: 'Top 5 espresso machines by search' },
   grinder: { id: 'grinder-review-title', text: 'Top 5 grinder reviews in Google Search' },
   'coffee-beans': { id: 'bean-review-title', text: 'Top 5 coffee bean reviews in Google Search' },
 };
 const heading = headings[category];
+const compare = {
+  'espresso-machine': { path: espressoComparisonRoot, label: 'Compare two espresso machines' },
+  grinder: { path: grinderComparisonRoot, label: 'Compare two coffee grinders' },
+  'coffee-beans': { path: beanComparisonRoot, label: 'Compare two coffees' },
+}[category];
 
 // Model clusters in the Dec 3 Keyword Planner workbook. Family-level searches
 // and the unconfirmed base VertuoPlus offer do not identify an orderable model.
@@ -127,9 +134,7 @@ const picks = getPicks();
         </li>
       ))}
     </ol>
-    {category === 'espresso-machine' && <a class="compare-picks" href={base + 'comparisons/'} data-us-machine-lineup>Compare two espresso machines <span aria-hidden="true">→</span></a>}
-    {category === 'grinder' && <a class="compare-picks" href={base + 'comparisons/grinders/'} data-us-machine-lineup>Compare two coffee grinders <span aria-hidden="true">→</span></a>}
-    {category === 'coffee-beans' && <a class="compare-picks" href={base + 'comparisons/beans/'} data-us-machine-lineup>Compare two coffees <span aria-hidden="true">→</span></a>}
+    {showComparisonLink && <a class="compare-picks" href={base + compare.path.slice(1)} data-us-machine-lineup>{compare.label} <span aria-hidden="true">→</span></a>}
   </div>
 </section>
 

@@ -1,0 +1,9 @@
+---
+import HomeLayout from '../../../layouts/HomeLayout.astro';
+import ComparisonDirectory from '../../../components/ComparisonDirectory.astro';
+import { espressoComparisonRoot } from '../../../lib/comparison-paths.mjs';
+---
+<HomeLayout title="Espresso Machine Comparisons | Coffeedant" canonicalPath={espressoComparisonRoot}
+  description="Compare two reviewed espresso machines side by side. Browse by brand or choose a featured matchup to compare milk drinks, grinders and daily use.">
+  <ComparisonDirectory kind="espresso" />
+</HomeLayout>

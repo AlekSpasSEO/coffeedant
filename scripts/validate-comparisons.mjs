@@ -145,6 +145,25 @@ const result=await invoke(slug);
 assert.equal(result.status,200);const html=await result.text();
 assert.equal(html,composeArticle(shell,renderPair(a,b)));
 const tree=parse(html),walk=n=>[n,...(n.childNodes??[]).flatMap(walk)],nodes=walk(tree),attr=(n,k)=>n.attrs?.find(x=>x.name===k)?.value;
+const library = walk(parse(hub));
+const hasClass = (node, name) => attr(node,'class')?.split(/\s+/).includes(name);
+const cards = section => walk(section).filter(node=>hasClass(node,'pair-card')).map(node=>attr(node,'href'));
+for (const [category, shelfId, listing] of [
+  ['espresso-machine','featured-pairs','comparisons/machines/'],
+  ['grinder','grinder-comparisons','comparisons/grinders/'],
+  ['coffee-beans','bean-comparisons','comparisons/beans/'],
+]) {
+  const categoryPage = walk(parse(await get(category+'/index.html')));
+  const section = categoryPage.find(node=>attr(node,'id')==='comparisons');
+  const source = library.find(node=>attr(node,'id')===shelfId);
+  assert(section && source, category+' has a featured comparison section');
+  assert.deepEqual(cards(section),cards(source),category+' features only its own pairs in editorial order');
+  const browseLink = walk(section).find(node=>hasClass(node,'all-comparisons'));
+  assert.equal(browseLink && attr(browseLink,'href'),base+listing,category+' links to its full list');
+  const directoryNodes = walk(parse(await get(listing+'index.html')));
+  assert.deepEqual(directoryNodes.filter(node=>hasClass(node,'featured-pairs')).map(node=>attr(node,'id')),[shelfId],
+    listing+' contains only the requested category');
+}
 assert.equal(nodes.filter(n=>n.tagName==='h1').length,1);
 assert.equal(nodes.filter(n=>n.tagName==='link'&&attr(n,'rel')==='canonical').length,1);
 assert.equal(nodes.filter(n=>n.tagName==='main').length,1);

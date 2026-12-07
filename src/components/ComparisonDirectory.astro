@@ -5,9 +5,10 @@ import ComparisonPicker from './ComparisonPicker.astro';
 import FeaturedPairCards from './FeaturedPairCards.astro';
 
 interface Props { model?: ComparisonModel; kind?: ComparisonKind }
-const { model, kind = 'espresso' } = Astro.props;
+const { model, kind: requestedKind } = Astro.props;
+const kind = requestedKind ?? 'espresso';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const mixed = !model && kind === 'espresso';
+const mixed = !model && !requestedKind;
 const group = comparisonCategories[kind];
 const models: ComparisonModel[] = group.models;
 const maker = kind === 'bean' ? 'roaster' : 'brand';
@@ -20,21 +21,22 @@ const shelves = mixed ? featuredComparisonShelves : [comparisonShelf(kind, model
 <main id="main-content" class="comparison-library">
   <div class="shell">
     <nav class="library-breadcrumb" aria-label="Breadcrumb">
-      {mixed ? <a href={base + '/'}>Coffeedant</a> : <a href={base + (model ? group.hub : comparisonRoot)}>{model && kind !== 'espresso' ? group.label + ' comparisons' : 'All comparisons'}</a>}
+      {mixed ? <a href={base + '/'}>Coffeedant</a> : <a href={base + (model ? group.hub : comparisonRoot)}>{model ? group.label + ' comparisons' : 'All comparisons'}</a>}
     </nav>
     <header class="library-cover">
-      <h1>{model ? <>{model.name} <em>comparisons</em></> : kind === 'bean' ? <>Compare <em>coffee</em> beans.</> : kind === 'grinder' ? <>Compare <em>coffee</em> grinders.</> : <>Compare <em>coffee</em> and gear.</>}</h1>
+      <h1>{model ? <>{model.name} <em>comparisons</em></> : kind === 'bean' ? <>Compare <em>coffee</em> beans.</> : kind === 'grinder' ? <>Compare <em>coffee</em> grinders.</> : mixed ? <>Compare <em>coffee</em> and gear.</> : <>Compare <em>espresso</em> machines.</>}</h1>
       {model
         ? <p>Have <a href={base + model.path}>{model.name}</a> on your shortlist? Choose a second {group.noun} to compare them side by side.</p>
         : kind === 'bean' ? <p>Buying a bag for espresso, pour-over or cold brew? Compare the roast, the roaster’s tasting notes and how each coffee works in your brewer.</p>
         : kind === 'grinder' ? <p>Leave beans in a hopper or weigh each dose? Compare how two grinders handle your beans, your brew methods and your morning routine.</p>
+        : !mixed ? <p>Choose two machines to compare how you pull a shot, steam milk and clean up after your last drink.</p>
         : <div><p>Compare two bags for your brewer, two grinders for your beans, or two espresso machines for the drinks you make.</p>
             <nav class="library-jumps" aria-label="Featured comparisons by category"><a href="#featured-pairs">Espresso machine matchups ↓</a><a href="#grinder-comparisons">Grinder matchups ↓</a><a href="#bean-comparisons">Bean matchups ↓</a></nav></div>}
     </header>
     <ComparisonPicker first={model?.id} kind={mixed ? 'all' : kind} />
     {shelves.filter(shelf => shelf.cards.length).map(shelf => <section id={shelf.id} class="featured-pairs" aria-labelledby={shelf.id+'-title'}>
       <div class="shelf-heading"><h2 id={shelf.id+'-title'}>{shelf.title}</h2>
-        {mixed && shelf.hub !== comparisonRoot && <a href={base + shelf.hub}>{shelf.label === 'coffees' ? 'All coffee bean comparisons' : 'All grinder comparisons'} →</a>}
+        {mixed && <a href={base + shelf.hub}>All {comparisonCategories[shelf.kind].label.toLowerCase()} comparisons →</a>}
       </div>
       <FeaturedPairCards shelf={shelf} />
     </section>)}

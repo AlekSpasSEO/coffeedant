@@ -1,4 +1,4 @@
-import { comparisonRoot, machineDirectory, pairPath, grinderComparisonRoot, grinderDirectory, grinderPairPath, beanComparisonRoot, beanDirectory, beanPairPath, comparisonPublished, comparisonUpdated } from './comparison-paths.mjs';
+import { espressoComparisonRoot, machineDirectory, pairPath, grinderComparisonRoot, grinderDirectory, grinderPairPath, beanComparisonRoot, beanDirectory, beanPairPath, comparisonPublished, comparisonUpdated } from './comparison-paths.mjs';
 
 import { comparisonRows, getPairDecision } from './comparison-decisions.mjs';
 export { comparisonRows };
@@ -129,7 +129,7 @@ function articleHead(a,b,title,desc,url,category) {
     <script type="application/ld+json">${JSON.stringify(structured).replaceAll('<','\\u003c')}</script>`;
 }
 const machines = {
-  singular: 'machine', plural: 'machines', hub: comparisonRoot, hubLabel: 'Machine comparisons',
+  singular: 'machine', plural: 'machines', hub: espressoComparisonRoot, hubLabel: 'Espresso machine comparisons',
   directory: machineDirectory, pairPath, picker: '#choose-machines', published: comparisonPublished,
   offers: buyingOptions,
 };

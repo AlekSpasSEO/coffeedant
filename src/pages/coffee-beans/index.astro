@@ -2,6 +2,7 @@
 import HomeLayout from '../../layouts/HomeLayout.astro';
 import HomeMachineGuide from '../../components/HomeMachineGuide.astro';
 import HomeReviewPicks from '../../components/HomeReviewPicks.astro';
+import HomeComparisons from '../../components/HomeComparisons.astro';
 import HomeBeanDirectory from '../../components/HomeBeanDirectory.astro';
 import HomeBrandDirectory from '../../components/HomeBrandDirectory.astro';
 import HomeVideoShelf from '../../components/HomeVideoShelf.astro';
@@ -15,7 +16,8 @@ import HomeFeaturedReading from '../../components/HomeFeaturedReading.astro';
 >
   <main id="main-content">
     <HomeMachineGuide category="coffee-beans" />
-    <HomeReviewPicks category="coffee-beans" />
+    <HomeReviewPicks category="coffee-beans" showComparisonLink={false} />
+    <HomeComparisons kind="bean" />
     <HomeBeanDirectory roasterFilter />
     <HomeBrandDirectory category="coffee-beans" />
     <HomeVideoShelf category="coffee-beans" />

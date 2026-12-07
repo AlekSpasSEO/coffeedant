@@ -1,27 +1,33 @@
 ---
 import FeaturedPairCards from './FeaturedPairCards.astro';
-import { featuredComparisonShelves } from '../lib/featured-comparisons';
+import { comparisonCategories, featuredComparisonShelves, type ComparisonKind } from '../lib/featured-comparisons';
 import { comparisonRoot } from '../lib/comparison-paths.mjs';
 
+interface Props { kind?: ComparisonKind }
+const { kind } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const shelves = featuredComparisonShelves.filter(shelf => shelf.cards.length);
+const shelves = featuredComparisonShelves.filter(shelf => shelf.cards.length && (!kind || shelf.kind === kind));
+const category = kind ? comparisonCategories[kind] : undefined;
+const browseLabel = category ? 'Browse all ' + category.label.toLowerCase() + ' comparisons' : 'Browse all comparisons';
 const panelId = (kind: string) => 'home-matchups-' + kind;
 ---
 {shelves.length > 0 && <section id="comparisons" class="home-comparisons" aria-labelledby="home-comparisons-title" data-us-machine-lineup>
   <div class="shell">
-    <header class="comparison-heading">
-      <h2 id="home-comparisons-title">Featured comparisons</h2>
-      <a class="all-comparisons" href={base + comparisonRoot}>Browse all comparisons <span aria-hidden="true">→</span></a>
+    <header class:list={['comparison-heading', {'single-category': category}]}>
+      <h2 id="home-comparisons-title">{category ? shelves[0].title : 'Featured comparisons'}</h2>
+      <a class="all-comparisons" href={base + (category?.hub ?? comparisonRoot)}>{browseLabel} <span aria-hidden="true">→</span></a>
     </header>
-    <nav class="comparison-tabs" aria-label="Comparison categories">
-      {shelves.map(shelf => <a id={panelId(shelf.kind) + '-tab'} href={'#' + panelId(shelf.kind)}>{shelf.tabLabel}</a>)}
-    </nav>
-    {shelves.map(shelf => <section class="comparison-panel" id={panelId(shelf.kind)} aria-labelledby={panelId(shelf.kind) + '-title'}>
-      <h3 class="category-heading" id={panelId(shelf.kind) + '-title'}>{shelf.tabLabel}</h3>
-      <FeaturedPairCards shelf={shelf} />
-    </section>)}
+    {category ? <FeaturedPairCards shelf={shelves[0]} /> : <>
+      <nav class="comparison-tabs" aria-label="Comparison categories">
+        {shelves.map(shelf => <a id={panelId(shelf.kind) + '-tab'} href={'#' + panelId(shelf.kind)}>{shelf.tabLabel}</a>)}
+      </nav>
+      {shelves.map(shelf => <section class="comparison-panel" id={panelId(shelf.kind)} aria-labelledby={panelId(shelf.kind) + '-title'}>
+        <h3 class="category-heading" id={panelId(shelf.kind) + '-title'}>{shelf.tabLabel}</h3>
+        <FeaturedPairCards shelf={shelf} />
+      </section>)}
+    </>}
   </div>
-  <script is:inline>
+  {!category && <script is:inline>
     (() => {
       const section = document.currentScript.closest('section');
       const tablist = section.querySelector('.comparison-tabs');
@@ -70,7 +76,7 @@ const panelId = (kind: string) => 'home-matchups-' + kind;
       selectHash();
       window.addEventListener('hashchange', selectHash);
     })();
-  </script>
+  </script>}
 </section>}
 
 <style>
@@ -82,6 +88,7 @@ const panelId = (kind: string) => 'home-matchups-' + kind;
     color:#211e1a;
   }
   .comparison-heading {display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.3rem 2rem}
+  .comparison-heading.single-category {margin-bottom:clamp(1rem,2vw,1.6rem)}
   .comparison-heading h2 {margin:0; font-size:clamp(2rem,4.1vw,3.7rem); line-height:1.04; letter-spacing:-.05em}
   .all-comparisons {display:inline-flex; align-items:center; gap:.55rem; min-height:44px; color:#26399e; font-weight:750; text-underline-offset:.2em}
   .comparison-tabs {display:inline-flex; max-width:100%; margin-block:1.2rem 1.5rem; border:1px solid #bcb8ad; background:#f3f2ed}

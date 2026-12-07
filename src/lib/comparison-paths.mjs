@@ -1,4 +1,5 @@
 export const comparisonRoot = '/comparisons/';
+export const espressoComparisonRoot = comparisonRoot + 'machines/';
 export const grinderComparisonRoot = comparisonRoot + 'grinders/';
 export const beanComparisonRoot = comparisonRoot + 'beans/';
 export const assetRoot = '/comparison-assets/';
@@ -29,7 +30,7 @@ export function pairFromSlug(slug, ids) {
   return null;
 }
 
-export function machineDirectory(id) { return comparisonRoot + 'machines/' + id + '/'; }
+export function machineDirectory(id) { return espressoComparisonRoot + id + '/'; }
 
 export function* pairs(models) {
   for (const [index, left] of models.entries()) {
