@@ -16,13 +16,14 @@ const attr = (node, name) => node.attrs?.find((a) => a.name === name)?.value;
 const htmlFiles = files(dist);
 let redirectCount=0;
 let bootstrap;
+const redirectTargets = {...journalRedirects, '/guides/': '/guide/'};
 for (const file of htmlFiles) {
   const nodes = descendants(parse(fs.readFileSync(file, 'utf8')));
   const route=`/${path.relative(dist,path.dirname(file)).split(path.sep).join('/')}/`;
-  if(journalRedirects[route]){
+  if(redirectTargets[route]){
     const refresh=nodes.find(n=>n.tagName==='meta'&&attr(n,'http-equiv')==='refresh');
     assert(refresh,`${file}: expected redirect fallback`);
-    assert(attr(refresh,'content').endsWith(journalRedirects[route]),`${file}: wrong redirect target`);
+    assert(attr(refresh,'content').endsWith(redirectTargets[route]),`${file}: wrong redirect target`);
     assert(nodes.some(n=>n.tagName==='meta'&&attr(n,'name')==='robots'&&attr(n,'content')==='noindex'));
     redirectCount++;continue;
   }
