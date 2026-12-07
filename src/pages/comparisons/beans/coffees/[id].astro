@@ -1,0 +1,14 @@
+---
+import HomeLayout from '../../../../layouts/HomeLayout.astro';
+import ComparisonDirectory from '../../../../components/ComparisonDirectory.astro';
+import { beanModels } from '../../../../lib/bean-comparisons';
+import { beanDirectory } from '../../../../lib/comparison-paths.mjs';
+export function getStaticPaths() {
+  return beanModels.map(model => ({params:{id:model.id},props:{model}}));
+}
+const { model } = Astro.props;
+---
+<HomeLayout title={model.name + ' coffee comparisons | Coffeedant'} canonicalPath={beanDirectory(model.id)}
+  description={'Compare ' + model.name + ' with other reviewed beans. See how roast, flavor notes and brewing recommendations differ.'}>
+  <ComparisonDirectory model={model} kind="bean" />
+</HomeLayout>

@@ -1,0 +1,56 @@
+---
+import { beanModels, beanFeatured } from '../lib/bean-comparisons';
+import { beanComparisonRoot, beanDirectory, beanPairPath } from '../lib/comparison-paths.mjs';
+import { selectBeanPairs } from '../lib/bean-matchup-suggestions';
+import { reviewBeanLinks } from '../lib/bean-review-matchups';
+
+interface Props { reviewPath?: string; paths?: string[] }
+const { reviewPath, paths = [] } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/,'');
+const subject = beanModels.find(bean => bean.path === reviewPath);
+const matches = subject ? reviewBeanLinks(subject.id)
+  : selectBeanPairs(beanModels.filter(bean => paths.includes(bean.path)),beanFeatured,3,true);
+const visible = subject ? matches.slice(0,2) : matches;
+const more = subject ? matches.slice(2) : [];
+const linked = new Set(matches.map(match => match.right));
+const otherRoasters = new Map<string,typeof beanModels>();
+if (subject) {
+  for (const other of beanModels) {
+    if (other.id === subject.id || linked.has(other.id)) continue;
+    const group = otherRoasters.get(other.brand) ?? [];
+    group.push(other);
+    otherRoasters.set(other.brand,group);
+  }
+}
+const heading = subject ? 'Compare this coffee' : 'Compare the bags on this shortlist';
+---
+{(subject || matches.length > 0) && <nav class="bean-matchups" aria-label={heading}
+    data-matchup-entry={subject ? 'review' : 'guide'} data-us-machine-lineup>
+  <h2>{heading}</h2>
+  {visible.length > 0 && <ul>{visible.map(match => <li><a href={base+match.path}>{match.label} <span aria-hidden="true">→</span></a>
+    {match.question && <p>{match.question}</p>}</li>)}</ul>}
+  {more.length > 0 && <details><summary>More alternatives ({more.length})</summary>
+    <ul>{more.map(match => <li><a href={base+match.path}>{match.label}</a></li>)}</ul>
+  </details>}
+  {subject && otherRoasters.size > 0 && <details class="bean-others"><summary>Compare with another reviewed coffee</summary>
+    <div>{[...otherRoasters].sort(([a],[b]) => a.localeCompare(b)).map(([roaster,bags]) => <section>
+      <h3>{roaster}</h3><ul>{bags.map(other => <li><a href={base+beanPairPath(subject.id,other.id)}>{other.coffee}</a></li>)}</ul>
+    </section>)}</div>
+  </details>}
+  <a class="bean-all-matchups" href={base+(subject ? beanDirectory(subject.id) : beanComparisonRoot)}>
+    {subject ? 'All '+subject.name+' comparisons' : 'All coffee bean comparisons'} <span aria-hidden="true">→</span>
+  </a>
+</nav>}
+<style>
+  .bean-matchups { margin-block:1.25rem; padding:clamp(.9rem,2vw,1.4rem); border-left:3px solid #2a3d9c; background:#f4f1e8; color:#28231c; }
+  .bean-matchups h2 { margin:0 0 .45rem; font-size:clamp(1.2rem,2vw,1.45rem); letter-spacing:-.025em; }
+  .bean-matchups ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.4rem 1.3rem; list-style:none; margin:0; padding:0; }
+  .bean-matchups a { display:inline-block; padding:.45rem 0; font-weight:700; color:#25399a; text-underline-offset:.18em; }
+  .bean-matchups li p { margin:0; font-size:.9rem; }
+  .bean-matchups summary { margin:.4rem 0; padding:.6rem 0; border-top:1px solid #cfc7ba; cursor:pointer; font-weight:650; }
+  .bean-others > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.85rem 1.2rem; }
+  .bean-others h3 { margin:.5rem 0 .15rem; font-size:1rem; }
+  .bean-others ul { display:block; }
+  .bean-others li a { font-size:.9rem; font-weight:550; }
+  .bean-all-matchups { margin-top:.25rem; font-size:.92rem; }
+</style>

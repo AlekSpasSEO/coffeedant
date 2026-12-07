@@ -1,5 +1,6 @@
 ---
 import type { BeanReviewData } from '../../data/bean-reviews';
+import BeanMatchupLinks from '../BeanMatchupLinks.astro';
 import ProductVideo from '../ProductVideo.astro';
 import { getProductVideos, videoSchema } from '../../lib/product-videos';
 const { review } = Astro.props as { review: BeanReviewData };
@@ -50,6 +51,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [
       </aside>
     </header>
     <div class="bean-fit-grid"><section><h2>Good fit</h2><ul>{review.bestFor.map((item) => <li>{item}</li>)}</ul></section><section><h2>Think twice if</h2><ul>{review.skipIf.map((item) => <li>{item}</li>)}</ul></section></div>
+    <BeanMatchupLinks reviewPath={review.slug} />
     <section class="bean-facts" aria-labelledby="bean-facts-title"><h2 id="bean-facts-title">At a glance</h2><dl>{review.facts.map((fact) => <div><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl></section>
     <nav class="bean-jump" aria-label="Article sections"><strong>In this review</strong>{review.sections.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}<a href="#methodology">Methodology</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
     <article class="bean-article">

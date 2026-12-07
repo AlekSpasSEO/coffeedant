@@ -1,0 +1,17 @@
+---
+import ComparisonShell from '../../../components/ComparisonShell.astro';
+import { renderBeanPair } from '../../../lib/comparison-article.mjs';
+import { beanModels, getBeanDecision } from '../../../lib/bean-comparisons';
+import { beanPairPath, pairs } from '../../../lib/comparison-paths.mjs';
+
+// The public site renders these pairs with its Pages Function.
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return Array.from(pairs(beanModels), ([a,b]) => ({
+    params: {pair:beanPairPath(a.id,b.id).split('/').at(-2)}, props:{a,b},
+  }));
+}
+const { a, b } = Astro.props;
+const article = renderBeanPair(a, b, import.meta.env.BASE_URL, getBeanDecision);
+---
+<ComparisonShell {...article} beans />

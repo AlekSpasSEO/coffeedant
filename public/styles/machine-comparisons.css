@@ -79,6 +79,7 @@
   letter-spacing: -.065em;
 }
 .cmp-match h1 span { padding-inline: clamp(1.1rem,4vw,3.5rem); }
+.cmp-bean-name small { display: block; margin-bottom: .4rem; color: #635747; font: 650 clamp(.75rem,1.2vw,1rem)/1.2 system-ui, sans-serif; letter-spacing: 0; }
 .cmp-match h1 em {
   position: absolute;
   left: 50%;

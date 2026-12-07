@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'parse5';
+import { beanPairPath, pairs } from '../src/lib/comparison-paths.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -12,6 +13,14 @@ const attr = (node, name) => node.attrs?.find((item) => item.name === name)?.val
 const text = (node) => node.nodeName === '#text' ? node.value ?? '' : (node.childNodes ?? []).map(text).join(' ');
 const expectedOrigin = 'https://coffeedant.com';
 const base = process.env.CF_PAGES === '1' ? '/' : '/coffeedant/';
+const beanIds = manifest.map(item => item.slug.split('/').at(-2));
+const comparisonSitemap = fs.readFileSync(path.join(dist,'sitemap-comparisons.xml'),'utf8');
+const comparisonUrls = new Set([...comparisonSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
+const liveBeanRoutes = new Set();
+for (const [a,b] of pairs(beanIds)) {
+  const route = beanPairPath(a,b);
+  if (comparisonUrls.has(expectedOrigin + route)) liveBeanRoutes.add(route);
+}
 
 if (new Set(manifest.map((item) => item.slug)).size !== manifest.length) errors.push('Duplicate bean slugs');
 if (new Set(manifest.map((item) => item.productId)).size !== manifest.length) errors.push('Duplicate bean product IDs');
@@ -56,6 +65,8 @@ for (const item of manifest) {
   const localLinks = scope.filter((node) => node.tagName === 'a').map((node) => attr(node, 'href')).filter((href) => href.startsWith(base) && !href.startsWith('//'));
   for (const href of localLinks) {
     const relative = href.slice(base.length).split(/[?#]/)[0];
+    // Cloudflare serves canonical bean pairs from the reviewed records at the edge.
+    if (liveBeanRoutes.has('/' + relative)) continue;
     if (relative && !fs.existsSync(path.join(dist, relative, 'index.html')) && !fs.existsSync(path.join(dist, relative))) errors.push(`${item.slug}: broken internal link ${href}`);
   }
 }
@@ -67,6 +78,17 @@ if (beanSection) {
   const reviewPaths = new Set(cards.flatMap((card) => descendants(card).filter((node) => node.tagName === 'a').map((link) => attr(link, 'href'))));
   if (cards.length !== manifest.length || reviewPaths.size !== manifest.length) errors.push('Homepage bean directory must list each coffee once');
   for (const { slug } of manifest) if (!reviewPaths.has(base + slug.slice(1))) errors.push(`Homepage missing bean review ${slug}`);
+  const finderCases = [
+    ['equator-decaf-eye-of-the-tiger-espresso','Medium-light roast','gingerbread','Espresso machine'],
+    ['equator-decaf-espresso','Medium-dark roast','roasted nuts','Moka pot'],
+    ['peets-cafe-domingo','Medium roast','nougat','Pour-over'],
+    ['peets-luminosa','Roaster-specific profile','passion flower','Cold brew'],
+  ];
+  for (const [id,roast,note,method] of finderCases) {
+    const card = cards.find(node => attr(node,'data-model') === id);
+    if (!card || attr(card,'data-roast') !== roast || !text(card).toLowerCase().includes(note)
+      || !JSON.parse(attr(card,'data-methods')).includes(method)) errors.push(id + ': finder roast, notes or brew-method evidence is missing');
+  }
 } else {
   errors.push('Missing homepage bean directory');
 }

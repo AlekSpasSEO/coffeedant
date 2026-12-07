@@ -22,8 +22,11 @@ export const files = async dir => {
   const entries=await readdir(dir,{withFileTypes:true});
   // Pair HTML is owned by the comparison sitemap and its dedicated validator on both hosts.
   const name=path.basename(dir);
-  const directoryOnly=name==='comparisons'||(name==='grinders'&&path.basename(path.dirname(dir))==='comparisons');
-  const staticPages=directoryOnly?entries.filter(n=>!n.isDirectory()||n.name==='machines'||(name==='comparisons'&&n.name==='grinders')):entries;
+  const parent=path.basename(path.dirname(dir));
+  const children = name === 'comparisons' ? ['machines','grinders','beans']
+    : parent === 'comparisons' && name === 'grinders' ? ['machines']
+    : parent === 'comparisons' && name === 'beans' ? ['coffees'] : null;
+  const staticPages = children ? entries.filter(entry=>!entry.isDirectory()||children.includes(entry.name)) : entries;
   return (await Promise.all(staticPages.map(n=>n.isDirectory()?files(path.join(dir,n.name)):n.name.endsWith('.html')?[path.join(dir,n.name)]:[]))).flat().sort();
 };
 export const routeFromFile = (file, dir) => { const relative = path.relative(dir, file).replaceAll('\\', '/'); return relative === '404.html' ? '/404/' : relative === 'index.html' ? '/' : `/${relative.replace(/\/index\.html$/, '').replace(/\.html$/, '')}/`; };

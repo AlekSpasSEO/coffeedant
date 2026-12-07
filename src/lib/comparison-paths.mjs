@@ -1,5 +1,6 @@
 export const comparisonRoot = '/comparisons/';
 export const grinderComparisonRoot = comparisonRoot + 'grinders/';
+export const beanComparisonRoot = comparisonRoot + 'beans/';
 export const assetRoot = '/comparison-assets/';
 export const comparisonPublished = '2026-12-04';
 const comparisonRevised = '2026-12-07';
@@ -14,6 +15,8 @@ function pairSlug(first, second) {
 
 export const pairPath = (first, second) => comparisonRoot + pairSlug(first, second);
 export const grinderPairPath = (first, second) => grinderComparisonRoot + pairSlug(first, second);
+export const beanPairPath = (first, second) => beanComparisonRoot + pairSlug(first, second);
+export const beanDirectory = id => beanComparisonRoot + 'coffees/' + id + '/';
 export const grinderDirectory = id => grinderComparisonRoot + 'machines/' + id + '/';
 
 export function pairFromSlug(slug, ids) {

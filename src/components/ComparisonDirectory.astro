@@ -1,7 +1,8 @@
 ---
 import { comparisonModels } from '../lib/comparison-catalog';
 import { comparisonPilots } from '../data/comparison-pilots.mjs';
-import { comparisonRoot, grinderComparisonRoot, grinderDirectory, grinderPairPath, machineDirectory, pairPath } from '../lib/comparison-paths.mjs';
+import { beanModels, beanFeatured } from '../lib/bean-comparisons';
+import { beanComparisonRoot, beanDirectory, beanPairPath, comparisonRoot, grinderComparisonRoot, grinderDirectory, grinderPairPath, machineDirectory, pairPath } from '../lib/comparison-paths.mjs';
 import { grinderModels, grinderFeatured } from '../lib/grinder-comparisons';
 import ComparisonPicker from './ComparisonPicker.astro';
 
@@ -10,15 +11,31 @@ interface Model {
   image?: {url:string; alt:string} | null;
   rivals: Array<{id:string; name:string}>;
 }
-interface Props { model?: Model; kind?: 'espresso'|'grinder' }
+type Category = 'espresso' | 'grinder' | 'bean';
+interface Props { model?: Model; kind?: Category }
 const { model, kind = 'espresso' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const isGrinder = kind === 'grinder';
-const mixed = !model && !isGrinder;
-const noun = isGrinder ? 'grinder' : 'machine';
-const models: Model[] = isGrinder ? grinderModels : comparisonModels;
-const makePair = isGrinder ? grinderPairPath : pairPath;
-const makeDirectory = isGrinder ? grinderDirectory : machineDirectory;
+const mixed = !model && kind === 'espresso';
+const categories = {
+  espresso: {
+    models:comparisonModels, features:comparisonPilots, noun:'machine', articles:'machines',
+    label:'Espresso machine', library:'Espresso machines', shelf:'featured-pairs',
+    hub:comparisonRoot, directory:machineDirectory, pair:pairPath,
+  },
+  grinder: {
+    models:grinderModels, features:grinderFeatured, noun:'grinder', articles:'grinders',
+    label:'Grinder', library:'Coffee grinders', shelf:'grinder-comparisons',
+    hub:grinderComparisonRoot, directory:grinderDirectory, pair:grinderPairPath,
+  },
+  bean: {
+    models:beanModels, features:beanFeatured, noun:'coffee', articles:'coffees',
+    label:'Coffee bean', library:'Coffee beans', shelf:'bean-comparisons',
+    hub:beanComparisonRoot, directory:beanDirectory, pair:beanPairPath,
+  },
+};
+const group = categories[kind];
+const models: Model[] = group.models;
+const maker = kind === 'bean' ? 'roaster' : 'brand';
 const candidates = models.filter(m => m.id !== model?.id);
 const brands = [...new Set(candidates.map(m => m.brand))].sort((a,b) =>
   Number(b === model?.brand) - Number(a === model?.brand) || a.localeCompare(b, 'en'));
@@ -32,29 +49,30 @@ function featuredPairs(catalog: Model[], selections: {left:string; right:string;
     return {left:subject,right:other,question:feature?.question};
   });
 }
-const shelves = [
-  ...(!isGrinder ? [{id:'featured-pairs', title:model ? 'Alternatives to compare' : 'Featured espresso machine comparisons', label:'machines', path:pairPath, cards:featuredPairs(comparisonModels,comparisonPilots,model)}] : []),
-  ...(isGrinder || mixed ? [{id:'grinder-comparisons', title:model ? 'Alternatives to compare' : 'Featured grinder comparisons', label:'grinders', path:grinderPairPath, cards:featuredPairs(grinderModels,grinderFeatured,model)}] : []),
-];
+const shelves = (mixed ? Object.values(categories) : [group]).map(category => ({
+  id:category.shelf, hub:category.hub, title:model ? 'Alternatives to compare' : 'Featured ' + category.label.toLowerCase() + ' comparisons',
+  label:category.articles, path:category.pair, cards:featuredPairs(category.models,category.features,model),
+}));
 const photo = (m: Model) => m.image && (/^https?:/.test(m.image.url) ? m.image.url : base + '/' + m.image.url.replace(/^\//, ''));
 ---
 <main id="main-content" class="comparison-library">
   <div class="shell">
     <nav class="library-breadcrumb" aria-label="Breadcrumb">
-      {mixed ? <a href={base + '/'}>Coffeedant</a> : <a href={base + (isGrinder && model ? grinderComparisonRoot : comparisonRoot)}>{isGrinder && model ? 'Grinder comparisons' : 'All comparisons'}</a>}
+      {mixed ? <a href={base + '/'}>Coffeedant</a> : <a href={base + (model ? group.hub : comparisonRoot)}>{model && kind !== 'espresso' ? group.label + ' comparisons' : 'All comparisons'}</a>}
     </nav>
     <header class="library-cover">
-      <h1>{model ? <>{model.name} <em>comparisons</em></> : isGrinder ? <>Compare <em>coffee</em> grinders.</> : <>Compare <em>coffee</em> gear.</>}</h1>
+      <h1>{model ? <>{model.name} <em>comparisons</em></> : kind === 'bean' ? <>Compare <em>coffee</em> beans.</> : kind === 'grinder' ? <>Compare <em>coffee</em> grinders.</> : <>Compare <em>coffee</em> and gear.</>}</h1>
       {model
-        ? <p>Have the <a href={base + model.path}>{model.name}</a> on your shortlist? Choose a second {noun} to compare them side by side.</p>
-        : isGrinder ? <p>Leave beans in a hopper or weigh each dose? Compare how two grinders handle your beans, your brew methods and your morning routine.</p>
-        : <div><p>Choose two espresso machines or two coffee grinders. See what changes in your morning routine and which setup fits your kitchen.</p>
-            <nav class="library-jumps" aria-label="Featured comparisons by equipment"><a href="#featured-pairs">Espresso machine matchups ↓</a><a href="#grinder-comparisons">Grinder matchups ↓</a></nav></div>}
+        ? <p>Have <a href={base + model.path}>{model.name}</a> on your shortlist? Choose a second {group.noun} to compare them side by side.</p>
+        : kind === 'bean' ? <p>Buying a bag for espresso, pour-over or cold brew? Compare the roast, the roaster’s tasting notes and how each coffee works in your brewer.</p>
+        : kind === 'grinder' ? <p>Leave beans in a hopper or weigh each dose? Compare how two grinders handle your beans, your brew methods and your morning routine.</p>
+        : <div><p>Compare two bags for your brewer, two grinders for your beans, or two espresso machines for the drinks you make.</p>
+            <nav class="library-jumps" aria-label="Featured comparisons by category"><a href="#featured-pairs">Espresso machine matchups ↓</a><a href="#grinder-comparisons">Grinder matchups ↓</a><a href="#bean-comparisons">Bean matchups ↓</a></nav></div>}
     </header>
-    <ComparisonPicker first={model?.id} kind={mixed ? 'both' : kind} />
+    <ComparisonPicker first={model?.id} kind={mixed ? 'all' : kind} />
     {shelves.filter(shelf => shelf.cards.length).map(shelf => <section id={shelf.id} class="featured-pairs" aria-labelledby={shelf.id+'-title'}>
       <div class="shelf-heading"><h2 id={shelf.id+'-title'}>{shelf.title}</h2>
-        {mixed && shelf.label === 'grinders' && <a href={base + grinderComparisonRoot}>All grinder comparisons →</a>}
+        {mixed && shelf.hub !== comparisonRoot && <a href={base + shelf.hub}>{shelf.label === 'coffees' ? 'All coffee bean comparisons' : 'All grinder comparisons'} →</a>}
       </div>
       <div class="pair-cards">{shelf.cards.map(({left,right,question}) =>
         <a class="pair-card" href={base + shelf.path(left.id,right.id)}>
@@ -70,14 +88,14 @@ const photo = (m: Model) => m.image && (/^https?:/.test(m.image.url) ? m.image.u
           </div>
         </a>)}</div>
     </section>)}
-    <section class="directory" id={isGrinder ? 'grinder-directory' : 'machine-directory'} aria-labelledby="browse-models-title">
-      <h2 id="browse-models-title">{model ? 'Find another ' + noun + ' by brand' : 'Browse ' + (isGrinder ? 'grinders' : 'espresso machines') + ' by brand'}</h2>
+    <section class="directory" id={group.noun + '-directory'} aria-labelledby="browse-models-title">
+      <h2 id="browse-models-title">{model ? 'Find another ' + group.noun + ' by ' + maker : 'Browse ' + group.library.toLowerCase() + ' by ' + maker}</h2>
       <div class="brand-groups">
         {brands.map(brand => {
           const items = candidates.filter(m => m.brand === brand);
           return <details>
-            <summary>{brand} <small>{items.length} {items.length === 1 ? 'model' : 'models'}</small></summary>
-            <ul>{items.map(m => <li><a href={base + (model ? makePair(model.id,m.id) : makeDirectory(m.id))}>{m.name}</a></li>)}</ul>
+            <summary>{brand} <small>{items.length} {kind === 'bean' ? (items.length === 1 ? 'coffee' : 'coffees') : (items.length === 1 ? 'model' : 'models')}</small></summary>
+            <ul>{items.map(m => <li><a href={base + (model ? group.pair(model.id,m.id) : group.directory(m.id))}>{m.name}</a></li>)}</ul>
           </details>;
         })}
       </div>

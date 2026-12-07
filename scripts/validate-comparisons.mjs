@@ -3,6 +3,8 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { build } from 'esbuild';
 import { parse } from 'parse5';
+import { validateBeanComparisons } from './validate-bean-comparisons.mjs';
+import { beanComparisonRoot } from '../src/lib/comparison-paths.mjs';
 import { readModels } from './comparison-assets.mjs';
 import { renderPair,composeArticle } from '../src/lib/comparison-article.mjs';
 import { pairPath,pairs,pairFromSlug,grinderPairPath,grinderDirectory,grinderComparisonRoot } from '../src/lib/comparison-paths.mjs';
@@ -23,7 +25,8 @@ const comparisonUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>ma
 assert.equal(new Set(comparisonUrls).size,comparisonUrls.length,'Unique canonical comparison URLs');
 const isGrinderUrl = url => url.startsWith(root+grinderComparisonRoot);
 const grinderUrls = new Set(comparisonUrls.filter(isGrinderUrl));
-const locs = new Set(comparisonUrls.filter(url=>!isGrinderUrl(url)));
+const beanUrls = new Set(comparisonUrls.filter(url=>url.startsWith(root+beanComparisonRoot)));
+const locs = new Set(comparisonUrls.filter(url=>!isGrinderUrl(url) && !beanUrls.has(url)));
 assert.equal(locs.size,models.length*(models.length-1)/2);
 const base=shell.includes('href="/coffeedant/styles/')?'/coffeedant/':'/';
 const material=new Map;
@@ -151,7 +154,7 @@ for(const type of ['Organization','WebSite','WebPage','Article','BreadcrumbList'
 const pageTitle=nodes.find(n=>n.tagName==='title').childNodes[0].value;
 for(const attribute of ['og:title','twitter:title'])assert.equal(attr(nodes.find(n=>n.tagName==='meta'&&(attr(n,'name')===attribute||attr(n,'property')===attribute)),'content'),pageTitle);
 if(base!=='/') {
-  const folders=(await readdir(path.join(directory,'comparisons'),{withFileTypes:true})).filter(f=>f.isDirectory()&&!['machines','grinders'].includes(f.name));
+  const folders=(await readdir(path.join(directory,'comparisons'),{withFileTypes:true})).filter(f=>f.isDirectory()&&!['machines','grinders','beans'].includes(f.name));
   assert.deepEqual(new Set(folders.map(f=>root+'/comparisons/'+f.name+'/')),locs,'Every GitHub Pages comparison is mirrored');
   const mirror=await get('comparisons/'+slug+'/index.html');
   assert(mirror.includes('href="/coffeedant'+a.path+'"')&&mirror.includes('href="/coffeedant'+b.path+'"'),'Mirror review links use the deployment base');
@@ -163,4 +166,5 @@ assert.equal(await (await invoke(slug,'HEAD')).text(),'');
 assert.equal((await invoke(slug,'POST')).status,405);
 assert.equal((await invoke('unknown-model')).status,404);
 assert.equal((await invoke(a.id+'-'+a.id)).status,404);
-console.log(JSON.stringify({models:models.length,pairs:locs.size,grinders:grinderIds.length,grinderPairs:grinderUrls.size,featuredGrinderPairs:featuredRoutes.size,images:models.filter(m=>m.image).length,videos:models.filter(m=>m.videos.length).length,verified:'all pair URLs, source evidence, dual recommendations, tagged offers, directories and Pages Function responses'}));
+const beanReport = await validateBeanComparisons({directory,base,root,beanUrls});
+console.log(JSON.stringify({...beanReport,models:models.length,pairs:locs.size,grinders:grinderIds.length,grinderPairs:grinderUrls.size,featuredGrinderPairs:featuredRoutes.size,images:models.filter(m=>m.image).length,videos:models.filter(m=>m.videos.length).length,verified:'all pair URLs, source evidence, dual recommendations, tagged offers, directories and Pages Function responses'}));

@@ -76,9 +76,12 @@ function roastLabel(value: string) {
 
 function roasterNotes(review: BeanReviewData) {
   const descriptor = review.facts.find(({ label }) => /^(?:roaster (?:flavor )?notes|roaster descriptors|flavor notes)$/i.test(label));
-  const combined = review.facts.find(({ label }) => label === 'Roast and notes');
-  const raw = descriptor?.value ?? combined?.value.match(/\bwith (.+?) notes\b/i)?.[1] ?? '';
-  const short = raw.split(/;|, as described by |, listed by | among the listed | on package art/i)[0].trim();
+  const combined = review.facts.find(({ label }) => /^(?:current )?roast and notes$/i.test(label))?.value;
+  // Recent reviews record roast and tasting words in a single attributed fact.
+  const noteClause = combined?.match(/\bwith (.+?) notes\b|\band names ([^;]+)/i);
+  const afterRoast = combined?.split(';')[1]?.split(/\s+(?:named by|according to|on the|are (?:current )?Peet[’']s)\b|, not Coffeedant/i)[0];
+  const raw = descriptor?.value ?? noteClause?.[1] ?? noteClause?.[2] ?? afterRoast ?? '';
+  const short = raw.trim().split(/;|, as described by |, listed by | among the listed | on package art/i)[0].trim();
   return short.charAt(0).toUpperCase() + short.slice(1);
 }
 
@@ -97,9 +100,9 @@ const roasterSlug = (name: string) => name.normalize('NFKD').toLowerCase().repla
 export const homeBeans = beanReviews.map((review) => {
   const slug = review.slug.split('/').filter(Boolean).at(-1)!;
   const notes = roasterNotes(review);
-  const roastFact = review.facts.find(({ label }) => /^(roast|roast direction|roast and notes)$/i.test(label));
+  const roastFact = review.facts.find(({ label }) => /^(roast|roast direction|(?:current )?roast and notes)$/i.test(label));
   const recipes = review.facts.filter(({ label }) =>
-    /\bstarts?$|^(?:intended role|brew use|brew starting point|methods|other methods)$/i.test(label));
+    /\bstarts?$|^(?:intended role|brew use|brew starting point|brew suggestions|methods?|other (?:methods|brewers))$/i.test(label));
   const reviewedMethods = new Set(additionalMethods[slug]);
   if (dualMethodBeans.has(review.slug)) {
     reviewedMethods.add('Espresso machine');
@@ -107,7 +110,8 @@ export const homeBeans = beanReviews.map((review) => {
   }
   const brewEvidence = [
     ...review.bestFor,
-    ...recipes.map(({ label, value }) => `${label}: ${value.split(';')[0]}`),
+    ...recipes.map(({ label, value }) => /^(?:methods?|other brewers|brew suggestions)$/i.test(label)
+      ? value : `${label}: ${value.split(';')[0]}`),
   ].join(' ');
   return {
     path: review.slug, name: review.coffee, roasterSlug: roasterSlug(review.roaster), roaster: review.roaster.replace(/'/g, '’'),

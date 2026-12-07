@@ -1,3 +1,4 @@
+import { prepareBeanComparisons, writeBeanStaticFallback } from './bean-comparison-assets.mjs';
 import { appendFile, mkdir, readFile, readdir, rename, rmdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,8 +37,9 @@ export async function prepareComparisons(directory) {
     reverseRules.push(grinderComparisonRoot+b+'-'+a+'/ '+url+' 301');
   }
   await appendFile(path.join(directory,'_redirects'),'\n'+reverseRules.join('\n')+'\n');
+  entries.push(...await prepareBeanComparisons(directory));
   await writeFile(path.join(directory,'sitemap-comparisons.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries.join('\n')+'\n</urlset>\n');
-  console.log('Comparisons: '+models.length+' espresso machines, '+grinderIds.length+' grinders, '+entries.length+' canonical articles.');
+  console.log('Comparisons: '+models.length+' espresso machines, '+grinderIds.length+' grinders, plus coffee beans; '+entries.length+' canonical articles.');
 }
 export default function comparisonAssets() {
   return {name:'coffeedant-comparison-assets',hooks:{'astro:build:done':async({dir})=>prepareComparisons(fileURLToPath(dir))}};
@@ -53,6 +55,7 @@ export async function writeStaticFallback(directory,base='/coffeedant/') {
     if(pending.length===30){await Promise.all(pending);pending.length=0;}
   }
   await Promise.all(pending);
+  await writeBeanStaticFallback(directory,base);
 }
 if(process.argv[1] && fileURLToPath(import.meta.url)===path.resolve(process.argv[1]) && process.env.CF_PAGES!=='1' && (process.env.COFFEEDANT_EDITION??'us')==='us') {
   await writeStaticFallback(path.resolve('dist'));

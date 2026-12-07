@@ -1,4 +1,7 @@
 ---
+import { beanModels, beanFeatured } from '../lib/bean-comparisons';
+import { beanComparisonRoot } from '../lib/comparison-paths.mjs';
+import { selectBeanPairs } from '../lib/bean-matchup-suggestions';
 import { beanFilterOptions, homeBeans } from '../lib/home-bean-directory';
 
 interface Props { roasterFilter?: boolean }
@@ -8,6 +11,9 @@ const roasters = roasterFilter
   : [];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const assetUrl = (path: string) => /^(?:https?:)?\/\//.test(path) ? path : base + path.replace(/^\//, '');
+const modelsByPath = new Map(beanModels.map(bean => [bean.path,bean]));
+const features = beanFeatured.map(({left,right,question}) => ({left,right,question}));
+const featuredPairs = selectBeanPairs(beanModels,features,features.length);
 const filters = [
   { key: 'methods', label: 'Machine or brew method', all: 'Any brew method', options: beanFilterOptions.methods },
   { key: 'roasts', label: 'Roast level', all: 'Any roast', options: beanFilterOptions.roasts },
@@ -51,7 +57,9 @@ const filters = [
     </div>
     <ul class="bean-cards" id="home-bean-list">
       {homeBeans.map((bean) => (
-        <li class="bean-card" data-methods={JSON.stringify(bean.methods)} data-roast={bean.roast}
+        <li class="bean-card" data-model={modelsByPath.get(bean.path)?.id} data-coffee={modelsByPath.get(bean.path)?.name}
+          data-caffeine={modelsByPath.get(bean.path)?.caffeine} data-alternatives={JSON.stringify(modelsByPath.get(bean.path)?.alternativeIds ?? [])}
+          data-methods={JSON.stringify(bean.methods)} data-roast={bean.roast}
           data-roaster={roasterFilter ? bean.roasterSlug : undefined} data-flavors={JSON.stringify(bean.flavors)} data-decaf={String(bean.decaf)}>
           <a class="bean-link" href={assetUrl(bean.path)} aria-label={`Read our ${bean.roaster} ${bean.name} review`}>
             <div class="bean-image">
@@ -69,10 +77,26 @@ const filters = [
     </ul>
     <p class="bean-empty" hidden>No coffees match these filters. Try a different brew method, roast, or flavor.</p>
     <button type="button" class="bean-toggle" data-bean-toggle aria-controls="home-bean-list" aria-expanded="false" hidden>Show all coffees</button>
+    <nav class="bean-pair-nav" aria-labelledby="bean-matchups-title" data-bean-matchups data-us-machine-lineup
+      data-base={base} data-features={JSON.stringify(features)}>
+      <header><h3 id="bean-matchups-title">Compare coffee beans</h3>
+        <a href={assetUrl(beanComparisonRoot)}>All bean comparisons <span aria-hidden="true">→</span></a>
+      </header>
+      <ul data-bean-pair-links>{featuredPairs.map(pair => <li><a href={assetUrl(pair.path)}>{pair.label}</a>
+        {pair.question && <p>{pair.question}</p>}</li>)}</ul>
+      <a data-single-bean hidden></a>
+      <div data-bean-pair-picker hidden>
+        <label>First coffee<select data-first-bean></select></label>
+        <label>Second coffee<select data-second-bean></select></label>
+        <a data-selected-bean-pair>Compare these beans <span aria-hidden="true">→</span></a>
+      </div>
+    </nav>
   </div>
 </section>
 
 <script>
+  import { createBeanPairPicker } from '../lib/bean-finder-matchups';
+  import type { BeanTraits } from '../lib/bean-matchup-suggestions';
   const shelf = document.querySelector<HTMLElement>('.bean-shelf');
   if (shelf) {
     const controls = shelf.querySelector<HTMLElement>('.bean-controls')!;
@@ -85,10 +109,15 @@ const filters = [
     const clear = shelf.querySelector<HTMLButtonElement>('[data-bean-clear]')!;
     const toggle = shelf.querySelector<HTMLButtonElement>('[data-bean-toggle]')!;
     const empty = shelf.querySelector<HTMLElement>('.bean-empty')!;
+    const nav = shelf.querySelector<HTMLElement>('[data-bean-matchups]');
+    const updateMatchups = nav ? createBeanPairPicker(nav) : null;
     const cards = [...shelf.querySelectorAll<HTMLElement>('.bean-card')].map((card) => ({
       card,
+      id: card.dataset.model!, name: card.dataset.coffee!,
+      brand: card.querySelector('.bean-roaster')!.textContent!.trim(),
+      caffeine: card.dataset.caffeine!, alternativeIds: JSON.parse(card.dataset.alternatives ?? '[]') as string[],
       methods: JSON.parse(card.dataset.methods!) as string[],
-      roast: card.dataset.roast, roaster: card.dataset.roaster,
+      roast: card.dataset.roast!, roaster: card.dataset.roaster,
       flavors: JSON.parse(card.dataset.flavors!) as string[],
       decaf: card.dataset.decaf === 'true',
     }));
@@ -100,13 +129,18 @@ const filters = [
       const filtered = Boolean(method.value || roast.value || flavor.value || roaster?.value || decaf.checked);
       const limit = filtered || expanded ? cards.length : previewSize();
       let matches = 0;
+      const matchingCoffees: BeanTraits[] = [];
       for (const coffee of cards) {
         const match = (!method.value || coffee.methods.includes(method.value)) &&
           (!roast.value || coffee.roast === roast.value) &&
           (!flavor.value || coffee.flavors.includes(flavor.value)) && (!roaster?.value || coffee.roaster === roaster.value) && (!decaf.checked || coffee.decaf);
         coffee.card.hidden = !match || matches >= limit;
-        if (match) matches++;
+        if (match) {
+          matches++;
+          if (coffee.id) matchingCoffees.push(coffee);
+        }
       }
+      updateMatchups?.(matchingCoffees,filtered);
       const noun = matches === 1 ? 'coffee' : 'coffees';
       tally.textContent = matches > limit ? `Showing ${limit} of ${matches} coffees` : `${matches} ${noun}`;
       clear.hidden = !filtered;
@@ -192,6 +226,19 @@ const filters = [
   .bean-notes { margin: .22rem 0 0; color: #514c42; font-size: .92rem; line-height: 1.35; }
   .bean-empty { margin: 0; padding: 1.2rem; border: 1px solid var(--bean-rule); background: white; }
   .bean-toggle { display: block; min-height: 2.9rem; margin: 1.35rem auto 0; padding: .65rem 1.4rem; border: 1px solid var(--bean-ink); border-radius: 3px; color: white; background: var(--bean-ink); font: inherit; font-weight: 700; cursor: pointer; }
+  .bean-pair-nav { margin-top:clamp(1.4rem,3vw,2.25rem); padding:clamp(1rem,2vw,1.5rem); border:1px solid var(--bean-rule); border-top:3px solid #28251e; background:#fffefa; }
+  .bean-pair-nav header { display:flex; gap:.35rem 1rem; align-items:baseline; justify-content:space-between; flex-wrap:wrap; }
+  .bean-pair-nav h3 { margin:0; font-size:clamp(1.35rem,2.4vw,2rem); letter-spacing:-.035em; }
+  .bean-pair-nav a { color:#25399a; font-weight:700; text-underline-offset:.18em; }
+  .bean-pair-nav ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.25rem 1.25rem; list-style:none; margin:.6rem 0; padding:0; }
+  .bean-pair-nav ul :global(li) { padding:.55rem 0; border-top:1px solid var(--bean-rule); }
+  .bean-pair-nav ul :global(a) { display:inline-block; color:#25399a; font-weight:700; text-underline-offset:.18em; }
+  .bean-pair-nav ul :global(p) { margin:.2rem 0 0; font-size:.9rem; color:#514c42; }
+  [data-bean-pair-picker] { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:end; gap:.7rem 1rem; margin-top:.7rem; }
+  [data-bean-pair-picker] label { min-width:0; font-size:.9rem; font-weight:700; }
+  [data-bean-pair-picker] select { display:block; margin-top:.3rem; width:100%; min-height:46px; padding:.4rem; font:inherit; background:white; color:var(--bean-ink); border:1px solid #9b927d; }
+  .bean-pair-nav [data-selected-bean-pair] { display:inline-block; padding:.7rem 1rem; min-height:46px; text-align:center; background:#283caa; color:white; text-decoration:none; }
+  @media(max-width:767px) { [data-bean-pair-picker] {grid-template-columns:1fr} }
   .bean-toggle:hover { background: #464035; }
   .bean-shelf :focus-visible { outline: 2px solid #243cce; outline-offset: 3px; }
   .bean-shelf [hidden] { display: none; }

@@ -1,4 +1,4 @@
-import { comparisonRoot, machineDirectory, pairPath, grinderComparisonRoot, grinderDirectory, grinderPairPath, comparisonPublished, comparisonUpdated } from './comparison-paths.mjs';
+import { comparisonRoot, machineDirectory, pairPath, grinderComparisonRoot, grinderDirectory, grinderPairPath, beanComparisonRoot, beanDirectory, beanPairPath, comparisonPublished, comparisonUpdated } from './comparison-paths.mjs';
 
 import { comparisonRows, getPairDecision } from './comparison-decisions.mjs';
 export { comparisonRows };
@@ -22,8 +22,9 @@ function productPortrait(model, base) {
 
 function productChoice(model, other, reason, base, category) {
   const change = local(base, category.directory(other.id)) + category.picker;
+  const heading = category === coffees ? 'When to choose ' + (model.coffee || model.name) : 'When to choose the ' + model.name;
   return `<section class="cmp-choice">
-    <h3>When to choose the ${e(model.name)}</h3><p>${e(reason)}</p>
+    <h3>${e(heading)}</h3><p>${e(reason)}</p>
     <div class="cmp-actions">
       <a href="${e(model.href)}" aria-label="Read the ${e(model.name)} review">Read review <span aria-hidden="true">↗</span></a>
       <a href="${e(change)}" aria-label="Change ${e(model.name)}, keep ${e(other.name)}">Change ${category.singular}</a>
@@ -52,7 +53,7 @@ function buyingOptions(models) {
   </section>`;
 }
 
-function grinderOffers(models) {
+function retailerLinks(models) {
   const offers = models.filter(model => model.offer);
   if (!offers.length) return '';
   const disclosure = offers.some(model => model.offerAffiliate)
@@ -135,8 +136,23 @@ const machines = {
 const grinders = {
   singular: 'grinder', plural: 'grinders', hub: grinderComparisonRoot, hubLabel: 'Grinder comparisons',
   directory: grinderDirectory, pairPath: grinderPairPath, picker: '#choose-grinders', published: '2026-12-07',
-  offers: grinderOffers,
+  offers: retailerLinks,
 };
+const coffees = {
+  singular: 'coffee', hub: beanComparisonRoot, hubLabel: 'Coffee bean comparisons',
+  directory: beanDirectory, pairPath: beanPairPath, picker: '#choose-beans', published: '2026-12-07',
+  offers: retailerLinks,
+};
+
+function compareCoffees(sides, decision) {
+  const labels = new Set(decision.rows.map(([label]) => label));
+  const additional = decision.fullRows.filter(([label]) => !labels.has(label));
+  return `<section aria-labelledby="cmp-differences"><h2 id="cmp-differences">Roast, flavor and brewing</h2>
+    <p class="cmp-note">Flavor notes come from the roasters. The brew methods below come from the two Coffeedant reviews and buying guides.</p>
+    ${specsTable(sides, decision.rows, 'Roast, flavor and brew method for both coffees')}
+    ${additional.length ? `<details class="cmp-full-specs"><summary>More about these coffees</summary>${specsTable(sides, additional, 'More details about the two coffees')}</details>` : ''}
+  </section>`;
+}
 
 function renderComparison(first, second, base, category, compare) {
   const sides = [first, second].sort((a, b) => a.id < b.id ? -1 : 1)
@@ -145,26 +161,29 @@ function renderComparison(first, second, base, category, compare) {
   const title = a.name + ' vs ' + b.name;
   const canonical = origin + category.pairPath(a.id, b.id);
   const decision = compare(a, b);
-  const description = category === grinders ? decision.summary : 'Compare the ' + a.name + ' and ' + b.name + ' with sourced specifications, buying trade-offs, full reviews and US listing details.';
+  const description = category === machines ? 'Compare the ' + a.name + ' and ' + b.name + ' with sourced specifications, buying trade-offs, full reviews and US listing details.' : decision.summary;
   const rows = decision.fullRows;
   const profiles = sides.filter(model => model.context || model.verdict || model.caution || model.facts?.length);
+  const titleSide = model => category === coffees
+    ? `<span class="cmp-bean-name"><small>${e(model.brand)}</small> ${e(model.coffee)}</span>`
+    : `<span>${e(model.name)}</span>`;
   const body = `<main id="main-content" class="cmp-article"><article>
     <nav class="cmp-crumb" aria-label="Breadcrumb"><a href="${e(local(base, category.hub))}">${category.hubLabel}</a></nav>
     <header class="cmp-match">
-      <h1><span>${e(a.name)}</span> <em>vs</em> <span>${e(b.name)}</span></h1>
+      <h1>${titleSide(a)} <em>vs</em> ${titleSide(b)}</h1>
       ${sides.some(model => model.image) ? `<div class="cmp-portraits">${sides.map(model => productPortrait(model, base)).join('')}</div>` : ''}
     </header>
     <section class="cmp-verdict" aria-labelledby="cmp-verdict-title"><h2 id="cmp-verdict-title">Our verdict</h2><p>${e(decision.summary)}</p></section>
     <div class="cmp-choices">${productChoice(a, b, decision.left, base, category)}${productChoice(b, a, decision.right, base, category)}</div>
-    <section aria-labelledby="cmp-differences"><h2 id="cmp-differences">${decision.rows.length ? 'Key differences' : 'Specifications'}</h2>
+    ${category === coffees ? compareCoffees(sides, decision) : `<section aria-labelledby="cmp-differences"><h2 id="cmp-differences">${decision.rows.length ? 'Key differences' : 'Specifications'}</h2>
       ${decision.rows.length
         ? specsTable(sides, decision.rows, 'Buying differences between ' + a.name + ' and ' + b.name) +
           `<details class="cmp-full-specs"><summary>Compare all specifications</summary>${specsTable(sides, rows, 'Full specifications and review findings')}</details>`
         : specsTable(sides, rows, 'Specifications and review findings for both ' + category.plural)}
-    </section>
+    </section>`}
     ${category.offers(sides)}
-    ${profiles.length ? `<section><h2>Living with each ${category.singular}</h2><div class="cmp-columns">${profiles.map(modelSection).join('')}</div></section>` : ''}
-    ${videoSection(sides, base, category)}
+    ${category !== coffees && profiles.length ? `<section><h2>Living with each ${category.singular}</h2><div class="cmp-columns">${profiles.map(modelSection).join('')}</div></section>` : ''}
+    ${category === coffees ? '' : videoSection(sides, base, category)}
     <section class="cmp-resources"><h2>Full reviews and sources</h2><div class="cmp-columns">${sides.map(resourceLinks).join('')}</div></section>
     ${relatedComparisons(sides, base, category)}
   </article></main>`;
@@ -178,6 +197,9 @@ export function renderPair(first, second, base = '/') {
 }
 export function renderGrinderPair(first, second, base, compare) {
   return renderComparison(first, second, base, grinders, compare);
+}
+export function renderBeanPair(first, second, base, compare) {
+  return renderComparison(first, second, base, coffees, compare);
 }
 export function composeArticle(shell,rendered) {
   if (!shell.includes(headMarker)||!shell.includes(articleMarker)) throw new Error('Comparison article shell is incomplete.');

@@ -207,6 +207,17 @@ const grinderEvents = grinderSession.window.dataLayer.filter(args => args[1]?.st
 assert.deepEqual(Array.from(grinderEvents,args => [args[1],args[2].entry_point || args[2].review_path]),[
   ['comparison_open','guide'], ['comparison_open','review'], ['comparison_review_click','/grinder/baratza-encore-esp/'],
 ], 'Track grinder entry points and review clicks, excluding hub and model directories');
+const beanRoute = '/comparisons/beans/onyx-geometry-onyx-southern-weather/';
+const beanSession = run({pathname:beanRoute, choice:'granted'});
+await beanSession.resolveRegion('opt-in');
+comparisonLink(beanRoute,'[data-machine-workflow], [data-coffee-finder], #grinder-finder, #coffee-bean-reviews',beanSession);
+comparisonLink('/coffee-beans/onyx-geometry/',null,beanSession);
+comparisonLink('/comparisons/beans/',null,beanSession);
+comparisonLink('/comparisons/beans/coffees/onyx-geometry/',null,beanSession);
+const beanEvents = beanSession.window.dataLayer.filter(args => args[1]?.startsWith?.('comparison_'));
+assert.deepEqual(Array.from(beanEvents,args => [args[1],args[2].entry_point || args[2].review_path]),[
+  ['comparison_open','finder'], ['comparison_review_click','/coffee-beans/onyx-geometry/'],
+], 'Count bean comparison and review clicks, excluding the category and coffee directories');
 for (const buttonIndex of [0, 1]) {
   const initial = run();
   await initial.resolveRegion('opt-in');

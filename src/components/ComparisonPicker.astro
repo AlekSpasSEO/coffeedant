@@ -1,43 +1,48 @@
 ---
 import { comparisonModels } from '../lib/comparison-catalog';
 import { grinderModels } from '../lib/grinder-comparisons';
-interface Props { first?: string; kind?: 'both' | 'grinder' | 'espresso' }
+import { beanModels } from '../lib/bean-comparisons';
+interface Props { first?: string; kind?: 'all' | 'grinder' | 'espresso' | 'bean' }
 const { first = '', kind = 'espresso' } = Astro.props;
-const isGrinder = kind === 'grinder';
-const noun = isGrinder ? 'grinder' : 'machine';
+const initialKind = kind === 'all' ? 'espresso' : kind;
+const noun = {espresso:'machine',grinder:'grinder',bean:'coffee'}[initialKind];
+const anchor = {espresso:'choose-machines',grinder:'choose-grinders',bean:'choose-beans'}[initialKind];
 const option = ({id, name}: {id:string; name:string}) => ({id, name});
 const catalog = {
-  espresso: isGrinder ? [] : comparisonModels.map(option),
-  grinder: kind === 'espresso' ? [] : grinderModels.map(option),
+  espresso: kind === 'all' || kind === 'espresso' ? comparisonModels.map(option) : [],
+  grinder: kind === 'all' || kind === 'grinder' ? grinderModels.map(option) : [],
+  bean: kind === 'all' || kind === 'bean' ? beanModels.map(option) : [],
 };
 ---
-<form id={isGrinder ? 'choose-grinders' : 'choose-machines'} class="machine-picker" data-first={first} data-kind={isGrinder ? 'grinder' : 'espresso'} data-options={JSON.stringify(catalog)} hidden>
+<form id={anchor} class="machine-picker" data-first={first} data-kind={initialKind} data-options={JSON.stringify(catalog)} hidden>
   <fieldset>
-    <legend>{kind === 'both' ? 'Build your comparison' : 'Choose two ' + noun + 's'}</legend>
-    {kind === 'both' && <div class="picker-kind">
-      <label for="comparison-kind">Equipment</label>
-      <select id="comparison-kind"><option value="espresso">Espresso machines</option><option value="grinder">Coffee grinders</option></select>
+    <legend>{kind === 'all' ? 'Build your comparison' : 'Choose two ' + noun + 's'}</legend>
+    {kind === 'all' && <div class="picker-kind">
+      <label for="comparison-kind">What are you comparing?</label>
+      <select id="comparison-kind"><option value="espresso">Espresso machines</option><option value="grinder">Coffee grinders</option><option value="bean">Coffee beans</option></select>
     </div>}
     {['First ' + noun, 'Second ' + noun].map((label, i) => <div class="picker-field">
       <label for={`model-${i}`}>{label}</label>
       <input id={`model-${i}`} type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
-        aria-controls={`suggestions-${i}`} autocomplete="off" placeholder={i === 0 ? 'Brand or model name' : 'Choose an alternative'} required />
+        aria-controls={`suggestions-${i}`} autocomplete="off" placeholder={i === 0 ? (kind === 'bean' ? 'Roaster or coffee name' : 'Brand or model name') : 'Choose an alternative'} required />
       <ul id={`suggestions-${i}`} role="listbox" aria-label={label} hidden></ul>
     </div>)}
     <button type="submit"><b>Compare {noun}s</b> <span aria-hidden="true">→</span></button>
   </fieldset>
 </form>
 <script>
-  import { grinderPairPath, pairPath } from '../lib/comparison-paths.mjs';
+  import { beanPairPath, grinderPairPath, pairPath } from '../lib/comparison-paths.mjs';
   type Option = {id: string; name: string};
-  type Kind = 'espresso' | 'grinder';
+  type Kind = 'espresso' | 'grinder' | 'bean';
+  const nouns = {espresso:'machine',grinder:'grinder',bean:'coffee'};
+  const pairPaths = {espresso:pairPath,grinder:grinderPairPath,bean:beanPairPath};
   const form = document.querySelector<HTMLFormElement>('.machine-picker');
   if (form) {
     const catalog: Record<Kind, Option[]> = JSON.parse(form.dataset.options!);
     let kind = form.dataset.kind as Kind;
     let options = catalog[kind];
     const typeControl = form.querySelector('select');
-    const nameOfType = () => kind === 'grinder' ? 'grinder' : 'machine';
+    const nameOfType = () => nouns[kind];
     const inputs = Array.from(form.querySelectorAll('input'));
     const normalize = (value: string) => value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
     const resolve = (value: string) => {
@@ -121,8 +126,9 @@ const catalog = {
     if (initial) inputs[0].value = initial.name;
     if (typeControl) {
       const updateType = () => {
-        kind = typeControl.value === 'grinder' ? 'grinder' : 'espresso';
+        kind = typeControl.value as Kind;
         options = catalog[kind];
+        inputs[0].placeholder = kind === 'bean' ? 'Roaster or coffee name' : 'Brand or model name';
         inputs.forEach((input,i) => {
           const label = (i === 0 ? 'First ' : 'Second ') + nameOfType();
           input.value = '';
@@ -145,12 +151,12 @@ const catalog = {
       const [a,b] = inputs.map(input => resolve(input.value));
       if (!a || !b || a.id === b.id) {
         const invalid = !a ? inputs[0] : inputs[1];
-        invalid.setCustomValidity(a && b ? 'Choose two different ' + nameOfType() + 's.' : 'Choose a model from the suggestions.');
+        invalid.setCustomValidity(a && b ? 'Choose two different ' + nameOfType() + 's.' : 'Choose a ' + nameOfType() + ' from the suggestions.');
         invalid.reportValidity();
         return;
       }
       const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-      const path = kind === 'grinder' ? grinderPairPath(a.id, b.id) : pairPath(a.id, b.id);
+      const path = pairPaths[kind](a.id, b.id);
       document.dispatchEvent(new CustomEvent('coffeedant:comparison-picker', {detail:{path}}));
       location.assign(base + path);
     });

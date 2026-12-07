@@ -1,0 +1,9 @@
+---
+import HomeLayout from '../../../layouts/HomeLayout.astro';
+import ComparisonDirectory from '../../../components/ComparisonDirectory.astro';
+import { beanComparisonRoot } from '../../../lib/comparison-paths.mjs';
+---
+<HomeLayout title="Coffee Bean Comparisons by Roast, Flavor and Brew Method | Coffeedant" canonicalPath={beanComparisonRoot}
+  description="Compare two reviewed coffees by roast, the roasters’ flavor notes and brew method. Find alternatives for your daily espresso, filter coffee or cold brew.">
+  <ComparisonDirectory kind="bean" />
+</HomeLayout>
