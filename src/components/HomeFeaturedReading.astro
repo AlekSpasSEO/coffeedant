@@ -1,35 +1,46 @@
 ---
 import grinderPhotos from '../data/brewing-guides/photos.mjs';
-import { grinderBlogArticles, grinderBuyingGuides, homeCoffeeArticles, homeMachineGuides } from '../data/home-featured-reading';
+import blogPhotos from '../data/informational-blog-photos.json';
+import { beanBlogFeatures, beanBuyingFeatures, grinderBlogArticles, grinderBuyingGuides, homeCoffeeArticles, homeMachineGuides } from '../data/home-featured-reading';
 
 interface Props {
   category: 'guides' | 'blog';
-  topic?: 'espresso' | 'grinder';
+  topic?: 'espresso' | 'grinder' | 'beans';
 }
 
 const { category, topic = 'espresso' } = Astro.props;
-const grinder = topic === 'grinder';
 const guides = category === 'guides';
-const [id, heading] = guides
-  ? (grinder ? ['featured-grinder-guides', 'Coffee grinder guides'] : ['featured-espresso-guides', 'Espresso machine guides'])
-  : (grinder ? ['featured-grinder-articles', 'Grinding & brewing articles'] : ['featured-coffee-articles', 'Coffee beans & brewing']);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const url = (path: string) => base + path.replace(/^\//, '');
-const guideCards = grinder ? grinderBuyingGuides : homeMachineGuides;
-const [lead, ...coffeeArticles] = grinder ? grinderBlogArticles : homeCoffeeArticles;
 const burrPhoto = grinderPhotos['burr-grinder'];
-const guidePhoto = grinder ? burrPhoto : {
-  src: '/images/products/ascaso-espresso-setup-gear.jpg',
-  alt: 'A portafilter, tamper, scale and milk pitcher laid out for making espresso',
-  width: 960, height: 627,
-};
-const leadPhoto = grinder ? {
+const roastPhoto = blogPhotos.find(photo => photo.src === 'blog/photos/roast-level.webp')!;
+const wholeBeans = {
   src: '/journal/documentary/freshness-beans.webp', alt: 'Close-up of whole roasted coffee beans',
   width: 1500, height: 1125,
-} : {
-  src: '/journal/documentary/decaf-latte-trading-post-coffee-roasters-2025-03-09-jpg.webp',
-  alt: 'A finished latte at Trading Post Coffee Roasters in Brighton', width: 1500, height: 1129,
 };
+const reading = {
+  espresso: {
+    guideId: 'featured-espresso-guides', guideHeading: 'Espresso machine guides', guideCards: homeMachineGuides,
+    guidePhoto: {src: '/images/products/ascaso-espresso-setup-gear.jpg', alt: 'A portafilter, tamper, scale and milk pitcher laid out for making espresso', width: 960, height: 627},
+    guideCredit: null,
+    blogId: 'featured-coffee-articles', blogHeading: 'Coffee beans & brewing', articles: homeCoffeeArticles,
+    leadPhoto: {src: '/journal/documentary/decaf-latte-trading-post-coffee-roasters-2025-03-09-jpg.webp', alt: 'A finished latte at Trading Post Coffee Roasters in Brighton', width: 1500, height: 1129},
+  },
+  grinder: {
+    guideId: 'featured-grinder-guides', guideHeading: 'Coffee grinder guides', guideCards: grinderBuyingGuides,
+    guidePhoto: burrPhoto, guideCredit: {name: 'Photo by massage-techniques', source: burrPhoto.sourceUrl, license: 'CC BY-SA 2.0', licenseUrl: burrPhoto.licenseUrl},
+    blogId: 'featured-grinder-articles', blogHeading: 'Grinding & brewing articles', articles: grinderBlogArticles, leadPhoto: wholeBeans,
+  },
+  beans: {
+    guideId: 'featured-bean-guides', guideHeading: 'Coffee bean buying guides', guideCards: beanBuyingFeatures,
+    guidePhoto: roastPhoto, guideCredit: {name: roastPhoto.credit, source: roastPhoto.sourceUrl, license: roastPhoto.license, licenseUrl: roastPhoto.licenseUrl},
+    blogId: 'featured-bean-articles', blogHeading: 'Coffee bean articles', articles: beanBlogFeatures, leadPhoto: wholeBeans,
+  },
+}[topic];
+const {guideCards, guidePhoto, guideCredit, leadPhoto} = reading;
+const id = guides ? reading.guideId : reading.blogId;
+const heading = guides ? reading.guideHeading : reading.blogHeading;
+const [lead, ...coffeeArticles] = reading.articles;
 ---
 
 <section id={id} class:list={['featured-reading', category]} aria-labelledby={id + '-title'}>
@@ -42,11 +53,11 @@ const leadPhoto = grinder ? {
     </header>
     {guides ? (
       <div class="guide-layout">
-        <figure class:list={['guide-figure', {'photo-only': !grinder}]}>
+        <figure class:list={['guide-figure', {'photo-only': !guideCredit}]}>
           <img class="guide-photo" src={url(guidePhoto.src)} alt={guidePhoto.alt}
             width={guidePhoto.width} height={guidePhoto.height} loading="lazy" decoding="async" />
-          {grinder && <figcaption>
-            <a href={burrPhoto.sourceUrl}>Photo by massage-techniques</a> · <a href={burrPhoto.licenseUrl}>CC BY-SA 2.0</a>
+          {guideCredit && <figcaption>
+            <a href={guideCredit.source}>{guideCredit.name}</a> · <a href={guideCredit.licenseUrl}>{guideCredit.license}</a>
           </figcaption>}
         </figure>
         <ul class="guide-links">

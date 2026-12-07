@@ -1,12 +1,17 @@
 ---
 import machines from '../data/commercial-machine-manifest.json';
+import { beanReviews } from '../data/bean-reviews';
 import { modernReviews } from '../data/review-registry';
 import { getReviewOverallScore } from '../data/reviews';
 
-interface Props { category?: 'espresso-machine' | 'grinder' }
+interface Props { category?: 'espresso-machine' | 'grinder' | 'coffee-beans' }
 const { category = 'espresso-machine' } = Astro.props;
-const grinders = category === 'grinder';
-const titleId = grinders ? 'grinder-review-title' : 'home-review-title';
+const headings = {
+  'espresso-machine': { id: 'home-review-title', text: 'Top 5 espresso machines by search' },
+  grinder: { id: 'grinder-review-title', text: 'Top 5 grinder reviews in Google Search' },
+  'coffee-beans': { id: 'bean-review-title', text: 'Top 5 coffee bean reviews in Google Search' },
+};
+const heading = headings[category];
 
 // Model clusters in the Dec 3 Keyword Planner workbook. Family-level searches
 // and the unconfirmed base VertuoPlus offer do not identify an orderable model.
@@ -29,53 +34,74 @@ const grinderSelections = [
   { slug: 'baratza-encore-esp', impressions: 159, copy: 'Start with the first 20 clicks for espresso. Turn the hopper past 20 for a coarser filter grind.' },
 ];
 
+const beanSelections = [
+  { slug: 'counter-culture-fast-forward', impressions: 275, copy: 'A medium roast for your morning drip pot. Counter Culture aims for a nutty, sweet cup as the harvests change.' },
+  { slug: 'stumptown-homestead', impressions: 219, copy: 'Stumptown describes this light blend as chocolatey with candied fruit. Try it in a drip brewer or French press.' },
+  { slug: 'verve-holiday-blend', impressions: 189, copy: 'Verve’s 2026 seasonal blend pairs coffees from Guatemala and Ethiopia. The review includes filter and espresso recipes.' },
+  { slug: 'blue-bottle-hayes-valley-espresso', impressions: 171, copy: 'A dark roast for a short espresso or a small milk drink. Blue Bottle lists baking chocolate, orange zest and brown sugar.' },
+  { slug: 'counter-culture-hologram', impressions: 170, copy: 'Counter Culture aims for fruit and chocolate in this medium roast. The coffees in the blend change with the season.' },
+];
+
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const number = new Intl.NumberFormat('en-US');
-const picks = grinders ? grinderSelections.map(({ slug, impressions, copy }) => {
-  const path = `/grinder/${slug}/`;
-  const review = modernReviews.find(entry => entry.slug === path);
-  if (!review) throw new Error(`Featured grinder needs a published review: ${path}`);
-  return {
-    brand: review.brand,
-    model: review.model,
-    name: `${review.brand} ${review.model}`,
-    href: base + path.slice(1),
-    image: `${base}images/home-picks/${slug}.webp`,
-    score: getReviewOverallScore(review.evaluation)?.toFixed(1),
-    metric: `${number.format(impressions)} impressions`,
-    metricLabel: `${number.format(impressions)} Google Search impressions`,
-    copy,
-  };
-}) : machineSelections.map(({ id, searches, copy }) => {
-  const machine = machines.models.find((entry) => entry.id === id);
-  const path = machine?.reviewPath || machine?.draftPath;
-  if (!machine || !path || machine.offerCondition !== 'standalone') {
-    throw new Error(`Featured machine needs a review and a matching standalone offer: ${id}`);
+function getPicks() {
+  if (category === 'espresso-machine') {
+    return machineSelections.map(({ id, searches, copy }) => {
+      const machine = machines.models.find((entry) => entry.id === id);
+      const path = machine?.reviewPath || machine?.draftPath;
+      if (!machine || !path || machine.offerCondition !== 'standalone') {
+        throw new Error(`Featured machine needs a review and a matching standalone offer: ${id}`);
+      }
+      const slug = path.split('/').filter(Boolean).at(-1);
+      const review = modernReviews.find((entry) => entry.slug === path);
+      return {
+        brand: machine.brand,
+        name: machine.name,
+        model: machine.name.slice(machine.brand.length).trim(),
+        href: base + path.slice(1),
+        image: `${base}images/home-picks/${slug}.webp`,
+        score: review && getReviewOverallScore(review.evaluation)?.toFixed(1),
+        metric: `${number.format(searches)}/mo`,
+        metricLabel: `${number.format(searches)} average monthly U.S. searches`,
+        copy,
+      };
+    });
   }
-  const slug = path.split('/').filter(Boolean).at(-1);
-  const review = modernReviews.find((entry) => entry.slug === path);
-  return {
-    brand: machine.brand,
-    name: machine.name,
-    model: machine.name.slice(machine.brand.length).trim(),
-    href: base + path.slice(1),
-    image: `${base}images/home-picks/${slug}.webp`,
-    score: review && getReviewOverallScore(review.evaluation)?.toFixed(1),
-    metric: `${number.format(searches)}/mo`,
-    metricLabel: `${number.format(searches)} average monthly U.S. searches`,
-    copy,
-  };
-});
+  const beans = category === 'coffee-beans';
+  const selections = beans ? beanSelections : grinderSelections;
+  const reviews = beans
+    ? beanReviews.map(review => ({ path: review.slug, brand: review.roaster, model: review.coffee, score: undefined }))
+    : modernReviews.filter(review => review.slug.startsWith('/grinder/')).map(review => ({
+        path: review.slug, brand: review.brand, model: review.model, score: getReviewOverallScore(review.evaluation)?.toFixed(1),
+      }));
+  return selections.map(({ slug, impressions, copy }) => {
+    const path = `/${category}/${slug}/`;
+    const review = reviews.find(entry => entry.path === path);
+    if (!review) throw new Error(`Featured pick needs a published review: ${path}`);
+    return {
+      ...review,
+      name: `${review.brand} ${review.model}`,
+      href: base + path.slice(1),
+      image: `${base}images/home-picks/${slug}.webp`,
+      metric: `${number.format(impressions)} impressions`,
+      metricLabel: `${number.format(impressions)} Google Search impressions`,
+      copy,
+    };
+  });
+}
+const picks = getPicks();
 
+// Bean photos are from the roasters' official product pages; the two Counter
+// Culture bags use their product galleries' front-facing packshots.
 // Grinder images are locally optimized copies of the manufacturers’ photos in each review.
 // Espresso machine photography: Breville US product pages BES870, BES876, BES880 and
 // BEC220 (black), and Nespresso US /order/machines/vertuo/vertuo-next-white-gold.
 ---
-<section class="review-picks" aria-labelledby={titleId}>
+<section class="review-picks" aria-labelledby={heading.id}>
   <div class="shell">
     <header class="pick-heading">
-      <h2 id={titleId}>{grinders ? 'Top 5 grinder reviews in Google Search' : 'Top 5 espresso machines by search'}</h2>
-      <p>{grinders
+      <h2 id={heading.id}>{heading.text}</h2>
+      <p>{category !== 'espresso-machine'
         ? 'These reviews appeared most often in Google results from October 1 to December 2, 2026. Counts are worldwide impressions for each Coffeedant review, from Google Search Console.'
         : 'We ranked reviewed models with a verified standalone offer on Amazon.com on December 3, 2026. Figures are average monthly U.S. Google searches across terms for each model, November 2025–October 2026.'}</p>
     </header>

@@ -4,26 +4,24 @@ import EspressoGuideIcon, { type IconName } from './EspressoGuideIcon.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const machines = `${base}espresso-machine/`;
 interface Props {
-  category?: 'espresso-machine' | 'grinder';
+  category?: 'espresso-machine' | 'grinder' | 'coffee-beans';
   allMachinesHref?: string;
 }
 const { category = 'espresso-machine', allMachinesHref = machines } = Astro.props;
-const isGrinder = category === 'grinder';
-const headingId = isGrinder ? 'grinder-hub-title' : 'home-machine-title';
 type Guide = [path: string, label: string, icon: IconName];
 const machineGuides: Guide[] = [
-  ['cheap-budget-under-500', 'Under $500', 'budget'],
-  ['best-espresso-machines-for-back-to-back-milk-drinks', 'Milk drinks', 'milk'],
-  ['best-espresso-machines-for-espresso-drip-cold-coffee', 'Multi-drink machines', 'drinks'],
-  ['best-bean-switching-superautomatic-espresso-machines', 'Bean switching', 'beans'],
-  ['superautomatic', 'Superautomatic machines', 'automatic'],
-  ['built-in-grinder', 'Built-in grinder', 'grinder'],
-  ['prosumer-under-1000', 'Prosumer under $1,000', 'prosumer'],
-  ['without-grinder', 'Without grinder', 'separate'],
-  ['small', 'Compact machines', 'compact'],
-  ['beginners', 'For beginners', 'beginner'],
-  ['single-boiler', 'Single boiler', 'boiler'],
-  ['best-manual-espresso-makers-no-plug', 'Manual espresso', 'manual'],
+  ['espresso-machine/cheap-budget-under-500/', 'Under $500', 'budget'],
+  ['espresso-machine/best-espresso-machines-for-back-to-back-milk-drinks/', 'Milk drinks', 'milk'],
+  ['espresso-machine/best-espresso-machines-for-espresso-drip-cold-coffee/', 'Multi-drink machines', 'drinks'],
+  ['espresso-machine/best-bean-switching-superautomatic-espresso-machines/', 'Bean switching', 'beans'],
+  ['espresso-machine/superautomatic/', 'Superautomatic machines', 'automatic'],
+  ['espresso-machine/built-in-grinder/', 'Built-in grinder', 'grinder'],
+  ['espresso-machine/prosumer-under-1000/', 'Prosumer under $1,000', 'prosumer'],
+  ['espresso-machine/without-grinder/', 'Without grinder', 'separate'],
+  ['espresso-machine/small/', 'Compact machines', 'compact'],
+  ['espresso-machine/beginners/', 'For beginners', 'beginner'],
+  ['espresso-machine/single-boiler/', 'Single boiler', 'boiler'],
+  ['espresso-machine/best-manual-espresso-makers-no-plug/', 'Manual espresso', 'manual'],
 ];
 const grinderGuides: Guide[] = [
   ['grinder/best-compact-electric-espresso-grinders/', 'Compact grinders', 'compact'],
@@ -33,37 +31,69 @@ const grinderGuides: Guide[] = [
   ['guide/conical-vs-flat-burr-grinders/', 'Flat vs. conical', 'separate'],
   ['guide/how-to-clean-a-coffee-grinder/', 'Grinder care', 'beginner'],
 ];
-const guides = isGrinder ? grinderGuides : machineGuides;
+const beanGuides: Guide[] = [
+  ['coffee-beans/best-chocolate-forward-espresso-beans/', 'Chocolate notes', 'chocolate'],
+  ['coffee-beans/best-fruit-forward-espresso-beans/', 'Fruity espresso', 'berry'],
+  ['coffee-beans/best-dark-roast-coffee-beans/', 'Dark roasts', 'beans'],
+  ['coffee-beans/best-coffee-beans-for-milk-drinks/', 'Milk drinks', 'milk'],
+  ['coffee-beans/best-coffee-beans-for-superautomatic-machines/', 'Superautomatic machines', 'automatic'],
+  ['coffee-beans/best-coffee-beans-for-moka-pot/', 'Moka pot', 'moka'],
+  ['coffee-beans/best-coffee-beans-for-french-press/', 'French press', 'press'],
+  ['coffee-beans/best-coffee-beans-for-cold-brew/', 'Cold brew', 'cold'],
+  ['coffee-beans/best-coffee-beans-for-aeropress/', 'AeroPress', 'press'],
+  ['coffee-beans/best-coffee-beans-for-automatic-drip/', 'Automatic drip', 'automatic'],
+];
+const hero = {
+  'espresso-machine': {
+    id: 'home-machine-title', title: ['espresso', 'machine.'], kicker: 'Independent espresso guides',
+    description: 'One espresso before work or four lattes back to back? Tell us what you drink and what you want to spend. We’ll shortlist machines that fit your routine and your counter.',
+    browse: 'All espresso machines', browseHref: allMachinesHref, guides: machineGuides,
+    tools: 'Espresso shopping tools', finder: 'Espresso machine finder', finderHref: `${machines}#coffee-finder`,
+    finderDetail: '7-question quiz · No email needed', videoHref: '#coffee-videos',
+  },
+  grinder: {
+    id: 'grinder-hub-title', title: ['coffee', 'grinder.'], kicker: 'Independent grinder guides',
+    description: 'One hopper of espresso beans all week, or a different coffee for every pour-over? Find a grinder that fits how you dose, switch beans and brew.',
+    browse: 'Browse grinder brands', browseHref: '#grinder-brands', guides: grinderGuides,
+    tools: 'Grinder shopping tools', finder: 'Coffee grinder finder', finderHref: '#grinder-finder',
+    finderDetail: 'Filter by power and priority', videoHref: '#grinder-videos',
+  },
+  'coffee-beans': {
+    id: 'bean-hub-title', title: ['coffee', 'beans.'], kicker: 'Independent coffee bean guides',
+    description: 'Chocolate notes in your morning latte, or a bright, fruity pour-over? Start with your brewer, then choose the roast and flavors you want in your cup.',
+    browse: 'Browse coffee roasters', browseHref: '#coffee-roasters', guides: beanGuides,
+    tools: 'Coffee bean shopping tools', finder: 'Coffee bean finder', finderHref: '#coffee-bean-reviews',
+    finderDetail: 'Filter by brew method, roast and flavor', videoHref: '#bean-videos',
+  },
+}[category];
 ---
-<section class="machine-entry" aria-labelledby={headingId}>
+<section class="machine-entry" aria-labelledby={hero.id}>
   <div class="shell">
     <header class="machine-cover">
-      <p class="cover-kicker">{isGrinder ? 'Independent grinder guides' : 'Independent espresso guides'}</p>
-      <h1 id={headingId}><span>Find <em>your</em></span> <span>{isGrinder ? 'coffee' : 'espresso'}</span> <span>{isGrinder ? 'grinder.' : 'machine.'}</span></h1>
-      <p class="machine-lede">{isGrinder
-        ? 'One hopper of espresso beans all week, or a different coffee for every pour-over? Find a grinder that fits how you dose, switch beans and brew.'
-        : 'One espresso before work or four lattes back to back? Tell us what you drink and what you want to spend. We’ll shortlist machines that fit your routine and your counter.'}</p>
-      <a class="all-machines" href={isGrinder ? '#grinder-brands' : allMachinesHref}>{isGrinder ? 'Browse grinder brands' : 'All espresso machines'}</a>
+      <p class="cover-kicker">{hero.kicker}</p>
+      <h1 id={hero.id}><span>Find <em>your</em></span> <span>{hero.title[0]}</span> <span>{hero.title[1]}</span></h1>
+      <p class="machine-lede">{hero.description}</p>
+      <a class="all-machines" href={hero.browseHref}>{hero.browse}</a>
     </header>
 
     <nav class="guide-index" aria-labelledby="guide-index-title">
       <h2 id="guide-index-title">Shop by what matters to you</h2>
       <ul class="guide-tiles">
-        {guides.map(([slug, label, icon]) => (
-          <li><a href={isGrinder ? base + slug : `${machines}${slug}/`}><EspressoGuideIcon name={icon} />{label}</a></li>
+        {hero.guides.map(([path, label, icon]) => (
+          <li><a href={base + path}><EspressoGuideIcon name={icon} />{label}</a></li>
         ))}
       </ul>
     </nav>
 
-    <nav class="machine-actions" aria-label={isGrinder ? 'Grinder shopping tools' : 'Espresso shopping tools'}>
-      <a class="quiz-action" href={isGrinder ? '#grinder-finder' : `${machines}#coffee-finder`}>
+    <nav class="machine-actions" aria-label={hero.tools}>
+      <a class="quiz-action" href={hero.finderHref}>
         <EspressoGuideIcon name="finder" />
-        <span><strong>{isGrinder ? 'Coffee grinder finder' : 'Espresso machine finder'}</strong><small>{isGrinder ? 'Filter by power and priority' : '7-question quiz · No email needed'}</small></span>
+        <span><strong>{hero.finder}</strong><small>{hero.finderDetail}</small></span>
       </a>
       <a class="deals-action" href={`${base}deals/`}>
         <span class="neon-sign"><i aria-hidden="true">✦</i><strong>Deals</strong><i aria-hidden="true">✦</i></span>
       </a>
-      <a class="video-action" href={isGrinder ? '#grinder-videos' : '#coffee-videos'}><EspressoGuideIcon name="play" /><strong>Watch videos</strong></a>
+      <a class="video-action" href={hero.videoHref}><EspressoGuideIcon name="play" /><strong>Watch videos</strong></a>
     </nav>
   </div>
 </section>

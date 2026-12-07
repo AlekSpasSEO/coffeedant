@@ -90,6 +90,10 @@ function beanPhoto(slug: string, original: string) {
   return original;
 }
 
+// Matches the roaster's editorial picks, logo and shareable finder URL.
+const roasterSlug = (name: string) => name.normalize('NFKD').toLowerCase().replace(/[’']/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export const homeBeans = beanReviews.map((review) => {
   const slug = review.slug.split('/').filter(Boolean).at(-1)!;
   const notes = roasterNotes(review);
@@ -106,7 +110,7 @@ export const homeBeans = beanReviews.map((review) => {
     ...recipes.map(({ label, value }) => `${label}: ${value.split(';')[0]}`),
   ].join(' ');
   return {
-    path: review.slug, name: review.coffee, roaster: review.roaster.replace(/'/g, '’'),
+    path: review.slug, name: review.coffee, roasterSlug: roasterSlug(review.roaster), roaster: review.roaster.replace(/'/g, '’'),
     image: beanPhoto(slug, review.image), imageAlt: review.imageAlt,
     roast: roastLabel(roastFact?.value ?? ''), notes,
     flavors: flavors.filter(({ terms }) => terms.test(notes)).map(({ label }) => label),

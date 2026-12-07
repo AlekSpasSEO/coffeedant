@@ -52,3 +52,7 @@ export const coffeeVideoShelf = buildVideoShelf(products, [
 export const grinderVideoShelf = buildVideoShelf(products.filter(product => product.slug.startsWith('/grinder/')), [
   'FvyJI00Kryw', 'S6exSDpF_Ek', '07Qb6utpNWs', 'dmOMxxuVi3Y', '7fCwdLlvXJ4',
 ]);
+
+export const beanVideoShelf = buildVideoShelf(products.filter(product => product.slug.startsWith('/coffee-beans/')), [
+  'lVuyLaypVAc', 'OO-RUs105iY', '2NcHzTODUZs', 'yIohdgeNRLE', 'pNi8yrco0cY',
+]);

@@ -1,23 +1,33 @@
 ---
-import { coffeeVideoShelf, grinderVideoShelf } from '../lib/home-videos';
+import { beanVideoShelf, coffeeVideoShelf, grinderVideoShelf } from '../lib/home-videos';
 
-interface Props { category?: 'grinder' }
-const isGrinder = Astro.props.category === 'grinder';
-const sectionId = isGrinder ? 'grinder-videos' : 'coffee-videos';
-const headingId = isGrinder ? 'grinder-videos-heading' : 'home-videos-heading';
-const heading = isGrinder ? 'Coffee grinder videos' : 'Coffee videos';
-const { featured: featuredVideos, library } = isGrinder ? grinderVideoShelf : coffeeVideoShelf;
-const searchLabel = isGrinder ? 'Search grinder videos by model or channel' : 'Search videos by machine, coffee or channel';
-const searchHint = isGrinder ? `Search ${library.length} grinder videos` : 'Search by machine, coffee or channel';
+interface Props { category?: 'grinder' | 'coffee-beans' }
+const { category } = Astro.props;
+const shelves = {
+  coffee: {
+    sectionId: 'coffee-videos', headingId: 'home-videos-heading', heading: 'Coffee videos', videos: coffeeVideoShelf,
+    searchLabel: 'Search videos by machine, coffee or channel', searchHint: 'Search by machine, coffee or channel',
+  },
+  grinder: {
+    sectionId: 'grinder-videos', headingId: 'grinder-videos-heading', heading: 'Coffee grinder videos', videos: grinderVideoShelf,
+    searchLabel: 'Search grinder videos by model or channel', searchHint: `Search ${grinderVideoShelf.library.length} grinder videos`,
+  },
+  'coffee-beans': {
+    sectionId: 'bean-videos', headingId: 'bean-videos-heading', heading: 'Coffee bean video reviews', videos: beanVideoShelf,
+    searchLabel: 'Search bean videos by coffee, roaster or channel', searchHint: `Search ${beanVideoShelf.library.length} bean videos`,
+  },
+};
+const { sectionId, headingId, heading, videos, searchLabel, searchHint } = shelves[category ?? 'coffee'];
+const featuredVideos = videos.featured;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // The dev router enforces the site's trailing slash. Static hosts serve the filename.
-const searchEndpoint = base + (isGrinder ? 'grinder/video-search.json' : 'video-search.json') + (import.meta.env.DEV ? '/' : '');
+const searchEndpoint = base + (category ? category + '/' : '') + 'video-search.json' + (import.meta.env.DEV ? '/' : '');
 ---
 <section id={sectionId} class="video-shelf" data-video-shelf aria-labelledby={headingId} data-endpoint={searchEndpoint} data-base={base}>
   <div class="shell video-shell">
     <header class="video-header">
       <h2 id={headingId}>{heading}</h2>
-      <a class="all-videos" href={base + 'videos/'}>{isGrinder ? 'Full video library' : 'All videos'} <span aria-hidden="true">↗</span></a>
+      <a class="all-videos" href={base + 'videos/'}>{category ? 'Full video library' : 'All videos'} <span aria-hidden="true">↗</span></a>
     </header>
     <div class="video-tools">
       <form role="search" aria-label={heading} hidden>

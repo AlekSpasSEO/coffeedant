@@ -95,3 +95,49 @@ export const grinderBlogArticles: FeaturedRead[] = [
     description: 'Compare a cold steep with a hot brew poured over ice, and see how dose and dilution change the strength of each glass.',
   },
 ];
+
+export const beanBuyingFeatures: FeaturedRead[] = [
+  {
+    path: '/coffee-beans/best-coffee-beans-for-espresso-and-drip/',
+    title: 'One bag for espresso and drip',
+    description: 'Compare coffees with a starting recipe for both brewers and see how to adjust when you move from a shot to a carafe.',
+  },
+  {
+    path: '/coffee-beans/best-decaf-coffee-beans-by-brew-method/',
+    title: 'Choose decaf for the way you brew',
+    description: 'Five whole-bean decafs cover straight espresso, brighter filter coffee and milk drinks, with the processing details each roaster publishes.',
+  },
+  {
+    path: '/coffee-beans/best-pour-over-coffee-beans-by-flavor/',
+    title: 'Choose pour-over beans by flavor',
+    description: 'Start with a bright, balanced or darker cup. Each of the three coffees comes with a roaster’s recipe for your first brew.',
+  },
+];
+
+export const beanBlogFeatures: FeaturedRead[] = [
+  {
+    path: '/blog/light-roast-vs-dark-roast/',
+    title: 'Will you prefer a light or dark roast?',
+    description: 'Brew two bags side by side and compare fruit, sweetness and roasted flavors before choosing your next coffee.',
+  },
+  {
+    path: '/journal/robusta-reconsidered/',
+    title: 'What goes into a good robusta?',
+    description: 'Trace robusta from the farm to the cup and see why the species on the label tells only part of the story.',
+  },
+  {
+    path: '/journal/decaf-renaissance/',
+    title: 'How decaf gets its flavor',
+    description: 'Follow the beans through decaffeination and discover what to look for when choosing a bag.',
+  },
+  {
+    path: '/blog/espresso-vs-brewed-coffee/',
+    title: 'Why the same beans taste different in espresso and drip',
+    description: 'See how grind size, water and pressure change what you taste in a shot or a mug.',
+  },
+  {
+    path: '/blog/cold-brew-vs-iced-coffee/',
+    title: 'Cold brew or hot coffee over ice?',
+    description: 'Compare a long, cool steep with a hot brew chilled over ice, including how each changes concentration and taste.',
+  },
+];

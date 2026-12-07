@@ -1,6 +1,9 @@
 import { espressoBrandNavigation, grinderBrandNavigation, type BrandDirectoryCategory, type NavigationReview } from '../data/brand-navigation';
 import { equipmentPriceMerchants } from '../data/home-brand-price-sources';
 import { homeBrandSelections } from '../data/home-brand-selections';
+import { beanReviews, type BeanReviewData } from '../data/bean-reviews';
+import { homeBeans } from './home-bean-directory';
+import roasterPrices from '../data/home-roaster-prices.json';
 import equipmentPrices from '../data/home-equipment-prices.json';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -16,7 +19,10 @@ export type HomeBrandPick = {
   score: number | null;
 };
 
+export type HomeDirectoryCategory = BrandDirectoryCategory | 'coffee-beans';
+
 export type HomeBrand = {
+  decafCount?: number;
   name: string;
   slug: string;
   reviewsPath: string;
@@ -83,7 +89,7 @@ function displayAmount(amount: number, currency: string) {
 const unitSuffix = (unit: string) => !unit ? '' : unit.startsWith('ex VAT') ? ` ${unit}` : ` / ${unit}`;
 const conditionSuffix = (condition?: string) => condition && condition !== 'new' ? ` (${condition})` : '';
 
-function priceSummary(reviews: DirectoryReview[]) {
+function priceSummary(reviews: Pick<DirectoryReview, 'price'>[]) {
   const groups = new Map<string, Price[]>();
   for (const { price } of reviews) {
     if (!price) continue;
@@ -108,7 +114,7 @@ function priceSummary(reviews: DirectoryReview[]) {
   return { priceRange: `${from}${range}${unitSuffix(unit)}${conditionSuffix(condition)}`, pricedCount: amounts.length, priceMin: min, priceMax: max, priceCurrency: currency };
 }
 
-function pickReview(review: DirectoryReview, role: string): HomeBrandPick {
+function pickReview(review: Pick<DirectoryReview, 'path' | 'name' | 'image' | 'score' | 'price'>, role: string): HomeBrandPick {
   const price = review.price;
   const photo = `images/brand-picks/${pathSegment(review.path)}.webp`;
   const original = review.image.replace(/^\//, '');
@@ -162,7 +168,40 @@ function selectPicks(slug: string, reviews: DirectoryReview[], category: BrandDi
   });
 }
 
-export function getHomeBrandDirectory(category: BrandDirectoryCategory): HomeBrand[] {
+function beanPrice(review: BeanReviewData): Price | null {
+  const quotes: Record<string, { amount: number; unit: string }> = roasterPrices.quotes;
+  const quote = quotes[review.slug];
+  if (quote) return { ...quote, currency: roasterPrices.currency, checked: roasterPrices.checked };
+
+  // Only compare the exact pack and market explicitly priced in the review.
+  const bag = /^\$(\d+(?:\.\d{1,2})?) for (?:the )?(\d+ oz)(?: direct)?(?: selection)?$/i.exec(review.price);
+  if (!bag || review.market !== 'United States' || !review.priceChecked || !review.officialUrl) return null;
+  return { amount: Number(bag[1]), unit: bag[2], currency: 'USD', checked: review.priceChecked };
+}
+
+function getRoasters(): HomeBrand[] {
+  const prices = new Map(beanReviews.map(review => [review.slug, beanPrice(review)]));
+  const groups = new Map<string, typeof homeBeans>();
+  for (const bean of homeBeans) {
+    const group = groups.get(bean.roasterSlug);
+    if (group) group.push(bean);
+    else groups.set(bean.roasterSlug, [bean]);
+  }
+  return Array.from(groups, ([slug, beans]) => {
+    const reviews = beans.map(bean => ({ ...bean, score: null, price: prices.get(bean.path) ?? null }));
+    const curated = homeBrandSelections[slug] ?? [];
+    const selections = curated.flatMap(key => reviews.filter(bean => pathSegment(bean.path) === key));
+    const picks = [...new Set([...selections, ...reviews])].slice(0, 3);
+    return {
+      name: beans[0].roaster, slug, reviewsPath: `/coffee-beans/?roaster=${encodeURIComponent(slug)}#coffee-bean-reviews`,
+      reviewCount: beans.length, decafCount: beans.filter(bean => bean.decaf).length, scoredCount: 0, averageScore: null,
+      ...priceSummary(reviews), picks: picks.map(bean => pickReview(bean, bean.roast)),
+    };
+  });
+}
+
+export function getHomeBrandDirectory(category: HomeDirectoryCategory): HomeBrand[] {
+  if (category === 'coffee-beans') return getRoasters();
   const navigation = category === 'grinder' ? grinderBrandNavigation : espressoBrandNavigation;
   return navigation.map((brand) => {
     const reviews = brand.reviews.map(directoryReview);

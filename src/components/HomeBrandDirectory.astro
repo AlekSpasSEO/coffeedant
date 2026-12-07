@@ -1,17 +1,18 @@
 ---
-import { getHomeBrandDirectory } from '../lib/home-brand-directory';
-import type { BrandDirectoryCategory } from '../data/brand-navigation';
+import { getHomeBrandDirectory, type HomeDirectoryCategory } from '../lib/home-brand-directory';
 import { homeBrandIdentities } from '../data/home-brand-identities';
 
-interface Props { category?: BrandDirectoryCategory; catalogAnchor?: boolean }
+interface Props { category?: HomeDirectoryCategory; catalogAnchor?: boolean }
 const { category = 'espresso-machine', catalogAnchor = false } = Astro.props;
 const isGrinder = category === 'grinder';
-const prefix = isGrinder ? 'grinder-' : '';
-const sectionId = isGrinder ? 'grinder-brands' : 'reviewed-brands';
+const isRoaster = category === 'coffee-beans';
+const directoryName = isRoaster ? 'roaster' : 'brand';
+const prefix = isRoaster ? 'roaster-' : isGrinder ? 'grinder-' : '';
+const sectionId = isRoaster ? 'coffee-roasters' : isGrinder ? 'grinder-brands' : 'reviewed-brands';
 const titleId = `home-${prefix}brands-title`;
 const queryId = `home-${prefix}brand-query`;
 const listId = `home-${prefix}brand-list`;
-const family = isGrinder ? 'Coffee grinder' : 'Espresso machine';
+const family = isRoaster ? 'Coffee bean' : isGrinder ? 'Coffee grinder' : 'Espresso machine';
 const directory = getHomeBrandDirectory(category);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const url = (path: string) => /^(?:https?:)?\/\//.test(path) ? path : base + path.replace(/^\//, '');
@@ -24,22 +25,24 @@ const brands = directory.sort((a, b) => b.reviewCount - a.reviewCount || a.name.
   <div class="brand-sheet" id={catalogAnchor ? 'machine-catalog' : undefined}>
     <header class="brand-intro">
       <div>
-        <h2 id={titleId}>{family} reviews by brand</h2>
-        <p>{isGrinder
+        <h2 id={titleId}>{family} reviews by {directoryName}</h2>
+        <p>{isRoaster
+          ? 'Explore the bags we’ve reviewed from each roaster. Prices are dated references for the pack size shown.'
+          : isGrinder
           ? 'Compare hand grinders and electric grinders for espresso and filter coffee. Prices are dated references. Brand averages include every scored grinder review.'
           : 'Browse our most-reviewed espresso machine brands or search by name. Prices are dated references. Brand averages include every scored espresso machine review.'}</p>
       </div>
-      <div class="brand-search" role="search" aria-label={`${family} brand directory`} hidden>
-        <label for={queryId}>{isGrinder ? 'Find a grinder brand' : 'Find a brand'}</label>
+      <div class="brand-search" role="search" aria-label={`${family} ${directoryName} directory`} hidden>
+        <label for={queryId}>{isRoaster ? 'Find a roaster' : isGrinder ? 'Find a grinder brand' : 'Find a brand'}</label>
         <div class="brand-input">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>
-          <input id={queryId} type="search" placeholder="Search brands" aria-controls={listId} autocomplete="off" />
+          <input id={queryId} type="search" placeholder={isRoaster ? 'Search roasters' : 'Search brands'} aria-controls={listId} autocomplete="off" />
           <button type="button" data-clear-brand hidden>Clear</button>
         </div>
       </div>
     </header>
     <p class="brand-tally" role="status" aria-live="polite" aria-atomic="true" data-brand-count>
-      {brands.length} brands · {totalReviews} reviews
+      {brands.length} {directoryName}s · {totalReviews} reviews
     </p>
 
     <ul class="brand-cards" id={listId}>
@@ -61,10 +64,10 @@ const brands = directory.sort((a, b) => b.reviewCount - a.reviewCount || a.name.
               </header>
               <dl class="maker-figures">
                 <div><dt>Reviews</dt><dd>{brand.reviewCount}</dd></div>
-                <div>
+                {isRoaster ? <div><dt>Decaf coffees</dt><dd>{brand.decafCount}</dd></div> : <div>
                   <dt>Avg. rating{brand.scoredCount > 0 && brand.scoredCount < brand.reviewCount && ` (${brand.scoredCount} scored)`}</dt>
                   <dd>{brand.averageScore === null ? <span class="missing-score">Unscored</span> : <>{rating.format(brand.averageScore)}<small>/5</small></>}</dd>
-                </div>
+                </div>}
               </dl>
               <div class="maker-range">
                 <span>Price range{brand.pricedCount > 0 && brand.pricedCount < brand.reviewCount && ` · ${brand.pricedCount} priced`}</span>
@@ -76,28 +79,29 @@ const brands = directory.sort((a, b) => b.reviewCount - a.reviewCount || a.name.
                     <a class="maker-pick" href={url(pick.path)} aria-label={`Read our ${brand.name} ${pick.name} review`}>
                       {pick.image && <img class="item-image" src={url(pick.image)} width="160" height="140" loading="lazy" decoding="async" alt="" />}
                       <div class="item-detail">
-                        {brand.reviewCount > 3 && <span class="item-role">{pick.role}</span>}
+                        {(isRoaster || brand.reviewCount > 3) && <span class="item-role">{pick.role}</span>}
                         <strong class="item-name">{pick.name}</strong>
-                        <span class="item-score">{pick.score === null ? 'Unscored' : <><span aria-hidden="true">★</span> {rating.format(pick.score)}/5</>}</span>
+                        {!isRoaster && <span class="item-score">{pick.score === null ? 'Unscored' : <><span aria-hidden="true">★</span> {rating.format(pick.score)}/5</>}</span>}
                         <span class="item-price" title={pick.priceChecked ? `Price documented ${pick.priceChecked}` : undefined}>{pick.price}</span>
                       </div>
                     </a>
                   </li>
                 ))}
               </ul>
-              <div class="brand-footer"><a class="brand-reviews-link" href={url(brand.reviewsPath)}>View all {brand.name} {isGrinder ? 'grinder reviews' : 'reviews'}</a></div>
+              <div class="brand-footer"><a class="brand-reviews-link" href={url(brand.reviewsPath)}>View all {brand.name} {isRoaster ? 'bean reviews' : isGrinder ? 'grinder reviews' : 'reviews'}</a></div>
             </article>
           </li>
         );
       })}
     </ul>
-    <p class="brand-empty" hidden>No brands match your search. Try another name.</p>
-    <button type="button" class="brand-toggle" aria-controls={listId} aria-expanded="false" hidden>Show all brands</button>
+    <p class="brand-empty" hidden>No {directoryName}s match your search. Try another name.</p>
+    <button type="button" class="brand-toggle" aria-controls={listId} aria-expanded="false" hidden>Show all {directoryName}s</button>
   </div>
 </section>
 
 <script>
   for (const directory of document.querySelectorAll<HTMLElement>('.brand-shelf')) {
+    const noun = directory.dataset.brandCategory === 'coffee-beans' ? 'roaster' : 'brand';
     const search = directory.querySelector<HTMLElement>('.brand-search')!;
     const input = search.querySelector<HTMLInputElement>('input')!;
     const clear = search.querySelector<HTMLButtonElement>('button')!;
@@ -121,12 +125,12 @@ const brands = directory.sort((a, b) => b.reviewCount - a.reviewCount || a.name.
         if (match) { matches++; reviews += entry.reviews; }
       });
       const count = !query && !expanded && matches > limit ? `Showing ${limit} of ${matches}` : matches;
-      tally.textContent = `${count} ${matches === 1 ? 'brand' : 'brands'} · ${reviews} ${reviews === 1 ? 'review' : 'reviews'}`;
+      tally.textContent = `${count} ${noun}${matches === 1 ? '' : 's'} · ${reviews} ${reviews === 1 ? 'review' : 'reviews'}`;
       clear.hidden = !input.value;
       empty.hidden = matches !== 0;
       toggle.hidden = Boolean(query) || cards.length <= limit;
       toggle.setAttribute('aria-expanded', String(expanded));
-      toggle.textContent = expanded ? 'Show fewer brands' : 'Show all brands';
+      toggle.textContent = expanded ? `Show fewer ${noun}s` : `Show all ${noun}s`;
     };
     const revealLinkedBrand = () => {
       const target = cards.find(({ card }) => '#' + card.id === window.location.hash);

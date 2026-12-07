@@ -1,6 +1,11 @@
 ---
 import { beanFilterOptions, homeBeans } from '../lib/home-bean-directory';
 
+interface Props { roasterFilter?: boolean }
+const { roasterFilter = false } = Astro.props;
+const roasters = roasterFilter
+  ? [...new Map(homeBeans.map(bean => [bean.roasterSlug, bean.roaster])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'en'))
+  : [];
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const assetUrl = (path: string) => /^(?:https?:)?\/\//.test(path) ? path : base + path.replace(/^\//, '');
 const filters = [
@@ -13,11 +18,11 @@ const filters = [
 <section class="bean-shelf" id="coffee-bean-reviews" aria-labelledby="home-beans-title">
   <div class="bean-sheet">
     <header class="bean-intro">
-      <h2 id="home-beans-title">Coffee bean reviews</h2>
+      <h2 id="home-beans-title">{roasterFilter ? 'Coffee bean finder' : 'Coffee bean reviews'}</h2>
       <p>Find a coffee for your brewer and the flavors you like. Tasting notes come from the roasters.</p>
     </header>
 
-    <div class="bean-controls" role="group" aria-label="Filter coffee beans" hidden>
+    <div class:list={['bean-controls', {'bean-controls-roasters': roasterFilter}]} role="group" aria-label="Filter coffee beans" hidden>
       {filters.map(({ key, label, all, options }) => (
         <label class="bean-field">
           <span>{label}</span>
@@ -27,6 +32,13 @@ const filters = [
           </select>
         </label>
       ))}
+      {roasterFilter && <label class="bean-field">
+        <span>Roaster</span>
+        <select data-bean-roaster aria-controls="home-bean-list">
+          <option value="">Any roaster</option>
+          {roasters.map(([slug, name]) => <option value={slug}>{name}</option>)}
+        </select>
+      </label>}
       <label class="bean-decaf">
         <input type="checkbox" data-bean-decaf aria-controls="home-bean-list" />
         Decaf only
@@ -40,7 +52,7 @@ const filters = [
     <ul class="bean-cards" id="home-bean-list">
       {homeBeans.map((bean) => (
         <li class="bean-card" data-methods={JSON.stringify(bean.methods)} data-roast={bean.roast}
-          data-flavors={JSON.stringify(bean.flavors)} data-decaf={String(bean.decaf)}>
+          data-roaster={roasterFilter ? bean.roasterSlug : undefined} data-flavors={JSON.stringify(bean.flavors)} data-decaf={String(bean.decaf)}>
           <a class="bean-link" href={assetUrl(bean.path)} aria-label={`Read our ${bean.roaster} ${bean.name} review`}>
             <div class="bean-image">
               <img src={assetUrl(bean.image)} alt="" width="128" height="140" loading="lazy" decoding="async" />
@@ -67,6 +79,7 @@ const filters = [
     const method = controls.querySelector<HTMLSelectElement>('[data-bean-filter="methods"]')!;
     const roast = controls.querySelector<HTMLSelectElement>('[data-bean-filter="roasts"]')!;
     const flavor = controls.querySelector<HTMLSelectElement>('[data-bean-filter="flavors"]')!;
+    const roaster = controls.querySelector<HTMLSelectElement>('[data-bean-roaster]');
     const decaf = controls.querySelector<HTMLInputElement>('[data-bean-decaf]')!;
     const tally = shelf.querySelector<HTMLElement>('[data-bean-count]')!;
     const clear = shelf.querySelector<HTMLButtonElement>('[data-bean-clear]')!;
@@ -75,7 +88,7 @@ const filters = [
     const cards = [...shelf.querySelectorAll<HTMLElement>('.bean-card')].map((card) => ({
       card,
       methods: JSON.parse(card.dataset.methods!) as string[],
-      roast: card.dataset.roast,
+      roast: card.dataset.roast, roaster: card.dataset.roaster,
       flavors: JSON.parse(card.dataset.flavors!) as string[],
       decaf: card.dataset.decaf === 'true',
     }));
@@ -84,13 +97,13 @@ const filters = [
     let expanded = false;
 
     const render = () => {
-      const filtered = Boolean(method.value || roast.value || flavor.value || decaf.checked);
+      const filtered = Boolean(method.value || roast.value || flavor.value || roaster?.value || decaf.checked);
       const limit = filtered || expanded ? cards.length : previewSize();
       let matches = 0;
       for (const coffee of cards) {
         const match = (!method.value || coffee.methods.includes(method.value)) &&
           (!roast.value || coffee.roast === roast.value) &&
-          (!flavor.value || coffee.flavors.includes(flavor.value)) && (!decaf.checked || coffee.decaf);
+          (!flavor.value || coffee.flavors.includes(flavor.value)) && (!roaster?.value || coffee.roaster === roaster.value) && (!decaf.checked || coffee.decaf);
         coffee.card.hidden = !match || matches >= limit;
         if (match) matches++;
       }
@@ -103,10 +116,32 @@ const filters = [
       toggle.textContent = expanded ? 'Show fewer coffees' : 'Show all coffees';
     };
 
+    // Native card links load the finder with this roaster selected. Preserve
+    // unrelated query parameters while updating a visitor's own selection.
+    function writeRoaster() {
+      if (!roaster) return;
+      const url = new URL(window.location.href);
+      if (roaster.value) url.searchParams.set('roaster', roaster.value);
+      else url.searchParams.delete('roaster');
+      window.history.replaceState(window.history.state, '', url);
+    }
+    function readRoaster() {
+      if (!roaster) return;
+      const selected = new URL(window.location.href).searchParams.get('roaster');
+      roaster.value = Array.from(roaster.options).find(option => option.value === selected)?.value ?? '';
+      render();
+    }
+    if (roaster) {
+      readRoaster();
+      window.addEventListener('popstate', readRoaster);
+      window.addEventListener('pageshow', readRoaster);
+      roaster.addEventListener('change', writeRoaster);
+    }
     controls.addEventListener('change', render);
     clear.addEventListener('click', () => {
       method.value = roast.value = flavor.value = '';
       decaf.checked = false;
+      if (roaster) { roaster.value = ''; writeRoaster(); }
       render();
       method.focus();
     });
@@ -129,6 +164,12 @@ const filters = [
   .bean-sheet { width: min(calc(100% - 48px), 1440px); margin-inline: auto; }
   .bean-intro h2 { margin: 0; font-size: clamp(2.2rem, 4.2vw, 3.65rem); letter-spacing: -.055em; line-height: 1.04; }
   .bean-intro p { margin: .65rem 0 0; max-width: 66ch; color: #575043; font-size: 1rem; line-height: 1.5; }
+  @media (min-width: 1000px) {
+    .bean-shelf .bean-controls-roasters { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; }
+  }
+  @media (min-width: 768px) and (max-width: 999px) {
+    .bean-shelf .bean-controls-roasters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .bean-controls { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; align-items: end; gap: .9rem; margin-top: 1.4rem; }
   .bean-field { display: grid; min-width: 0; gap: .3rem; }
   .bean-field span, .bean-decaf { font-size: .9rem; font-weight: 700; }
