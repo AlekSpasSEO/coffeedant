@@ -33,6 +33,14 @@ const retailerProductMedia = (
 }));
 
 export const reviewMediaUpgrades: Record<string, ReviewMediaSeed[]> = {
+  '/espresso-machine/jura-c9-15739/': officialProductMedia(
+    'JURA US C9 NAA product-page gallery',
+    'https://us.jura.com/en/homeproducts/machines/c9piano-black-naa-15739',
+    [
+      { src:'https://us.jura.com/_next/image?q=75&url=https%3A%2F%2Fapi.jura.com%2Fmedia%2Fglobal%2Fimages%2Fhome-products%2Fc-line-2025%2FC9-EA-SA-Piano-Black%2Fimage-gallery%2Fc9_ea_sa_pb_image3.jpg%3Fcb%3D559244&w=3840', alt:'JURA C9 gallery illustration of the button-operated color display', caption:'The gallery illustrates buttons rather than a touchscreen. Its German display is illustrative, while menu and NAA controls are verified from the US model page and manual.', width:1620, height:1080 },
+      { src:'https://us.jura.com/_next/image?q=75&url=https%3A%2F%2Fapi.jura.com%2Fmedia%2Fglobal%2Fimages%2Fhome-products%2Fc-line-2025%2FC9-EA-SA-Piano-Black%2Fimage-gallery%2Fc9_ea_sa_pb_image4.jpg%3Fcb%3D707686&w=3840', alt:'JURA C9 gallery illustration of the bean hopper and grind adjustment dial', caption:'The image identifies top access and the grinder dial. It does not verify extraction quality or the shipped US interface; follow the NAA manual when adjusting.', width:1620, height:1080 },
+    ],
+  ),
   '/espresso-machine/ninja-autobarista-pro-ae1051/': [
     ...officialProductMedia('SharkNinja US AutoBarista comparison', 'https://www.sharkninja.com/kitchen/beverage-machines/espresso-machines/fully-automatic-espresso-machines', [
       { src:'https://assets.sharkninja.com/image/upload/v1779465522/Global/NPD/AE%20Series/PLP-EspressoMachines/US/06-CompareChart/NJA-EspressoMachines-CompareChart-PLP-04.png', alt:'SharkNinja US comparison graphic showing AutoBarista model distinctions', caption:'The maker comparison helps identify the Pro feature set; it does not establish drink quality or the delivered machine’s condition.', width:1200, height:1200 },
