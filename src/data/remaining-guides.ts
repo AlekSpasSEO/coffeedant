@@ -21,7 +21,14 @@ const allReviews = [...modernReviews, bambinoReview];
 const reviewBySlug = new Map(allReviews.map((review) => [review.slug, review]));
 const esc = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const link = (review: MachineReviewData) => `<a href="${review.slug}">${esc(review.brand)} ${esc(review.model)}</a>`;
-const section = (review: MachineReviewData, id: string) => review.article.sections.find((item) => item.id === id)?.html ?? '';
+// Excerpts keep the sources and section links of the product review they came from.
+const section = (review: MachineReviewData, id: string) => {
+  const html = review.article.sections.find((item) => item.id === id)?.html ?? '';
+  return html.replace(/href="#([^"]+)"/g, (_, anchor: string) => {
+    const source = review.article.sources.find((entry) => entry.id === anchor);
+    return `href="${esc(source?.href ?? review.slug + '#' + anchor)}"`;
+  });
+};
 
 const configs: GuideConfig[] = [
   {
@@ -45,7 +52,7 @@ const configs: GuideConfig[] = [
     description: 'Research-led guide to compact espresso machines, comparing footprint, tank access, heat system, grinder space, milk workflow and ownership.',
     breadcrumb: 'Small espresso machines',
     h1: 'Best small espresso machines',
-    deck: 'Compact should describe the complete working station, not only the width printed on a product page. Grinder, tank access, steam clearance and wet-tool storage determine whether a machine truly fits.',
+    deck: 'The Bambino Plus is the narrowest of these four. Compare width, depth and height, then check whether you can reach the water tank with the machine under your cabinets.',
     decisionTitle: 'Measure the work area before comparing compact machines',
     compareTitle: 'Four compact approaches, from assisted milk to factory PID control',
     decision: `<p>Start with a paper rectangle the size of the machine and add the grinder, scale, knock box, milk pitcher and a safe place for a hot portafilter. Then mark the direction in which the tank, hopper or cup tray must move. A narrow machine that needs open space above it can be harder to place than a wider machine with front access.</p><p>Compact machines also concentrate trade-offs. A smaller boiler or rapid heater can shorten warm-up and reduce the footprint, while limiting simultaneous work or repeated milk service. A traditional metal chassis can feel stable while requiring more warm-up and top clearance. An automatic milk system can reduce technique while adding purge water and tray-emptying work. Compare the complete morning sequence, not the exterior volume alone.</p><p>The grinder remains part of the station. All four of these picks require a separate espresso grinder, and that grinder may be wider than the brewer. Preserve working room for adjustment and bean loading. Buying a small machine and then pairing it with an unsuitable grinder is not a space-saving decision.</p>`,
@@ -115,7 +122,7 @@ const buildGuide = (config: GuideConfig) => {
       { name: 'priority', legend: 'What matters most?', options: [['value','Value'],['control','Control'],['service','Ownership']] },
     ],
     selectorCandidates: reviews.map((review, index) => ({ signals: index === 0 ? 'fast milk shared value' : index === 1 ? 'espresso ritual value service' : index === 2 ? 'espresso mixed control ritual' : 'milk shared control service', brand: review.brand, name: review.model, note: review.verdictLabel, setup: review.bestFor[0], compromise: review.avoidIf[0], href: review.slug })),
-    picks: reviews.map((review) => ({ name: review.model, brand: review.brand, model: review.sku, href: review.slug, price: review.price.msrp, setup: review.category, grinder: 'A separate espresso-capable grinder is required unless the reviewed machine is an integrated automatic.', milk: review.quickAnswers.find((item) => /steam|milk/i.test(item.question))?.answer ?? review.verdictLabel, maintenance: review.facts.find((item) => /clean|water|maint|service/i.test(item.label))?.value ?? 'Follow the exact manual, use suitable water and confirm local service.', bestFit: `Best fit: ${review.bestFor[0]}`, avoidIf: review.avoidIf.length ? `Avoid if: ${review.avoidIf[0]}` : '', verdict: review.verdict })),
+    picks: reviews.map((review) => ({ name: review.model, brand: review.brand, model: review.sku, href: review.slug, price: review.price.msrp, setup: review.category, grinder: 'A separate espresso-capable grinder is required unless the reviewed machine is an integrated automatic.', milk: review.quickAnswers.find((item) => /steam|milk/i.test(item.question))?.answer.replace(/^(Yes|No)\.\s+/i, '') ?? review.verdictLabel, maintenance: review.facts.find((item) => /clean|water|maint|service/i.test(item.label))?.value ?? 'Follow the exact manual, use suitable water and confirm local service.', bestFit: `Best fit: ${review.bestFor[0]}`, avoidIf: review.avoidIf.length ? `Avoid if: ${review.avoidIf[0]}` : '', verdict: review.verdict })),
     sections: [
       { id: 'decision', eyebrow: 'Start with the routine', title: config.decisionTitle, html: config.decision },
       { id: 'criteria', eyebrow: 'Scope and evidence', title: 'How the shortlist was chosen and what was left out', html: config.criteria },

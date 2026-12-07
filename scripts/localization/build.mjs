@@ -67,7 +67,7 @@ export const regionalFinder = (finder, cache, routes, edition, market, offers, n
     items: finder.items.map((item) => {
       const offer = verifiedOffer(market?.products?.[item.path], offers?.offers?.[item.path], market, edition, now);
       const inStock = offer?.availabilityType?.startsWith('IN_STOCK');
-      return { ...item, path: routes.get(item.path) ?? `${sourceOrigin}${item.path}`,
+      return { ...item, sourcePath: item.path, path: routes.get(item.path) ?? `${sourceOrigin}${item.path}`,
         description: translatedText(cache, item.description, 'finder'), bestFor: translatedText(cache, item.bestFor, 'finder'),
         imageAlt: translatedText(cache, item.imageAlt, 'finder'),
         priceUsd: null, priceAmount: inStock && Number.isFinite(offer.amount) ? offer.amount : null,
@@ -88,6 +88,7 @@ export const restoreInitialFinder = (document, catalog) => {
       variant: attr(finder, 'data-variant') ?? 'banner',
       brand: attr(finder, 'data-brand') ?? '',
       excludePath: attr(finder, 'data-exclude-path') ?? '',
+      scope: JSON.parse(attr(finder, 'data-guide-scope') ?? 'null'),
       base: '/',
     });
     results.childNodes = []; appendHtml(results, snapshot.html); setAttr(results, 'aria-busy', 'false');
@@ -171,6 +172,11 @@ export const buildRegional = async (editionId, options = {}) => {
       for (const entry of node.attrs ?? []) {
         if (entry.name === 'href') {
           entry.value = rewriteInternalUrl(entry.value, routes, edition, partial);
+          if (attr(node, 'data-guide-quiz') !== undefined || attr(node, 'data-guide-broaden') !== undefined) {
+            // The seven-question workflow is published in the US edition.
+            entry.value = `${sourceOrigin}/espresso-machine/${new URL(entry.value, sourceOrigin).search}#coffee-finder`;
+            setAttr(node, 'hreflang', 'en-US');
+          }
           // Review-only pages must not create links to nonexistent translations.
           if (options.reviewPages && node.tagName === 'a' && entry.value.startsWith('/') && !entry.value.startsWith('//')) entry.value = `${sourceOrigin}${entry.value}`;
         }

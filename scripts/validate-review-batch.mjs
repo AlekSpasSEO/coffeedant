@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { beanPairPath, pairPath, pairs } from '../src/lib/comparison-paths.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -86,6 +87,27 @@ const toDistRelativePath = (url) => {
   if (!cleanUrl?.startsWith(buildBasePrefix) || cleanUrl.startsWith('//')) return null;
   return cleanUrl.slice(buildBasePrefix.length);
 };
+
+// Cloudflare renders machine and bean duels from a shared shell and two model
+// records. Every other internal destination, including a GitHub Pages mirror,
+// must exist as a file in the build.
+const functionArticles = new Set();
+if (isCloudflarePages) {
+  const comparisonSitemap = fs.readFileSync(path.join(dist, 'sitemap-comparisons.xml'), 'utf8');
+  const published = new Set([...comparisonSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]));
+  for (const [folder, articlePath] of [['comparison-assets', pairPath], ['comparison-assets/beans', beanPairPath]]) {
+    const assets = path.join(dist, folder);
+    if (!fs.existsSync(path.join(assets, 'shell.txt'))) continue;
+    const ids = fs.readdirSync(assets).filter(file => file.endsWith('.json')).flatMap(file => {
+      const { id } = JSON.parse(fs.readFileSync(path.join(assets, file), 'utf8'));
+      return file === id + '.json' ? [id] : [];
+    });
+    for (const [left, right] of pairs(ids)) {
+      const route = articlePath(left, right);
+      if (published.has(canonicalOrigin + route)) functionArticles.add(route);
+    }
+  }
+}
 
 if (astroConfig.site !== expectedSite
   || astroConfig.base !== expectedBase
@@ -243,7 +265,9 @@ for (const item of manifest) {
     if (item.slug.endsWith('/ascaso-steel-duo-pid/') && !seller?.includes('/products/steel-duo-pid-')) fail(item.slug, 'Duo CTA must identify the standard Duo PID');
     const paidLink = shopping.match(/<a\b[^>]*href="https:\/\/www\.amazon\.com\/[^"]+"[^>]*rel="[^"]*\bsponsored\b[^"]*"/i);
     if (!paidLink || !shopping.includes('Affiliate disclosure') || shopping.indexOf('Affiliate disclosure') > paidLink.index) fail(item.slug, 'affiliate link requires a preceding disclosure and sponsored attribute');
-    if (/\$\s*\d|data-coffee-finder|data-review-sticky-offer/.test(main)) fail(item.slug, 'buying guide renders numeric prices or intrusive buying widgets');
+    // A budget in a linked guide's title is not a quoted price for this machine.
+    const pricingCopy = main.replace(/<nav\b[^>]*\bdata-guide-backlinks\b[^>]*>[\s\S]*?<\/nav>/gi, '');
+    if (/\$\s*\d/.test(pricingCopy) || /data-coffee-finder|data-review-sticky-offer/.test(main)) fail(item.slug, 'buying guide renders numeric prices or intrusive buying widgets');
   }
   const selectedVideo = curatedVideos[item.slug]?.[0];
   if (selectedVideo && !main.includes('class="review-video"')) fail(item.slug, 'selected third-party video module is missing');
@@ -358,7 +382,7 @@ for (const item of manifest) {
     const target = relative.endsWith('/')
       ? path.join(dist, relative, 'index.html')
       : path.join(dist, relative);
-    if (!fs.existsSync(target)) fail(item.slug, `broken internal link: ${href}`);
+    if (!functionArticles.has('/' + relative) && !fs.existsSync(target)) fail(item.slug, `broken internal link: ${href}`);
   }
   if (/https?:\/\/(?:www\.)?coffeedant\.com\/wp-content\/|(?:href|src)="\/wp-content\//i.test(main)) {
     fail(item.slug, 'legacy Coffeedant wp-content path remains');

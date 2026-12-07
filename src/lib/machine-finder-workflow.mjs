@@ -77,9 +77,10 @@ function fitAssessment(item, answers) {
   }
 
   const hasBudget = Number.isFinite(answers.budget) && answers.budget > 0;
-  const reservesForGrinder = hasBudget && hasSeparate && (answers.grinder === 'need' || answers.grinder === 'any');
+  const pricedSetup = Number.isFinite(item.guideSetupUsd) && item.guideSetupUsd > 0;
+  const reservesForGrinder = hasBudget && !pricedSetup && hasSeparate && (answers.grinder === 'need' || answers.grinder === 'any');
   const machineBudget = hasBudget ? answers.budget * (reservesForGrinder ? 1 - grinderReserve : 1) : null;
-  const price = referencePrice(item);
+  const price = pricedSetup ? item.guideSetupUsd : referencePrice(item);
   if (hasBudget && price === null) {
     priceUnverified = eligible;
     requireFit(false, 'budget-unverified');

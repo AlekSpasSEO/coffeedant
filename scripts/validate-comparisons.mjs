@@ -107,25 +107,71 @@ for (const [a,b] of pairs(grinderIds)) {
     assert(grinderGuides.some(html=>html.includes(href(route))),route+' linked from a relevant grinder buying guide');
   }
 }
-const pilotGuides = ['beginners','superautomatic','best-espresso-machines-for-back-to-back-milk-drinks'];
-for (const [i,pilot] of comparisonPilots.entries()) {
+for (const pilot of comparisonPilots) {
   const href = 'href="' + base + pairPath(pilot.left,pilot.right).slice(1) + '"';
-  const guide = await get('espresso-machine/'+pilotGuides[i]+'/index.html');
-  assert([finder,hub,guide].every(html => html.includes(href)),pilot.left+' pilot on finder, hub and buying guide');
+  assert([finder,hub].every(html => html.includes(href)),pilot.left+' pilot on finder and comparison hub');
   for (const id of [pilot.left,pilot.right]) {
     const model = models.find(m => m.id === id);
     assert((await get(path.join(model.path,'index.html'))).includes(href), id+' review links to its featured comparison');
   }
 }
-const grouped=await get('espresso-machine/built-in-grinder/index.html');
-const module=grouped.match(/<section[^>]*class="cmp-module"[\s\S]*?<\/section>/)?.[0]??'';
-assert(module.includes('/comparisons/'),'Built-in guide has a comparison module');
-assert(!module.includes('breville-dynamic-duo')&&!module.includes('breville-bambino')&&!module.includes('rancilio-silvia'),'No separate-grinder models on the integrated grinder guide');
-for (const [label,html] of [['integrated grinder guide',grouped],['De’Longhi brand',await get('de-longhi/index.html')]]) {
-  const previews=[...html.matchAll(/<details[^>]*class="cmp-matchup"[^>]*>([\s\S]*?)<\/details>/g)].map(x=>x[1]);
-  assert(previews.length>0 && previews.length<=3,label+' has compact pair previews');
-  for (const preview of previews) assert(preview.includes('<table>') && preview.includes('Read the full ') && preview.includes('/comparisons/'),label+' pair table and full article');
+const compiledGuides = await build({ entryPoints: ['src/data/guide-shortlists.ts'], format: 'esm', write: false });
+const { guideShortlists } = await import('data:text/javascript;base64,' + Buffer.from(compiledGuides.outputFiles[0].text).toString('base64'));
+const descendants = node => [node, ...(node.childNodes ?? []).flatMap(descendants)];
+const attribute = (node,key) => node.attrs?.find(attr => attr.name === key)?.value;
+const linksIn = node => descendants(node).filter(n => n.tagName === 'a');
+const forBase = pathname => base + pathname.slice(1);
+const reviewsByPath = new Map(models.map(model => [model.path, model]));
+for (const [guidePath, guide] of Object.entries(guideShortlists)) {
+  const page = descendants(parse(await get(path.join(guidePath,'index.html'))));
+  const module = page.find(n => attribute(n, 'id') === 'guide-matchups');
+  assert(module, guidePath + ' has an exact-model comparison section');
+  const picks = new Set(guide.picks.map(pick => pick.path));
+  const main = page.find(n => n.tagName === 'main');
+  const ids = new Set(page.map(n => attribute(n, 'id')).filter(Boolean));
+  for (const anchor of linksIn(main)) {
+    const href = attribute(anchor, 'href');
+    if (href?.startsWith('#') && href.length > 1) {
+      assert(ids.has(href.slice(1)), guidePath + ' has a destination for ' + href);
+    }
+  }
+  const shortlist = page.find(n => attribute(n, 'id') === 'shortlist');
+  const cards = descendants(shortlist).map(n => attribute(n, 'data-shortlist-pick')).filter(Boolean);
+  assert.deepEqual(new Set(cards), picks, guidePath + ' opens with all editorial picks');
+  const finder = page.find(n => attribute(n, 'data-guide-scope'));
+  const scope = JSON.parse(attribute(finder, 'data-guide-scope'));
+  assert.deepEqual(new Set(scope.paths), picks, guidePath + ' finder keeps the guide selection');
+  const shown = new Set();
+  const matchups = descendants(module).filter(n => n.tagName === 'article');
+  assert(matchups.length >= 1 && matchups.length <= 2, guidePath + ' shows one or two decisions');
+  for (const matchup of matchups) {
+    const anchors = linksIn(matchup);
+    const reviews = anchors.filter(n => attribute(n, 'data-matchup-review') !== undefined)
+      .map(n => '/' + attribute(n, 'href').slice(base.length));
+    assert.equal(new Set(reviews).size, 2, guidePath + ' compares two distinct reviewed machines');
+    assert(reviews.every(review => picks.has(review)), guidePath + ' compares only its shortlisted machines');
+    reviews.forEach(review => shown.add(review));
+    const [left,right] = reviews.map(p => reviewsByPath.get(p));
+    const published = anchors.find(n => attribute(n, 'data-matchup-article') !== undefined);
+    if (left && right) {
+      const article = pairPath(left.id, right.id);
+      assert(published && attribute(published,'href') === forBase(article) && locs.has(root + article), guidePath + ' links to its exact comparison');
+    } else {
+      assert(!published, guidePath + ' uses an inline comparison for models outside the comparison catalog');
+    }
+  }
+  assert.deepEqual(shown, picks, guidePath + ' includes the entire editorial shortlist');
+  assert(linksIn(module).some(n => attribute(n, 'href') === forBase('/comparisons/machines/')), guidePath + ' links to the machine directory');
+  for (const review of picks) {
+    const reviewNodes = descendants(parse(await get(path.join(review,'index.html'))));
+    const backlinks = reviewNodes.find(n => attribute(n, 'data-guide-backlinks') !== undefined);
+    assert(backlinks && linksIn(backlinks).some(n => attribute(n, 'href') === forBase(guidePath)), review + ' links back to ' + guidePath);
+  }
 }
+const brandPage = await get('de-longhi/index.html');
+const brandPreviews = [...brandPage.matchAll(/<details[^>]*class="cmp-matchup"[^>]*>([\s\S]*?)<\/details>/g)].map(x => x[1]);
+assert(brandPreviews.length > 0 && brandPreviews.length <= 3, 'De’Longhi brand has compact pair previews');
+for (const preview of brandPreviews) assert(preview.includes('<table>') && preview.includes('Read the full ') && preview.includes('/comparisons/'), 'Brand pair table and full article');
 const {outputFiles}=await build({entryPoints:['functions/comparisons/[pair].js'],bundle:true,platform:'browser',format:'esm',write:false});
 const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
 const byId=new Map(models.map(m=>[m.id,m]));

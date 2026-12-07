@@ -3,6 +3,7 @@ import { comparisonModels } from '../../lib/comparison-catalog';
 import { getPairDecision } from '../../lib/comparison-decisions.mjs';
 import { machineDirectory, pairPath } from '../../lib/comparison-paths.mjs';
 import { comparisonPilots } from '../../data/comparison-pilots.mjs';
+import { guideShortlists } from '../../data/guide-shortlists';
 
 interface Props {
   path: string;
@@ -10,6 +11,8 @@ interface Props {
 }
 const { path, alternative } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const buyingGuides = Object.entries(guideShortlists)
+  .filter(([, guide]) => guide.picks.some(pick => pick.path === path));
 const model = comparisonModels.find(item => item.path === path);
 const originalAlternative = alternative && comparisonModels.find(item => item.path === alternative.path);
 const pilot = comparisonPilots.find(pair => pair.left === model?.id || pair.right === model?.id);
@@ -37,6 +40,10 @@ const opponents = ids.flatMap(id => {
     {alternative && <> · <a href={base + alternative.path}>{alternative.name} review</a></>}
   </p>
 </nav>}
+{buyingGuides.length > 0 && <nav class="guide-backlinks" aria-label="Buying guides featuring this machine" data-guide-backlinks data-us-machine-lineup>
+  <h2>Where we recommend this machine</h2>
+  <ul>{buyingGuides.map(([guidePath, guide]) => <li><a href={base + guidePath}>{guide.label}</a></li>)}</ul>
+</nav>}
 
 <style>
   .review-matchups { margin-block: 1rem; padding: 1rem clamp(.85rem, 2vw, 1.4rem); border-left: 3px solid #263bad; background: #f3f3ed; color: #211f1a; }
@@ -46,4 +53,8 @@ const opponents = ids.flatMap(id => {
   .matchup-question { display: block; font-size: .86rem; line-height: 1.4; color: #38362f; }
   .review-matchups p { margin: .45rem 0 0; font-size: .85rem; }
   .review-matchups p a { color: #253897; text-underline-offset: .16em; }
+  .guide-backlinks { margin-block: 1rem; }
+  .guide-backlinks h2 { margin: 0 0 .3rem; font-size: 1.05rem; line-height: 1.35; }
+  .guide-backlinks ul { display: flex; flex-wrap: wrap; gap: .15rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+  .guide-backlinks a { display: inline-flex; align-items: center; min-height: 44px; color: #253897; text-decoration: underline; text-underline-offset: .16em; }
 </style>

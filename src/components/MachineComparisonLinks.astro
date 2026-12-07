@@ -1,62 +1,45 @@
 ---
-import {comparisonModels,modelsForBrand} from '../lib/comparison-catalog';
-import {comparisonRoot,machineDirectory,pairPath,pairs} from '../lib/comparison-paths.mjs';
-import {getPairDecision} from '../lib/comparison-decisions.mjs';
-import {rankComparisonRivals} from '../lib/comparison-rivals.mjs';
-import {comparisonPilots} from '../data/comparison-pilots.mjs';
-import FeaturedMachineComparisons from './FeaturedMachineComparisons.astro';
-const {brand,paths=[],group='',heading='Compare these machines'}=Astro.props;
-const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const picks=paths.map((path:string)=>comparisonModels.find(m=>m.path===path)).filter(Boolean);
-let models=brand?modelsForBrand(brand):[...new Set(picks)];
-if (group==='/espresso-machine/built-in-grinder/'||group==='/espresso-machine/without-grinder/'||group==='/espresso-machine/superautomatic/') {
-  const format=group.includes('/built-in-')?'integrated':group.includes('/without-')?'separate':'automatic';
-  const matches=(m)=>format==='automatic'?m.brewClass==='automatic':format==='integrated'?['integrated','automatic'].includes(m.brewClass):m.brewClass==='separate';
-  models=[...new Set([...picks.filter(matches),...comparisonModels.filter(matches)])];
-}
-const combinations=[...pairs(models)];
-const tableModels=models.slice(0,5);
-const examples=[...pairs(tableModels)].slice(0,6);
-const featuredByGuide: Record<string,string> = {
-  '/espresso-machine/beginners/': 'breville-bambino-plus',
-  '/espresso-machine/superautomatic/': 'philips-3200-series-lattego',
-  '/espresso-machine/best-espresso-machines-for-back-to-back-milk-drinks/': 'rancilio-silvia-pro-x',
-};
-const featuredId=featuredByGuide[group];
-const featured=comparisonPilots.find(({left,right})=>left===featuredId || right===featuredId);
-const featuredPaths=featured ? [pairPath(featured.left,featured.right)] : [];
-const usedPreviews=new Set(featuredPaths);
-const previews=tableModels.flatMap(a=>{
-  const opponents=rankComparisonRivals(a,tableModels);
-  const b=[...opponents,...tableModels].find(b=>b.id!==a.id && !usedPreviews.has(pairPath(a.id,b.id)));
-  if (!b) return [];
-  usedPreviews.add(pairPath(a.id,b.id));
-  return [[a,b]];
-}).slice(0,3);
-const previewPaths=new Set([...featuredPaths,...previews.map(([a,b])=>pairPath(a.id,b.id))]);
-const otherPairs=(combinations.length<=30?combinations:examples).filter(([a,b])=>!previewPaths.has(pairPath(a.id,b.id)));
-function previewRows(a,b) {
-  const verdict=getPairDecision(a,b);
-  return [...verdict.rows.slice(0,2),['Who it suits',verdict.left,verdict.right]];
-}
+import { guideMatchups } from '../lib/guide-matchups';
+import { espressoComparisonRoot } from '../lib/comparison-paths.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { group = Astro.url.pathname.slice(base.length), heading = 'Compare the machines in this guide' } = Astro.props;
+const matchups = guideMatchups(group);
 ---
-{models.length>0 && <section class="cmp-module" data-us-machine-lineup aria-label={heading}>
-  <link rel="stylesheet" href={base+'/styles/machine-comparisons.css'}/>
-  <h2>{heading}</h2>
-  {featured && <FeaturedMachineComparisons forModel={featuredId} heading="Featured comparison" />}
-  {models.length>1 && <div class="cmp-scroll" role="region" aria-label="Machine comparison table" tabindex="0">
-    <table><caption>{models.length>5?'Selected models from this lineup':'Models in this lineup'}</caption><thead><tr><th scope="col">Machine</th><th scope="col">Machine type</th><th scope="col">Buying consideration</th></tr></thead><tbody>
-    {tableModels.map(m=><tr><th scope="row"><a href={base+m.path}>{m.name}</a></th><td>{m.category}</td><td>{m.fit||m.verdict}</td></tr>)}
-    </tbody></table></div>}
-  {combinations.length>0 && <><h3>Head-to-head comparisons</h3>
-    {previews.map(([a,b],i)=><details class="cmp-matchup" open={i===0}><summary>{a.name} vs {b.name}</summary>
-      <div class="cmp-scroll" role="region" aria-label={a.name+' and '+b.name+' comparison'} tabindex="0">
-        <table><thead><tr><th scope="col">Buying consideration</th><th scope="col">{a.name}</th><th scope="col">{b.name}</th></tr></thead>
-          <tbody>{previewRows(a,b).map(([label,left,right])=><tr><th scope="row">{label}</th><td>{left}</td><td>{right}</td></tr>)}</tbody></table>
+
+{matchups.length > 0 && <section class="cmp-module" id="guide-matchups" aria-labelledby="guide-matchups-title" data-us-machine-lineup>
+  <h2 id="guide-matchups-title">{heading}</h2>
+  {matchups.map(({ left, right, question, anchor, href }) => (
+    <article class="guide-matchup" id={anchor}>
+      <h3>{question}</h3>
+      <div class="matchup-choices">
+        {[left, right].map(pick => <div>
+          <h4><a href={base + pick.path} data-matchup-review>{pick.name}</a></h4>
+          <p>{pick.fit}</p>
+          <p class="matchup-drawback">{pick.drawback}</p>
+        </div>)}
       </div>
-      <p><a href={base+pairPath(a.id,b.id)}>Read the full {a.name} vs {b.name} comparison</a></p>
-    </details>)}
-    {otherPairs.length>0&&<ul class="cmp-pair-links">{otherPairs.map(([a,b])=><li><a href={base+pairPath(a.id,b.id)}>{a.name} vs {b.name}</a></li>)}</>}
-  {models.length===1?<p><a href={base+machineDirectory(models[0].id)}>Compare {models[0].name} with other machines</a></p>:combinations.length>30 && <details><summary>All {models.length} machines and their comparisons</summary><ul class="cmp-pair-links">{models.map(m=><li><a href={base+machineDirectory(m.id)}>{m.name} comparisons</a></li>)}</ul></details>}
-  <p><a href={base+comparisonRoot}>Browse all espresso machine comparisons</a></p>
+      {href && <a class="matchup-link" href={base + href} data-matchup-article>{left.name} vs {right.name} <span aria-hidden="true">→</span></a>}
+    </article>
+  ))}
+  <a class="matchup-index" href={base + espressoComparisonRoot}>All espresso machine comparisons <span aria-hidden="true">→</span></a>
 </section>}
+
+<style>
+  .cmp-module { margin-block: clamp(2rem, 6vw, 5rem); color: #24221d; scroll-margin-top: 6rem; }
+  .cmp-module h2 { margin: 0 0 1rem; line-height: 1.1; font-size: clamp(1.65rem, 3.5vw, 2.65rem); }
+  .guide-matchup { padding-block: 1rem 1.25rem; border-top: 1px solid #a6a08f; scroll-margin-top: 6rem; }
+  .guide-matchup h3 { margin: 0 0 .7rem; font-size: clamp(1.12rem, 2vw, 1.45rem); line-height: 1.3; }
+  .matchup-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 2rem; }
+  .matchup-choices > div { min-width: 0; }
+  .matchup-choices h4, .matchup-choices p { margin: .25rem 0; }
+  .matchup-choices p { line-height: 1.5; }
+  .matchup-drawback { color: #595044; }
+  .cmp-module a { color: #24399b; text-decoration: underline; text-underline-offset: .17em; overflow-wrap: anywhere; }
+  .matchup-link, .matchup-index { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; font-weight: 700; }
+  .matchup-index { margin-top: .25rem; }
+  @media (max-width: 40rem) {
+    .matchup-choices { grid-template-columns: minmax(0, 1fr); }
+    .matchup-choices h4 a { display: inline-block; padding-block: .4rem; }
+  }
+</style>

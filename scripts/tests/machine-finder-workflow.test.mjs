@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { assessMachine, recommendMachines } from '../../src/lib/machine-finder-workflow.mjs';
+import { guideFinderItems, matchesFinderBudget, updateGuideFinderUrl } from '../../src/lib/guide-finder-filters.mjs';
 
 const machine = (model, fields = {}) => ({
   model,
@@ -138,4 +139,30 @@ test('review alternatives omit the subject and clearly mark any near fits', () =
   assert.ok(alternatives[1].percent > alternatives[2].percent);
   assert.deepEqual(alternatives[1].caveats, ['space-mismatch']);
   assert.deepEqual(alternatives[2].caveats, ['budget-exceeded']);
+});
+test('guide price ceilings include the boundary and deduct only gear the setup needs', () => {
+  const item = machine('budget');
+  const scope = { paths: [item.path], priceCeiling: 500, starterPrices: {
+    [item.path]: { machine: 500, setupCents: 54900, gearCents: { scale: 4900 }, date: 'Dec 7, 2026' },
+  } };
+  assert.equal(guideFinderItems([item], scope)[0].priceUsd, 500);
+  assert.deepEqual(guideFinderItems([item], scope, 'setup', 'USD', {}, ['kettle']), []);
+  const reused = guideFinderItems([item], scope, 'setup', 'USD', {}, ['scale']);
+  assert.equal(reused[0].guideSetupUsd, 500);
+  assert.ok(matchesFinderBudget(500, 'under-500', scope.priceCeiling));
+  assert.equal(matchesFinderBudget(500, 'under-500'), false);
+  assert.equal(matchesFinderBudget(500.01, 'under-500', scope.priceCeiling), false);
+  assert.equal(assessMachine(reused[0], { ...answers, budget: 499, grinder: 'own' }).eligible, false);
+});
+
+test('compact guide dimensions intersect and survive the full finder link', () => {
+  const narrow = machine('narrow');
+  const deep = machine('deep');
+  const compact = { paths: [narrow.path, deep.path], dimensions: {
+    [narrow.path]: [8, 12, 14], [deep.path]: [7, 15, 12],
+  } };
+  const url = updateGuideFinderUrl(new URL('https://coffeedant.com/espresso-machine/#coffee-finder'), 'small', { width: 8, depth: 13, height: 14 });
+  const limits = Object.fromEntries(url.searchParams);
+  assert.equal(limits.guide, 'small');
+  assert.deepEqual(guideFinderItems([narrow, deep], compact, 'machine', 'USD', limits).map(item => item.path), [narrow.path]);
 });

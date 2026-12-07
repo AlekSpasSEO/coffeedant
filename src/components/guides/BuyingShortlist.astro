@@ -1,0 +1,197 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { guideShortlists } from '../../data/guide-shortlists';
+import { budgetGear, budgetMachines, compactMachines, starterTotalCents } from '../../data/guide-pilot-evidence';
+import { modernReviews } from '../../data/review-registry';
+import systems from '../../data/buying-guide-schematic-evidence.json';
+import { guideMatchups } from '../../lib/guide-matchups';
+
+interface Props { path: string }
+const { path } = Astro.props;
+const guide = guideShortlists[path];
+const isBudget = path === '/espresso-machine/cheap-budget-under-500/';
+const isCompact = path === '/espresso-machine/small/';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (href: string) => /^https?:\/\//.test(href) ? href : base + '/' + href.replace(/^\/+/, '');
+const usd = (cents: number) => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const matchups = guideMatchups(path);
+const firstMatchup = matchups[0];
+const setupMatchup = isBudget ? matchups.find(pair => [pair.left, pair.right].every(pick => starterTotalCents(pick.path) <= 50000)) : undefined;
+const featuredMatchups = [firstMatchup, ...(setupMatchup && setupMatchup !== firstMatchup ? [setupMatchup] : [])].filter(Boolean);
+const reusableGear = ['grinder', 'scale', 'kettle'] as const;
+const grinderWidth = 13 / 2.54;
+const cards = guide.picks.map(pick => {
+  const slug = pick.path.split('/').filter(Boolean).at(-1);
+  const thumb = ['brand-picks','home-picks'].map(dir => `images/${dir}/${slug}.webp`)
+    .find(file => existsSync(resolve('public', file)));
+  const image = thumb ?? systems[pick.path as keyof typeof systems]?.image.src ?? modernReviews.find(r => r.slug === pick.path)?.image;
+  return {pick, image, budget: isBudget ? budgetMachines[pick.path] : undefined, size: isCompact ? compactMachines[pick.path] : undefined};
+});
+---
+<section id="shortlist" class="buying-shortlist" aria-labelledby="shortlist-title" data-budget-shortlist={isBudget || undefined}>
+  <header>
+    <h2 id="shortlist-title">{guide.heading}</h2>
+    {!isBudget && !isCompact && <p>{guide.decision}</p>}
+    {isCompact && <details class="measure-note">
+      <summary>How to measure your counter</summary>
+      <p>{guide.decision}</p>
+      <p class="source-note">The station widths below include a 5.1-inch-wide <a href={budgetGear.grinder.source}>Baratza Encore ESP</a>. Add a gap for your hands and enough space to open the hopper. Dimensions are rounded.</p>
+    </details>}
+    {isBudget && <>
+      <fieldset class="budget-basis" hidden>
+        <legend>What does your $500 cover?</legend>
+        <label><input type="radio" name="shortlist-budget-basis" value="machine" checked /> Machine only</label>
+        <label><input type="radio" name="shortlist-budget-basis" value="setup" /> Entire setup</label>
+      </fieldset>
+      <details class="budget-customize">
+        <summary>Customize setup <small>US prices · Dec 7, 2026</small></summary>
+        <fieldset class="budget-owned" hidden>
+          <legend>What do you already own?</legend>
+          {reusableGear.map(key => <label><input type="checkbox" name="owned-gear" value={key} /> {budgetGear[key].label}</label>)}
+        </fieldset>
+        <p class="source-note">Starting from scratch includes a grinder, a scale and a kettle for the levers. Tax, delivery, coffee and ongoing care are extra.</p>
+      </details>
+      <p class="budget-status" aria-live="polite" hidden></p>
+    </>}
+  </header>
+  {featuredMatchups.map((matchup, index) => <div class="shortlist-match" data-left={matchup.left.path} data-right={matchup.right.path} hidden={index > 0}>
+    <a href={matchup.href ? url(matchup.href) : '#' + matchup.anchor}>Compare {matchup.left.name} vs {matchup.right.name} <span aria-hidden="true">→</span></a>
+  </div>)}
+  <div class="shortlist-cards">
+    {cards.map(({pick, image, budget, size}) => (
+      <article class="shortlist-card" data-shortlist-pick={pick.path} data-setup-cents={budget ? starterTotalCents(pick.path) : undefined}>
+        <div class="pick-heading">
+          {image && <img src={url(image)} alt="" width="112" height="100" decoding="async" loading="lazy" />}
+          <h3><a href={url(pick.path)}>{pick.name}</a></h3>
+        </div>
+        {budget && <div class="pilot-facts">
+          <dl>
+            <div><dt>Machine only</dt><dd>{usd(budget.cents)}</dd></div>
+            <div><dt>Whole-bean setup</dt><dd data-setup-total>{usd(starterTotalCents(pick.path))}</dd></div>
+          </dl>
+          <details>
+            <summary>See setup costs</summary>
+            <ul>
+              <li><a href={budget.source}>{pick.name}</a> <strong>{usd(budget.cents)}</strong></li>
+              {budget.gear.map(key => <li><a href={budgetGear[key].source}>{budgetGear[key].model}</a> <strong data-item={key}>{usd(budgetGear[key].cents)}</strong></li>)}
+            </ul>
+            <noscript><p>Already own an espresso grinder? Your total is <strong>{usd(starterTotalCents(pick.path) - budgetGear.grinder.cents)}</strong>. Deduct any other items you can reuse.</p></noscript>
+            {budget.milkGear && <p>For milk, add a <a href={budgetGear[budget.milkGear].source}>{budgetGear[budget.milkGear].model}</a> at {usd(budgetGear[budget.milkGear].cents)} if needed. That brings your setup to <strong data-milk-total>{usd(starterTotalCents(pick.path) + budgetGear[budget.milkGear].cents)}</strong>.</p>}
+            <p>{budget.basket}</p>
+          </details>
+        </div>}
+        {size && <div class="pilot-facts">
+          <dl>
+            <div><dt>Width × depth × height</dt><dd>{size.inches.map(n => n.toFixed(1)).join(' × ')} in</dd></div>
+            <div><dt>Width with grinder</dt><dd>{(size.inches[0] + grinderWidth).toFixed(1)} in</dd></div>
+          </dl>
+          <p>{size.access}</p>
+          <a class="dimension-source" href={size.source}>{size.sourceLabel}</a>
+        </div>}
+        <p class="pick-fit">{pick.fit}</p>
+        <p class="pick-drawback"><strong>{isCompact ? 'Check the fit' : 'Trade-off'}</strong> {pick.drawback}</p>
+        <a class="pick-review" href={url(pick.path)} aria-label={`Read the ${pick.name} review`}>Read the review <span aria-hidden="true">→</span></a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { budgetGear, budgetMachines, setupTotalCents, type GearKey } from '../../data/guide-pilot-evidence';
+  const shortlist = document.querySelector<HTMLElement>('[data-budget-shortlist]');
+  if (shortlist) {
+    const fieldset = shortlist.querySelector<HTMLFieldSetElement>('.budget-basis')!;
+    const gearFieldset = shortlist.querySelector<HTMLFieldSetElement>('.budget-owned')!;
+    const gearChecks = Array.from(gearFieldset.querySelectorAll<HTMLInputElement>('input'));
+    const status = shortlist.querySelector<HTMLElement>('.budget-status')!;
+    const cards = Array.from(shortlist.querySelectorAll<HTMLElement>('[data-setup-cents]'));
+    const matchups = Array.from(shortlist.querySelectorAll<HTMLElement>('.shortlist-match'));
+    const urlState = new URLSearchParams(location.search);
+    let owned: string[] = (urlState.get('owned') || '').split(',').filter(key => gearChecks.some(input => input.value === key));
+    const currency = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+    function showBudget(basis: string, newOwned?: string[]) {
+      if (Array.isArray(newOwned)) owned = newOwned.filter(key => gearChecks.some(input => input.value === key));
+      const setup = basis === 'setup';
+      fieldset.querySelector<HTMLInputElement>(setup ? '[value="setup"]' : '[value="machine"]')!.checked = true;
+      for (const check of gearChecks) check.checked = owned.includes(check.value);
+      const visiblePaths = new Set<string>();
+      for (const card of cards) {
+        const path = card.dataset.shortlistPick!;
+        const total = setupTotalCents(path, owned);
+        card.querySelector<HTMLElement>('[data-setup-total]')!.textContent = currency.format(total / 100);
+        for (const item of card.querySelectorAll<HTMLElement>('[data-item]')) {
+          const key = item.dataset.item as GearKey;
+          item.textContent = owned.includes(key) ? 'Owned · $0' : currency.format(budgetGear[key].cents / 100);
+        }
+        const milkGear = budgetMachines[path].milkGear;
+        if (milkGear) card.querySelector<HTMLElement>('[data-milk-total]')!.textContent = currency.format((total + budgetGear[milkGear].cents) / 100);
+        card.hidden = setup && total > 50000;
+        if (!card.hidden) visiblePaths.add(path);
+      }
+      const count = cards.filter(card => !card.hidden).length;
+      status.textContent = setup ? `${count} whole-bean setups at $500 or less.` : `${count} machines priced at $500 or less.`;
+      const firstVisibleMatch = matchups.find(match => visiblePaths.has(match.dataset.left!) && visiblePaths.has(match.dataset.right!));
+      for (const match of matchups) match.hidden = match !== firstVisibleMatch;
+    }
+    fieldset.hidden = false;
+    gearFieldset.hidden = false;
+    status.hidden = false;
+    showBudget(urlState.get('basis') ?? 'machine');
+    function syncControls() {
+      const basis = fieldset.querySelector<HTMLInputElement>(':checked')!.value;
+      const owned = gearChecks.filter(check => check.checked).map(check => check.value);
+      document.dispatchEvent(new CustomEvent('coffeedant:guide-budget', {detail:{basis, owned}}));
+    }
+    fieldset.addEventListener('change', syncControls);
+    gearFieldset.addEventListener('change', syncControls);
+    document.addEventListener('coffeedant:guide-budget', event => {
+      const {basis, owned} = (event as CustomEvent).detail;
+      showBudget(basis, owned);
+    });
+  }
+</script>
+
+<style>
+  .buying-shortlist { color: #28251f; margin: clamp(1.25rem, 4vw, 3rem) 0; border-top: 3px solid #29261f; scroll-margin-top: 6rem; }
+  .buying-shortlist header { padding: 1rem 0; max-width: 58rem; }
+  .buying-shortlist header h2 { font-size: clamp(1.65rem, 3.3vw, 2.75rem); letter-spacing: -.045em; line-height: 1.08; margin: 0 0 .55rem; }
+  .buying-shortlist p { margin: 0; line-height: 1.42; }
+  .buying-shortlist a { color: inherit; text-underline-offset: .18em; }
+  .buying-shortlist a:focus-visible, .buying-shortlist summary:focus-visible { outline: 3px solid #3241bc; outline-offset: 2px; }
+  .shortlist-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .8rem; align-items: stretch; }
+  .shortlist-card { min-width: 0; margin: 0; display: flex; flex-direction: column; align-items: stretch; gap: .7rem; padding: 1rem; border: 1px solid #c6bfb1; background: #fffefa; overflow-wrap: anywhere; }
+  .pick-heading { display: flex; align-items: center; gap: .7rem; }
+  .pick-heading img { width: clamp(3.75rem,6vw,5.2rem); height: 5.2rem; object-fit: contain; background: #fff; }
+  .pick-heading h3 { font-size: clamp(1.08rem,1.6vw,1.4rem); margin: 0; line-height: 1.14; letter-spacing: -.025em; }
+  .pick-heading h3 a { text-decoration: none; }
+  .pick-heading h3 a:hover { text-decoration: underline; }
+  .shortlist-card p { font-size: .96rem; }
+  .pick-drawback { color: #514c42; }
+  .pick-drawback strong { display: block; color: #78411f; font-size: .82rem; }
+  .shortlist-card .pick-review { margin-top: auto; display: inline-flex; align-self: start; align-items: center; min-height: 2.75rem; gap: .4rem; font-weight: 750; color: #2739a1; }
+  .shortlist-match { margin-bottom: .7rem; background: #eceee6; }
+  .shortlist-match a { display: inline-block; padding: .65rem .8rem; min-height: 2.75rem; line-height: 1.35; font-size: .92rem; color: #263b75; font-weight: 650; }
+  .pilot-facts { border-block: 1px solid #d9d3c7; padding: .55rem 0; }
+  .pilot-facts dl { margin: 0; display: grid; gap: .3rem; }
+  .pilot-facts dl > div { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; }
+  .pilot-facts dt, .pilot-facts summary, .dimension-source { font-size: .85rem; }
+  .pilot-facts dd { font-variant-numeric: tabular-nums; margin: 0; font-weight: 750; }
+  .pilot-facts details { margin-top: .35rem; }
+  .pilot-facts details summary { cursor: pointer; padding: .4rem 0; font-weight: 700; }
+  .pilot-facts details li { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .2rem 0; }
+  .pilot-facts details ul { padding: 0; margin: .35rem 0; list-style: none; font-size: .85rem; }
+  .pilot-facts p { margin-top: .55rem; font-size: .87rem; }
+  .dimension-source { display: inline-block; margin-top: .45rem; color: #4c463c; }
+  .budget-basis, .budget-owned { width: fit-content; max-width: 100%; display: inline-flex; vertical-align: top; flex-wrap: wrap; gap: .35rem; min-width: 0; margin: .8rem 1rem .15rem 0; padding: 0; border: 0; }
+  .buying-shortlist legend { font-size: .85rem; font-weight: 700; margin-bottom: .35rem; }
+  .buying-shortlist label { display: inline-flex; cursor: pointer; min-height: 2.75rem; align-items: center; gap: .35rem; padding: .35rem .6rem; border: 1px solid #a49d8d; font-size: .9rem; }
+  .buying-shortlist label:has(:checked) { background: #e8edff; border-color: #293b9f; }
+  .buying-shortlist header details { margin-top: .4rem; }
+  .buying-shortlist header details summary { cursor: pointer; font-size: .9rem; font-weight: 700; padding: .4rem 0; }
+  .buying-shortlist header details summary small { font-weight: 400; color: #555045; padding-inline-start: .3rem; }
+  .buying-shortlist .source-note { font-size: .86rem; color: #555045; margin-top: .6rem; }
+  .buying-shortlist .budget-status { margin-top: .55rem; font-size: .88rem; font-weight: 700; }
+  .buying-shortlist [hidden] { display: none !important; }
+  @media (max-width: 640px) { .shortlist-cards { grid-template-columns: 1fr; } }
+</style>

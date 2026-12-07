@@ -1,9 +1,11 @@
 import type { CoffeeFinderItem } from './coffee-finder';
 import { assessMachine, recommendMachines } from './machine-finder-workflow.mjs';
 import { shortlistComparisons } from './finder-comparisons.mjs';
+import { finderBudgetBands, matchesFinderBudget, guideFinderItems, counterAxes, counterInches, reusableGear } from './guide-finder-filters.mjs';
+import type { GuideFinderScope } from './guide-finder-scopes';
 import { finderProductCategories, getFinderGrinderPicks, getFinderReadingList, type FinderResource } from './machine-finder-recommendations';
 
-type Machine = CoffeeFinderItem & { priceAmount?: number | null };
+type Machine = CoffeeFinderItem & { priceAmount?: number | null; guideSetupUsd?: number; guidePrice?: boolean; guidePriceSource?: string };
 type Catalog = { items: Machine[]; currency: string };
 type Match = { item: Machine; reasons: string[]; tradeoff: string; caveats: string[]; percent: number; eligible: boolean };
 type QuizAnswers = Parameters<typeof getFinderReadingList>[0] & {
@@ -138,6 +140,7 @@ function makeCard(match: Match, index: number, base: string, alternative = false
   const limits = codeList(match.caveats, caveats, match.eligible ? 1 : 3);
   const actions = element('div', undefined, 'workflow-result-actions');
   actions.append(link('Read review', review, 'review_click'));
+  if (item.guidePriceSource) actions.append(link('US price source ↗', item.guidePriceSource));
   if (/^https:\/\//i.test(item.amazonHref ?? '')) {
     const price = link('Check price ↗', item.amazonHref, 'price_click');
     price.target = '_blank';
@@ -148,6 +151,7 @@ function makeCard(match: Match, index: number, base: string, alternative = false
     element('p', !match.eligible ? 'Alternative with compromises' : index === 0 ? (alternative ? 'Top alternative' : 'Best fit') : 'Alternative', 'workflow-result-tag'),
     title, scoreBadge(match.percent),
   );
+  if (item.guidePrice) card.append(element('p', item.priceLabel, 'workflow-result-note'));
   if (list) card.append(list);
   if (limits) card.append(limits);
   card.append(element('p', tradeoffs[match.tradeoff], 'workflow-result-note'), actions);
@@ -284,6 +288,45 @@ function initialize(root: HTMLElement) {
   const catalogUrl = root.dataset.catalog;
   if (!form || !steps.length || !back || !next || !progress || !status || !results || !budget || !budgetHelp || !catalogUrl) return;
 
+  const query = new URLSearchParams(window.location.search);
+  const scopes: Record<string, GuideFinderScope> = root.dataset.guideScopes ? JSON.parse(root.dataset.guideScopes) : {};
+  const guideId = query.get('guide') ?? '';
+  const guide = Object.hasOwn(scopes, guideId) ? scopes[guideId] : undefined;
+  const basis = guide?.starterPrices && query.get('basis') === 'setup' ? 'setup' : 'machine';
+  let owned = basis === 'setup' ? reusableGear(query.get('owned')) : [];
+  const counter = guide?.dimensions ? Object.fromEntries(counterAxes.map(axis => [axis, counterInches(query.get(axis))])) : {};
+  const band = guide && finderBudgetBands.find(item => item.id === query.get('budget') && (!guide.priceCeiling || item.min < guide.priceCeiling));
+  if (guide) {
+    const scopeNote = root.querySelector<HTMLElement>('[data-workflow-guide-context]');
+    const scopeLabel = scopeNote?.querySelector<HTMLElement>('[data-workflow-guide-label]');
+    if (scopeNote && scopeLabel) {
+      const extraBudget = band && (band.min > 0 || band.max !== guide.priceCeiling) ? ` · ${band.label} machine budget` : '';
+      const sizeLimits = Object.entries(counter).filter(([, size]) => size).map(([axis, size]) => `${axis} up to ${size} in`);
+      const label = basis === 'setup' ? 'Whole-bean starter setups at $500 or less' : `${guide.label}${extraBudget}`;
+      const showScope = () => {
+        scopeLabel.textContent = [label, ...(owned.length ? ['Reusing your ' + owned.join(', ')] : []), ...sizeLimits].join(' · ');
+      };
+      showScope();
+      if (basis === 'setup') form.addEventListener('change', event => {
+        const choice = event.target;
+        if (!(choice instanceof HTMLInputElement) || choice.name !== 'grinder') return;
+        owned = reusableGear([...owned.filter(key => key !== 'grinder'), ...(choice.value === 'own' ? ['grinder'] : [])]);
+        showScope();
+      });
+      scopeNote.hidden = false;
+    }
+    for (const name of ['drink', 'workflow']) {
+      const selected = query.get(name);
+      for (const input of form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)) {
+        if (input.value === selected) input.checked = true;
+      }
+    }
+    if (owned.includes('grinder')) {
+      const grinder = form.querySelector<HTMLInputElement>('input[name="grinder"][value="own"]');
+      if (grinder) grinder.checked = true;
+    }
+  }
+
   let activeStep = 0;
   let request: Promise<Catalog> | undefined;
   let started = false;
@@ -360,7 +403,9 @@ function initialize(root: HTMLElement) {
       }
       if (comparison.length > 1) results!.append(makeComparison(comparison));
       const nextStep = element('p', undefined, 'workflow-result-note');
-      if ((subject ?? matches[0]).item.grinder === 'separate' && answers.grinder !== 'own') {
+      if (basis === 'setup') {
+        nextStep.textContent = 'The starter estimate includes the whole-bean espresso gear itemized in the guide. Check the exact machine and accessory prices before ordering.';
+      } else if ((subject ?? matches[0]).item.grinder === 'separate' && answers.grinder !== 'own') {
         nextStep.textContent = 'Before you buy, choose an espresso-capable grinder and check the combined cost.';
       } else if (answers.drink !== 'espresso') {
         nextStep.textContent = 'Before you buy, watch how the machine steams milk and cleans up. That’s the part of the routine you’ll repeat most.';
@@ -404,7 +449,9 @@ function initialize(root: HTMLElement) {
     started = true;
     track('start');
     void loadCatalog().then(({ currency }) => {
-      budgetHelp.textContent = `Enter your total in ${currency}. When you may need a separate grinder, we reserve 25% of the budget as a starting estimate.`;
+      budgetHelp.textContent = basis === 'setup'
+        ? 'Enter a lower total if you like. This shortlist uses the guide’s itemized whole-bean espresso setup estimates before tax and shipping.'
+        : `Enter your total in ${currency}. When you may need a separate grinder, we reserve 25% of the budget as a starting estimate.`;
     }).catch(() => {});
   }
   if (start) {
@@ -444,7 +491,10 @@ function initialize(root: HTMLElement) {
     try {
       const data = await loadCatalog();
       const preferences = quizAnswers(form, budget, data.currency);
-      const { matches, priceCoverageLimited } = recommendMachines(data.items, preferences, {
+      const candidates = guideFinderItems(data.items, guide, basis, data.currency, counter, owned).filter((item: Machine) =>
+        matchesFinderBudget(item.guideSetupUsd ?? item.priceAmount ?? item.priceUsd, band?.id, guide?.priceCeiling)
+      );
+      const { matches, priceCoverageLimited } = recommendMachines(candidates, preferences, {
         excludePath: subjectPath, includeNearMatches: Boolean(subjectPath),
       });
       const reviewed = data.items.find(({ path }) => path === subjectPath);

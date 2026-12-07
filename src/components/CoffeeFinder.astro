@@ -1,15 +1,20 @@
 ---
 import { getCoffeeFinderCatalog } from '../lib/coffee-finder';
 import { initialFinderSnapshot } from '../lib/finder-initial-render.mjs';
+import { finderScopeForPath } from '../lib/guide-finder-scopes';
+import { finderBudgetBands, counterAxes, guideFinderItems } from '../lib/guide-finder-filters.mjs';
 import MachineFinderWorkflow from './MachineFinderWorkflow.astro';
 
 type Variant = 'full' | 'banner';
 
+const scope = Astro.props.guidePath ? finderScopeForPath(Astro.props.guidePath) : undefined;
 const {
   variant = 'banner',
-  eyebrow = variant === 'full' ? 'Coffee Finder' : 'Try the Coffee Finder',
-  heading = variant === 'full' ? 'Build a shortlist around your real routine.' : 'A better match may be one filter away.',
-  intro = variant === 'full'
+  eyebrow = scope ? scope.label : variant === 'full' ? 'Coffee Finder' : 'Try the Coffee Finder',
+  heading = scope ? 'Narrow these picks to your routine' : variant === 'full' ? 'Build a shortlist around your real routine.' : 'A better match may be one filter away.',
+  intro = scope
+    ? scope.priceCeiling ? `Filter this shortlist by drink and workflow. Only machines with a documented US price at or below $${scope.priceCeiling.toLocaleString('en-US')} qualify.` : 'Choose your drink, budget or workflow to narrow the machines featured in this guide.'
+    : variant === 'full'
     ? 'Every field is optional. Start with the one constraint you know, then narrow the complete Coffeedant machine catalog only when it helps.'
     : 'Choose any details you know. We’ll search every published espresso-machine review and show useful starting points.',
   brand,
@@ -25,13 +30,22 @@ const {
   excludePath?: string;
   resultsMode?: 'products' | 'videos';
   guided?: boolean;
+  guidePath?: string;
 };
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const catalogUrl = base + 'coffee-finder.json' + (import.meta.env.DEV ? '/' : '');
 const fullFinderUrl = `${base}espresso-machine/#coffee-finder`;
-const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFinderCatalog(), {
-  variant, brand, excludePath, base,
+const scopedFinderUrl = scope ? `${base}espresso-machine/?guide=${encodeURIComponent(scope.id)}#coffee-finder` : fullFinderUrl;
+const budgetBands = finderBudgetBands.filter(band => !scope?.priceCeiling || band.min < scope.priceCeiling);
+const catalog = resultsMode === 'products' ? getCoffeeFinderCatalog() : undefined;
+const scopeItems = scope && catalog ? guideFinderItems(catalog.items, scope) : undefined;
+const workflowOptions = [
+  ['one-touch', 'One-touch automatic'], ['guided', 'Guided / grinder built in'], ['hands-on', 'Hands-on electric'],
+  ['manual', 'Manual lever / press'], ['capsule', 'Capsule / pod'], ['commercial', 'Commercial capacity'],
+].filter(([value]) => !scopeItems || scopeItems.some(item => item.workflow === value));
+const initial = catalog ? initialFinderSnapshot(catalog, {
+  variant, brand, excludePath, base, scope,
 }) : null;
 ---
 
@@ -43,6 +57,7 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
   data-catalog-url={catalogUrl}
   data-base={base}
   data-brand={brand}
+  data-guide-scope={scope && JSON.stringify(scope)}
   data-exclude-path={excludePath}
   data-results-mode={resultsMode}
   data-finder-load-failed="The finder could not load"
@@ -60,6 +75,13 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
     </header>
 
     <form class="coffee-finder-form">
+      {scope?.dimensions && <fieldset class="coffee-finder-counter">
+        <legend>How much room can the machine use?</legend>
+        <p>Enter any maximum in inches. These are body dimensions. Leave room for the grinder, handle and tank access.</p>
+        <div class="coffee-finder-primary-filters">{counterAxes.map(axis => <label>
+          <span>Maximum {axis} (in)</span><input type="number" name={axis} min="0.01" step="any" inputmode="decimal" placeholder="Any" />
+        </label>)}</div>
+      </fieldset>}
       {variant === 'full' && (
         <label class="coffee-finder-search">
           <span>Search brand or model</span>
@@ -68,28 +90,24 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
       )}
 
       <div class="coffee-finder-primary-filters">
-        <label>
-          <span>Budget</span>
-          <select name="budget">
-            <option value="any">Any budget</option>
-            <option value="under-500">Under $500</option>
-            <option value="500-999">$500–$999</option>
-            <option value="1000-1999">$1,000–$1,999</option>
-            <option value="2000-2999">$2,000–$2,999</option>
-            <option value="3000-4999">$3,000–$4,999</option>
-            <option value="5000-plus">$5,000+</option>
+        {scope?.starterPrices ? <label>
+          <span>My $500 covers</span>
+          <select name="basis">
+            <option value="machine">The machine only</option>
+            <option value="setup">A whole-bean starter setup</option>
           </select>
-        </label>
+        </label> : <label>
+          <span>{scope ? 'Machine budget' : 'Budget'}</span>
+          <select name="budget">
+            <option value="any">{scope?.priceCeiling ? `Under $${scope.priceCeiling.toLocaleString('en-US')}` : 'Any budget'}</option>
+            {budgetBands.map(band => <option value={band.id}>{band.label}</option>)}
+          </select>
+        </label>}
         <label>
           <span>Workflow</span>
           <select name="workflow">
             <option value="any">Any workflow</option>
-            <option value="one-touch">One-touch automatic</option>
-            <option value="guided">Guided / grinder built in</option>
-            <option value="hands-on">Hands-on electric</option>
-            <option value="manual">Manual lever / press</option>
-            <option value="capsule">Capsule / pod</option>
-            <option value="commercial">Commercial capacity</option>
+            {workflowOptions.map(([value, label]) => <option value={value}>{label}</option>)}
           </select>
         </label>
         <label>
@@ -102,6 +120,7 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
           </select>
         </label>
       </div>
+      {scope?.starterPrices && <p class="coffee-finder-help" data-guide-budget-explanation>The budget covers the machine. Choose a whole-bean setup to include the equipment you still need.</p>}
 
       {variant === 'full' && (
         <details class="coffee-finder-more">
@@ -120,9 +139,9 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
       <div class="coffee-finder-actions">
         <button class="coffee-finder-submit" type="submit">{resultsMode === 'videos' ? 'Filter the videos' : 'Find my matches'} <span aria-hidden="true">→</span></button>
         <button class="coffee-finder-reset" type="button" data-finder-reset>Clear filters</button>
-        {variant === 'banner' && <a href={fullFinderUrl}>Open the full finder <span aria-hidden="true">↗</span></a>}
+        {variant === 'banner' && <a href={scopedFinderUrl} data-guide-quiz={scope ? '' : undefined}>Open the full finder <span aria-hidden="true">↗</span></a>}
       </div>
-      <p class="coffee-finder-help">Pick one filter or several. Budget matching uses current or documented US-dollar prices; machines priced only in other currencies remain visible under “Any budget.”</p>
+      {scope ? <p class="coffee-finder-broaden"><a href={fullFinderUrl} data-guide-broaden>Search all reviewed espresso machines</a></p> : <p class="coffee-finder-help">Pick one filter or several. Budget matching uses current or documented US-dollar prices; machines priced only in other currencies remain visible under “Any budget.”</p>}
     </form>
 
     <div class="coffee-finder-results-wrap">
@@ -143,10 +162,12 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
 <script>
   import { compareFinderItems, renderFinderCard } from '../lib/finder-initial-render.mjs';
   import { firstFinderComparison } from '../lib/finder-comparisons.mjs';
+  import { guideFinderItems, matchesFinderBudget, updateGuideFinderUrl, counterAxes, counterInches, reusableGear } from '../lib/guide-finder-filters.mjs';
+  import type { GuideFinderScope } from '../lib/guide-finder-scopes';
   type FinderItem = {
     brand: string; model: string; path: string; image: string; imageAlt: string; comparisonId?: string;
     description: string; bestFor: string; amazonHref: string; amazonLabel: string; amazonNote?: string;
-    priceLabel: string; priceUsd: number | null; priceAmount?: number | null;
+    priceLabel: string; priceUsd: number | null; priceAmount?: number | null; guideSetupUsd?: number;
     priceCurrency: string; rating: number | null; workflow: string; drink: string;
     experience: string; grinder: string; footprint: string; volume: string;
     availability: string; availabilityLabel: string; updated: string;
@@ -155,17 +176,6 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
 
   const message = (template: string, values: Record<string, string | number>) =>
     template.replace(/\{([a-z]+)\}/g, (token, key) => String(values[key] ?? token));
-
-  const budgetMatch = (price: number | null, range: string) => {
-    if (range === 'any') return true;
-    if (price === null) return false;
-    if (range === 'under-500') return price < 500;
-    if (range === '500-999') return price >= 500 && price < 1000;
-    if (range === '1000-1999') return price >= 1000 && price < 2000;
-    if (range === '2000-2999') return price >= 2000 && price < 3000;
-    if (range === '3000-4999') return price >= 3000 && price < 5000;
-    return price >= 5000;
-  };
 
   const drinkMatch = (drink: string, preference: string) => {
     if (preference === 'any') return true;
@@ -194,25 +204,59 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
     const variant = root.dataset.variant ?? 'banner';
     const base = root.dataset.base ?? '/';
     const contextBrand = root.dataset.brand ?? '';
+    const scope: GuideFinderScope | null = root.dataset.guideScope ? JSON.parse(root.dataset.guideScope) : null;
+    const quizLink = root.querySelector<HTMLAnchorElement>('[data-guide-quiz]');
+    const basisSelect = form?.querySelector<HTMLSelectElement>('[name="basis"]');
+    const guideQuery = new URLSearchParams(location.search);
+    let owned = basisSelect ? reusableGear(guideQuery.get('owned')) : [];
+    if (basisSelect && guideQuery.get('basis') === 'setup') basisSelect.value = 'setup';
+    if (scope && form) {
+      for (const name of ['budget', 'workflow', 'drink']) {
+        const select = form.querySelector<HTMLSelectElement>(`select[name="${name}"]`);
+        const initialValue = guideQuery.get(name);
+        if (select && initialValue && Array.from(select.options).some(option => option.value === initialValue)) select.value = initialValue;
+      }
+      for (const axis of counterAxes) {
+        const field = form.querySelector<HTMLInputElement>(`input[name="${axis}"]`);
+        const size = counterInches(guideQuery.get(axis));
+        if (field && size) field.value = String(size);
+      }
+    }
+    const budgetExplanation = root.querySelector<HTMLElement>('[data-guide-budget-explanation]');
     const excludePath = root.dataset.excludePath ?? '';
     let catalog: FinderCatalog | null = null;
-    let visibleLimit = variant === 'full' ? 12 : 3;
+    const firstPage = scope?.paths.length ?? (variant === 'full' ? 12 : 3);
+    let visibleLimit = firstPage;
     let filtered: FinderItem[] = [];
 
     const selectedValue = (name: string) => form?.querySelector<HTMLSelectElement>(`[name="${name}"]`)?.value ?? 'any';
     const render = () => {
-      if (!catalog || !form || !results) return;
+      if (!form || !results) return;
       const query = (form.querySelector<HTMLInputElement>('[name="query"]')?.value ?? '').trim().toLowerCase();
       const filters = {
-        budget: selectedValue('budget'), workflow: selectedValue('workflow'), drink: selectedValue('drink'),
+        basis: selectedValue('basis'), budget: selectedValue('budget'), workflow: selectedValue('workflow'), drink: selectedValue('drink'),
         brand: selectedValue('brand'), experience: selectedValue('experience'), grinder: selectedValue('grinder'),
         footprint: selectedValue('footprint'), volume: selectedValue('volume'), availability: selectedValue('availability'),
       };
-      filtered = catalog.items.filter((item) => {
+      const counter = scope?.dimensions ? Object.fromEntries(counterAxes.map(axis => [axis, counterInches(selectedValue(axis))])) : {};
+      if (scope && quizLink) {
+        const state = { ...filters, ...counter, owned };
+        quizLink.href = updateGuideFinderUrl(new URL(quizLink.href), scope.id, state).href;
+        const pageUrl = updateGuideFinderUrl(new URL(location.href), scope.id, state);
+        pageUrl.searchParams.delete('guide');
+        if (pageUrl.href !== location.href) history.replaceState(history.state, '', pageUrl);
+      }
+      if (budgetExplanation) {
+        budgetExplanation.textContent = filters.basis === 'setup'
+          ? `Whole-bean espresso equipment before tax, shipping and optional milk accessories.${owned.length ? ' Reusing your ' + owned.join(', ') + '.' : ' Starting with no equipment.'}`
+          : 'The budget covers the machine. Choose a whole-bean setup to include the equipment you still need.';
+      }
+      if (!catalog) return;
+      filtered = guideFinderItems(catalog.items, scope, filters.basis, catalog.currency, counter, owned).filter((item: FinderItem) => {
         if (item.path === excludePath) return false;
         if (contextBrand && item.brand !== contextBrand) return false;
         if (query && !`${item.brand} ${item.model} ${item.description} ${item.bestFor}`.toLowerCase().includes(query)) return false;
-        if (!budgetMatch(item.priceAmount ?? item.priceUsd, filters.budget)) return false;
+        if (!matchesFinderBudget(item.guideSetupUsd ?? item.priceAmount ?? item.priceUsd, filters.budget, scope?.priceCeiling)) return false;
         return (filters.workflow === 'any' || item.workflow === filters.workflow)
           && drinkMatch(item.drink, filters.drink)
           && (filters.brand === 'any' || item.brand === filters.brand)
@@ -274,10 +318,27 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
         if (results) results.setAttribute('aria-busy', 'false');
       });
 
-    form?.addEventListener('change', () => { visibleLimit = variant === 'full' ? 12 : 3; render(); });
-    form?.addEventListener('input', () => { visibleLimit = variant === 'full' ? 12 : 3; render(); });
+    form?.addEventListener('change', () => { visibleLimit = firstPage; render(); });
+    form?.addEventListener('input', () => { visibleLimit = firstPage; render(); });
     form?.addEventListener('submit', (event) => { event.preventDefault(); render(); (root.dataset.resultsMode === 'videos' ? document.querySelector('[data-video-results]') : results)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    reset?.addEventListener('click', () => { form?.reset(); visibleLimit = variant === 'full' ? 12 : 3; render(); });
+    if (basisSelect) {
+      basisSelect.addEventListener('change', () => {
+        document.dispatchEvent(new CustomEvent('coffeedant:guide-budget', { detail: { basis: basisSelect.value } }));
+      });
+      document.addEventListener('coffeedant:guide-budget', event => {
+        const detail = (event as CustomEvent).detail;
+        if (Array.isArray(detail?.owned)) owned = reusableGear(detail.owned);
+        if (['machine', 'setup'].includes(detail?.basis)) basisSelect.value = detail.basis;
+        render();
+      });
+    }
+    reset?.addEventListener('click', () => {
+      const basis = basisSelect?.value;
+      form?.reset();
+      if (basisSelect && basis) basisSelect.value = basis;
+      visibleLimit = firstPage;
+      render();
+    });
     more?.addEventListener('click', () => { visibleLimit += 12; render(); });
   });
 </script>
@@ -292,6 +353,10 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
   .coffee-finder-heading > p { max-width: 520px; margin: 0; color: #3f493f; line-height: 1.6; }
   .coffee-finder-eyebrow { margin: 0; color: var(--finder-green); font-size: .72rem; font-weight: 900; letter-spacing: .11em; text-transform: uppercase; }
   .coffee-finder-form { padding: clamp(20px, 3vw, 30px); border: 2px solid var(--ink); background: var(--white); }
+  .coffee-finder-counter { min-width: 0; margin: 0 0 1.25rem; padding: 0 0 1.25rem; border: 0; border-bottom: 1px solid var(--line); }
+  .coffee-finder-counter legend { padding: 0; font-weight: 750; }
+  .coffee-finder-counter p { margin: .35rem 0 .75rem; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+  .coffee-finder-counter input { box-sizing: border-box; width: 100%; min-height: 48px; padding: .5rem; border: 1px solid var(--ink); border-radius: 0; font: inherit; }
   .coffee-finder-search { display: grid; gap: 7px; margin-bottom: 15px; }
   .coffee-finder-search input { min-height: 52px; padding: 0 14px; border: 2px solid var(--ink); font: inherit; }
   .coffee-finder-form label > span { display: block; margin-bottom: 7px; font-size: .7rem; font-weight: 900; letter-spacing: .055em; text-transform: uppercase; }
@@ -308,6 +373,7 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
   .coffee-finder-actions a { display: inline-flex; align-items: center; color: var(--white); background: var(--ink); }
   .coffee-finder-actions :is(button, a):hover { color: var(--white); background: var(--finder-green); }
   .coffee-finder-help { margin: 13px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.5; }
+  .coffee-finder-broaden { margin: 13px 0 0; font-size: .85rem; }
   .coffee-finder-results-wrap { margin-top: 22px; }
   [data-finder-comparison] a { display: inline-block; padding: .4rem 0; color: #243b9e; font-weight: 750; text-underline-offset: .18em; }
   .coffee-finder-status { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-block: 1px solid var(--ink); font-size: .72rem; line-height: 1.45; }

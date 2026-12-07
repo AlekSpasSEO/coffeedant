@@ -50,6 +50,9 @@ export const modelDetails = {
     'Coffee input': 'Ground coffee in a detachable brew head',
     'Buying condition': 'Discontinued complete machine. Confirm the listing includes the lever frame and brew head.',
   },
+  'flair-classic': {
+    'Grinder': 'The Flow-Control basket accepts suitable preground coffee. For the Bottomless 2-in-1 basket, use an adjustable espresso grinder.',
+  },
   'nespresso-vertuo-next': {'Drink sizes': 'Espresso through carafe, depending on the Vertuo capsule'},
   'nespresso-essenza-mini': {'Drink sizes': 'Espresso and lungo with Original capsules'},
   'delonghi-dedica-deluxe-ec685': {'Milk preparation': 'Manually froth milk with the adjustable cappuccino wand'},

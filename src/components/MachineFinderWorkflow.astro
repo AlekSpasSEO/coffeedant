@@ -1,5 +1,6 @@
 ---
 import FeaturedMachineComparisons from './FeaturedMachineComparisons.astro';
+import { guideFinderScopes } from '../lib/guide-finder-scopes';
 interface Props {
   base?: string;
   standalone?: boolean;
@@ -66,6 +67,7 @@ const priorities = [
   data-workflow-subject-name={subject?.name}
   data-base={base}
   data-catalog={catalogUrl}
+  data-guide-scopes={standalone ? JSON.stringify(guideFinderScopes) : undefined}
   aria-labelledby="machine-workflow-title"
 >
   <header class="workflow-header">
@@ -78,6 +80,7 @@ const priorities = [
   </header>
 
   <div class="workflow-panel">
+    {standalone && <p class="workflow-guide-context" data-workflow-guide-context hidden><strong data-workflow-guide-label></strong> · <a href={`${base}espresso-machine/#coffee-finder`}>Search all reviewed machines</a></p>}
     <noscript>
       <style is:inline>[data-workflow-form] { display: none; }</style>
       <p class="workflow-fallback">Enable JavaScript for guided recommendations, or <a href={catalogLink}>browse machines by brand</a>.</p>
@@ -217,6 +220,7 @@ const priorities = [
 </script>
 
 <style>
+  .workflow-guide-context { margin: 0 0 1.5rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
   .machine-workflow {
     --workflow-dark: #143f32;
     --workflow-yellow: #f3da00;

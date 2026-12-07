@@ -1,0 +1,108 @@
+[data-guide-kind="espresso-machines"] :is(#shortlist, #guide-finder) {
+  scroll-margin-top: 6rem;
+}
+
+[data-guide-kind="espresso-machines"] .review-comparison-details .review-table-detailed {
+  min-width: 0;
+  width: 100%;
+}
+
+.guide-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-self: end;
+  gap: .6rem 1.2rem;
+}
+
+.guide-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 750;
+  text-underline-offset: .2em;
+}
+
+.guide-hero-actions a:first-child {
+  padding-inline: 1rem;
+  background: var(--ink);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.guide-research-note {
+  margin: 1.25rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.guide-research-note summary {
+  padding: .9rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guide-research-note .review-author-card {
+  max-width: 46rem;
+  margin: 0 0 1.25rem;
+}
+
+@media (max-width: 760px) {
+  [data-guide-kind="espresso-machines"] .review-jumpbar {
+    position: static;
+  }
+
+  [data-guide-kind="espresso-machines"] .review-jumpbar > div {
+    flex-wrap: wrap;
+  }
+
+  [data-guide-kind="espresso-machines"] :is(.review-jumpbar, .bean-jump) a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  [data-guide-kind="espresso-machines"] :is(.review-table-wrap, .bean-guide-table) table,
+  [data-guide-kind="espresso-machines"] :is(.review-table-wrap, .bean-guide-table) :is(caption, tbody, tr, th, td) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  [data-guide-kind="espresso-machines"] :is(.review-table-wrap, .bean-guide-table) thead {
+    display: table-header-group;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  [data-guide-kind="espresso-machines"] :is(.review-table-wrap, .bean-guide-table) tbody tr {
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  [data-guide-kind="espresso-machines"] :is(.review-table-wrap, .bean-guide-table) tbody :is(th, td) {
+    padding: .7rem 1rem;
+    overflow-wrap: anywhere;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  [data-guide-kind="espresso-machines"] :is(.review-table-wrap, .bean-guide-table) tbody th::before {
+    content: none;
+  }
+
+  [data-guide-kind="espresso-machines"] :is(.review-table-wrap, .bean-guide-table) td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: .2rem;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 750;
+    line-height: 1.4;
+  }
+}
