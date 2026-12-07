@@ -11,6 +11,41 @@ type BeanDecision = {
 // Authored buying guidance, based on the evidence already cited in each review.
 // These are proposed home comparisons, not recipes or tasting results we measured.
 const decisions: Record<string, BeanDecision> = {
+  'peets-luminosa': {
+    headings: ['A Colombia-Ethiopia blend behind the yellow bag', 'Floral lift is the purchase question', 'Cold brew and hot pour-over need separate trials', 'Use the current Freshest By policy', 'A pound must suit the daily filter cup', 'Café Domingo moves toward toast'],
+    trialTitle: 'Try black filter before committing to a pound again',
+    trial: 'Brew a modest hot black cup from the exact Luminosa whole-bean bag, then make cold brew only if that is part of the real routine. Record the delivered Freshest By date and whether the floral direction is welcome. A Peet’s brightness score and a video of older Colombia Luminosa cannot substitute for the cup in front of you.',
+    finalTitle: 'Keep Luminosa for the lighter daily cup',
+    finalVerdict: 'Luminosa has a distinct washed Colombia-Ethiopia and floral-fruit brief inside Peet’s range. It is a sensible first bag for black filter or cold-brew curiosity, provided a one-pound format will be finished. Choose a toast-led medium instead if the first cup is too bright for your routine.',
+  },
+  'peets-cafe-domingo': {
+    headings: ['Three Latin American coffees, despite a gallery label', 'A toffee-and-toast medium for a shared table', 'Make the first pot in a press', 'Finish the one-pound bag while it is useful', 'Verify the whole-bean cart before subscribing', 'Choose brightness or depth as the next move'],
+    trialTitle: 'Serve the pot people actually drink',
+    trial: 'Use the Café Domingo whole beans for a small French-press pot and note whether the group wants another serving. Then compare it with your ordinary filter method, rather than inferring espresso quality from a grind selector. Read the actual bag date and check the repeat order only if this medium cup earns it.',
+    finalTitle: 'A medium blend for a real shared pot',
+    finalVerdict: 'Café Domingo makes most sense when a Peet’s household wants a familiar medium pot with toffee and toast on the roaster brief. It is a blend, not the single origin suggested by a gallery label. Luminosa supplies more floral brightness; House Blend supplies darker spice.',
+  },
+  'peets-house-blend': {
+    headings: ['The regular washed Latin American House Blend', 'Spice and citrus distinguish this dark roast', 'A press is the supported first method', 'The bag date changed since older reviews', 'Judge value by the pot you finish', 'Garuda changes the dark-roast direction'],
+    trialTitle: 'Make the dark press cup before choosing a subscription',
+    trial: 'Brew the delivered House Blend whole beans in a press, noting the Freshest By date and the amount your household finishes. If citrus lifts the dark cup in a way you like, repeat it; if you wanted a fully earthy base, compare Garuda. Do not borrow a 2016 sale price or bag label as today’s buying evidence.',
+    finalTitle: 'A dark Peet’s entry with some lift',
+    finalVerdict: 'House Blend has the clearest Peet’s dark-press case when spice, toast and a citrus edge sound appealing. It is less direct for a buyer seeking a named espresso recipe or an earthy Indo-Pacific cup. Use the first bag to decide whether that citrus belongs in the routine.',
+  },
+  'peets-espresso-forte': {
+    headings: ['The whole-bean bag behind a café shot name', 'Chocolate and citrus share Peet’s brief', 'Dial the basket from whole bean', 'Watch the date as shot flow changes', 'Pay for the daily drink, not servings arithmetic', 'House Blend is a different dark purchase'],
+    trialTitle: 'Compare a straight shot with your daily milk drink',
+    trial: 'Select whole-bean Espresso Forte, note the delivered Freshest By label, and record dose and beverage output for a basket-appropriate shot. Taste it straight, then in the milk drink you normally make. If only a heavily sweetened drink hides the citrus or roast intensity, another bag is a better next purchase than a larger Forte order.',
+    finalTitle: 'An espresso-specific Peet’s trial',
+    finalVerdict: 'Espresso Forte is the Peet’s dark bag with the strongest explicit shot purpose and a chocolate, hazelnut and citrus brand brief. It earns a repeat when the actual straight or milk drink works at home. A brand café description and owner anecdotes cannot guarantee the same result in every machine.',
+  },
+  'peets-garuda-blend': {
+    headings: ['An Indo-Pacific blend, not an island inventory', 'Earth and weight define the current brief', 'A full press cup comes before espresso claims', 'Freshest By replaces older roast-date advice', 'The priciest displayed Peet’s bag needs fit', 'House Blend reduces the earthy emphasis'],
+    trialTitle: 'Try an earthy press cup on purpose',
+    trial: 'Choose Garuda whole bean only if the current teak, tobacco and earth description sounds attractive. Make a small French-press cup, record the delivered date label and note whether the heavier result is something you would drink again. An older tropical-fruit catalog line is not a reason to expect fruit in this bag.',
+    finalTitle: 'Garuda for the household that wants earth',
+    finalVerdict: 'Garuda is a distinct washed and wet-hulled Indo-Pacific option with a low-brightness, full-body Peet’s brief. It is a focused first bag for a press drinker who enjoys earthiness. House Blend or Espresso Forte are more relevant when citrus or chocolate is the real goal.',
+  },
   'counter-culture-hologram': {
     headings: ['A blend recipe tied to your roast date', 'Fruit and chocolate are the brief', 'Keep the fruit visible in your usual drink', 'Size the order around your actual dose', 'What the dated $20 bag costs per brew', 'Big Trouble for nuts; Apollo for florals'],
     trialTitle: 'Give the fruit a fair trial before ordering 24 oz',
