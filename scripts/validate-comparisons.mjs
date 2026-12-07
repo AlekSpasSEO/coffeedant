@@ -131,6 +131,9 @@ for (const [guidePath, guide] of Object.entries(guideShortlists)) {
   const ids = new Set(page.map(n => attribute(n, 'id')).filter(Boolean));
   for (const anchor of linksIn(main)) {
     const href = attribute(anchor, 'href');
+    if (href?.startsWith('/') && !href.startsWith('//')) {
+      assert(href.startsWith(base), guidePath + ' keeps the deployment base in ' + href);
+    }
     if (href?.startsWith('#') && href.length > 1) {
       assert(ids.has(href.slice(1)), guidePath + ' has a destination for ' + href);
     }

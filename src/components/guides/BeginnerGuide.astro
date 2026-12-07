@@ -18,6 +18,11 @@ const isProsumer = guide.canonicalPath === '/espresso-machine/prosumer-under-100
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const assetUrl = (path: string) => /^https?:\/\//i.test(path) ? path : `${base}${path.replace(/^\//, '')}`;
 const pageUrl = (path: string) => `${base}${path.replace(/^\//, '')}`;
+// Article excerpts store canonical root paths. Prefix them in the subdirectory preview.
+const articleHtml = (html: string) => base === '/' ? html : html.replace(
+  /\bhref=(["'])(\/(?!\/)[^"']*)\1/g,
+  (match, quote: string, href: string) => href.startsWith(base) ? match : `href=${quote}${pageUrl(href)}${quote}`,
+);
 const canonicalPath = guide.canonicalPath;
 const canonical = new URL(canonicalPath.replace(/^\//, ''), 'https://coffeedant.com/').toString();
 const formatDate = (date: string, short = false) => new Intl.DateTimeFormat('en-US', {
@@ -153,7 +158,7 @@ const labels = guide.labels ?? defaultLabels;
       <article class="review-article guide-article" aria-label={labels.article}>
         <section class="section review-section" id="decision" aria-labelledby="decision-title">
           <header class="review-section-heading"><p class="review-overline"><span class="review-section-number">01</span>Start with the routine</p><h2 id="decision-title">{labels.decisionTitle}</h2></header>
-          <div class="review-section-body guide-framework-copy"><Fragment set:html={guide.sections.find((section) => section.id === 'decision')!.html} /></div>
+          <div class="review-section-body guide-framework-copy"><Fragment set:html={articleHtml(guide.sections.find((section) => section.id === 'decision')!.html)} /></div>
         </section>
 
         <section class="section review-section" id="compare" aria-labelledby="compare-title">
@@ -174,7 +179,7 @@ const labels = guide.labels ?? defaultLabels;
           <section class:list={['section', 'review-section', { 'principles-section': section.id === 'criteria' }]} id={section.id} aria-labelledby={`${section.id}-title`}>
             <header class="review-section-heading"><p class="review-overline"><span class="review-section-number">{String(index + 3).padStart(2, '0')}</span>{section.eyebrow}</p><h2 id={`${section.id}-title`}>{section.title}</h2></header>
             <div class="review-section-body">
-              <Fragment set:html={section.html} />
+              <Fragment set:html={articleHtml(section.html)} />
               {section.id === 'criteria' && <div class="principle-grid"><article><span>01</span><h3>Drink queue</h3><p>Count the actual drinks and whether milk follows every shot.</p></article><article><span>02</span><h3>Task ownership</h3><p>Name who dials in, steams, cleans and responds to prompts.</p></article><article><span>03</span><h3>Complete budget</h3><p>Include grinder, scale, water and care from the first day.</p></article><article><span>04</span><h3>Upgrade path</h3><p>Decide whether components should improve independently.</p></article></div>}
               {mediaAfter[section.id] !== undefined && (() => { const media = guide.media[mediaAfter[section.id]]; return <figure class="review-media review-inline-media" data-source-type="manufacturer" data-user-generated="false" data-usage-record={media.source}><a class="review-media-link" href={media.source} target="_blank" rel="noopener"><img src={assetUrl(media.src)} alt={media.alt} width={media.width} height={media.height} loading="lazy" decoding="async" /></a><figcaption><span class="review-media-source-badge">Manufacturer photo</span>{media.caption}<span class="review-media-credit"> Image: <a href={media.source} target="_blank" rel="noopener">{media.credit}</a>. Official manufacturer media; not a Coffeedant test photograph.</span></figcaption></figure>; })()}
             </div>
@@ -183,7 +188,7 @@ const labels = guide.labels ?? defaultLabels;
 
         <section class="section review-section" id="picks" aria-labelledby="picks-title">
           <header class="review-section-heading"><p class="review-overline"><span class="review-section-number">09</span>{guide.sections.find((section) => section.id === 'picks')!.eyebrow}</p><h2 id="picks-title">{guide.sections.find((section) => section.id === 'picks')!.title}</h2></header>
-          <div class="review-section-body"><Fragment set:html={guide.sections.find((section) => section.id === 'picks')!.html} /><div class="guide-picks">{guide.picks.map((pick) => <a href={pageUrl(pick.href)}><span>{pick.brand} · {pick.model}</span><h3>{pick.name}</h3><p><strong>{pick.bestFit}</strong></p><p>{pick.avoidIf}</p><b>Read the full review →</b></a>)}</div></div>
+          <div class="review-section-body"><Fragment set:html={articleHtml(guide.sections.find((section) => section.id === 'picks')!.html)} /><div class="guide-picks">{guide.picks.map((pick) => <a href={pageUrl(pick.href)}><span>{pick.brand} · {pick.model}</span><h3>{pick.name}</h3><p><strong>{pick.bestFit}</strong></p><p>{pick.avoidIf}</p><b>Read the full review →</b></a>)}</div></div>
         </section>
 
         <section class="section review-section" id="faq" aria-labelledby="faq-title">
@@ -207,7 +212,7 @@ const labels = guide.labels ?? defaultLabels;
         </section>
 
         <section class="section final-verdict" id="verdict" aria-labelledby="verdict-title">
-          <p class="review-overline">The buying decision</p><h2 id="verdict-title">{guide.sections.find((section) => section.id === 'verdict')!.title}</h2><Fragment set:html={guide.sections.find((section) => section.id === 'verdict')!.html} />
+          <p class="review-overline">The buying decision</p><h2 id="verdict-title">{guide.sections.find((section) => section.id === 'verdict')!.title}</h2><Fragment set:html={articleHtml(guide.sections.find((section) => section.id === 'verdict')!.html)} />
         </section>
       </article>
 
