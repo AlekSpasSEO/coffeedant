@@ -1,0 +1,30 @@
+---
+import { comparisonPilots } from '../data/comparison-pilots.mjs';
+import { comparisonModels } from '../lib/comparison-catalog';
+import { pairPath } from '../lib/comparison-paths.mjs';
+
+interface Props {
+  forModel?: string;
+  heading?: string;
+}
+const { forModel, heading = 'Compare espresso machines' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const entries = comparisonPilots.filter(pair => !forModel || [pair.left, pair.right].includes(forModel)).flatMap(pair => {
+  const left = comparisonModels.find(model => model.id === pair.left);
+  const right = comparisonModels.find(model => model.id === pair.right);
+  return left && right ? [{ path: pairPath(left.id, right.id), name: left.name + ' vs ' + right.name, question: pair.question }] : [];
+});
+---
+{entries.length > 0 && <nav class="featured-matchups" data-us-machine-lineup aria-label={heading}>
+  <h3>{heading}</h3>
+  <ul>{entries.map(pair => <li><a href={base + pair.path}><strong>{pair.question}</strong><span>{pair.name} →</span></a></li>)}</ul>
+</nav>}
+<style>
+  .featured-matchups { margin-block: 1.2rem; color: #24221e; }
+  .featured-matchups h3 { margin: 0 0 .55rem; font-size: 1.15rem; line-height: 1.22; }
+  .featured-matchups ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .45rem 1rem; padding: 0; margin: 0; list-style: none; }
+  .featured-matchups a { display: block; padding: .65rem .1rem; border-top: 2px solid #27399d; color: #263897; text-underline-offset: .15em; }
+  .featured-matchups strong, .featured-matchups span { display: block; }
+  .featured-matchups strong { margin-bottom: .25rem; color: #25221d; line-height: 1.35; }
+  .featured-matchups span { font-size: .86rem; line-height: 1.4; }
+</style>

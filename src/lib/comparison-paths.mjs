@@ -1,8 +1,9 @@
 export const comparisonRoot = '/comparisons/';
 export const assetRoot = '/comparison-assets/';
 export const comparisonPublished = '2026-12-04';
+const comparisonRevised = '2026-12-07';
 export function comparisonUpdated(a,b) {
-  return [comparisonPublished,a.updated,b.updated].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)).sort().at(-1);
+  return [comparisonRevised,a.updated,b.updated].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)).sort().at(-1);
 }
 
 export function pairPath(first, second) {

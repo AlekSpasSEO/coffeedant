@@ -2,6 +2,7 @@
 import HomeLayout from '../../layouts/HomeLayout.astro';
 import EspressoWorthQuiz from '../EspressoWorthQuiz.astro';
 import EspressoWorthModels from '../EspressoWorthModels.astro';
+import FeaturedMachineComparisons from '../FeaturedMachineComparisons.astro';
 import { guideDate, readerQuestions } from '../../data/home-espresso-guides/index.mjs';
 import '../../styles/home-espresso-guides.css';
 
@@ -12,6 +13,11 @@ const route = '/guide/' + guide.slug + '/';
 const site = 'https://coffeedant.com';
 const canonical = site + route;
 const isWorthIt = guide.slug === 'is-an-espresso-machine-worth-it';
+const comparisonByTopic: Record<string, string> = {
+  'do-you-need-an-espresso-grinder': 'breville-bambino-plus',
+  'espresso-machine-types': 'philips-3200-series-lattego',
+  'latte-at-home': 'rancilio-silvia-pro-x',
+};
 const { image, video } = guide;
 const published = guide.published ?? guideDate;
 const displayDate = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(published));
@@ -70,6 +76,7 @@ const schema = {
             {section.links?.length > 0 && <ul class="eg-links">{section.links.map(link => <li><a href={href(link.href)}>{link.text}</a></li>)}</ul>}
           </section>)}
           {isWorthIt && <div id="model-guide"><EspressoWorthModels /></div>}
+          {comparisonByTopic[guide.slug] && <FeaturedMachineComparisons forModel={comparisonByTopic[guide.slug]} heading="Compare the machines" />}
           {video && <section class="eg-section" id="video-lesson"><h2>Watch the technique</h2>
             <div class="eg-video" data-guide-video={player}><a href={video.url} data-play aria-label={'Play ' + video.title + ' by ' + video.creator}><img src={thumbnail} width="480" height="360" alt="" loading="lazy" /><span aria-hidden="true">▶</span></a></div>
             <h3>{video.title}</h3><p>{video.caption}</p><a href={video.url}>Watch on YouTube · {video.creator}</a>

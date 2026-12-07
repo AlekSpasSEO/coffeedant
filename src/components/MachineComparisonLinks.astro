@@ -1,7 +1,10 @@
 ---
 import {comparisonModels,modelsForBrand} from '../lib/comparison-catalog';
 import {comparisonRoot,machineDirectory,pairPath,pairs} from '../lib/comparison-paths.mjs';
-import {comparisonRows} from '../lib/comparison-article.mjs';
+import {getPairDecision} from '../lib/comparison-decisions.mjs';
+import {rankComparisonRivals} from '../lib/comparison-rivals.mjs';
+import {comparisonPilots} from '../data/comparison-pilots.mjs';
+import FeaturedMachineComparisons from './FeaturedMachineComparisons.astro';
 const {brand,paths=[],group='',heading='Compare these machines'}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const picks=paths.map((path:string)=>comparisonModels.find(m=>m.path===path)).filter(Boolean);
@@ -14,22 +17,33 @@ if (group==='/espresso-machine/built-in-grinder/'||group==='/espresso-machine/wi
 const combinations=[...pairs(models)];
 const tableModels=models.slice(0,5);
 const examples=[...pairs(tableModels)].slice(0,6);
-// Give each preview a different opponent when the lineup permits it.
-const previews=tableModels.slice(0,3).flatMap((a,index)=>tableModels[index+1]?[[a,tableModels[index+1]]]:[]);
-const previewPaths=new Set(previews.map(([a,b])=>pairPath(a.id,b.id)));
+const featuredByGuide: Record<string,string> = {
+  '/espresso-machine/beginners/': 'breville-bambino-plus',
+  '/espresso-machine/superautomatic/': 'philips-3200-series-lattego',
+  '/espresso-machine/best-espresso-machines-for-back-to-back-milk-drinks/': 'rancilio-silvia-pro-x',
+};
+const featuredId=featuredByGuide[group];
+const featured=comparisonPilots.find(({left,right})=>left===featuredId || right===featuredId);
+const featuredPaths=featured ? [pairPath(featured.left,featured.right)] : [];
+const usedPreviews=new Set(featuredPaths);
+const previews=tableModels.flatMap(a=>{
+  const opponents=rankComparisonRivals(a,tableModels);
+  const b=[...opponents,...tableModels].find(b=>b.id!==a.id && !usedPreviews.has(pairPath(a.id,b.id)));
+  if (!b) return [];
+  usedPreviews.add(pairPath(a.id,b.id));
+  return [[a,b]];
+}).slice(0,3);
+const previewPaths=new Set([...featuredPaths,...previews.map(([a,b])=>pairPath(a.id,b.id))]);
 const otherPairs=(combinations.length<=30?combinations:examples).filter(([a,b])=>!previewPaths.has(pairPath(a.id,b.id)));
 function previewRows(a,b) {
-  const rows=comparisonRows(a,b);
-  const differences=rows.filter(([,x,y])=>x&&y&&x!==y);
-  const selected=differences.filter(([label])=>!['Machine type','Workflow'].includes(label)).slice(0,3);
-  if (!selected.length) selected.push(...differences.slice(0,2));
-  selected.push(['Who it suits',a.fit||a.verdict,b.fit||b.verdict]);
-  return selected;
+  const verdict=getPairDecision(a,b);
+  return [...verdict.rows.slice(0,2),['Who it suits',verdict.left,verdict.right]];
 }
 ---
 {models.length>0 && <section class="cmp-module" data-us-machine-lineup aria-label={heading}>
   <link rel="stylesheet" href={base+'/styles/machine-comparisons.css'}/>
   <h2>{heading}</h2>
+  {featured && <FeaturedMachineComparisons forModel={featuredId} heading="Featured comparison" />}
   {models.length>1 && <div class="cmp-scroll" role="region" aria-label="Machine comparison table" tabindex="0">
     <table><caption>{models.length>5?'Selected models from this lineup':'Models in this lineup'}</caption><thead><tr><th scope="col">Machine</th><th scope="col">Machine type</th><th scope="col">Buying consideration</th></tr></thead><tbody>
     {tableModels.map(m=><tr><th scope="row"><a href={base+m.path}>{m.name}</a></th><td>{m.category}</td><td>{m.fit||m.verdict}</td></tr>)}

@@ -45,7 +45,7 @@ for (const file of htmlFiles) {
 }
 
 const storageKey = 'coffeedant.analytics-consent.v1';
-const run = ({ hostname = 'coffeedant.com', choice, savedAt = Date.now(), gpc = false, dnt = false, brokenStorage = false } = {}) => {
+const run = ({ hostname = 'coffeedant.com', pathname = '/', choice, savedAt = Date.now(), gpc = false, dnt = false, brokenStorage = false } = {}) => {
   const documentEvents = new Map();
   const dispatch = (name, event = {}) => {
     for (const handler of documentEvents.get(name) ?? []) handler({ type: name, ...event });
@@ -92,7 +92,7 @@ const run = ({ hostname = 'coffeedant.com', choice, savedAt = Date.now(), gpc = 
   };
   const window = { addEventListener: (name, handler) => windowEvents.set(name, handler) };
   const context = vm.createContext({
-    window, document, location: { hostname }, navigator: { globalPrivacyControl: gpc, doNotTrack: dnt ? '1' : null },
+    window, document, location: { hostname, origin: 'https://' + hostname, pathname }, navigator: { globalPrivacyControl: gpc, doNotTrack: dnt ? '1' : null },
     localStorage: {
       getItem(key) { if (brokenStorage) throw new Error('Storage blocked'); return storage.get(key) ?? null; },
       setItem(key, value) { if (brokenStorage) throw new Error('Storage blocked'); storage.set(key, value); },
@@ -173,6 +173,28 @@ amazonRun.storageEvent('denied');
 activate(productUrl);
 activate('https://www.amazon.com/dp/B000000001');
 assert.equal(amazonEvents().length, recorded, 'Ignore canceled, secondary or unrelated actions and respect withdrawn consent');
+const pairRoute = '/comparisons/breville-bambino-plus-breville-barista-express/';
+const comparisonRun = run({ pathname: pairRoute });
+const pickerAction = () => comparisonRun.dispatch('coffeedant:comparison-picker', {detail:{path:pairRoute}});
+const comparisonEvents = () => comparisonRun.window.dataLayer.filter(args => args[1]?.startsWith?.('comparison_'));
+function comparisonLink(path, area) {
+  const anchor = new URL(path, 'https://coffeedant.com');
+  anchor.closest = selector => selector === area ? {} : null;
+  comparisonRun.dispatch('click', {button:0, target:{closest: selector => selector === 'main a[href]' ? anchor : null}});
+}
+await comparisonRun.resolveRegion('opt-in');
+pickerAction();
+assert.equal(comparisonEvents().length,0,'Comparison measurement respects consent');
+comparisonRun.buttons[0].handlers.click();
+pickerAction();
+comparisonLink(pairRoute,'.review-matchups');
+comparisonLink('/espresso-machine/breville-bambino/');
+assert.deepEqual(Array.from(comparisonEvents(),args => [args[1],args[2].entry_point || args[2].review_path]),[
+  ['comparison_open','picker'], ['comparison_open','review'], ['comparison_review_click','/espresso-machine/breville-bambino/'],
+]);
+comparisonRun.storageEvent('denied');
+pickerAction();
+assert.equal(comparisonEvents().length,3,'Withdrawing consent stops comparison events');
 for (const buttonIndex of [0, 1]) {
   const initial = run();
   await initial.resolveRegion('opt-in');

@@ -131,6 +131,9 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
         <span data-finder-sync data-finder-initial-sync={initial ? '' : undefined}>{initial?.syncText ?? 'Re-indexed every two weeks'}</span>
       </div>
       <div class="coffee-finder-results" data-finder-results data-finder-initial={initial ? '' : undefined} aria-busy={initial ? 'false' : 'true'} hidden={resultsMode === 'videos'} set:html={initial?.html ?? ''}></div>
+      {resultsMode === 'products' && <p data-finder-comparison data-us-machine-lineup hidden={!initial?.comparison}>
+        <a href={initial?.comparison ? base + initial.comparison.path.slice(1) : undefined}>{initial?.comparison?.label} — full comparison</a>
+      </p>}
       <p class="coffee-finder-empty" data-finder-empty hidden={!initial || initial.count !== 0}>No exact match. Clear one filter to widen the shortlist.</p>
       {variant === 'full' && resultsMode !== 'videos' && <button class="coffee-finder-more-results" type="button" data-finder-more hidden={!initial?.hasMore}>Show 12 more machines</button>}
     </div>
@@ -139,8 +142,9 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
 
 <script>
   import { compareFinderItems, renderFinderCard } from '../lib/finder-initial-render.mjs';
+  import { firstFinderComparison } from '../lib/finder-comparisons.mjs';
   type FinderItem = {
-    brand: string; model: string; path: string; image: string; imageAlt: string;
+    brand: string; model: string; path: string; image: string; imageAlt: string; comparisonId?: string;
     description: string; bestFor: string; amazonHref: string; amazonLabel: string; amazonNote?: string;
     priceLabel: string; priceUsd: number | null; priceAmount?: number | null;
     priceCurrency: string; rating: number | null; workflow: string; drink: string;
@@ -181,6 +185,7 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
     root.dataset.finderReady = 'true';
     const form = root.querySelector<HTMLFormElement>('.coffee-finder-form');
     const results = root.querySelector<HTMLElement>('[data-finder-results]');
+    const comparison = root.querySelector<HTMLElement>('[data-finder-comparison]');
     const count = root.querySelector<HTMLElement>('[data-finder-count]');
     const sync = root.querySelector<HTMLElement>('[data-finder-sync]');
     const empty = root.querySelector<HTMLElement>('[data-finder-empty]');
@@ -222,7 +227,17 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
         const active = Boolean(query) || Object.values(filters).some(value => value !== 'any');
         document.dispatchEvent(new CustomEvent('coffee-finder:videos', { detail: { paths: filtered.map(item => item.path), active } }));
       } else {
-        results.replaceChildren(...filtered.slice(0, visibleLimit).map((item) => makeResultCard(item, base, variant !== 'full', catalog!.ui, catalog!.locale)));
+        const visible = filtered.slice(0, visibleLimit);
+        results.replaceChildren(...visible.map((item) => makeResultCard(item, base, variant !== 'full', catalog!.ui, catalog!.locale)));
+        if (comparison) {
+          const pair = firstFinderComparison(visible);
+          comparison.hidden = !pair;
+          const anchor = comparison.querySelector('a');
+          if (anchor && pair) {
+            anchor.href = base + pair.path.slice(1);
+            anchor.textContent = pair.label + ' — full comparison';
+          } else if (anchor) anchor.removeAttribute('href');
+        }
       }
       results.setAttribute('aria-busy', 'false');
       if (count) count.textContent = catalog.ui?.matchCount
@@ -294,6 +309,7 @@ const initial = resultsMode === 'products' ? initialFinderSnapshot(getCoffeeFind
   .coffee-finder-actions :is(button, a):hover { color: var(--white); background: var(--finder-green); }
   .coffee-finder-help { margin: 13px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.5; }
   .coffee-finder-results-wrap { margin-top: 22px; }
+  [data-finder-comparison] a { display: inline-block; padding: .4rem 0; color: #243b9e; font-weight: 750; text-underline-offset: .18em; }
   .coffee-finder-status { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-block: 1px solid var(--ink); font-size: .72rem; line-height: 1.45; }
   .coffee-finder-status strong { text-transform: uppercase; letter-spacing: .06em; }
   .coffee-finder-status span { color: var(--muted); text-align: right; }

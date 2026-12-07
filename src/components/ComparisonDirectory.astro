@@ -1,0 +1,94 @@
+---
+import { comparisonModels, type ComparisonModel } from '../lib/comparison-catalog';
+import { comparisonPilots } from '../data/comparison-pilots.mjs';
+import { comparisonRoot, machineDirectory, pairPath } from '../lib/comparison-paths.mjs';
+import ComparisonPicker from './ComparisonPicker.astro';
+
+interface Props { model?: ComparisonModel }
+const { model } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const byId = new Map(comparisonModels.map(m => [m.id, m]));
+const candidates = comparisonModels.filter(m => m.id !== model?.id);
+const brands = [...new Set(candidates.map(m => m.brand))].sort((a,b) =>
+  Number(b === model?.brand) - Number(a === model?.brand) || a.localeCompare(b, 'en'));
+const featured = model ? (model.rivals ?? []).slice(0,3).map(rival => {
+  const other = byId.get(rival.id)!;
+  const pilot = comparisonPilots.find(p => [p.left, p.right].includes(model.id) && [p.left,p.right].includes(other.id));
+  return {left:model, right:other, question:pilot?.question};
+}) : comparisonPilots.map(pilot => ({left:byId.get(pilot.left)!,right:byId.get(pilot.right)!,question:pilot.question}));
+const photo = (m: ComparisonModel) => m.image && (/^https?:/.test(m.image.url) ? m.image.url : base + '/' + m.image.url.replace(/^\//, ''));
+---
+<main id="main-content" class="comparison-library">
+  <div class="shell">
+    <nav class="library-breadcrumb" aria-label="Breadcrumb">
+      <a href={base + (model ? comparisonRoot : '/espresso-machine/')}>{model ? 'Machine comparisons' : 'Espresso machines'}</a>
+    </nav>
+    <header class="library-cover">
+      <h1>{model ? <>{model.name} <em>comparisons</em></> : <>Compare <em>espresso</em> machines.</>}</h1>
+      {model
+        ? <p>Have the <a href={base + model.path}>{model.name}</a> on your shortlist? Choose a second machine to see how they handle your drinks.</p>
+        : <p>Which machine makes more sense in your kitchen? Put two side by side to compare the grinder, the milk routine and the space each one needs.</p>}
+    </header>
+    <ComparisonPicker first={model?.id} />
+    {featured.length > 0 && <section class="featured-pairs" aria-labelledby="featured-pairs-title">
+      <h2 id="featured-pairs-title">{model ? 'Alternatives to compare' : 'Featured comparisons'}</h2>
+      <div class="pair-cards">{featured.map(({left,right,question}) =>
+        <a class="pair-card" href={base + pairPath(left.id,right.id)}>
+          {photo(left) && photo(right) && <div class="pair-photos" aria-hidden="true">
+            <img src={photo(left)!} alt="" width="170" height="140" loading="lazy" />
+            <span>vs</span>
+            <img src={photo(right)!} alt="" width="170" height="140" loading="lazy" />
+          </div>}
+          <div class="pair-copy">
+            <h3>{left.name} <i>vs</i> {right.name}</h3>
+            {question && <p>{question}</p>}
+            <span class="pair-action">Compare machines <span aria-hidden="true">→</span></span>
+          </div>
+        </a>)}</div>
+    </section>}
+    <section class="directory" id="machine-directory" aria-labelledby="browse-models-title">
+      <h2 id="browse-models-title">{model ? 'Find another machine by brand' : 'Browse machines by brand'}</h2>
+      <div class="brand-groups">
+        {brands.map(brand => {
+          const items = candidates.filter(m => m.brand === brand);
+          return <details>
+            <summary>{brand} <small>{items.length} {items.length === 1 ? 'model' : 'models'}</small></summary>
+            <ul>{items.map(m => <li><a href={base + (model ? pairPath(model.id,m.id) : machineDirectory(m.id))}>{m.name}</a></li>)}</ul>
+          </details>;
+        })}
+      </div>
+    </section>
+  </div>
+</main>
+<style>
+  .comparison-library {padding-bottom:clamp(3rem,6vw,6rem);background:#fffefa;color:#211e1a}
+  .library-breadcrumb {padding-top:1.25rem;font-size:.88rem}
+  .library-breadcrumb a,.library-cover p a {color:#304091;text-underline-offset:.16em}
+  .library-cover {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(15rem,.8fr);gap:clamp(1rem,5vw,4.5rem);align-items:end;padding-block:clamp(1.6rem,4vw,3.4rem)}
+  .library-cover h1,.comparison-library h2,.comparison-library h3 {margin:0;line-height:1.04;text-wrap:balance}
+  .library-cover h1 {max-width:17ch;font-size:clamp(2.55rem,5.3vw,5.3rem);letter-spacing:-.062em}
+  .library-cover h1 em {color:#293cba;font-family:Georgia,serif;font-weight:500}
+  .library-cover p {font-size:clamp(1rem,1.5vw,1.2rem);color:#514b41;line-height:1.6;max-width:45ch;margin:0}
+  .featured-pairs,.directory {margin-top:clamp(2.5rem,4.7vw,4.5rem)}
+  .comparison-library h2 {font-size:clamp(1.8rem,3.5vw,3rem);letter-spacing:-.05em;margin-bottom:1.25rem}
+  .pair-cards,.brand-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+  .pair-cards {align-items:stretch}
+  .pair-card {display:flex;flex-direction:column;min-width:0;color:inherit;background:#fff;border:1px solid #c9c1b2;text-decoration:none}
+  .pair-card:hover,.pair-card:focus-visible {border-color:#293cba}
+  .pair-photos {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:.8rem;border-bottom:1px solid #dfd9cd;gap:.2rem}
+  .pair-photos img {width:100%;height:clamp(6.5rem,10vw,9rem);object-fit:contain}
+  .pair-photos span,.pair-copy i {font-family:Georgia,serif;font-style:italic;color:#736957}
+  .pair-photos span {font-size:1.15rem}
+  .pair-copy {display:flex;flex:1;flex-direction:column;align-items:start;padding:1.1rem;gap:.65rem}
+  .pair-copy h3 {font-size:clamp(1.15rem,1.65vw,1.6rem);line-height:1.15;letter-spacing:-.035em}
+  .pair-copy p {margin:0;color:#534b40;line-height:1.45}
+  .pair-action {margin-top:auto;padding-top:.45rem;color:#293caa;font-weight:700}
+  .brand-groups {gap:.45rem 1.2rem}
+  details {border-top:1px solid #bfb6a5}
+  summary {padding:.9rem .2rem;cursor:pointer;font-size:1.03rem;font-weight:720}
+  summary small {margin-left:.4rem;color:#6b6357;font-weight:500}
+  .brand-groups ul {list-style:none;padding:0 0 .8rem 1rem;margin:0}
+  .brand-groups a {display:inline-block;padding:.4rem 0;color:#263893;text-underline-offset:.16em}
+  @media(max-width:760px){.library-cover,.pair-cards{grid-template-columns:1fr}.library-cover{gap:1rem}.brand-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.pair-card{display:grid;grid-template-columns:minmax(6rem,32%) minmax(0,1fr)}.pair-photos{border:0;border-right:1px solid #dfd9cd;gap:0;padding:.3rem}.pair-copy{grid-column:2}.pair-copy:only-child{grid-column:1/-1}.pair-photos img{height:5rem}}
+  @media(max-width:480px){.brand-groups{grid-template-columns:1fr}.pair-cards{gap:.7rem}.pair-copy{padding:.8rem}.pair-photos span{font-size:.85rem}}
+</style>

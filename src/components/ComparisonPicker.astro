@@ -1,0 +1,138 @@
+---
+import { comparisonModels } from '../lib/comparison-catalog';
+const { first = '' } = Astro.props;
+const options = comparisonModels.map(({id, name}) => ({id, name}));
+---
+<form id="choose-machines" class="machine-picker" data-first={first} data-options={JSON.stringify(options)} hidden>
+  <fieldset>
+    <legend>Choose two machines</legend>
+    {['First machine', 'Second machine'].map((label, i) => <div class="picker-field">
+      <label for={`model-${i}`}>{label}</label>
+      <input id={`model-${i}`} type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
+        aria-controls={`suggestions-${i}`} autocomplete="off" placeholder={i === 0 ? 'Brand or model name' : 'Choose an alternative'} required />
+      <ul id={`suggestions-${i}`} role="listbox" aria-label={label} hidden></ul>
+    </div>)}
+    <button type="submit">Compare machines <span aria-hidden="true">→</span></button>
+  </fieldset>
+</form>
+<script>
+  import { pairPath } from '../lib/comparison-paths.mjs';
+  type Option = {id: string; name: string};
+  const form = document.querySelector<HTMLFormElement>('#choose-machines');
+  if (form) {
+    const options: Option[] = JSON.parse(form.dataset.options!);
+    const inputs = Array.from(form.querySelectorAll('input'));
+    const normalize = (value: string) => value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const resolve = (value: string) => {
+      const key = normalize(value);
+      return options.find(option => normalize(option.name) === key || normalize(option.id) === key);
+    };
+    inputs.forEach((input, index) => {
+      const otherInput = inputs[1 - index];
+      const list = document.getElementById(input.getAttribute('aria-controls')!)!;
+      let active = -1;
+      const close = () => {
+        list.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+        active = -1;
+      };
+      const select = (name: string) => {
+        input.value = name;
+        input.setCustomValidity('');
+        otherInput.setCustomValidity('');
+        close();
+      };
+      const show = () => {
+        const terms = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+        const other = resolve(otherInput.value);
+        const matches = options.filter(option => option.id !== other?.id &&
+          terms.every(term => normalize(option.name).includes(term) || normalize(option.id).includes(term))).slice(0, 8);
+        list.replaceChildren();
+        active = -1;
+        input.removeAttribute('aria-activedescendant');
+        for (const option of matches) {
+          const row = document.createElement('li');
+          row.id = list.id + '-' + option.id;
+          row.setAttribute('role', 'option');
+          row.textContent = option.name;
+          row.addEventListener('mousedown', event => event.preventDefault());
+          row.addEventListener('click', () => select(option.name));
+          list.append(row);
+        }
+        if (!matches.length) {
+          const row = document.createElement('li');
+          row.setAttribute('role', 'option');
+          row.setAttribute('aria-disabled', 'true');
+          row.textContent = 'No matching machine';
+          list.append(row);
+        }
+        list.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+      };
+      input.addEventListener('focus', show);
+      input.addEventListener('click', show);
+      input.addEventListener('input', () => {
+        input.setCustomValidity('');
+        otherInput.setCustomValidity('');
+        show();
+      });
+      input.addEventListener('blur', close);
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !list.hidden) {
+          event.preventDefault();
+          close();
+          return;
+        }
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          if (list.hidden) show();
+          const rows = [...list.querySelectorAll<HTMLElement>('[role=option]:not([aria-disabled])')];
+          if (!rows.length) return;
+          const direction = event.key === 'ArrowDown' ? 1 : -1;
+          active = active < 0 && direction < 0 ? rows.length - 1 : (active + direction + rows.length) % rows.length;
+          rows.forEach((row, i) => row.setAttribute('aria-selected', String(i === active)));
+          input.setAttribute('aria-activedescendant', rows[active].id);
+          rows[active].scrollIntoView({block: 'nearest'});
+        } else if (event.key === 'Enter' && !list.hidden && active >= 0) {
+          event.preventDefault();
+          select(list.children[active].textContent!);
+        }
+      });
+    });
+    const initial = options.find(option => option.id === form.dataset.first);
+    if (initial) inputs[0].value = initial.name;
+    form.hidden = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const [a,b] = inputs.map(input => resolve(input.value));
+      if (!a || !b || a.id === b.id) {
+        const invalid = !a ? inputs[0] : inputs[1];
+        invalid.setCustomValidity(a && b ? 'Choose two different machines.' : 'Choose a model from the suggestions.');
+        invalid.reportValidity();
+        return;
+      }
+      const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+      const path = pairPath(a.id, b.id);
+      document.dispatchEvent(new CustomEvent('coffeedant:comparison-picker', {detail:{path}}));
+      location.assign(base + path);
+    });
+  }
+</script>
+<style>
+  .machine-picker { scroll-margin-top:6rem; color:#211e1a; background:#f6f4ed; border:1px solid #beb8a8; padding:clamp(1.1rem,3vw,2.25rem); }
+  .machine-picker[hidden], .picker-field ul[hidden] {display:none}
+  fieldset {margin:0; padding:0; border:0; min-width:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:1rem; align-items:end}
+  legend {font-size:clamp(1.35rem,3vw,2rem); font-weight:750; letter-spacing:-.04em; margin:0 0 1rem; padding:0}
+  .picker-field {position:relative; min-width:0}
+  label {display:block; margin:0 0 .35rem; font-weight:700; font-size:.88rem}
+  input,button {width:100%; border:1px solid #655c50; padding:.75rem .8rem; min-height:3rem; font:inherit; border-radius:0}
+  input {color:#211e1a; background:white}
+  button {font-weight:740; background:#293cba; color:#fff; border-color:#203398; cursor:pointer}
+  button span {margin-left:.4rem}
+  ul {position:absolute; inset:auto 0; z-index:8; padding:0; margin:.2rem 0 0; list-style:none; background:white; border:1px solid #655c50; max-height:16rem; overflow:auto; overscroll-behavior:contain; box-shadow:0 .35rem .8rem #211e1a20}
+  ul :global(li) {padding:.62rem .8rem; min-height:2.75rem; cursor:pointer}
+  ul :global(li[aria-selected=true]), ul :global(li:hover) {background:#ebedff;color:#192b9e}
+  :is(input,button):focus-visible {outline:3px solid #293cba;outline-offset:2px}
+  @media(max-width:730px){fieldset{grid-template-columns:1fr} .machine-picker{scroll-margin-top:5rem}}
+</style>

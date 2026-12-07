@@ -127,10 +127,12 @@ const picks = getPicks();
         </li>
       ))}
     </ol>
+    {category === 'espresso-machine' && <a class="compare-picks" href={base + 'comparisons/'} data-us-machine-lineup>Compare two espresso machines <span aria-hidden="true">→</span></a>}
   </div>
 </section>
 
 <style>
+  .compare-picks { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; margin-top:1rem; color:#2436a3; font-weight:750; text-underline-offset:.2em; }
   .review-picks {
     padding-block: clamp(2.25rem, 4.2vw, 4.25rem);
     background: #f6f3eb;

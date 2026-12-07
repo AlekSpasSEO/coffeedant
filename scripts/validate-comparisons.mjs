@@ -6,6 +6,8 @@ import { parse } from 'parse5';
 import { readModels } from './comparison-assets.mjs';
 import { renderPair,composeArticle } from '../src/lib/comparison-article.mjs';
 import { pairPath,pairs,pairFromSlug } from '../src/lib/comparison-paths.mjs';
+import { comparisonPilots } from '../src/data/comparison-pilots.mjs';
+import { comparisonRows, getPairDecision } from '../src/lib/comparison-decisions.mjs';
 
 const directory=path.resolve(process.argv[2]??'dist');
 const root='https://coffeedant.com';
@@ -29,7 +31,8 @@ for(const m of models){
   assert(!redirectRoutes.has(m.path), m.id+' review route redirects to another page');
   assert(m.facts.length&&m.verdict&&m.sources.length, m.id+' lacks review evidence or sources');
   assert(new URL(m.offer).searchParams.has('tag'),m.id+' affiliate tag');
-  await access(path.join(directory,m.path,'index.html'));
+  const review = await get(path.join(m.path,'index.html'));
+  assert(review.includes('href="'+base+'comparisons/machines/'+m.id+'/"'),m.id+' review links to its comparison directory');
   for(const film of m.videos){
     assert(/^[a-zA-Z0-9_-]{11}$/.test(film.id),m.id+' valid video ID');
     if(film.url.startsWith('/'))await access(path.join(directory,film.url,'index.html'));
@@ -47,7 +50,25 @@ for(const [a,b] of pairs(models)){
   assert(head.includes('rel="canonical" href="'+root+route+'"'),route+' canonical');
   assert.equal((body.match(/rel="sponsored nofollow noopener"/g)||[]).length,2,route+' purchase links');
   assert.equal((body.match(/When to choose the /g)||[]).length,2,route+' buyer choices');
-  assert(body.includes('<table>')&&body.includes('Full reviews and sources'),route+' article sections');
+  assert(body.includes('<table role="table">') && body.includes('Full reviews and sources'),route+' article sections');
+  assert(body.includes('id="cmp-differences"') && body.includes('class="cmp-cell-model"'),route+' labeled mobile values');
+  assert(body.includes('/machines/'+a.id+'/#choose-machines') && body.includes('/machines/'+b.id+'/#choose-machines'),route+' swap links retain either model');
+  const decision = getPairDecision(a,b);
+  assert(decision.summary && decision.rows.length >= 2 && decision.rows.every(row => row[1] && row[2]),route+' paired verdict and two-sided key differences');
+  const labels = comparisonRows(a,b).map(([label]) => label);
+  assert.equal(new Set(labels).size, labels.length, route+' distinct specification fields');
+}
+const finder = await get('espresso-machine/index.html');
+const hub = await get('comparisons/index.html');
+const pilotGuides = ['beginners','superautomatic','best-espresso-machines-for-back-to-back-milk-drinks'];
+for (const [i,pilot] of comparisonPilots.entries()) {
+  const href = 'href="' + base + pairPath(pilot.left,pilot.right).slice(1) + '"';
+  const guide = await get('espresso-machine/'+pilotGuides[i]+'/index.html');
+  assert([finder,hub,guide].every(html => html.includes(href)),pilot.left+' pilot on finder, hub and buying guide');
+  for (const id of [pilot.left,pilot.right]) {
+    const model = models.find(m => m.id === id);
+    assert((await get(path.join(model.path,'index.html'))).includes(href), id+' review links to its featured comparison');
+  }
 }
 const grouped=await get('espresso-machine/built-in-grinder/index.html');
 const module=grouped.match(/<section[^>]*class="cmp-module"[\s\S]*?<\/section>/)?.[0]??'';
@@ -61,6 +82,9 @@ for (const [label,html] of [['integrated grinder guide',grouped],['De’Longhi b
 const {outputFiles}=await build({entryPoints:['functions/comparisons/[pair].js'],bundle:true,platform:'browser',format:'esm',write:false});
 const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
 const byId=new Map(models.map(m=>[m.id,m]));
+const milkDecision = getPairDecision(byId.get('breville-bambino-plus'),byId.get('delonghi-dedica-maestro-plus'));
+assert(milkDecision.rows.some(([key,left,right]) => key === 'Milk preparation' && /auto|hands.free/i.test(left) && /auto|hands.free/i.test(right)),
+  'both Bambino Plus and Dedica Maestro Plus support automatic steaming');
 const env={ASSETS:{fetch:async url=>{
   const file=new URL(url).pathname.split('/').at(-1);
   if(file==='shell.txt')return new Response(shell);

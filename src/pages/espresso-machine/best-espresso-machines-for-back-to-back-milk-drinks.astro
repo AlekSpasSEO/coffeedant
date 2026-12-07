@@ -65,7 +65,7 @@ const schema = {'@context':'https://schema.org','@graph':[
       <section class="review-section" id="sources"><header class="review-section-heading"><p class="review-overline">Attributable evidence</p><h2>Sources checked November 6, 2026</h2></header><div class="review-section-body"><ol>{sources.map((s,i)=><li id={'s'+(i+1)}><a href={s[1]} rel="noopener">{s[0]} ↗</a> — {s[2]} Checked November 6, 2026.</li>)}</ol></div></section>
     </article>
     <div id="related-machines" data-us-machine-lineup>
-      <MachineComparisonLinks paths={relatedMachines} heading="Related comparisons for brewing and steaming at the same time"/>
+      <MachineComparisonLinks group={path} paths={relatedMachines} heading="Related comparisons for brewing and steaming at the same time"/>
       <p>The <a href={local(relatedMachines[0])}>Silvia Pro X</a> keeps its steam boiler ready while you pull a shot and texture milk by hand.
         The <a href={local(relatedMachines[1])}>Oracle Touch BES990</a> can texture milk automatically during extraction. Breville has discontinued this model in the US, so check service support if you buy one used.
         With the <a href={local(relatedMachines[2])}>Dual Boiler BES920XL</a>, you supply the grinder and steam manually while your shot runs. Its review covers the US stock considerations.</p>

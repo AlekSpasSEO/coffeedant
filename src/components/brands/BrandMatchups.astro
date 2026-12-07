@@ -11,7 +11,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 {directories.length > 0 && (
   <section id="brand-comparisons" class="brand-matchups" aria-labelledby={titleId}>
     <div class="shell">
-      <h2 id={titleId}>{cards.length ? `Compare ${page.name} machines` : `Compare the ${directories[0].name}`}</h2>
+      <h2 id={titleId}>{directories.length > 1 ? `Compare ${page.name} machines` : `Compare the ${directories[0].name}`}</h2>
       {cards.length ? (
         <>
           <div class="brand-pairs">
@@ -37,7 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           </details>
         </>
       ) : (
-        <a class="brand-matchup-link" href={base + directories[0].path}>Choose a machine to compare with the {directories[0].name} <span aria-hidden="true">→</span></a>
+        directories.map(model => <a class="brand-matchup-link" href={base + model.path}>Choose a machine to compare with the {model.name} <span aria-hidden="true">→</span></a>)
       )}
     </div>
   </section>

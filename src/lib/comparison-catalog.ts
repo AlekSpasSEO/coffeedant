@@ -6,6 +6,10 @@ import { getCoffeeFinderCatalog } from './coffee-finder';
 import { tagVerifiedAmazonUsListing } from './amazon-affiliate';
 import { reviewInlineMedia } from '../data/review-inline-media';
 import { reviewDrafts } from '../data/review-drafts';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { brandPickImageSources } from '../data/brand-pick-images';
+import { rankComparisonRivals } from './comparison-rivals.mjs';
 
 type Fact = {label:string;value:string};
 type Source = {label:string;url:string};
@@ -15,6 +19,7 @@ type Draft = {
   sections?: Array<{heading:string;paragraphs:string[]}>;
   image?:string;imageAlt?:string; updated?:string; published?:string; format?:string;
   photo?:{path:string;sourceUrl:string;credit:string;alt:string};
+  alternative?:{name:string;path:string};
   video?:{id:string;title:string;creator:string;url:string;thumbnail?:string};
 };
 
@@ -44,7 +49,7 @@ function fromReview(r:MachineReviewData) {
   const separate=/separate|standalone|no built.in|no integrated/i.test(grinderFacts) || found?.grinder==='separate';
   const brewClass=/super.?automatic|bean.to.cup|fully automatic/i.test(r.category)?'automatic':
     separate?'separate':purchasedWithGrinder||/built.in|integrated/i.test(grinderFacts)?'integrated':'';
-  const photo=reviewInlineMedia[r.slug]?.find(m=>!m.userGenerated && m.sourceType==='manufacturer' && m.src && m.credit && m.sourceHref);
+  const photo=reviewInlineMedia[r.slug]?.find(m=>!m.userGenerated && m.sourceType==='manufacturer' && m.src && m.credit && m.sourceHref && (!r.image || m.src === r.image));
   return {
     path:r.slug, category:clean(r.category), sku:clean(r.sku),brewClass,
     fit:clean(r.bestFor[0]), caution:clean(r.avoidIf[0] ?? r.cons[0]), verdict:clean(found?.description ?? r.verdict),
@@ -59,27 +64,38 @@ function fromReview(r:MachineReviewData) {
   };
 }
 function fromDraft(r:Draft) {
+  const found = finder.get(r.slug);
   return {
     path:r.slug, category:clean(r.category), sku:clean(r.sku), brewClass:r.format==='semi'||r.format==='lever'?'separate':r.format,
     fit:clean(r.strengths?.[0])===clean(r.verdict)?'':clean(r.strengths?.[0]),
-    caution:clean(r.tradeoffs?.[0]), verdict:clean(r.verdict),workflow:'',grinder:'',
+    caution:clean(r.tradeoffs?.[0]), verdict:clean(r.verdict),
+    workflow:found ? style[found.workflow] : '', grinder:found ? grinder[found.grinder] : '',
     strengths:(r.strengths??[]).slice(0,3).map(clean),limits:(r.tradeoffs??[]).slice(0,2).map(clean),facts:labeledFacts(r.facts),
     sources:resources([...(r.sources??[]),{label:r.brand+' product information',url:r.sourceUrl??''}]),
-    alternatives:[],image:r.photo?{url:r.photo.path,alt:r.photo.alt,credit:r.photo.credit,source:r.photo.sourceUrl}:r.image?{url:r.image,alt:clean(r.imageAlt)||r.model}:null,
+    alternatives:r.alternative ? [{path:r.alternative.path,reason:''}] : [],
+    image:r.photo?{url:r.photo.path,alt:r.photo.alt,credit:r.photo.credit,source:r.photo.sourceUrl}:r.image?{url:r.image,alt:clean(r.imageAlt)||r.model}:null,
     videos:r.video?[{...r.video,thumbnail:r.video.thumbnail||'https://i.ytimg.com/vi/'+r.video.id+'/hqdefault.jpg'}]:
       getProductVideos(r.slug).slice(0,2).map(v=>({id:v.id,title:v.title,creator:v.creator,url:getVideoWatchPath(r.slug,v),thumbnail:'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg'})),
     context:clean(r.sections?.[0]?.paragraphs?.[0]), updated:r.updated||r.published||''
   };
 }
-export const comparisonModels = manifest.models.flatMap(model=>{
+const reviewedModels = manifest.models.flatMap(model=>{
   const review=model.reviewPath?reviews.get(model.reviewPath):null;
   const draft=drafts.get(model.reviewPath??model.draftPath??'');
   if (model.reviewPath && !review && !draft) throw new Error('Comparison manifest has no matching published review '+model.reviewPath);
   if (!review&&!draft) return [];
   const evidence=review?fromReview(review):fromDraft(draft!);
   if (!evidence.verdict || !evidence.facts.length) throw new Error('Comparison lacks review evidence for '+model.id);
-  return [{id:model.id,name:model.name,brand:model.brand,offer:tagVerifiedAmazonUsListing(model.offerUrl),condition:model.offerCondition,...evidence}];
+  const slug = evidence.path.split('/').filter(Boolean).at(-1);
+  const packshot = ['brand-picks','home-picks'].map(folder => `images/${folder}/${slug}.webp`).find(file => existsSync(resolve('public', file)));
+  const source = brandPickImageSources[evidence.path];
+  const image = packshot ? {url: '/' + packshot, alt: model.name, ...(source && {credit:source.maker,source:source.page})} : evidence.image;
+  return [{id:model.id,name:model.name,brand:model.brand,offer:tagVerifiedAmazonUsListing(model.offerUrl),condition:model.offerCondition,...evidence,image}];
 }).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+export const comparisonModels = reviewedModels.map(model => ({
+  ...model,
+  rivals: rankComparisonRivals(model, reviewedModels).slice(0,4).map(({id,name}) => ({id,name})),
+}));
 export type ComparisonModel = typeof comparisonModels[number];
 export const normalizeBrand = (name:string) => name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 export const modelsForBrand=(name:string)=>comparisonModels.filter(m=>normalizeBrand(m.brand)===normalizeBrand(name));

@@ -1,4 +1,5 @@
 ---
+import FeaturedMachineComparisons from './FeaturedMachineComparisons.astro';
 interface Props {
   base?: string;
   standalone?: boolean;
@@ -200,6 +201,7 @@ const priorities = [
     <p class="workflow-status" data-workflow-status role="status"></p>
     <div class="workflow-results" data-workflow-results hidden></div>
   </div>
+  {standalone && <FeaturedMachineComparisons heading="Already choosing between two machines?" />}
 
   {!subject && !standalone && <aside class="workflow-partner" aria-labelledby="workflow-partner-title">
     <div>
@@ -399,6 +401,10 @@ const priorities = [
   .workflow-results > :global(.workflow-result-actions) { align-items: center; margin-top: 16px; }
   .workflow-results :global(.workflow-compare) { max-width: 100%; margin-top: 18px; }
   .workflow-results :global(.workflow-compare-scroll) { overflow-x: auto; }
+  .workflow-results :global(.workflow-full-comparisons) { margin-top: 1rem; }
+  .workflow-results :global(.workflow-full-comparisons h4) { margin: 0 0 .35rem; }
+  .workflow-results :global(.workflow-full-comparisons ul) { display: grid; gap: .35rem; list-style: none; padding: 0; margin: 0; }
+  .workflow-results :global(.workflow-full-comparisons a) { display: inline-block; padding: .3rem 0; color: #26399e; font-weight: 700; text-underline-offset: .16em; }
   .workflow-results :global(.workflow-compare summary) { padding: 10px 0; font-weight: 800; cursor: pointer; }
   .workflow-results :global(.workflow-compare table) { width: 100%; border-collapse: collapse; font-size: .84rem; line-height: 1.45; }
   .workflow-results :global(.workflow-compare :is(th, td)) {

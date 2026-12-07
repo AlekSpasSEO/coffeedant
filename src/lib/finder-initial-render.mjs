@@ -1,3 +1,5 @@
+import { firstFinderComparison } from './finder-comparisons.mjs';
+
 // Shared by the static source, regional builds and the interactive Finder.
 // Initial cards use the same markup as later filter results, so hydration does
 // not insert a previously empty grid or change its text/price geometry.
@@ -31,6 +33,7 @@ export const initialFinderSnapshot = (catalog, { variant = 'banner', brand = '',
   return {
     count: matches.length,
     hasMore: variant === 'full' && matches.length > limit,
+    comparison: firstFinderComparison(matches.slice(0, limit)),
     countText: ui.matchCount ? message(ui.matchCount, { count: matches.length }) : `${matches.length} ${matches.length === 1 ? 'machine' : 'machines'} match`,
     syncText: message(ui.catalogSync ?? '{count} reviewed machines · catalog synced {date} · refreshes every {days} days', { count: catalog.machineCount, date, days: catalog.cadenceDays }),
     html: matches.slice(0, limit).map(item => renderFinderCard(item, base, variant !== 'full', ui, catalog.locale)).join(''),

@@ -9,7 +9,15 @@ const base=import.meta.env.BASE_URL;
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3da00">
 <Fragment set:html={head}/><link rel="icon" href={base+'brand/coffeedant-logo.png'}><link rel="stylesheet" href={base+'styles/machine-comparisons.css'}><Analytics/>
 </head><body class="cmp-body"><a class="cmp-skip" href="#main-content">Skip to content</a>
-<header class="cmp-masthead"><a class="cmp-wordmark" href={base}><img width="38" height="38" src={base+'brand/coffeedant-logo.png'} alt="">Coffeedant</a><nav aria-label="Main menu"><a href={base+'espresso-machine/'}>Machines</a><a href={base+'comparisons/'}>Compare</a><a href={base+'brands/'}>Brands</a></nav></header>
+<header class="cmp-masthead">
+  <a class="cmp-wordmark" href={base}><img width="38" height="38" src={base+'brand/coffeedant-logo.png'} alt="">Coffeedant</a>
+  <nav aria-label="Main menu">
+    <a href={base+'espresso-machine/'}>Machines</a>
+    <a href={base+'comparisons/'} aria-current="location">Compare</a>
+    <a href={base+'brands/'}>Brands</a>
+    <a href={base+'espresso-machine/#coffee-finder'}>Finder</a>
+  </nav>
+</header>
 <Fragment set:html={body}/>
 <footer class="cmp-footer"><a href={base+'about/'}>About Coffeedant</a><a href={base+'testing/'}>How we research</a><a href={base+'privacy-policy/'}>Privacy</a><button type="button" data-analytics-preferences hidden>Cookie preferences</button></footer>
 <AnalyticsConsent/>

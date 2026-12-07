@@ -9,6 +9,7 @@ import { getReviewPurchaseLinks, tagVerifiedAmazonUsListing } from './amazon-aff
 import { getResearchEditions, type MachineReviewDraft } from '../data/review-drafts';
 import { getProductVideos, getVideoWatchPath, type ProductVideo } from './product-videos';
 import finderInterface from '../../localization/interface.json';
+import commercialMachines from '../data/commercial-machine-manifest.json';
 
 export type CoffeeFinderWorkflow = 'one-touch' | 'guided' | 'hands-on' | 'manual' | 'capsule' | 'commercial';
 export type CoffeeFinderDrink = 'espresso' | 'milk' | 'mixed';
@@ -31,6 +32,7 @@ export type CoffeeFinderItem = {
   model: string;
   path: string;
   image: string;
+  comparisonId?: string;
   imageAlt: string;
   description: string;
   bestFor: string;
@@ -62,6 +64,7 @@ type AmazonOffer = {
 };
 
 const amazonOffers = amazonOffersData.offers as Record<string, AmazonOffer | undefined>;
+const comparisonIds = new Map(commercialMachines.models.map(model => [model.reviewPath || model.draftPath, model.id]));
 const compactPattern = /\b(?:compact|small|narrow|counter space|portable|stovetop)\b/i;
 const largePattern = /\b(?:plumb|direct water|direct-water|rotary pump|two-group|three-group|cafina|slayer)\b/i;
 const limitedPattern = /\b(?:sold out|out of stock|discontinued|legacy stock|pre-owned|used market|not verified|no current|production not confirmed|remaining listing)\b/i;
@@ -215,6 +218,7 @@ const toFinderItem = (review: MachineReviewData): CoffeeFinderItem => {
     brand: canonicalBrand(review.brand),
     model: review.model,
     path: review.slug,
+    comparisonId: comparisonIds.get(review.slug),
     image: review.image,
     imageAlt: review.imageAlt,
     description: finderDescription(review.verdict),
@@ -252,6 +256,7 @@ const researchFinderItem = (review: MachineReviewDraft): CoffeeFinderItem => {
   const limited = review.offerCondition === 'used or pre-owned';
   return {
     brand: canonicalBrand(review.brand), model: review.model, path: review.slug,
+    comparisonId: comparisonIds.get(review.slug),
     image: review.photo?.path || '', imageAlt: review.photo?.alt || '',
     description: finderDescription(review.verdict), bestFor: review.verdict,
     amazonHref: tagVerifiedAmazonUsListing(review.offerUrl), amazonLabel: limited ? 'Check used offer on Amazon' : review.offerCondition === 'bundle' ? 'Check bundle on Amazon' : 'Shop on Amazon',

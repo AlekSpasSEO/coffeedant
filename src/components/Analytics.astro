@@ -200,6 +200,31 @@ productionRegions['www.coffeedant.com'] = 'us';
     // Native keyboard activation emits click. Middle-click emits auxclick. Both bubble from late-rendered cards.
     document.addEventListener('click', trackAmazonLink);
     document.addEventListener('auxclick', trackAmazonLink);
+    const pairPathPattern = /^\/comparisons\/(?!machines\/)[a-z0-9-]+\/$/;
+    const recordComparison = (path, entry) => {
+      if (effectiveChoice() === 'granted' && pairPathPattern.test(path)) {
+        window.gtag('event', 'comparison_open', { comparison_path: path, entry_point: entry });
+      }
+    };
+    document.addEventListener('coffeedant:comparison-picker', event => recordComparison(event.detail?.path, 'picker'));
+    const trackComparisonLink = event => {
+      if (effectiveChoice() !== 'granted' || event.defaultPrevented || event.button !== (event.type === 'auxclick' ? 1 : 0)) return;
+      const anchor = event.target?.closest?.('main a[href]');
+      if (!anchor || anchor.origin !== location.origin) return;
+      if (pairPathPattern.test(anchor.pathname)) {
+        const area = anchor.closest('[data-machine-workflow], [data-coffee-finder]') ? 'finder'
+          : anchor.closest('#brand-comparisons') ? 'brand'
+          : anchor.closest('.review-matchups') ? 'review'
+          : anchor.closest('.cmp-module, .featured-matchups') ? 'guide'
+          : pairPathPattern.test(location.pathname) ? 'related_pair'
+          : location.pathname.startsWith('/comparisons/') ? 'directory' : 'editorial';
+        recordComparison(anchor.pathname, area);
+      } else if (pairPathPattern.test(location.pathname) && /^\/espresso-machine\/[^/]+\/$/.test(anchor.pathname)) {
+        window.gtag('event', 'comparison_review_click', { comparison_path: location.pathname, review_path: anchor.pathname });
+      }
+    };
+    document.addEventListener('click', trackComparisonLink);
+    document.addEventListener('auxclick', trackComparisonLink);
     const machineFinderActions = new Set(['start', 'complete', 'no_match', 'compare', 'review_click', 'price_click', 'partner_click']);
     document.addEventListener('coffeedant:machine-finder', (event) => {
       const action = event?.detail?.action;

@@ -1,5 +1,8 @@
 import { comparisonRoot, machineDirectory, pairPath, comparisonPublished, comparisonUpdated } from './comparison-paths.mjs';
 
+import { comparisonRows, getPairDecision } from './comparison-decisions.mjs';
+export { comparisonRows };
+
 export const headMarker = '<meta name="comparison-head-slot">';
 export const articleMarker = '<main data-comparison-article-slot></main>';
 const origin = 'https://coffeedant.com';
@@ -7,89 +10,82 @@ export const escapeHtml = value => String(value??'').replace(/[&<>"']/g,ch=>({'&
 const e = escapeHtml;
 const local = (base, url) => /^https?:\/\//i.test(url) ? url : base.replace(/\/$/,'')+'/'+url.replace(/^\/+/,'');
 const absolute = url=>new URL(url.replace(/^\/?(?:coffeedant\/)/,'/'),origin+'/').href;
-const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const factDefinitions = [
-  ['Heating system',/^(heat(?:ing|er| up)?(?: system| design| technology)?|brew system|boiler(?: type| system| configuration| layout)?|thermal system)$/],
-  ['Milk preparation',/^(milk(?: system| handling| texture| steaming| frothing| preparation| workflow)?|steam wand|frothing system)$/],
-  ['Grinder',/^(grinder(?: type| system| setup)?|grinding system|built in grinder)$/],
-  ['Water tank',/^(water tank(?: capacity)?|tank(?: capacity)?|water reservoir(?: capacity)?|reservoir(?: capacity)?)$/],
-  ['Portafilter',/^(portafilter(?: size| diameter)?|basket diameter|group size)$/],
-  ['Dimensions',/^(dimensions(?: w d h)?|size|footprint|width depth height)$/],
-  ['Temperature control',/^(temperature control|brew temperature|temperature settings|pid)$/],
-  ['Drink sizes',/^(cup sizes|drink sizes|brew sizes|cup volumes)$/],
-  ['Power supply',/^(electrical requirements|power(?: supply| rating)?|wattage|voltage)$/],
-];
-function normalizedFacts(m) {
-  const facts=new Map;
-  for(const item of m.facts) {
-    const key=norm(item.label);
-    const variant=factDefinitions.find(([,pattern])=>pattern.test(key));
-    if (variant && !facts.has(variant[0])) facts.set(variant[0],item.value);
-  }
-  if (m.grinder && !facts.has('Grinder')) facts.set('Grinder',m.grinder);
-  return facts;
-}
-export function comparisonRows(a,b) {
-  const left=normalizedFacts(a),right=normalizedFacts(b);
-  const rows=[['Machine type',a.category,b.category]];
-  if(a.workflow||b.workflow) rows.push(['Workflow',a.workflow,b.workflow]);
-  for(const [label] of factDefinitions) if(left.has(label)||right.has(label)) rows.push([label,left.get(label),right.get(label)]);
-  const included=new Set([...rows.flatMap(row=>row.slice(1)).filter(Boolean).map(norm)]);
-  for(const f of a.facts) {
-    const match=b.facts.find(g=>norm(f.label)===norm(g.label));
-    if(match && !included.has(norm(f.value)) && !included.has(norm(match.value)) && !/sku|name|model|brand|country|identity|manual|source/i.test(f.label)) {
-      rows.push([f.label,f.value,match.value]); included.add(norm(f.value));included.add(norm(match.value));
-    }
-    if(rows.length>=11) break;
-  }
-  return rows.filter(r=>r[1]||r[2]);
-}
-function decision(a,b,rows) {
-  const sides=[a,b];
-  const note=sides.map((model,index)=>{
-    const other=sides[1-index];
-    return model.alternatives.find(alt=>alt.path?.replace(/^\/coffeedant/,'')===other.path)?.reason;
-  }).find(Boolean);
-  const integrated=sides.find(m=>['automatic','integrated'].includes(m.brewClass));
-  const separate=sides.find(m=>m.brewClass==='separate');
-  let distinction='';
-  if(note) {
-    distinction=`<p>${e(note)}</p>`;
-  }else if(integrated&&separate) {
-    distinction=`<p>Choose the ${e(integrated.name)} if you want the grinder and brewer in one appliance. The ${e(separate.name)} gives you an independent grinder choice, particularly useful if you already own one.</p>`;
-  }else{
-    const milk=rows.find(([k])=>k==='Milk preparation');
-    if(milk && milk[1] && milk[2]) {
-      const automatic=milk.slice(1).findIndex(v=>/automatic|one.touch|hands.free/i.test(v));
-      const manual=milk.slice(1).findIndex(v=>/manual|hand steam|hand textur/i.test(v) && !/automatic|one.touch|hands.free/i.test(v));
-      if(automatic>=0&&manual>=0&&automatic!==manual)
-        distinction=`<p>For less hands-on milk preparation, choose the ${e(sides[automatic].name)}. For direct control over steaming technique, choose the ${e(sides[manual].name)}.</p>`;
-    }
-  }
-  const preference=m=>m.fit||m.verdict||m.strengths[0];
-  const identical=norm(preference(a))===norm(preference(b));
-  const choose=sides.map(m=>`<div><dt>When to choose the <a href="${e(m.href)}">${e(m.name)}</a></dt><dd>${e(identical?(m.caution||preference(m)):preference(m))}</dd></div>`).join('');
-  if(identical&&!distinction)distinction='<p>The two reviews identify the same buyer fit. Weigh the model-specific limitations below before paying more for either machine.</p>';
-  return distinction+'<dl class="cmp-decision">'+choose+'</dl>';
-}
 export const conditionText = value=>value==='used or pre-owned'?'Used or pre-owned':value==='bundle'?'Bundle':'Standalone machine';
 const priceLabel = m=>m.condition==='bundle'?'Check bundle price on Amazon':m.condition==='used or pre-owned'?'Check used price on Amazon':'Check price on Amazon';
-function photo(m,base) {
-  const img=m.image;
-  if(!img) return '';
-  const credit=img.credit?` <span>Image: <a href="${e(img.source)}">${e(img.credit)}</a>${img.license?` · <a href="${e(img.license)}">${e(img.usage||'Usage terms')}</a>`:''}.</span>`:'';
-  return `<figure><img src="${e(local(base,img.url))}" alt="${e(img.alt)}" width="550" height="370" loading="lazy" decoding="async"><figcaption>${e(img.alt)}${credit}</figcaption></figure>`;
+function productPortrait(model, base) {
+  const image = model.image;
+  if (!image) {
+    return `<div class="cmp-portrait cmp-identity"><span>${e(model.brand)}</span><strong>${e(model.category)}</strong></div>`;
+  }
+  return `<figure class="cmp-portrait"><img src="${e(local(base, image.url))}" alt="${e(image.alt || model.name)}" width="500" height="340" decoding="async"></figure>`;
 }
-const resourceLinks=(m,base)=>`<h3>${e(m.name)}</h3><ul><li><a href="${e(local(base,m.path))}">Read the full ${e(m.name)} review</a></li>${m.sources.map(s=>`<li><a href="${e(s.url)}" rel="external noopener">${e(s.label)}</a></li>`).join('')}</ul>`;
-function modelSection(m,base) {
-  const used=new Set([m.verdict,m.fit,m.caution].filter(Boolean));
-  const facts=m.facts.filter(f=>!used.has(f.value)).slice(0,4);
-  return `<section class="cmp-profile"><h3>${e(m.name)}</h3>${photo(m,base)}<p>${e(m.context||m.verdict)}</p>
-    ${m.fit?`<p><strong>Who it suits.</strong> ${e(m.fit)}</p>`:''}
-    ${m.caution?`<p><strong>What to weigh.</strong> ${e(m.caution)}</p>`:''}
-    ${facts.length?`<dl class="cmp-facts">${facts.map(f=>`<div><dt>${e(f.label)}</dt><dd>${e(f.value)}</dd></div>`).join('')}</dl>`:''}
-    <a href="${e(local(base,m.path))}">Read the ${e(m.name)} review</a></section>`;
+
+function productChoice(model, other, reason, base) {
+  const change = local(base, machineDirectory(other.id)) + '#choose-machines';
+  return `<section class="cmp-choice">
+    <h3>When to choose the ${e(model.name)}</h3><p>${e(reason)}</p>
+    <div class="cmp-actions">
+      <a href="${e(model.href)}" aria-label="Read the ${e(model.name)} review">Read review <span aria-hidden="true">↗</span></a>
+      <a href="${e(change)}" aria-label="Change ${e(model.name)}, keep ${e(other.name)}">Change machine</a>
+    </div>
+  </section>`;
 }
+
+function specsTable(models, rows, caption) {
+  return `<div class="cmp-specs"><table role="table">
+    <caption class="cmp-sr-only">${e(caption)}</caption>
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Feature</th>${models.map(model =>
+      `<th scope="col" role="columnheader">${e(model.name)}</th>`).join('')}</tr></thead>
+    <tbody role="rowgroup">${rows.map(([label, ...values]) =>
+      `<tr role="row"><th scope="row" role="rowheader">${e(label)}</th>${models.map((model, i) =>
+        `<td role="cell"><span class="cmp-cell-model" aria-hidden="true">${e(model.name)}</span>${values[i] ? e(values[i]) : '<span class="cmp-unconfirmed">Unconfirmed</span>'}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function buyingOptions(models) {
+  return `<section aria-labelledby="cmp-buy"><h2 id="cmp-buy">US buying options</h2>
+    <div class="cmp-offers">${models.map(model => `<div>
+      <h3>${e(model.name)}</h3><p>${e(conditionText(model.condition))}</p>
+      <a href="${e(model.offer)}" rel="sponsored nofollow noopener" aria-label="${e(priceLabel(model))} for the ${e(model.name)}">${e(priceLabel(model))} <span aria-hidden="true">↗</span></a>
+    </div>`).join('')}</div>
+    <p class="cmp-note">As an Amazon Associate, Coffeedant earns from qualifying purchases. Check the seller, condition and package contents on the listing.</p>
+  </section>`;
+}
+
+function resourceLinks(model) {
+  const image = model.image;
+  const credit = image?.credit && image.source
+    ? `<li>Product image from <a href="${e(image.source)}" rel="external noopener">${e(image.credit)}</a>${image.license && image.license !== image.source ? ` · <a href="${e(image.license)}" rel="external noopener">${e(image.usage || 'Usage terms')}</a>` : ''}</li>`
+    : '';
+  return `<div><h3>${e(model.name)}</h3><ul><li><a href="${e(model.href)}">Read the full ${e(model.name)} review</a></li>${model.sources.map(source =>
+    `<li><a href="${e(source.url)}" rel="external noopener">${e(source.label)}</a></li>`).join('')}${credit}</ul></div>`;
+}
+
+function modelSection(model) {
+  const used = new Set([model.verdict, model.fit, model.caution].filter(Boolean));
+  const facts = model.facts.filter(fact => !used.has(fact.value)).slice(0, 4);
+  return `<section class="cmp-profile"><h3>${e(model.name)}</h3><p>${e(model.context || model.verdict)}</p>
+    ${model.caution ? `<p><strong>What to weigh.</strong> ${e(model.caution)}</p>` : ''}
+    ${facts.length ? `<dl class="cmp-facts">${facts.map(fact => `<div><dt>${e(fact.label)}</dt><dd>${e(fact.value)}</dd></div>`).join('')}</dl>` : ''}
+  </section>`;
+}
+
+function relatedComparisons(models, base) {
+  const pairIds = new Set(models.map(model => model.id));
+  const links = [];
+  for (const model of models) {
+    const rival = model.rivals?.find(candidate => !pairIds.has(candidate.id));
+    if (rival) {
+      links.push(`<a href="${e(local(base, pairPath(model.id, rival.id)))}">${e(model.name)} <em>vs</em> ${e(rival.name)} <span aria-hidden="true">→</span></a>`);
+    }
+  }
+  return `<nav class="cmp-next" aria-labelledby="more-comparisons"><h2 id="more-comparisons">More comparisons</h2>
+    ${links.length ? `<div class="cmp-related">${links.join('')}</div>` : ''}
+    <div class="cmp-directories">${models.map(model =>
+      `<a href="${e(local(base, machineDirectory(model.id)))}">All ${e(model.name)} comparisons</a>`).join('')}</div>
+  </nav>`;
+}
+
 function videoSection(models,base) {
   const videos=models.flatMap(m=>m.videos.map(v=>({...v,model:m.name})));
   if(!videos.length)return '';
@@ -117,24 +113,36 @@ function articleHead(a,b,title,desc,url) {
     <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(pageTitle)}"><meta name="twitter:description" content="${e(desc)}"><meta name="twitter:image" content="${e(image)}"><meta name="twitter:image:alt" content="${e(alt)}">
     <script type="application/ld+json">${JSON.stringify(structured).replaceAll('<','\\u003c')}</script>`;
 }
-export function renderPair(first,second,base='/') {
-  const [a,b]=[first,second].sort((x,y)=>x.id<y.id?-1:1).map(m=>({...m,href:local(base,m.path)}));
-  const title=a.name+' vs '+b.name;
-  const canonical=origin+pairPath(a.id,b.id);
-  const desc='Compare the '+a.name+' and '+b.name+' with sourced specifications, buying trade-offs, full reviews and US listing details.';
-  const rows=comparisonRows(a,b), sides=[a,b];
-  const link=(path)=>e(local(base,path));
-  const tableRow=([key,x,y])=>`<tr><th scope="row">${e(key)}</th><td>${e(x||'—')}</td><td>${e(y||'—')}</td></tr>`;
-  const body=`<main id="main-content" class="cmp-article"><article>
-    <nav aria-label="Breadcrumb"><a href="${link(comparisonRoot)}">Machine comparisons</a></nav><header><h1>${e(title)}</h1></header>
-    <section class="cmp-verdict"><h2>Which machine fits your routine?</h2>${decision(a,b,rows)}</section>
-    <section><h2>Side by side</h2><div class="cmp-scroll" tabindex="0" role="region" aria-label="Machine specifications"><table><caption>Specifications and review findings. A dash marks a detail the cited sources do not establish.</caption><thead><tr><th scope="col">Feature</th>${sides.map(m=>`<th scope="col"><a href="${e(m.href)}">${e(m.name)}</a></th>`).join('')}</tr></thead><tbody>${rows.map(tableRow).join('')}${tableRow(['US listing',conditionText(a.condition),conditionText(b.condition)])}<tr><th scope="row">Current price</th>${sides.map(m=>`<td><a href="${e(m.offer)}" rel="sponsored nofollow noopener">${e(priceLabel(m))}</a></td>`).join('')}</tr></tbody></table></div><p class="cmp-note">As an Amazon Associate, Coffeedant earns from qualifying purchases. Check the seller, condition and package contents on the listing.</p></section>
-    <section><h2>Living with each machine</h2><div class="cmp-columns">${sides.map(m=>modelSection(m,base)).join('')}</div></section>
-    ${videoSection(sides,base)}
-    <section><h2>Full reviews and sources</h2><div class="cmp-columns">${sides.map(m=>`<div>${resourceLinks(m,base)}</div>`).join('')}</div></section>
-    <nav class="cmp-next" aria-label="More comparisons">${sides.map(m=>`<a href="${link(machineDirectory(m.id))}">Compare ${e(m.name)} with other machines</a>`).join('')}</nav>
-    </article></main>`;
-  return {head:articleHead(a,b,title,desc,canonical),body};
+export function renderPair(first, second, base = '/') {
+  const sides = [first, second].sort((a, b) => a.id < b.id ? -1 : 1)
+    .map(model => ({ ...model, href: local(base, model.path) }));
+  const [a, b] = sides;
+  const title = a.name + ' vs ' + b.name;
+  const canonical = origin + pairPath(a.id, b.id);
+  const description = 'Compare the ' + a.name + ' and ' + b.name + ' with sourced specifications, buying trade-offs, full reviews and US listing details.';
+  const rows = comparisonRows(a, b);
+  const decision = getPairDecision(a, b, rows);
+  const body = `<main id="main-content" class="cmp-article"><article>
+    <nav class="cmp-crumb" aria-label="Breadcrumb"><a href="${e(local(base, comparisonRoot))}">Machine comparisons</a></nav>
+    <header class="cmp-match">
+      <h1><span>${e(a.name)}</span> <em>vs</em> <span>${e(b.name)}</span></h1>
+      ${sides.some(model => model.image) ? `<div class="cmp-portraits">${sides.map(model => productPortrait(model, base)).join('')}</div>` : ''}
+    </header>
+    <section class="cmp-verdict" aria-labelledby="cmp-verdict-title"><h2 id="cmp-verdict-title">Our verdict</h2><p>${e(decision.summary)}</p></section>
+    <div class="cmp-choices">${productChoice(a, b, decision.left, base)}${productChoice(b, a, decision.right, base)}</div>
+    <section aria-labelledby="cmp-differences"><h2 id="cmp-differences">${decision.rows.length ? 'Key differences' : 'Specifications'}</h2>
+      ${decision.rows.length
+        ? specsTable(sides, decision.rows, 'Buying differences between ' + a.name + ' and ' + b.name) +
+          `<details class="cmp-full-specs"><summary>Compare all specifications</summary>${specsTable(sides, rows, 'Full specifications and review findings')}</details>`
+        : specsTable(sides, rows, 'Specifications and review findings for both machines')}
+    </section>
+    ${buyingOptions(sides)}
+    <section><h2>Living with each machine</h2><div class="cmp-columns">${sides.map(modelSection).join('')}</div></section>
+    ${videoSection(sides, base)}
+    <section class="cmp-resources"><h2>Full reviews and sources</h2><div class="cmp-columns">${sides.map(resourceLinks).join('')}</div></section>
+    ${relatedComparisons(sides, base)}
+  </article></main>`;
+  return { head: articleHead(a, b, title, description, canonical), body };
 }
 export function composeArticle(shell,rendered) {
   if (!shell.includes(headMarker)||!shell.includes(articleMarker)) throw new Error('Comparison article shell is incomplete.');

@@ -3,6 +3,7 @@ import type { MachineReviewData } from '../../data/reviews';
 import { getReviewOverallScore } from '../../data/reviews';
 import { getAmazonOfferCheckedLabel } from '../../lib/amazon-affiliate';
 import MachineFinderWorkflow from '../MachineFinderWorkflow.astro';
+import ReviewMatchups from './ReviewMatchups.astro';
 
 interface Props {
   review: MachineReviewData;
@@ -60,6 +61,7 @@ const amazonCheckedLabel = amazonLink ? getAmazonOfferCheckedLabel(amazonLink) :
 
   <div class="review-summary-main">
     <p class="review-deck">{review.verdict}</p>
+    {showMachineFinder && <ReviewMatchups path={review.slug} />}
     <div class="review-assessment">
       <strong>My assessment</strong><p>{review.assessment}</p>
       <a href="#methodology">How I reached this conclusion <span aria-hidden="true">↗</span></a>

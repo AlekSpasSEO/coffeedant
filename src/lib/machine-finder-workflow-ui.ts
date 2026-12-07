@@ -1,5 +1,6 @@
 import type { CoffeeFinderItem } from './coffee-finder';
 import { assessMachine, recommendMachines } from './machine-finder-workflow.mjs';
+import { shortlistComparisons } from './finder-comparisons.mjs';
 import { finderProductCategories, getFinderGrinderPicks, getFinderReadingList, type FinderResource } from './machine-finder-recommendations';
 
 type Machine = CoffeeFinderItem & { priceAmount?: number | null };
@@ -343,6 +344,20 @@ function initialize(root: HTMLElement) {
         results!.append(alternatives);
       } else results!.append(grid);
       const comparison = subject ? [subject, ...matches] : matches;
+      const pairs = shortlistComparisons(comparison.map(match => match.item));
+      if (pairs.length) {
+        const nav = element('nav', undefined, 'workflow-full-comparisons');
+        nav.setAttribute('aria-label', 'Head-to-head comparisons');
+        nav.append(element('h4', pairs.length === 1 ? 'Read the full comparison' : 'Head-to-head comparisons'));
+        const list = element('ul');
+        for (const pair of pairs) {
+          const row = element('li');
+          row.append(link(pair.label, sitePath(base, pair.path), 'compare'));
+          list.append(row);
+        }
+        nav.append(list);
+        results!.append(nav);
+      }
       if (comparison.length > 1) results!.append(makeComparison(comparison));
       const nextStep = element('p', undefined, 'workflow-result-note');
       if ((subject ?? matches[0]).item.grinder === 'separate' && answers.grinder !== 'own') {

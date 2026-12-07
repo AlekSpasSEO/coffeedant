@@ -1,0 +1,49 @@
+---
+import { comparisonModels } from '../../lib/comparison-catalog';
+import { getPairDecision } from '../../lib/comparison-decisions.mjs';
+import { machineDirectory, pairPath } from '../../lib/comparison-paths.mjs';
+import { comparisonPilots } from '../../data/comparison-pilots.mjs';
+
+interface Props {
+  path: string;
+  alternative?: { path: string; name: string };
+}
+const { path, alternative } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const model = comparisonModels.find(item => item.path === path);
+const originalAlternative = alternative && comparisonModels.find(item => item.path === alternative.path);
+const pilot = comparisonPilots.find(pair => pair.left === model?.id || pair.right === model?.id);
+const pilotRival = pilot && (pilot.left === model?.id ? pilot.right : pilot.left);
+const ids = model ? [...new Set([pilotRival, originalAlternative?.id, ...model.rivals.map(rival => rival.id)])].filter(Boolean).slice(0, 2) : [];
+const opponents = ids.flatMap(id => {
+  const rival = comparisonModels.find(item => item.id === id);
+  if (!model || !rival) return [];
+  const features = getPairDecision(model, rival).rows
+    .filter(([label, left, right]) => label !== 'Daily routine' && left && right && left !== right)
+    .slice(0, 2).map(([label]) => label.toLowerCase());
+  const prompt = pilot && id === pilotRival ? pilot.question : features.length ? 'Compare ' + features.join(' and ') + '.' : '';
+  return [{ rival, prompt }];
+});
+---
+{model && <nav class="review-matchups" aria-label="Compare your options" data-us-machine-lineup>
+  <h2>Compare your options</h2>
+  {opponents.length > 0 && <ul>{opponents.map(({rival, prompt}) => (
+    <li><a href={base + pairPath(model.id, rival.id)}>
+      <strong>{model.name} vs {rival.name}<span aria-hidden="true"> →</span></strong>
+      {prompt && <span class="matchup-question">{prompt}</span>}
+    </a></li>
+  ))}</ul>}
+  <p><a href={base + machineDirectory(model.id)}>All {model.name} comparisons</a>
+    {alternative && <> · <a href={base + alternative.path}>{alternative.name} review</a></>}
+  </p>
+</nav>}
+
+<style>
+  .review-matchups { margin-block: 1rem; padding: 1rem clamp(.85rem, 2vw, 1.4rem); border-left: 3px solid #263bad; background: #f3f3ed; color: #211f1a; }
+  .review-matchups h2 { margin: 0 0 .4rem; font-size: 1.12rem; line-height: 1.25; }
+  .review-matchups ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .3rem 1.3rem; padding: 0; margin: 0; list-style: none; }
+  .review-matchups li a { display: block; padding: .5rem 0; color: #253897; text-underline-offset: .16em; }
+  .matchup-question { display: block; font-size: .86rem; line-height: 1.4; color: #38362f; }
+  .review-matchups p { margin: .45rem 0 0; font-size: .85rem; }
+  .review-matchups p a { color: #253897; text-underline-offset: .16em; }
+</style>
