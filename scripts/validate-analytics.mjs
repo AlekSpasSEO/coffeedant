@@ -177,10 +177,10 @@ const pairRoute = '/comparisons/breville-bambino-plus-breville-barista-express/'
 const comparisonRun = run({ pathname: pairRoute });
 const pickerAction = () => comparisonRun.dispatch('coffeedant:comparison-picker', {detail:{path:pairRoute}});
 const comparisonEvents = () => comparisonRun.window.dataLayer.filter(args => args[1]?.startsWith?.('comparison_'));
-function comparisonLink(path, area) {
+function comparisonLink(path, area, session = comparisonRun) {
   const anchor = new URL(path, 'https://coffeedant.com');
   anchor.closest = selector => selector === area ? {} : null;
-  comparisonRun.dispatch('click', {button:0, target:{closest: selector => selector === 'main a[href]' ? anchor : null}});
+  session.dispatch('click', {button:0, target:{closest: selector => selector === 'main a[href]' ? anchor : null}});
 }
 await comparisonRun.resolveRegion('opt-in');
 pickerAction();
@@ -195,6 +195,18 @@ assert.deepEqual(Array.from(comparisonEvents(),args => [args[1],args[2].entry_po
 comparisonRun.storageEvent('denied');
 pickerAction();
 assert.equal(comparisonEvents().length,3,'Withdrawing consent stops comparison events');
+const grinderPairRoute = '/comparisons/grinders/baratza-encore-esp-baratza-encore-esp-pro/';
+const grinderSession = run({pathname:grinderPairRoute, choice:'granted'});
+await grinderSession.resolveRegion('opt-in');
+comparisonLink(grinderPairRoute,'[data-matchup-entry="guide"]',grinderSession);
+comparisonLink(grinderPairRoute,'[data-matchup-entry="review"]',grinderSession);
+comparisonLink('/grinder/baratza-encore-esp/',null,grinderSession);
+comparisonLink('/comparisons/grinders/',null,grinderSession);
+comparisonLink('/comparisons/grinders/machines/baratza-encore-esp/',null,grinderSession);
+const grinderEvents = grinderSession.window.dataLayer.filter(args => args[1]?.startsWith?.('comparison_'));
+assert.deepEqual(Array.from(grinderEvents,args => [args[1],args[2].entry_point || args[2].review_path]),[
+  ['comparison_open','guide'], ['comparison_open','review'], ['comparison_review_click','/grinder/baratza-encore-esp/'],
+], 'Track grinder entry points and review clicks, excluding hub and model directories');
 for (const buttonIndex of [0, 1]) {
   const initial = run();
   await initial.resolveRegion('opt-in');

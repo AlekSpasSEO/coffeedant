@@ -200,7 +200,7 @@ productionRegions['www.coffeedant.com'] = 'us';
     // Native keyboard activation emits click. Middle-click emits auxclick. Both bubble from late-rendered cards.
     document.addEventListener('click', trackAmazonLink);
     document.addEventListener('auxclick', trackAmazonLink);
-    const pairPathPattern = /^\/comparisons\/(?!machines\/)[a-z0-9-]+\/$/;
+    const pairPathPattern = /^\/comparisons\/(?:grinders\/)?(?!machines\/|grinders\/)[a-z0-9-]+\/$/;
     const recordComparison = (path, entry) => {
       if (effectiveChoice() === 'granted' && pairPathPattern.test(path)) {
         window.gtag('event', 'comparison_open', { comparison_path: path, entry_point: entry });
@@ -212,14 +212,14 @@ productionRegions['www.coffeedant.com'] = 'us';
       const anchor = event.target?.closest?.('main a[href]');
       if (!anchor || anchor.origin !== location.origin) return;
       if (pairPathPattern.test(anchor.pathname)) {
-        const area = anchor.closest('[data-machine-workflow], [data-coffee-finder]') ? 'finder'
+        const area = anchor.closest('[data-machine-workflow], [data-coffee-finder], #grinder-finder') ? 'finder'
           : anchor.closest('#brand-comparisons') ? 'brand'
-          : anchor.closest('.review-matchups') ? 'review'
-          : anchor.closest('.cmp-module, .featured-matchups') ? 'guide'
+          : (anchor.closest('.review-matchups') || anchor.closest('[data-matchup-entry="review"]')) ? 'review'
+          : (anchor.closest('.cmp-module, .featured-matchups') || anchor.closest('[data-matchup-entry="guide"]')) ? 'guide'
           : pairPathPattern.test(location.pathname) ? 'related_pair'
           : location.pathname.startsWith('/comparisons/') ? 'directory' : 'editorial';
         recordComparison(anchor.pathname, area);
-      } else if (pairPathPattern.test(location.pathname) && /^\/espresso-machine\/[^/]+\/$/.test(anchor.pathname)) {
+      } else if (pairPathPattern.test(location.pathname) && /^\/(espresso-machine|grinder)\/[^/]+\/$/.test(anchor.pathname)) {
         window.gtag('event', 'comparison_review_click', { comparison_path: location.pathname, review_path: anchor.pathname });
       }
     };

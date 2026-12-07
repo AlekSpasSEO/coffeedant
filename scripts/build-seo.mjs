@@ -21,7 +21,9 @@ export const graph = document => walk(document).filter(n => n.tagName === 'scrip
 export const files = async dir => {
   const entries=await readdir(dir,{withFileTypes:true});
   // Pair HTML is owned by the comparison sitemap and its dedicated validator on both hosts.
-  const staticPages=path.basename(dir)==='comparisons'?entries.filter(n=>!n.isDirectory()||n.name==='machines'):entries;
+  const name=path.basename(dir);
+  const directoryOnly=name==='comparisons'||(name==='grinders'&&path.basename(path.dirname(dir))==='comparisons');
+  const staticPages=directoryOnly?entries.filter(n=>!n.isDirectory()||n.name==='machines'||(name==='comparisons'&&n.name==='grinders')):entries;
   return (await Promise.all(staticPages.map(n=>n.isDirectory()?files(path.join(dir,n.name)):n.name.endsWith('.html')?[path.join(dir,n.name)]:[]))).flat().sort();
 };
 export const routeFromFile = (file, dir) => { const relative = path.relative(dir, file).replaceAll('\\', '/'); return relative === '404.html' ? '/404/' : relative === 'index.html' ? '/' : `/${relative.replace(/\/index\.html$/, '').replace(/\.html$/, '')}/`; };

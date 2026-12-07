@@ -1,0 +1,43 @@
+---
+import ComparisonShell from '../../../components/ComparisonShell.astro';
+import { renderGrinderPair } from '../../../lib/comparison-article.mjs';
+import { grinderPairPath, pairs } from '../../../lib/comparison-paths.mjs';
+import { grinderModels, getGrinderDecision } from '../../../lib/grinder-comparisons';
+import { getProductVideos, getVideoWatchPath } from '../../../lib/product-videos';
+
+export function getStaticPaths() {
+  return Array.from(pairs(grinderModels), ([a, b]) => ({
+    params: { pair: grinderPairPath(a.id, b.id).split('/').at(-2) },
+    props: { a, b },
+  }));
+}
+
+const { a, b } = Astro.props;
+function reviewWithVideos(model: typeof a) {
+  const videos = getProductVideos(model.path).slice(0, 2).map(video => ({
+    id: video.id,
+    title: video.title,
+    creator: video.creator,
+    thumbnail: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
+    url: getVideoWatchPath(model.path, video),
+  }));
+  const reviewVideo = model.reviewVideo;
+  if (!videos.length && reviewVideo && /^[a-zA-Z0-9_-]{11}$/.test(reviewVideo.id)) {
+    videos.push({
+      id: reviewVideo.id,
+      title: reviewVideo.title,
+      creator: reviewVideo.creator,
+      thumbnail: `https://i.ytimg.com/vi/${reviewVideo.id}/hqdefault.jpg`,
+      url: `https://www.youtube.com/watch?v=${reviewVideo.id}`,
+    });
+  }
+  return { ...model, videos };
+}
+const article = renderGrinderPair(
+  reviewWithVideos(a),
+  reviewWithVideos(b),
+  import.meta.env.BASE_URL,
+  getGrinderDecision,
+);
+---
+<ComparisonShell {...article} grinder />

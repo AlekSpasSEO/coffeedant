@@ -1,4 +1,8 @@
 ---
+import { grinderModels } from '../lib/grinder-comparisons';
+import { grinderMatchupLinks } from '../lib/grinder-matchup-links';
+import { grinderDirectory } from '../lib/comparison-paths.mjs';
+
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 interface Props { brand?: string; paths?: string[] }
 const { brand, paths } = Astro.props;
@@ -17,6 +21,10 @@ const grinders = paths ? catalog.filter(grinder => paths.includes(grinder.path))
 const showPower = new Set(grinders.map(grinder => grinder.type)).size > 1;
 const priorities = [['value', 'Value'], ['single-dose', 'Single dose'], ['broad', 'Broad use']]
   .filter(([tag]) => !brand || grinders.some(grinder => grinder.tags.split(' ').includes(tag)));
+const covered = grinderModels.filter(model => grinders.some(item => item.path === model.path));
+const byReview = new Map(covered.map(model => [model.path, model]));
+const pairs = grinderMatchupLinks(covered.map(model => model.path));
+const local = (url: string) => base + url.replace(/^\//,'');
 ---
 
 <section id="grinder-finder" class="section section-compact grinder-finder" aria-labelledby="grinder-finder-title">
@@ -32,22 +40,79 @@ const priorities = [['value', 'Value'], ['single-dose', 'Single dose'], ['broad'
     <output class="grinder-count" aria-live="polite">Showing all {grinders.length} grinders</output>
     <div class="editorial-card-grid grinder-card-grid">
       {grinders.map((grinder) => (
-        <a href={`${base}${grinder.path.replace(/^\//, '')}`} data-tags={grinder.tags}>
-          <span>{grinder.type}</span><h3>{grinder.name}</h3><p>{grinder.best}</p><small>{grinder.compromise}</small><b>Read review →</b>
+        <a href={local(grinder.path)} data-tags={grinder.tags} data-model={byReview.get(grinder.path)?.id}>
+          <span>{grinder.type}</span><h3>{byReview.get(grinder.path)?.name ?? grinder.name}</h3><p>{grinder.best}</p><small>{grinder.compromise}</small><b>Read review →</b>
         </a>
       ))}
     </div>
+    {covered.length > 0 && <nav class="grinder-shortlist" data-grinder-matchups data-us-machine-lineup
+      data-base={base} data-pairs={JSON.stringify(pairs.map(pair => [pair.left,pair.right]))} aria-label="Compare grinder results">
+      <h3>Compare grinder results</h3>
+      <ul data-pair-links hidden={!pairs.length}>{pairs.slice(0,3).map(pair =>
+        <li><a href={local(pair.path)}>{pair.label} <span aria-hidden="true">→</span></a></li>)}</ul>
+      <a data-single-model hidden={covered.length !== 1} href={covered.length === 1 ? local(grinderDirectory(covered[0].id)) : undefined}>
+        {covered.length === 1 && `All ${covered[0].name} comparisons`}
+      </a>
+      <div data-pair-picker hidden>
+        <label>First grinder<select data-first-grinder></select></label>
+        <label>Second grinder<select data-second-grinder></select></label>
+        <a data-selected-pair>Compare this pair <span aria-hidden="true">→</span></a>
+      </div>
+    </nav>}
     <p class="filter-empty" hidden>No current review fits both choices. Reset one filter to see the nearest options.</p>
   </div>
 </section>
 
 <script>
+  import { grinderDirectory, grinderPairPath } from '../lib/comparison-paths.mjs';
   const finder = document.querySelector<HTMLElement>('#grinder-finder');
   if (finder) {
     const form = finder.querySelector<HTMLFormElement>('.grinder-controls')!;
     const cards = Array.from(finder.querySelectorAll<HTMLElement>('.grinder-card-grid > a'));
     const count = finder.querySelector<HTMLOutputElement>('.grinder-count')!;
     const empty = finder.querySelector<HTMLElement>('.filter-empty')!;
+    const matchups = finder.querySelector<HTMLElement>('[data-grinder-matchups]');
+    const rankedPairs: [string,string][] = JSON.parse(matchups?.dataset.pairs ?? '[]');
+    const selectA = matchups?.querySelector<HTMLSelectElement>('[data-first-grinder]');
+    const selectB = matchups?.querySelector<HTMLSelectElement>('[data-second-grinder]');
+    function renderComparisons() {
+      if (!matchups || !selectA || !selectB) return;
+      const options = new Map(cards.filter(card => !card.hidden && card.dataset.model)
+        .map(card => [card.dataset.model!, card.querySelector('h3')!.textContent!] as const));
+      matchups.hidden = !options.size;
+      if (!options.size) return;
+      const site = (route: string) => matchups.dataset.base + route.slice(1);
+      const matches = rankedPairs.filter(([a,b]) => options.has(a) && options.has(b));
+      const links = matchups.querySelector('ul')!;
+      links.hidden = !matches.length;
+      links.replaceChildren(...matches.slice(0,3).map(([a,b]) => {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = site(grinderPairPath(a,b));
+        link.textContent = options.get(a) + ' vs ' + options.get(b) + ' →';
+        row.append(link);
+        return row;
+      }));
+      const other = matchups.querySelector<HTMLAnchorElement>('[data-single-model]')!;
+      other.hidden = options.size !== 1;
+      if (options.size === 1) {
+        const [id,name] = [...options][0];
+        other.href = site(grinderDirectory(id));
+        other.textContent = 'All ' + name + ' comparisons';
+      }
+      const picker = matchups.querySelector<HTMLElement>('[data-pair-picker]')!;
+      picker.hidden = options.size < 3;
+      if (picker.hidden) return;
+      const first = options.has(selectA.value) ? selectA.value : matches[0][0];
+      const secondOptions = [...options].filter(([id]) => id !== first);
+      const suggested = matches.find(pair => pair.includes(first))?.find(id => id !== first);
+      const second = secondOptions.some(([id]) => id === selectB.value) ? selectB.value : suggested ?? secondOptions[0][0];
+      selectA.replaceChildren(...[...options].map(([id,name]) => new Option(name,id,false,id === first)));
+      selectB.replaceChildren(...secondOptions.map(([id,name]) => new Option(name,id,false,id === second)));
+      const selected = picker.querySelector<HTMLAnchorElement>('[data-selected-pair]')!;
+      selected.href = site(grinderPairPath(first,second));
+      selected.setAttribute('aria-label', 'Compare this pair, ' + options.get(first) + ' and ' + options.get(second));
+    }
     function applyFilters() {
       const filters = new FormData(form);
       const power = filters.get('grinder-power');
@@ -61,8 +126,11 @@ const priorities = [['value', 'Value'], ['single-dose', 'Single dose'], ['broad'
       }
       count.value = visible === cards.length ? `Showing all ${visible} grinders` : `Showing ${visible} of ${cards.length} grinders`;
       empty.hidden = visible > 0;
+      renderComparisons();
     }
     form.addEventListener('change', applyFilters);
+    selectA?.addEventListener('change', renderComparisons);
+    selectB?.addEventListener('change', renderComparisons);
     applyFilters();
   }
 </script>
@@ -71,4 +139,14 @@ const priorities = [['value', 'Value'], ['single-dose', 'Single dose'], ['broad'
   .grinder-count { display: block; margin-top: 1rem; font-weight: 650; }
   #grinder-finder { scroll-margin-top: 6rem; }
   .grinder-controls [hidden] { display:none; }
+  .grinder-shortlist { margin-top: 1.2rem; padding: 1rem clamp(.9rem,2vw,1.5rem); background: #f3f3ec; border-left: 3px solid #293bb3; }
+  .grinder-shortlist h3 { margin: 0 0 .55rem; font-size: 1.3rem; }
+  .grinder-shortlist ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .3rem 1rem; list-style: none; padding: 0; margin: 0; }
+  .grinder-shortlist a { display: inline-block; padding: .45rem 0; color: #243796; font-weight: 700; text-underline-offset: .16em; }
+  [data-pair-picker] { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; gap: .65rem 1rem; align-items: end; margin-top: .7rem; }
+  [data-pair-picker] label { font-size: .9rem; font-weight: 700; }
+  [data-pair-picker] select { display: block; width: 100%; margin-top: .3rem; min-height: 44px; font: inherit; padding: .45rem; color: #232119; background: white; }
+  [data-pair-picker] a { min-height: 44px; padding: .6rem 1rem; background: #293ba4; color: white; text-decoration: none; }
+  .grinder-shortlist[hidden], .grinder-shortlist [hidden], .grinder-card-grid > a[hidden] {display:none}
+  @media(max-width:680px){[data-pair-picker]{grid-template-columns:1fr}[data-pair-picker] a{text-align:center}}
 </style>

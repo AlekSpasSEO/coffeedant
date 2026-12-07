@@ -1,8 +1,8 @@
-import { mkdir, readFile, readdir, rename, rmdir, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, readdir, rename, rmdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { composeArticle, renderPair } from '../src/lib/comparison-article.mjs';
-import { pairs, pairPath, pairFromSlug, comparisonUpdated } from '../src/lib/comparison-paths.mjs';
+import { pairs, pairPath, pairFromSlug, comparisonUpdated, grinderPairPath, grinderComparisonRoot } from '../src/lib/comparison-paths.mjs';
 
 export async function readModels(directory) {
   const assets=path.join(directory,'comparison-assets');
@@ -27,8 +27,17 @@ export async function prepareComparisons(directory) {
     const lastmod=comparisonUpdated(a,b);
     entries.push('<url><loc>https://coffeedant.com'+url+'</loc>'+(lastmod?'<lastmod>'+lastmod+'</lastmod>':'')+'</url>');
   }
+  const grinderDirs = await readdir(path.join(directory,grinderComparisonRoot,'machines'),{withFileTypes:true});
+  const grinderIds = grinderDirs.filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+  const reverseRules = [];
+  for (const [a,b] of pairs(grinderIds)) {
+    const url = grinderPairPath(a,b);
+    entries.push('<url><loc>https://coffeedant.com'+url+'</loc></url>');
+    reverseRules.push(grinderComparisonRoot+b+'-'+a+'/ '+url+' 301');
+  }
+  await appendFile(path.join(directory,'_redirects'),'\n'+reverseRules.join('\n')+'\n');
   await writeFile(path.join(directory,'sitemap-comparisons.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries.join('\n')+'\n</urlset>\n');
-  console.log('Comparisons: '+models.length+' machines, '+entries.length+' canonical articles.');
+  console.log('Comparisons: '+models.length+' espresso machines, '+grinderIds.length+' grinders, '+entries.length+' canonical articles.');
 }
 export default function comparisonAssets() {
   return {name:'coffeedant-comparison-assets',hooks:{'astro:build:done':async({dir})=>prepareComparisons(fileURLToPath(dir))}};

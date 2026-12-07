@@ -1,39 +1,63 @@
 ---
-import { comparisonModels, type ComparisonModel } from '../lib/comparison-catalog';
+import { comparisonModels } from '../lib/comparison-catalog';
 import { comparisonPilots } from '../data/comparison-pilots.mjs';
-import { comparisonRoot, machineDirectory, pairPath } from '../lib/comparison-paths.mjs';
+import { comparisonRoot, grinderComparisonRoot, grinderDirectory, grinderPairPath, machineDirectory, pairPath } from '../lib/comparison-paths.mjs';
+import { grinderModels, grinderFeatured } from '../lib/grinder-comparisons';
 import ComparisonPicker from './ComparisonPicker.astro';
 
-interface Props { model?: ComparisonModel }
-const { model } = Astro.props;
+interface Model {
+  id: string; name: string; brand: string; path: string;
+  image?: {url:string; alt:string} | null;
+  rivals: Array<{id:string; name:string}>;
+}
+interface Props { model?: Model; kind?: 'espresso'|'grinder' }
+const { model, kind = 'espresso' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const byId = new Map(comparisonModels.map(m => [m.id, m]));
-const candidates = comparisonModels.filter(m => m.id !== model?.id);
+const isGrinder = kind === 'grinder';
+const mixed = !model && !isGrinder;
+const noun = isGrinder ? 'grinder' : 'machine';
+const models: Model[] = isGrinder ? grinderModels : comparisonModels;
+const makePair = isGrinder ? grinderPairPath : pairPath;
+const makeDirectory = isGrinder ? grinderDirectory : machineDirectory;
+const candidates = models.filter(m => m.id !== model?.id);
 const brands = [...new Set(candidates.map(m => m.brand))].sort((a,b) =>
   Number(b === model?.brand) - Number(a === model?.brand) || a.localeCompare(b, 'en'));
-const featured = model ? (model.rivals ?? []).slice(0,3).map(rival => {
-  const other = byId.get(rival.id)!;
-  const pilot = comparisonPilots.find(p => [p.left, p.right].includes(model.id) && [p.left,p.right].includes(other.id));
-  return {left:model, right:other, question:pilot?.question};
-}) : comparisonPilots.map(pilot => ({left:byId.get(pilot.left)!,right:byId.get(pilot.right)!,question:pilot.question}));
-const photo = (m: ComparisonModel) => m.image && (/^https?:/.test(m.image.url) ? m.image.url : base + '/' + m.image.url.replace(/^\//, ''));
+
+function featuredPairs(catalog: Model[], selections: {left:string; right:string; question:string}[], subject?: Model) {
+  const byId = new Map(catalog.map(m => [m.id, m]));
+  if (!subject) return selections.map(p => ({left:byId.get(p.left)!,right:byId.get(p.right)!,question:p.question}));
+  return subject.rivals.slice(0,3).map(rival => {
+    const other = byId.get(rival.id)!;
+    const feature = selections.find(p => [p.left,p.right].includes(subject.id) && [p.left,p.right].includes(other.id));
+    return {left:subject,right:other,question:feature?.question};
+  });
+}
+const shelves = [
+  ...(!isGrinder ? [{id:'featured-pairs', title:model ? 'Alternatives to compare' : 'Featured espresso machine comparisons', label:'machines', path:pairPath, cards:featuredPairs(comparisonModels,comparisonPilots,model)}] : []),
+  ...(isGrinder || mixed ? [{id:'grinder-comparisons', title:model ? 'Alternatives to compare' : 'Featured grinder comparisons', label:'grinders', path:grinderPairPath, cards:featuredPairs(grinderModels,grinderFeatured,model)}] : []),
+];
+const photo = (m: Model) => m.image && (/^https?:/.test(m.image.url) ? m.image.url : base + '/' + m.image.url.replace(/^\//, ''));
 ---
 <main id="main-content" class="comparison-library">
   <div class="shell">
     <nav class="library-breadcrumb" aria-label="Breadcrumb">
-      <a href={base + (model ? comparisonRoot : '/espresso-machine/')}>{model ? 'Machine comparisons' : 'Espresso machines'}</a>
+      {mixed ? <a href={base + '/'}>Coffeedant</a> : <a href={base + (isGrinder && model ? grinderComparisonRoot : comparisonRoot)}>{isGrinder && model ? 'Grinder comparisons' : 'All comparisons'}</a>}
     </nav>
     <header class="library-cover">
-      <h1>{model ? <>{model.name} <em>comparisons</em></> : <>Compare <em>espresso</em> machines.</>}</h1>
+      <h1>{model ? <>{model.name} <em>comparisons</em></> : isGrinder ? <>Compare <em>coffee</em> grinders.</> : <>Compare <em>coffee</em> gear.</>}</h1>
       {model
-        ? <p>Have the <a href={base + model.path}>{model.name}</a> on your shortlist? Choose a second machine to see how they handle your drinks.</p>
-        : <p>Which machine makes more sense in your kitchen? Put two side by side to compare the grinder, the milk routine and the space each one needs.</p>}
+        ? <p>Have the <a href={base + model.path}>{model.name}</a> on your shortlist? Choose a second {noun} to compare them side by side.</p>
+        : isGrinder ? <p>Leave beans in a hopper or weigh each dose? Compare how two grinders handle your beans, your brew methods and your morning routine.</p>
+        : <div><p>Choose two espresso machines or two coffee grinders. See what changes in your morning routine and which setup fits your kitchen.</p>
+            <nav class="library-jumps" aria-label="Featured comparisons by equipment"><a href="#featured-pairs">Espresso machine matchups ↓</a><a href="#grinder-comparisons">Grinder matchups ↓</a></nav></div>}
     </header>
-    <ComparisonPicker first={model?.id} />
-    {featured.length > 0 && <section class="featured-pairs" aria-labelledby="featured-pairs-title">
-      <h2 id="featured-pairs-title">{model ? 'Alternatives to compare' : 'Featured comparisons'}</h2>
-      <div class="pair-cards">{featured.map(({left,right,question}) =>
-        <a class="pair-card" href={base + pairPath(left.id,right.id)}>
+    <ComparisonPicker first={model?.id} kind={mixed ? 'both' : kind} />
+    {shelves.filter(shelf => shelf.cards.length).map(shelf => <section id={shelf.id} class="featured-pairs" aria-labelledby={shelf.id+'-title'}>
+      <div class="shelf-heading"><h2 id={shelf.id+'-title'}>{shelf.title}</h2>
+        {mixed && shelf.label === 'grinders' && <a href={base + grinderComparisonRoot}>All grinder comparisons →</a>}
+      </div>
+      <div class="pair-cards">{shelf.cards.map(({left,right,question}) =>
+        <a class="pair-card" href={base + shelf.path(left.id,right.id)}>
           {photo(left) && photo(right) && <div class="pair-photos" aria-hidden="true">
             <img src={photo(left)!} alt="" width="170" height="140" loading="lazy" />
             <span>vs</span>
@@ -42,18 +66,18 @@ const photo = (m: ComparisonModel) => m.image && (/^https?:/.test(m.image.url) ?
           <div class="pair-copy">
             <h3>{left.name} <i>vs</i> {right.name}</h3>
             {question && <p>{question}</p>}
-            <span class="pair-action">Compare machines <span aria-hidden="true">→</span></span>
+            <span class="pair-action">Compare {shelf.label} <span aria-hidden="true">→</span></span>
           </div>
         </a>)}</div>
-    </section>}
-    <section class="directory" id="machine-directory" aria-labelledby="browse-models-title">
-      <h2 id="browse-models-title">{model ? 'Find another machine by brand' : 'Browse machines by brand'}</h2>
+    </section>)}
+    <section class="directory" id={isGrinder ? 'grinder-directory' : 'machine-directory'} aria-labelledby="browse-models-title">
+      <h2 id="browse-models-title">{model ? 'Find another ' + noun + ' by brand' : 'Browse ' + (isGrinder ? 'grinders' : 'espresso machines') + ' by brand'}</h2>
       <div class="brand-groups">
         {brands.map(brand => {
           const items = candidates.filter(m => m.brand === brand);
           return <details>
             <summary>{brand} <small>{items.length} {items.length === 1 ? 'model' : 'models'}</small></summary>
-            <ul>{items.map(m => <li><a href={base + (model ? pairPath(model.id,m.id) : machineDirectory(m.id))}>{m.name}</a></li>)}</ul>
+            <ul>{items.map(m => <li><a href={base + (model ? makePair(model.id,m.id) : makeDirectory(m.id))}>{m.name}</a></li>)}</ul>
           </details>;
         })}
       </div>
@@ -70,7 +94,13 @@ const photo = (m: ComparisonModel) => m.image && (/^https?:/.test(m.image.url) ?
   .library-cover h1 em {color:#293cba;font-family:Georgia,serif;font-weight:500}
   .library-cover p {font-size:clamp(1rem,1.5vw,1.2rem);color:#514b41;line-height:1.6;max-width:45ch;margin:0}
   .featured-pairs,.directory {margin-top:clamp(2.5rem,4.7vw,4.5rem)}
+  .featured-pairs {scroll-margin-top:6rem}
+  .shelf-heading,.library-jumps {display:flex;align-items:baseline;justify-content:space-between;gap:.4rem 1.5rem;flex-wrap:wrap}
+  .library-jumps {justify-content:flex-start;margin-top:.65rem}
+  .library-jumps a,.shelf-heading a {color:#293caa;text-underline-offset:.2em;font-weight:700;padding-block:.5rem}
+  .shelf-heading {margin-bottom:1.2rem}
   .comparison-library h2 {font-size:clamp(1.8rem,3.5vw,3rem);letter-spacing:-.05em;margin-bottom:1.25rem}
+  .shelf-heading h2 {margin-bottom:0}
   .pair-cards,.brand-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
   .pair-cards {align-items:stretch}
   .pair-card {display:flex;flex-direction:column;min-width:0;color:inherit;background:#fff;border:1px solid #c9c1b2;text-decoration:none}

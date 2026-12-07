@@ -1,4 +1,5 @@
 export const comparisonRoot = '/comparisons/';
+export const grinderComparisonRoot = comparisonRoot + 'grinders/';
 export const assetRoot = '/comparison-assets/';
 export const comparisonPublished = '2026-12-04';
 const comparisonRevised = '2026-12-07';
@@ -6,10 +7,14 @@ export function comparisonUpdated(a,b) {
   return [comparisonRevised,a.updated,b.updated].filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v)).sort().at(-1);
 }
 
-export function pairPath(first, second) {
-  if (first === second) throw new Error('A comparison needs two different machines.');
-  return comparisonRoot + [first, second].sort().join('-') + '/';
+function pairSlug(first, second) {
+  if (first === second) throw new Error('A comparison needs two different models.');
+  return [first, second].sort().join('-') + '/';
 }
+
+export const pairPath = (first, second) => comparisonRoot + pairSlug(first, second);
+export const grinderPairPath = (first, second) => grinderComparisonRoot + pairSlug(first, second);
+export const grinderDirectory = id => grinderComparisonRoot + 'machines/' + id + '/';
 
 export function pairFromSlug(slug, ids) {
   if (typeof slug !== 'string' || !/^[a-z0-9-]{3,240}$/.test(slug)) return null;

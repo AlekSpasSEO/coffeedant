@@ -1,0 +1,39 @@
+---
+import { grinderModels } from '../lib/grinder-comparisons';
+import { grinderComparisonRoot, grinderDirectory } from '../lib/comparison-paths.mjs';
+import { grinderMatchupLinks } from '../lib/grinder-matchup-links';
+
+interface Props { paths?: string[]; reviewPath?: string; heading?: string; limit?: number }
+const { paths = grinderModels.map(m => m.path), reviewPath, heading = 'Compare these grinders', limit = reviewPath ? 2 : 3 } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const subject = grinderModels.find(model => model.path === reviewPath);
+const matches = reviewPath && !subject ? [] : grinderMatchupLinks(paths, subject?.id);
+const visible = matches.slice(0, limit);
+const alternatives = subject ? matches.slice(limit) : [];
+---
+{matches.length > 0 && <nav class="grinder-matchups" aria-label={heading} data-matchup-entry={subject ? 'review' : 'guide'} data-us-machine-lineup>
+  <h2>{heading}</h2>
+  <ul>{visible.map(match => <li><a href={base + match.path}>
+    <strong>{match.label} <span aria-hidden="true">→</span></strong>
+    {match.question && <span class="matchup-question">{match.question}</span>}
+  </a></li>)}</ul>
+  {alternatives.length > 0 && <details>
+    <summary>Compare with {alternatives.length} other grinders</summary>
+    <ul>{alternatives.map(match => <li><a href={base + match.path}>{match.label}</a></li>)}</ul>
+  </details>}
+  <a class="browse-matchups" href={base + (subject ? grinderDirectory(subject.id) : grinderComparisonRoot)}>
+    {subject ? 'All ' + subject.name + ' comparisons' : 'All grinder comparisons'}
+  </a>
+</nav>}
+
+<style>
+  .grinder-matchups { margin-block: 1.15rem; padding: 1rem clamp(.9rem,2vw,1.45rem); border-left: 3px solid #263bad; background: #f3f3ed; color: #211f1a; }
+  .grinder-matchups h2 { margin: 0 0 .45rem; font-size: 1.18rem; line-height: 1.25; }
+  .grinder-matchups ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .3rem 1.3rem; margin: 0; padding: 0; list-style: none; }
+  .grinder-matchups li a { display: block; min-height: 44px; padding: .55rem 0; line-height: 1.38; }
+  .grinder-matchups a { color: #243796; text-underline-offset: .17em; }
+  .matchup-question { display: block; margin-top: .15rem; font-size: .88rem; color: #413b32; }
+  .grinder-matchups details { margin-top: .4rem; border-top: 1px solid #cbc7b9; }
+  .grinder-matchups summary { min-height: 44px; padding: .65rem 0; cursor: pointer; font-weight: 700; }
+  .browse-matchups { display: inline-block; padding: .4rem 0; font-size: .92rem; }
+</style>

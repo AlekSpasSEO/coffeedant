@@ -4,6 +4,7 @@ import { getReviewOverallScore } from '../../data/reviews';
 import { getAmazonOfferCheckedLabel } from '../../lib/amazon-affiliate';
 import MachineFinderWorkflow from '../MachineFinderWorkflow.astro';
 import ReviewMatchups from './ReviewMatchups.astro';
+import GrinderMatchupLinks from '../GrinderMatchupLinks.astro';
 
 interface Props {
   review: MachineReviewData;
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { review, anchorAliases = {}, showMachineFinder = false } = Astro.props;
+const grinder = review.slug.startsWith('/grinder/');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const basePath = base.replace(/\/$/, '');
 const assetUrl = (path: string) => /^https:\/\//i.test(path)
@@ -62,6 +64,7 @@ const amazonCheckedLabel = amazonLink ? getAmazonOfferCheckedLabel(amazonLink) :
   <div class="review-summary-main">
     <p class="review-deck">{review.verdict}</p>
     {showMachineFinder && <ReviewMatchups path={review.slug} />}
+    {grinder && <GrinderMatchupLinks reviewPath={review.slug} />}
     <div class="review-assessment">
       <strong>My assessment</strong><p>{review.assessment}</p>
       <a href="#methodology">How I reached this conclusion <span aria-hidden="true">↗</span></a>
@@ -85,9 +88,9 @@ const amazonCheckedLabel = amazonLink ? getAmazonOfferCheckedLabel(amazonLink) :
             <span>{link.label} <span aria-hidden="true">↗</span></span>{link.note && <small>{link.note}</small>}
           </a>
         ))}
-        <a class="review-buy-button review-finder-button" href={`${base}espresso-machine/#coffee-finder`}>
-          <span>Compare with Coffee Finder <span aria-hidden="true">→</span></span>
-          <small>Search every reviewed machine</small>
+        <a class="review-buy-button review-finder-button" href={base + (grinder ? 'grinder/#grinder-finder' : 'espresso-machine/#coffee-finder')}>
+          <span>{grinder ? 'Open the grinder finder' : 'Compare with Coffee Finder'} <span aria-hidden="true">→</span></span>
+          <small>{grinder ? 'Filter the reviewed grinders' : 'Search every reviewed machine'}</small>
         </a>
       </div>
     </div>

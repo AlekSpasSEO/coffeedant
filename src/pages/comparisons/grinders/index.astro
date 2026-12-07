@@ -1,0 +1,9 @@
+---
+import HomeLayout from '../../../layouts/HomeLayout.astro';
+import ComparisonDirectory from '../../../components/ComparisonDirectory.astro';
+import { grinderComparisonRoot } from '../../../lib/comparison-paths.mjs';
+---
+<HomeLayout title="Coffee Grinder Comparisons | Coffeedant" canonicalPath={grinderComparisonRoot}
+  description="Compare hand grinders and electric coffee grinders side by side. Choose two models to see how they differ in dosing, adjustment and daily use.">
+  <ComparisonDirectory kind="grinder" />
+</HomeLayout>

@@ -5,7 +5,7 @@ import { build } from 'esbuild';
 import { parse } from 'parse5';
 import { readModels } from './comparison-assets.mjs';
 import { renderPair,composeArticle } from '../src/lib/comparison-article.mjs';
-import { pairPath,pairs,pairFromSlug } from '../src/lib/comparison-paths.mjs';
+import { pairPath,pairs,pairFromSlug,grinderPairPath,grinderDirectory,grinderComparisonRoot } from '../src/lib/comparison-paths.mjs';
 import { comparisonPilots } from '../src/data/comparison-pilots.mjs';
 import { comparisonRows, getPairDecision } from '../src/lib/comparison-decisions.mjs';
 
@@ -19,7 +19,11 @@ const expected=manifest.models.filter(m=>m.reviewPath||completed.has(m.draftPath
 const ids=new Set(models.map(m=>m.id));
 assert.deepEqual([...ids].sort(),expected,'Every completed commercial review has comparison evidence');
 assert(shell.includes('data-analytics-consent')&&shell.includes('data-analytics-preferences'),'Consent UI and footer control');
-const locs=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]));
+const comparisonUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
+assert.equal(new Set(comparisonUrls).size,comparisonUrls.length,'Unique canonical comparison URLs');
+const isGrinderUrl = url => url.startsWith(root+grinderComparisonRoot);
+const grinderUrls = new Set(comparisonUrls.filter(isGrinderUrl));
+const locs = new Set(comparisonUrls.filter(url=>!isGrinderUrl(url)));
 assert.equal(locs.size,models.length*(models.length-1)/2);
 const base=shell.includes('href="/coffeedant/styles/')?'/coffeedant/':'/';
 const material=new Map;
@@ -60,6 +64,46 @@ for(const [a,b] of pairs(models)){
 }
 const finder = await get('espresso-machine/index.html');
 const hub = await get('comparisons/index.html');
+const grinderHub = await get('comparisons/grinders/index.html');
+const grinderFinder = await get('grinder/index.html');
+const grinderIds = (await readdir(path.join(directory,grinderComparisonRoot,'machines'),{withFileTypes:true}))
+  .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+assert(grinderIds.length >= 2, 'Grinder picker contains reviewed models');
+assert.equal(grinderUrls.size,grinderIds.length*(grinderIds.length-1)/2, 'One URL per distinct pair of reviewed grinders');
+const href = route => 'href="'+base+route.slice(1)+'"';
+const grinderReviews = new Map();
+const grinderDirectories = new Map();
+for (const id of grinderIds) {
+  grinderReviews.set(id,await get('grinder/'+id+'/index.html'));
+  grinderDirectories.set(id,await get(path.join(grinderDirectory(id),'index.html')));
+  assert(grinderReviews.get(id).includes(href(grinderDirectory(id))), id+' review links to all its comparisons');
+}
+const shelf = hub.match(/<section[^>]*id="grinder-comparisons"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+const featuredRoutes = new Set([...shelf.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
+  .map(match => '/'+match[1].slice(base.length)).filter(route => grinderUrls.has(root+route)));
+assert(featuredRoutes.size >= 3, 'The main comparison hub features three distinct grinder pairs');
+const grinderGuides = await Promise.all((await readdir(path.join(directory,'grinder'),{withFileTypes:true}))
+  .filter(entry => entry.isDirectory() && entry.name.startsWith('best-'))
+  .map(entry => get('grinder/'+entry.name+'/index.html')));
+for (const [a,b] of pairs(grinderIds)) {
+  const route = grinderPairPath(a,b);
+  assert(grinderUrls.has(root+route), route+' in comparison sitemap');
+  const html = await get(path.join(route,'index.html'));
+  assert(html.includes('rel="canonical" href="'+root+route+'"'),route+' canonical');
+  assert.equal((html.match(/When to choose the /g)||[]).length,2,route+' verdict for each buyer');
+  assert(html.includes('class="cmp-cell-model"') && html.includes('<table role="table">'),route+' mobile table labels');
+  assert(redirectRules.some(([from,to,code])=>from===grinderComparisonRoot+b+'-'+a+'/' && to===route && code==='301'),route+' reversed pair redirects');
+  for (const id of [a,b]) {
+    assert(html.includes(href('/grinder/'+id+'/')),route+' links to '+id+' review');
+    assert(html.includes(href(grinderDirectory(id)+'#choose-grinders')),route+' can retain '+id+' in picker');
+    assert(grinderDirectories.get(id).includes(href(route)),id+' directory includes '+route);
+    assert(grinderReviews.get(id).includes(href(route)),id+' full review links to '+route);
+  }
+  if(featuredRoutes.has(route)) {
+    assert([grinderHub,grinderFinder].every(html=>html.includes(href(route))),route+' linked on grinder hub and finder');
+    assert(grinderGuides.some(html=>html.includes(href(route))),route+' linked from a relevant grinder buying guide');
+  }
+}
 const pilotGuides = ['beginners','superautomatic','best-espresso-machines-for-back-to-back-milk-drinks'];
 for (const [i,pilot] of comparisonPilots.entries()) {
   const href = 'href="' + base + pairPath(pilot.left,pilot.right).slice(1) + '"';
@@ -107,7 +151,7 @@ for(const type of ['Organization','WebSite','WebPage','Article','BreadcrumbList'
 const pageTitle=nodes.find(n=>n.tagName==='title').childNodes[0].value;
 for(const attribute of ['og:title','twitter:title'])assert.equal(attr(nodes.find(n=>n.tagName==='meta'&&(attr(n,'name')===attribute||attr(n,'property')===attribute)),'content'),pageTitle);
 if(base!=='/') {
-  const folders=(await readdir(path.join(directory,'comparisons'),{withFileTypes:true})).filter(f=>f.isDirectory()&&f.name!=='machines');
+  const folders=(await readdir(path.join(directory,'comparisons'),{withFileTypes:true})).filter(f=>f.isDirectory()&&!['machines','grinders'].includes(f.name));
   assert.deepEqual(new Set(folders.map(f=>root+'/comparisons/'+f.name+'/')),locs,'Every GitHub Pages comparison is mirrored');
   const mirror=await get('comparisons/'+slug+'/index.html');
   assert(mirror.includes('href="/coffeedant'+a.path+'"')&&mirror.includes('href="/coffeedant'+b.path+'"'),'Mirror review links use the deployment base');
@@ -119,4 +163,4 @@ assert.equal(await (await invoke(slug,'HEAD')).text(),'');
 assert.equal((await invoke(slug,'POST')).status,405);
 assert.equal((await invoke('unknown-model')).status,404);
 assert.equal((await invoke(a.id+'-'+a.id)).status,404);
-console.log(JSON.stringify({models:models.length,pairs:locs.size,images:models.filter(m=>m.image).length,videos:models.filter(m=>m.videos.length).length,verified:'all pair URLs, source evidence, dual recommendations, tagged offers, directories and Pages Function responses'}));
+console.log(JSON.stringify({models:models.length,pairs:locs.size,grinders:grinderIds.length,grinderPairs:grinderUrls.size,featuredGrinderPairs:featuredRoutes.size,images:models.filter(m=>m.image).length,videos:models.filter(m=>m.videos.length).length,verified:'all pair URLs, source evidence, dual recommendations, tagged offers, directories and Pages Function responses'}));

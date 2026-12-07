@@ -2,6 +2,7 @@
 import HomeLayout from '../../layouts/HomeLayout.astro';
 import '../../styles/review.css';
 import JournalGuideEvidence from '../guides/JournalGuideEvidence.astro';
+import GrinderMatchupLinks from '../GrinderMatchupLinks.astro';
 import enrichment from '../../data/journal-guide-enrichment.json';
 
 const { article:sourceArticle } = Astro.props;
@@ -89,6 +90,9 @@ const schema = {
         </section>
 
         <JournalGuideEvidence evidence={evidence} id={article.slug}/>
+        {article.slug === 'conical-vs-flat-burr-grinders' && <GrinderMatchupLinks
+          paths={['/grinder/baratza-encore-esp/', '/grinder/eureka-mignon-zero-65-all-purpose/']}
+          heading="Compare a conical and a flat-burr grinder" />}
 
         <section class="review-section article-guide" id="guide" aria-labelledby="guide-title">
           <header class="review-section-heading"><p class="review-overline">The full guide</p><h2 id="guide-title">Build a repeatable decision, not a ritual</h2></header>

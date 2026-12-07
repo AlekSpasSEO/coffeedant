@@ -1,0 +1,14 @@
+---
+import HomeLayout from '../../../../layouts/HomeLayout.astro';
+import ComparisonDirectory from '../../../../components/ComparisonDirectory.astro';
+import { grinderModels } from '../../../../lib/grinder-comparisons';
+import { grinderDirectory } from '../../../../lib/comparison-paths.mjs';
+export function getStaticPaths() {
+  return grinderModels.map(model => ({params:{id:model.id},props:{model}}));
+}
+const { model } = Astro.props;
+---
+<HomeLayout title={model.name + ' grinder comparisons | Coffeedant'} canonicalPath={grinderDirectory(model.id)}
+  description={'Compare the ' + model.name + ' with other coffee grinders. Weigh the daily dosing routine, grind adjustment and brew methods side by side.'}>
+  <ComparisonDirectory model={model} kind="grinder" />
+</HomeLayout>

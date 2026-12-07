@@ -3,6 +3,7 @@ import HomeLayout from '../../layouts/HomeLayout.astro';
 import EspressoWorthQuiz from '../EspressoWorthQuiz.astro';
 import EspressoWorthModels from '../EspressoWorthModels.astro';
 import FeaturedMachineComparisons from '../FeaturedMachineComparisons.astro';
+import GrinderMatchupLinks from '../GrinderMatchupLinks.astro';
 import { guideDate, readerQuestions } from '../../data/home-espresso-guides/index.mjs';
 import '../../styles/home-espresso-guides.css';
 
@@ -77,6 +78,9 @@ const schema = {
           </section>)}
           {isWorthIt && <div id="model-guide"><EspressoWorthModels /></div>}
           {comparisonByTopic[guide.slug] && <FeaturedMachineComparisons forModel={comparisonByTopic[guide.slug]} heading="Compare the machines" />}
+          {guide.slug === 'do-you-need-an-espresso-grinder' && <GrinderMatchupLinks
+            paths={['/grinder/1zpresso-k-ultra/', '/grinder/baratza-encore-esp/', '/grinder/baratza-encore-esp-pro/']}
+            heading="Choose a first espresso grinder" limit={2} />}
           {video && <section class="eg-section" id="video-lesson"><h2>Watch the technique</h2>
             <div class="eg-video" data-guide-video={player}><a href={video.url} data-play aria-label={'Play ' + video.title + ' by ' + video.creator}><img src={thumbnail} width="480" height="360" alt="" loading="lazy" /><span aria-hidden="true">▶</span></a></div>
             <h3>{video.title}</h3><p>{video.caption}</p><a href={video.url}>Watch on YouTube · {video.creator}</a>
