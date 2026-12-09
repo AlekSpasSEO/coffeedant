@@ -27,16 +27,16 @@ export const baristaExpressReview: MachineReviewData = buildResearchReview({
   image: 'images/products/breville-barista-express-bes870xl.png',
   imageAlt: 'Breville Barista Express BES870XL espresso machine with integrated grinder',
   published: '2025-09-23',
-  updated: '2026-09-15',
+  updated: '2026-12-09',
   authorNote: 'I treated the grinder as part of the machine rather than a free extra. That is the only honest way to judge an all-in-one: the Express is attractive when the entire workflow fits you, not when one headline feature wins in isolation.',
   basisDisclosure: 'This rating is an editorial judgment built from the current US product page and manual, independent hands-on reviews, comparison demonstrations, and separate owner discussions. Coffeedant has not physically tested this BES870XL, so reviewer measurements stay attributed and anecdotal reports are not failure-rate data.',
   price: {
     label: 'Breville US price',
-    msrp: '$699.95',
-    typical: 'Listed in stock by Breville US; retailer promotions vary',
+    msrp: 'Check price',
+    typical: 'Direct cart display changed since the September list reference; confirm selected color and checkout total',
     currency: 'USD',
-    numeric: '699.95',
-    checked,
+    numeric: '',
+    checked: 'December 9, 2026',
   },
   links: [
     { label: 'Check Amazon price', href: 'https://amzn.to/44wsM2t', note: 'Affiliate link · confirm BES870XL and seller', affiliate: true, primary: true },
@@ -56,7 +56,7 @@ export const baristaExpressReview: MachineReviewData = buildResearchReview({
     { question: 'Does it include a usable grinder?', answer: 'Yes, for a broad beginner workflow. Its 16 external settings and timed dosing are less flexible than a strong separate espresso grinder.' },
     { question: 'Can it brew and steam together?', answer: 'No. Its thermocoil changes from brewing to steam, so espresso and milk are sequential.' },
     { question: 'What else should I budget for?', answer: 'A small scale, suitable fresh coffee and ongoing water/cleaning supplies. A knock box is convenient, not essential.' },
-    { question: 'Is $699.95 the street price?', answer: 'It is the Breville US price observed on September 15, 2026. Retailer prices and color availability can change.' },
+    { question: 'Is $699.95 the current price?', answer: 'That was Breville US pricing observed September 15, 2026. The direct cart display differed on December 9, but selected color, checkout total and offer terms were not verified. Check the current product page before comparing models.' },
   ],
   bestFor: [
     'A first-time owner who wants one coordinated coffee station and is willing to learn manual espresso',
@@ -88,7 +88,7 @@ export const baristaExpressReview: MachineReviewData = buildResearchReview({
   article: {
     methodology: `
       <p>This is a <strong>research-led review, not a Coffeedant hands-on test</strong>. I checked Breville's current US product page, 2026 instruction book, support, warranty and parts routes, then used independent reviews for attributed performance context.</p>
-      <p>Owner discussions from r/espresso, r/Coffee and r/BuyItForLife identify questions, not failure rates. Price and availability were checked September 15, 2026. Internal part stock, repair pricing and representative lifespan remain unknown.</p>
+      <p>Owner discussions from r/espresso, r/Coffee and r/BuyItForLife identify questions, not failure rates. The September 15 list reference was rechecked against Breville US on December 9, 2026; the direct cart display had changed, but checkout terms were not verified. Internal part stock, repair pricing and representative lifespan remain unknown.</p>
     `,
     sections: [
       {
@@ -97,7 +97,7 @@ export const baristaExpressReview: MachineReviewData = buildResearchReview({
         title: 'Buy the Barista Express for integration, not the illusion of automation',
         html: `
           <p>The Barista Express solves a real beginner problem by putting a conical-burr grinder, cradle, portafilter, tamper, baskets and steam wand in one station. That convenience is also its boundary: the grinder cannot move to a future brewer, and the brewer stays attached if you upgrade the grinder.</p>
-          <p>At Breville's current $699.95 US price, decide whether the tidy chassis and complete kit outweigh the flexibility of separate purchases. It remains semi-automatic: you select grind and dose, tamp, judge extraction, texture milk and clean. Programmed cup buttons do not correct stale coffee or poor preparation. <a href="#be-official">[1]</a></p>
+          <p>The $699.95 September 2026 Breville list reference no longer describes every direct cart display. Check the selected color and current checkout total before deciding whether the tidy chassis and complete kit outweigh separate purchases. It remains semi-automatic: you select grind and dose, tamp, judge extraction, texture milk and clean. Programmed cup buttons do not correct stale coffee or poor preparation. <a href="#be-official">[1]</a></p>
           <p>Its best fit is one or two drinks from a familiar coffee. Frequent bean switching, several consecutive milk drinks or light-roast experimentation expose the grinder and sequential heater limits. Confirm BES870XL identity and box contents because older and non-US versions may not match the current 16-setting grinder and supplied Dosing Funnel.</p>
         `,
       },
@@ -154,11 +154,11 @@ export const baristaExpressReview: MachineReviewData = buildResearchReview({
       {
         id: 'value',
         eyebrow: 'The full budget',
-        title: 'At $699.95, value depends on whether you keep using the included grinder',
+        title: 'Value depends on whether you keep using the included grinder',
         html: `
-          <p>Breville US showed $699.95 on September 15, 2026. Confirm BES870XL identity, seller, returns and bundle on any live offer. Add a scale, coffee and care supplies, but the included tamper, jug, four baskets, filter hardware, cleaning tools and funnel make immediate accessory upgrades unnecessary. <a href="#be-official">[1]</a></p>
+          <p>Breville US showed $699.95 on September 15, 2026; its direct cart display differed on December 9, but checkout and promotion terms were not verified. Confirm BES870XL identity, selected color, seller, returns and bundle on any live offer. Add a scale, coffee and care supplies, but the included tamper, jug, four baskets, filter hardware, cleaning tools and funnel make immediate accessory upgrades unnecessary. <a href="#be-official">[1]</a></p>
           <p>Value falls if you soon add a $300 to $600 grinder: the built-in unit stays attached and occupies the same width. A Bambino-class brewer plus a separate grinder may then be the cleaner purchase. Conversely, one familiar coffee and a couple of daily drinks can make the complete Express kit excellent value.</p>
-          <p>At full price, compare the Pro at $150 more for ThermoJet, 30 settings and LCD guidance, and the Impress at $100 more for assisted dosing and tamping. Pay only for the daily constraint each model removes.</p>
+          <p>Compare the Pro for ThermoJet, 30 settings and LCD guidance, and the Impress for assisted dosing and tamping. The old $150 and $100 list-price gaps are historical snapshots, not a live checkout ranking. Pay only for the daily constraint each model removes.</p>
         `,
       },
       {
@@ -166,14 +166,14 @@ export const baristaExpressReview: MachineReviewData = buildResearchReview({
         eyebrow: 'Choose the workflow',
         title: 'Express versus Pro, Express Impress and a separate-grinder setup',
         html: `
-          <p>These 54 mm Breville setups remove different friction: Express keeps the lowest price and analog gauge, Pro adds speed and screen guidance, Impress steadies dose and tamp, and Bambino Plus separates the grinder while automating milk.</p>
+          <p>These 54 mm Breville setups remove different friction: Express keeps the analog gauge and simpler integrated routine, Pro adds speed and screen guidance, Impress steadies dose and tamp, and Bambino Plus separates the grinder while automating milk. Compare live totals before ranking price.</p>
           ${comparisonTablesHtml('Breville Barista Express', [
-            { name: 'Barista Express', href: '/espresso-machine/breville-barista-express-bes870xl/', priceClass: '$699.95 official check', quickDecision: 'Choose the classic one-box manual learning route.', dimensions: '15.9 × 13.1 × 12.4 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '16-step integrated grinder; manual distribution and tamp', milkWorkflow: 'Manual; sequential', bestFor: 'One familiar coffee and an analog workflow' },
+            { name: 'Barista Express', href: '/espresso-machine/breville-barista-express-bes870xl/', priceClass: 'Check direct price; Sept list $699.95', quickDecision: 'Choose the classic one-box manual learning route.', dimensions: '15.9 × 13.1 × 12.4 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '16-step integrated grinder; manual distribution and tamp', milkWorkflow: 'Manual; sequential', bestFor: 'One familiar coffee and an analog workflow' },
             { name: 'Barista Pro', href: '/espresso-machine/breville-barista-pro-bes878/', priceClass: '$849.95 official check', quickDecision: 'Pay for faster readiness, more grinder steps and an LCD.', dimensions: '16.1 × 13.8 × 13.1 in (official W×D×H label)', heating: 'ThermoJet; claimed 3-second readiness', coffeeSetup: '30-step integrated grinder; manual tamp', milkWorkflow: 'Manual; faster transition, still sequential', bestFor: 'Frequent drinks with more on-screen guidance' },
-            { name: 'Barista Express Impress', href: '/espresso-machine/breville-barista-express-impress-bes876/', priceClass: '$799.95 official check', quickDecision: 'Pay to standardize dose and tamp across users.', dimensions: '16.6 × 14.4 × 12.2 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '25-step grinder; intelligent dose and assisted tamp', milkWorkflow: 'Manual; sequential', bestFor: 'Shared kitchens and less puck-prep mess' },
+            { name: 'Barista Express Impress', href: '/espresso-machine/breville-barista-express-impress-bes876/', priceClass: 'Check direct price; Sept list $799.95', quickDecision: 'Pay to standardize dose and tamp across users.', dimensions: '16.6 × 14.4 × 12.2 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '25-step grinder; intelligent dose and assisted tamp', milkWorkflow: 'Manual; sequential', bestFor: 'Shared kitchens and less puck-prep mess' },
             { name: 'Bambino Plus + grinder', href: '/espresso-machine/breville-bambino/', priceClass: 'Machine $499.95 plus grinder', quickDecision: 'Separate the grinder and automate milk.', dimensions: 'Official dimensions disputed; verify fit', heating: 'ThermoJet', coffeeSetup: 'Separate grinder; manual puck preparation', milkWorkflow: 'Automatic or manual; sequential', bestFor: 'Milk-drink households wanting upgrade flexibility' },
-          ], 'Official prices and manufacturer-displayed dimensions were checked September 15, 2026. The figures are not installation guarantees; confirm the selected regional model and live offer.')}
-          <p>Choose Pro for pace, Impress for shared preparation, or Bambino Plus for grinder freedom and automatic milk. If none justifies another $100 to $300, choose Express.</p>
+          ], 'The September list references and manufacturer dimensions are dated; Express and Impress direct cart displays differed on December 9, 2026. Checkout terms were not verified. Confirm the selected regional model and live total.')}
+          <p>Choose Pro for pace, Impress for shared preparation, or Bambino Plus for grinder freedom and automatic milk. If those workflow gains do not justify their live price differences, choose Express.</p>
         `,
       },
       {
@@ -232,7 +232,7 @@ export const baristaExpressReview: MachineReviewData = buildResearchReview({
       },
     ],
     sources: [
-      { id: 'be-official', label: 'Breville US Barista Express BES870 product page', href: 'https://www.breville.com/en-us/product/bes870', note: 'Current US identity, $699.95 dated price, 16 settings, 54 mm system, stated heating/extraction design, accessories and manufacturer-displayed dimensions. Checked September 15, 2026.' },
+      { id: 'be-official', label: 'Breville US Barista Express BES870 product page', href: 'https://www.breville.com/en-us/product/bes870', note: 'US identity, 16 settings, 54 mm system, heating design, accessories and dimensions. September 15 $699.95 list reference; direct cart display differed when rechecked December 9, 2026. Checkout terms unverified.' },
       { id: 'be-manual', label: 'Breville BES870 USCM instruction book (2026)', href: 'https://assets.breville.com/BES870/BES870_USCM_IB_X26_LR.pdf', note: 'Model-matched operating, water, basket, grinder, cleaning and descaling instructions. Manufacturer directions, not independent performance proof.' },
       { id: 'be-support', label: 'Breville BES870 product hub', href: 'https://www.breville.com/en-us/producthub/bes870', note: 'Official documentation and support route. It does not establish response time or repair cost.' },
       { id: 'be-warranty', label: 'Breville North American warranty terms', href: 'https://www.breville.com/en-us/support/warranty', note: 'Current claim terms and contact route. Exact coverage must be confirmed for the seller, region and unit.' },
@@ -250,7 +250,7 @@ export const baristaExpressReview: MachineReviewData = buildResearchReview({
     ],
     finalTitle: 'Choose the Express if one tidy station will keep you making coffee',
     finalVerdict: [
-      'The Barista Express is not obsolete because faster and more automated Breville models exist. It remains the simplest integrated answer for a buyer who likes an analog gauge, wants manual milk and intends to keep one coffee in the hopper. The complete current kit and $699.95 official price make the buying decision easy to understand.',
+      'The Barista Express is not obsolete because faster and more automated Breville models exist. It remains the simplest integrated answer for a buyer who likes an analog gauge, wants manual milk and intends to keep one coffee in the hopper. The complete kit makes the workflow easy to understand; compare the selected live checkout with the Pro and Impress before judging price.',
       'Do not buy it as a shortcut around learning or because the grinder appears free. Buy it if its grinder is likely to remain useful. If you already anticipate a separate grinder, frequent bean changes or a queue of milk drinks, spend once on the setup that matches that future routine.',
     ],
   },
@@ -357,17 +357,17 @@ export const baristaExpressReview: MachineReviewData = buildResearchReview({
     },
     {
       id: 'value', score: 8.1,
-      reason: 'The $699.95 official price buys a complete working station, but value falls quickly if the integrated grinder is replaced soon after purchase.',
+      reason: 'The dated $699.95 list reference described a complete working station, but live cart pricing can differ and value falls quickly if the integrated grinder is replaced soon after purchase.',
       buyerMeaning: 'Excellent for a lasting one-box routine; less persuasive as a temporary path to separate equipment.',
-      evidenceStatus: 'Dated official price; total-cost judgment',
+      evidenceStatus: 'Dated official list reference; current checkout unverified; total-cost judgment',
       sourceIds: ['be-official', 'be-gearlab', 'be-kev', 'be-reddit-upgrade'],
       deepDiveId: 'value', title: 'Value changes with the second purchase',
       intro: ['Judge the setup across the first two years, including any grinder you already expect to buy.'],
       evidence: [
-        { signal: '$699.95 official price', evidence: 'Machine was listed for purchase on the check date.', decision: 'Use as dated context, not a permanent street price.' },
+        { signal: '$699.95 September list reference', evidence: 'Breville direct cart display differed on December 9, 2026; checkout terms unverified.', decision: 'Check the selected live total, not the old list reference.' },
         { signal: 'Complete accessory kit', evidence: 'No immediate tamper, jug or basket upgrade is required.', decision: 'Reserve budget for coffee, scale and care supplies.' },
         { signal: 'Integrated grinder', evidence: 'Avoids a separate initial purchase but cannot move to another brewer.', decision: 'High value only if its adjustment range fits your continuing use.' },
-        { signal: '$150 step to Pro', evidence: 'Same-day official prices put the faster model close enough to compare.', decision: 'Pay only if speed, LCD and extra grind settings solve real friction.' },
+        { signal: 'Pro comparison', evidence: 'The September $150 gap is not a reliable current checkout gap.', decision: 'Pay only if speed, LCD and extra grind settings solve real friction.' },
       ],
       note: 'Retail promotions, tax, shipping and color-specific stock were not normalized into a “typical” price.',
     },
@@ -388,16 +388,16 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
   description: 'A research-led Breville Barista Pro BES878 review covering its current Baratza-burr grinder, ThermoJet workflow, espresso, steaming, value, ownership and alternatives.',
   verdictLabel: 'The faster all-in-one',
   verdict: 'The Barista Pro is the Breville integrated model I would choose when speed, a shot timer and more usable grind adjustment matter every morning. Its current 30-step Baratza-burr grinder is a meaningful upgrade over the standard Express, but it remains a timed-dose grinder attached to a manual espresso machine. The Pro is quicker and clearer, not automatic.',
-  assessment: 'A well-judged $150 upgrade over the Express for people who will use its speed and interface, with the integrated grinder still setting the long-term limit.',
+  assessment: 'A well-judged speed and interface upgrade over the Express for people who will use those gains, with the integrated grinder still setting the long-term limit. Compare current checkout totals before assigning a price premium.',
   image: 'images/products/breville-barista-pro-bes878.png',
   imageAlt: 'Breville Barista Pro BES878 espresso machine with integrated grinder and LCD',
   published: '2025-09-26',
-  updated: '2026-09-15',
+  updated: '2026-12-09',
   authorNote: 'I focused on the current machine rather than recycling old Barista Pro verdicts. Breville now specifies Baratza European precision burrs and 30 settings, so any review that treats every production year as the same grinder needs a generation warning.',
   basisDisclosure: 'This is a research-led editorial assessment based on the current US product page and 2026 manual, five independent use or comparison sources, and owner discussions from three Reddit communities. Coffeedant has not tested this unit, and source-specific results are not presented as our measurements.',
   price: {
     label: 'Breville US price', msrp: '$849.95', numeric: '849.95', currency: 'USD',
-    typical: 'Listed in stock by Breville US; confirm color and retailer', checked,
+    typical: 'Breville US displayed Add to cart; confirm selected color, delivery and checkout total', checked: 'December 9, 2026',
   },
   links: [
     { label: 'Check Amazon price', href: 'https://amzn.to/4iUts7x', note: 'Affiliate link · confirm BES878 and seller', affiliate: true, primary: true },
@@ -417,7 +417,7 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
     { question: 'What changed from the Express?', answer: 'ThermoJet readiness, a 30-step Baratza-burr grinder, an LCD with shot timing and a quicker brew-to-steam workflow are the important differences.' },
     { question: 'Can it brew and steam together?', answer: 'No. The transition is quick, but extraction and steam remain sequential.' },
     { question: 'Does the group arrive hot in three seconds?', answer: 'Breville claims the heating system reaches extraction temperature in three seconds. The manual still advises a water flush to preheat the portafilter and stabilize the first shot.' },
-    { question: 'Is $849.95 current?', answer: 'That was Breville US pricing with add-to-cart availability on September 15, 2026. Retailer offers can move.' },
+    { question: 'Is $849.95 current?', answer: 'Breville US still displayed $849.95 and Add to cart on December 9, 2026. Confirm the selected color and delivered total. Express and Express Impress cart displays had changed, so the September price gaps are historical.' },
   ],
   bestFor: [
     'Someone who wants an integrated grinder but dislikes the Express warm-up and analog-only workflow',
@@ -442,14 +442,14 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
     'Integrated grinder cannot be replaced without leaving unused hardware on the machine',
   ],
   alternatives: [
-    { name: 'Breville Barista Express', reason: 'Save $150 if analog feedback and a slower routine are acceptable.', href: '/espresso-machine/breville-barista-express-bes870xl/' },
+    { name: 'Breville Barista Express', reason: 'Choose analog feedback and a slower routine; compare the live checkout gap.', href: '/espresso-machine/breville-barista-express-bes870xl/' },
     { name: 'Breville Express Impress', reason: 'Trade ThermoJet speed for dose correction and assisted tamping.', href: '/espresso-machine/breville-barista-express-impress-bes876/' },
     { name: 'Breville Dual Boiler', reason: 'Separate the grinder and gain 58 mm, temperature depth and simultaneous steam.', href: '/espresso-machine/breville-dual-boiler-bes920xl/' },
   ],
   article: {
     methodology: `
       <p>I researched the <strong>current US Barista Pro BES878</strong> using Breville's product page, 2026 manual and support routes, plus attributed independent reviews. This is not a Coffeedant hands-on test.</p>
-      <p>Reddit owner threads identify questions but are not a broad sample. Price was checked September 15, 2026. Internal parts inventory, grinder retention, service cost and expected lifespan remain unresolved.</p>
+      <p>Reddit owner threads identify questions but are not a broad sample. The current Pro and its Express-family comparison listings were rechecked December 9, 2026; checkout terms remain unverified. Internal parts inventory, grinder retention, service cost and expected lifespan remain unresolved.</p>
     `,
     sections: [
       {
@@ -457,7 +457,7 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
         title: 'The Pro earns its name through pace and feedback, not hands-free coffee',
         html: `
           <p>The Pro is faster and more informative than the Express while remaining semi-automatic. It grinds into a portafilter and shows progress on an LCD, but the user still distributes, tamps, judges extraction and textures milk.</p>
-          <p>At $849.95, it was $150 above Express and $50 above Express Impress on the same check. Its case rests on improvements used every morning: ThermoJet readiness, 30 grinder settings, visible shot time, temperature control and quicker steam transition. <a href="#bp-official">[1]</a></p>
+          <p>Breville US displayed $849.95 for the Pro on December 9, 2026. The old $150 gap to Express and $50 gap to Express Impress came from September list prices; both other cart displays differed when rechecked. Its case rests on improvements used every morning: ThermoJet readiness, 30 grinder settings, visible shot time, temperature control and quicker steam transition. Confirm the live checkout gap before paying for them. <a href="#bp-official">[1]</a></p>
           <p>The current BES878 also has Baratza European precision burrs, a 54 mm portafilter and a complete basket, jug, funnel and care kit. Older reviews may cover different burr labeling, so current Breville documentation controls identity. <a href="#bp-manual">[2]</a> Choose Pro if manual espresso is welcome and waiting is not; a faster heater cannot fix dislike of puck preparation, milk technique or bean-switching friction.</p>
         `,
       },
@@ -513,9 +513,9 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
       },
       {
         id: 'value', eyebrow: 'Price and total setup',
-        title: 'The $150 Express premium is easier to justify than an unnecessary future grinder',
+        title: 'The Express premium matters only after checking the live total',
         html: `
-          <p>Breville US listed $849.95 on September 15, 2026, $150 above Express and $50 above Express Impress. Compare the same BES878 generation, seller and kit because discounts can reverse that order. The complete accessories still leave a scale, coffee and care supplies in the budget. <a href="#bp-official">[1]</a></p>
+          <p>Breville US displayed $849.95 and Add to cart for the Pro on December 9, 2026. The September $150 and $50 list gaps are not current checkout comparisons because Express and Impress displays changed. Compare the same BES878 generation, seller and kit, then add a scale, coffee and care supplies. <a href="#bp-official">[1]</a></p>
           <p>Against Express, the premium buys heater pace, shot timing, grinder resolution and temperature control used every session. Against Impress, it buys speed and screen guidance instead of dose correction and assisted tamping.</p>
           <p>The supplied portafilter, four baskets, jug, funnel, Razor tool, filter and cleaning items cover startup. A scale is the important addition because the LCD timer cannot show beverage mass or brew ratio.</p>
           <p>Against Bambino Plus with a separate grinder, it buys integration but loses bean-switching and upgrade flexibility. Pay full price only if the built-in grinder will remain primary and manual milk is welcome.</p>
@@ -528,10 +528,10 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
           <p>Compare by bottleneck: Express lowers price, Pro cuts waiting, Impress steadies puck preparation, and Dual Boiler adds control and throughput with a separate grinder.</p>
           ${comparisonTablesHtml('Breville Barista Pro', [
             { name: 'Barista Pro', href: '/espresso-machine/breville-barista-pro-bes878/', priceClass: '$849.95 official check', quickDecision: 'Choose speed, LCD feedback and 30 grinder steps.', dimensions: '16.1 × 13.8 × 13.1 in (official W×D×H label)', heating: 'ThermoJet; claimed 3-second readiness', coffeeSetup: '30-step Baratza-burr grinder; manual tamp', milkWorkflow: 'Manual and sequential; quick transition', bestFor: 'Hands-on users who dislike waiting' },
-            { name: 'Barista Express', href: '/espresso-machine/breville-barista-express-bes870xl/', priceClass: '$699.95 official check', quickDecision: 'Save $150 and keep the analog pressure-gauge routine.', dimensions: '15.9 × 13.1 × 12.4 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '16-step integrated grinder; manual tamp', milkWorkflow: 'Manual and sequential', bestFor: 'A stable recipe and lower entry price' },
-            { name: 'Barista Express Impress', href: '/espresso-machine/breville-barista-express-impress-bes876/', priceClass: '$799.95 official check', quickDecision: 'Choose dose correction and a lever-assisted tamp.', dimensions: '16.6 × 14.4 × 12.2 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '25-step grinder; intelligent dose; assisted tamp', milkWorkflow: 'Manual and sequential', bestFor: 'Multiple users who want consistent puck preparation' },
+            { name: 'Barista Express', href: '/espresso-machine/breville-barista-express-bes870xl/', priceClass: 'Check direct price; Sept list $699.95', quickDecision: 'Compare checkout, then choose the analog pressure-gauge routine.', dimensions: '15.9 × 13.1 × 12.4 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '16-step integrated grinder; manual tamp', milkWorkflow: 'Manual and sequential', bestFor: 'A stable recipe and lower entry price' },
+            { name: 'Barista Express Impress', href: '/espresso-machine/breville-barista-express-impress-bes876/', priceClass: 'Check direct price; Sept list $799.95', quickDecision: 'Choose dose correction and a lever-assisted tamp.', dimensions: '16.6 × 14.4 × 12.2 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '25-step grinder; intelligent dose; assisted tamp', milkWorkflow: 'Manual and sequential', bestFor: 'Multiple users who want consistent puck preparation' },
             { name: 'Breville Dual Boiler', href: '/espresso-machine/breville-dual-boiler-bes920xl/', priceClass: '$1,599.95; direct Add to cart shown Dec 9', quickDecision: 'Add a separate grinder for simultaneous steam and deeper control.', dimensions: '37.9 × 40.3 × 37.1 cm (official W×D×H label)', heating: 'Dual stainless boilers; heated group', coffeeSetup: 'Separate grinder; 58 mm manual preparation', milkWorkflow: 'Manual; simultaneous brew and steam', bestFor: 'Enthusiasts and repeated milk drinks' },
-          ], 'Other prices and availability were observed September 15, 2026; the Dual Boiler US listing was rechecked December 9, 2026. Dimensions are reproduced in the manufacturers’ displayed order; verify fit and the exact regional model.')}
+          ], 'Pro and Dual Boiler displays were rechecked December 9, 2026; Express and Impress prices here are September list references, not live checkout totals. Dimensions follow the manufacturers’ displayed order; verify fit and exact regional model.')}
           <p>One daily flat white favors Pro's pace. A drink queue favors Dual Boiler, while inconsistent household tamping favors Impress.</p>
         `,
       },
@@ -566,7 +566,7 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
         html: `
           <p>The Pro is the speed-first integrated choice. These reviews change one major part of that equation without pretending every buyer wants the same routine.</p>
           ${recommendationCardsHtml([
-            { kicker: 'Lower-cost integrated', title: 'Breville Barista Express', text: 'Keep a pressure gauge and complete manual workflow while saving $150 at the official prices checked.', href: '/espresso-machine/breville-barista-express-bes870xl/', linkLabel: 'Read the Barista Express review' },
+            { kicker: 'Analog integrated route', title: 'Breville Barista Express', text: 'Keep a pressure gauge and complete manual workflow; compare the live checkout total before assuming a fixed saving.', href: '/espresso-machine/breville-barista-express-bes870xl/', linkLabel: 'Read the Barista Express review' },
             { kicker: 'Assisted preparation', title: 'Breville Express Impress', text: 'Standardize dose and tamp when several people use the machine or puck preparation causes the mess.', href: '/espresso-machine/breville-barista-express-impress-bes876/', linkLabel: 'Read the Express Impress review', featured: true },
             { kicker: 'Separate-grinder compact', title: 'Breville Bambino Plus', text: 'Choose your own grinder and hand milk texture to the machine when convenience belongs on the milk side.', href: '/espresso-machine/breville-bambino/', linkLabel: 'Read the Bambino Plus review' },
             { kicker: 'Higher-throughput manual', title: 'Breville Dual Boiler', text: 'Move to a 58 mm separate-grinder setup with simultaneous extraction and steam when capacity earns the counter area.', href: '/espresso-machine/breville-dual-boiler-bes920xl/', linkLabel: 'Read the Dual Boiler review' },
@@ -589,7 +589,7 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
       },
     ],
     sources: [
-      { id: 'bp-official', label: 'Breville US Barista Pro BES878 product page', href: 'https://www.breville.com/en-us/product/bes878', note: 'Current $849.95 price and availability, ThermoJet, 30-step Baratza-burr grinder, 54 mm system, accessories and displayed dimensions. Checked September 15, 2026.' },
+      { id: 'bp-official', label: 'Breville US Barista Pro BES878 product page', href: 'https://www.breville.com/en-us/product/bes878', note: '$849.95 and Add to cart displayed December 9, 2026; checkout terms unverified. Source also documents ThermoJet, 30-step Baratza-burr grinder, 54 mm system, accessories and dimensions.' },
       { id: 'bp-manual', label: 'Breville BES878 USCM instruction book (2026)', href: 'https://assets.breville.com/BES878/BES878_USCM_IB_Q26_LR.pdf', note: 'Current model operation, 120 V / 1680 W rating, 2 L tank, baskets, preheating, menus, milk and care directions.' },
       { id: 'bp-support', label: 'Breville BES878 product hub', href: 'https://www.breville.com/en-us/producthub/bes878', note: 'Official documentation, tutorial and support route; response quality and repair time were not established.' },
       { id: 'bp-warranty', label: 'Breville North American warranty terms', href: 'https://www.breville.com/en-us/support/warranty', note: 'General claim terms. Confirm duration and eligibility for the exact unit, seller and use.' },
@@ -693,14 +693,14 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
       ], note: 'Included accessories can differ on used, old-stock and regional listings.',
     },
     {
-      id: 'value', score: 8.4, reason: 'The same-day $150 step from Express buys improvements used daily, but a planned standalone grinder weakens the all-in-one economics.',
+      id: 'value', score: 8.4, reason: 'The Pro buys speed and feedback used daily, but the September $150 Express gap is not a current checkout quote and a planned standalone grinder weakens the all-in-one economics.',
       buyerMeaning: 'Worth it as a lasting integrated setup; poor value as a short bridge to modular equipment.', evidenceStatus: 'Dated price and comparative editorial judgment',
       sourceIds: ['bp-official', 'bp-lifestyle', 'bp-kev', 'bp-owner-current'], deepDiveId: 'value', title: 'Pay for speed only when integration stays useful',
       intro: ['Compare the expected two-year setup rather than the machine-only receipt.'],
       evidence: [
-        { signal: '$849.95 official price', evidence: 'Available from Breville US on the check date.', decision: 'A dated benchmark; promotions are separate.' },
-        { signal: '$150 over Express', evidence: 'Buys ThermoJet, LCD and more grind steps.', decision: 'Strong upgrade when used every session.' },
-        { signal: '$50 over Impress', evidence: 'Chooses speed over assisted puck preparation.', decision: 'Household technique matters more than the price gap.' },
+        { signal: '$849.95 direct display', evidence: 'Breville US showed the price and Add to cart December 9, 2026; checkout unverified.', decision: 'Confirm selected color and delivered total.' },
+        { signal: 'Express comparison', evidence: 'September $150 gap is historical; Express direct cart display changed.', decision: 'Choose ThermoJet, LCD and grind range for daily use, then compare live totals.' },
+        { signal: 'Impress comparison', evidence: 'September $50 gap is historical; Impress direct cart display changed.', decision: 'Household technique matters more than the old price gap.' },
         { signal: 'Integrated grinder', evidence: 'Avoids a separate initial box but limits later modularity.', decision: 'Count the likely future grinder before buying.' },
       ], note: 'Tax, shipping, promotional beans and color-specific offers are excluded from the score.',
     },
@@ -725,12 +725,12 @@ export const baristaExpressImpressReview: MachineReviewData = buildResearchRevie
   image: 'images/products/breville-barista-express-impress-bes876.png',
   imageAlt: 'Breville Barista Express Impress BES876 with assisted tamp lever',
   published: '2025-09-24',
-  updated: '2026-09-15',
+  updated: '2026-12-09',
   authorNote: 'The Impress makes one part of espresso easier, but marketing language can blur what remains manual. I separated the dose-and-tamp assistance from grind dial-in, shot control and milk technique so you can see exactly whose work is being reduced.',
   basisDisclosure: 'This research-led rating uses the current US product page and 2026 instruction book, five independent hands-on or comparison sources, and three owner-community entry points with explicit access limits. Coffeedant has not physically tested this machine, and no reviewer result or owner anecdote is presented as our measurement.',
   price: {
-    label: 'Breville US price', msrp: '$799.95', numeric: '799.95', currency: 'USD',
-    typical: 'Listed in stock by Breville US; a recent retailer promotion may differ', checked,
+    label: 'Breville US price', msrp: 'Check price', numeric: '', currency: 'USD',
+    typical: 'Direct cart display changed since the September list reference; confirm selected color and checkout total', checked: 'December 9, 2026',
   },
   links: [
     { label: 'Check Amazon price', href: 'https://amzn.to/3YonUJ7', note: 'Affiliate link · confirm BES876 and seller', affiliate: true, primary: true },
@@ -782,7 +782,7 @@ export const baristaExpressImpressReview: MachineReviewData = buildResearchRevie
   article: {
     methodology: `
       <p>This <strong>research-led review is not Coffeedant physical testing</strong>. Current US specifications come from Breville's BES876 page, 2026 manual and support routes; five independent publishers add attributed use context.</p>
-      <p>Reddit threads identify owner questions, while the public Facebook group did not expose a dependable sample. Price was checked September 15, 2026. Failure rate, full parts stock and representative long-term outcomes remain unknown.</p>
+      <p>Reddit threads identify owner questions, while the public Facebook group did not expose a dependable sample. The September 15 list reference was rechecked against Breville US on December 9, 2026; the direct cart display had changed, but checkout terms were not verified. Failure rate, full parts stock and representative long-term outcomes remain unknown.</p>
     `,
     sections: [
       {
@@ -791,7 +791,7 @@ export const baristaExpressImpressReview: MachineReviewData = buildResearchRevie
         html: `
           <p>The Impress keeps the portafilter in one cradle while grinding, checking puck level and tamping, then adjusts the next timed dose from the prior result. That directly helps a shared kitchen where users otherwise fill and tamp differently.</p>
           <p>Its boundary is precise: the user selects grind, pulls the lever, moves the portafilter, controls extraction, judges taste, steams milk and cleans. It has no beverage scale and is not bean-to-cup automation. <a href="#bei-official">[1]</a></p>
-          <p>At $799.95, it sat $100 above Express and $50 below Pro. Its PID thermocoil, 25-setting grinder, 54 mm group and manual wand are familiar; the documented 22 lb tamp with a 7-degree twist is the differentiator. <a href="#bei-manual">[2]</a> Buy it when dose and tamp inconsistency is the recurring problem, not when grinder flexibility, heater speed or automatic milk matters more.</p>
+          <p>The September $799.95 list reference placed Impress $100 above Express and $50 below Pro. Express and Impress direct cart displays differed on December 9, 2026, so those gaps are historical, not live checkout guidance. Its PID thermocoil, 25-setting grinder, 54 mm group and manual wand are familiar; the documented 22 lb tamp with a 7-degree twist is the differentiator. <a href="#bei-manual">[2]</a> Buy it when dose and tamp inconsistency is the recurring problem, not when grinder flexibility, heater speed or automatic milk matters more.</p>
         `,
       },
       {
@@ -842,11 +842,11 @@ export const baristaExpressImpressReview: MachineReviewData = buildResearchRevie
         `,
       },
       {
-        id: 'value', eyebrow: 'What the extra $100 buys',
+        id: 'value', eyebrow: 'What the assistance buys',
         title: 'Value is strongest when assistance prevents wasted coffee and abandoned routines',
         html: `
-          <p>Breville US listed $799.95 on September 15, 2026. Temporary sales occur, so compare a live offer for the same model and seller. <a href="#bei-official">[1]</a></p>
-          <p>The $100 over Express buys 25 rather than 16 settings, dose feedback, next-dose correction and assisted tamping, not ThermoJet, LCD timing or milk automation. The Pro costs $50 more and trades puck help for speed and screen information. Choose based on who prepares the coffee.</p>
+          <p>Breville US listed $799.95 on September 15, 2026; its direct cart display differed on December 9. The current selected color, checkout total and offer terms were not verified, so compare a live offer for the same model and seller. <a href="#bei-official">[1]</a></p>
+          <p>Compared with Express, the Impress adds 25 rather than 16 settings, dose feedback, next-dose correction and assisted tamping, not ThermoJet, LCD timing or milk automation. The Pro trades puck help for speed and screen information. Check the live price gaps, then choose based on who prepares the coffee.</p>
           <p>The bundle needs a scale before specialty accessories because neither dose lights nor cup buttons report mass. If a separate grinder or 58 mm machine is already planned, the attached grinder and tamp mechanism make Impress a weak transition purchase.</p>
         `,
       },
@@ -854,13 +854,13 @@ export const baristaExpressImpressReview: MachineReviewData = buildResearchRevie
         id: 'compare', eyebrow: 'Assistance versus speed',
         title: 'The closest Breville alternatives automate different work',
         html: `
-          <p>Express lowers price, Impress steadies puck preparation, Pro cuts waiting, and Bambino Plus automates milk while leaving grinder choice open.</p>
+          <p>Express keeps an analog routine, Impress steadies puck preparation, Pro cuts waiting, and Bambino Plus automates milk while leaving grinder choice open. Check live totals before ranking price.</p>
           ${comparisonTablesHtml('Breville Barista Express Impress', [
-            { name: 'Barista Express Impress', href: '/espresso-machine/breville-barista-express-impress-bes876/', priceClass: '$799.95 official check', quickDecision: 'Choose repeatable dose and assisted tamp.', dimensions: '16.6 × 14.4 × 12.2 in (official W×D×H label)', heating: 'PID thermocoil; up to 55-second indicator wait in manual', coffeeSetup: '25-step grinder; dose correction; 22 lb assisted tamp', milkWorkflow: 'Manual and sequential', bestFor: 'Shared kitchens and preparation confidence' },
-            { name: 'Barista Pro', href: '/espresso-machine/breville-barista-pro-bes878/', priceClass: '$849.95 official check', quickDecision: 'Pay $50 more for ThermoJet and an LCD.', dimensions: '16.1 × 13.8 × 13.1 in (official W×D×H label)', heating: 'ThermoJet; claimed 3-second readiness', coffeeSetup: '30-step Baratza-burr grinder; manual tamp', milkWorkflow: 'Manual, quick transition, sequential', bestFor: 'One skilled user who values speed' },
-            { name: 'Barista Express', href: '/espresso-machine/breville-barista-express-bes870xl/', priceClass: '$699.95 official check', quickDecision: 'Save $100 and own the puck preparation.', dimensions: '15.9 × 13.1 × 12.4 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '16-step grinder; manual distribution and tamp', milkWorkflow: 'Manual and sequential', bestFor: 'Lower-cost integrated learning' },
+            { name: 'Barista Express Impress', href: '/espresso-machine/breville-barista-express-impress-bes876/', priceClass: 'Check direct price; Sept list $799.95', quickDecision: 'Choose repeatable dose and assisted tamp.', dimensions: '16.6 × 14.4 × 12.2 in (official W×D×H label)', heating: 'PID thermocoil; up to 55-second indicator wait in manual', coffeeSetup: '25-step grinder; dose correction; 22 lb assisted tamp', milkWorkflow: 'Manual and sequential', bestFor: 'Shared kitchens and preparation confidence' },
+            { name: 'Barista Pro', href: '/espresso-machine/breville-barista-pro-bes878/', priceClass: '$849.95 direct display Dec 9', quickDecision: 'Choose ThermoJet and an LCD after comparing live totals.', dimensions: '16.1 × 13.8 × 13.1 in (official W×D×H label)', heating: 'ThermoJet; claimed 3-second readiness', coffeeSetup: '30-step Baratza-burr grinder; manual tamp', milkWorkflow: 'Manual, quick transition, sequential', bestFor: 'One skilled user who values speed' },
+            { name: 'Barista Express', href: '/espresso-machine/breville-barista-express-bes870xl/', priceClass: 'Check direct price; Sept list $699.95', quickDecision: 'Own the puck preparation and compare live totals.', dimensions: '15.9 × 13.1 × 12.4 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '16-step grinder; manual distribution and tamp', milkWorkflow: 'Manual and sequential', bestFor: 'Lower-cost integrated learning' },
             { name: 'Bambino Plus + grinder', href: '/espresso-machine/breville-bambino/', priceClass: '$499.95 machine plus grinder', quickDecision: 'Put the convenience into milk and keep grinding modular.', dimensions: 'Official dimensions disputed; verify actual fit', heating: 'ThermoJet', coffeeSetup: 'Separate grinder; manual distribution and tamp', milkWorkflow: 'Automatic or manual; sequential', bestFor: 'Milk drinks and an upgradeable grinder' },
-          ], 'Prices and availability were checked on Breville US on September 15, 2026. Manufacturer-displayed dimensions are reproduced in their labeled order; confirm fit and the shipped bundle.')}
+          ], 'Express and Impress direct cart displays differed from September list references on December 9, 2026; Pro still displayed $849.95. Checkout terms were not verified. Confirm fit and the shipped bundle.')}
           <p>Tamping is teachable. Pay for assistance when different users, hand comfort or cleanup makes the lever valuable repeatedly, not from a vague fear of learning.</p>
         `,
       },
@@ -919,7 +919,7 @@ export const baristaExpressImpressReview: MachineReviewData = buildResearchRevie
       },
     ],
     sources: [
-      { id: 'bei-official', label: 'Breville US Barista Express Impress BES876 product page', href: 'https://www.breville.com/en-us/product/bes876', note: 'Current $799.95 price, availability, 25 settings, dose correction, assisted tamp, thermocoil, 54 mm system, accessories and displayed dimensions. Checked September 15, 2026.' },
+      { id: 'bei-official', label: 'Breville US Barista Express Impress BES876 product page', href: 'https://www.breville.com/en-us/product/bes876', note: '25 settings, dose correction, assisted tamp, thermocoil, 54 mm system, accessories and dimensions. September 15 $799.95 list reference; direct cart display differed when rechecked December 9, 2026. Checkout terms unverified.' },
       { id: 'bei-manual', label: 'Breville BES876 USCM instruction book (2026)', href: 'https://assets.breville.com/BES876/BES876_USCM_IB_F26_LR.pdf', note: 'Current 120 V operation, dose and tamp sequence, basket ranges, up-to-55-second heat indicator, 2 L tank, water and maintenance instructions.' },
       { id: 'bei-support', label: 'Breville BES876 product hub', href: 'https://www.breville.com/en-us/producthub/bes876', note: 'Official model documentation and support entry point; service speed and outcome are not established.' },
       { id: 'bei-warranty', label: 'Breville North American warranty terms', href: 'https://www.breville.com/en-us/support/warranty', note: 'General regional claim route. Confirm exact duration and eligibility with the offer.' },
@@ -937,7 +937,7 @@ export const baristaExpressImpressReview: MachineReviewData = buildResearchRevie
     ],
     finalTitle: 'Buy the Impress when shared consistency is worth more than raw speed',
     finalVerdict: [
-      'The Express Impress solves a concrete problem. It keeps grinding, dose feedback and tamping in one position, which can make a household routine cleaner and more repeatable. At $799.95 officially, the $100 Express premium is reasonable when several people will use that assistance.',
+      'The Express Impress solves a concrete problem. It keeps grinding, dose feedback and tamping in one position, which can make a household routine cleaner and more repeatable. The old $100 premium to Express came from September list prices; compare live totals before deciding what that assistance costs.',
       'Do not mistake assisted preparation for complete automation. You still dial the grinder, weigh or judge extraction and texture milk. If you want faster heating, choose the Pro. If you want automatic milk and grinder flexibility, choose the Bambino Plus route. The Impress wins only when the puck is the problem worth paying to simplify.',
     ],
   },
@@ -1023,14 +1023,14 @@ export const baristaExpressImpressReview: MachineReviewData = buildResearchRevie
       ], note: 'Official documentation controls current US identity when third-party descriptions conflict.',
     },
     {
-      id: 'value', score: 8.5, reason: 'The $100 official premium over Express is reasonable when it prevents waste and inconsistency, but it buys little for an already-skilled solo user.',
-      buyerMeaning: 'Strong shared-household value; compare the Pro closely when speed matters more than puck assistance.', evidenceStatus: 'Dated current price and workflow-based judgment',
+      id: 'value', score: 8.5, reason: 'The September $100 list premium over Express made sense when assistance prevented waste, but the live gap needs checking and it buys little for an already-skilled solo user.',
+      buyerMeaning: 'Strong shared-household value; compare the Pro closely when speed matters more than puck assistance.', evidenceStatus: 'Dated list reference; current checkout unverified; workflow-based judgment',
       sourceIds: ['bei-official', 'bei-serious', 'bei-wired', 'bei-owner-espresso'], deepDiveId: 'value', title: 'The premium must be earned by more than the first week',
       intro: ['A feature used by every household member can outperform a more technical feature used by none.'],
       evidence: [
-        { signal: '$799.95 official price', evidence: 'Listed for purchase on the check date.', decision: 'Use as a benchmark; current retailer sale may be lower.' },
-        { signal: '$100 over Express', evidence: 'Adds dose correction, assisted tamp and more grind settings.', decision: 'Good value when preparation inconsistency is recurring.' },
-        { signal: '$50 below Pro', evidence: 'Trades heater speed and LCD for puck assistance.', decision: 'Choose behavior, not the small price gap.' },
+        { signal: '$799.95 September list reference', evidence: 'Breville direct cart display differed on December 9, 2026; checkout terms unverified.', decision: 'Check the selected live total, not the old list reference.' },
+        { signal: 'Express comparison', evidence: 'Adds dose correction, assisted tamp and more grind settings; the September $100 gap is historical.', decision: 'Good value when preparation inconsistency is recurring and the live gap is acceptable.' },
+        { signal: 'Pro comparison', evidence: 'The September $50 gap is historical, not a current checkout quote.', decision: 'Choose heater speed or puck assistance by routine, then compare live totals.' },
         { signal: 'Complete starter kit', evidence: 'No immediate tamper, basket or jug purchase required.', decision: 'Add a scale before accessories.' },
       ], note: 'Promotional prices, tax, bundled coffee and color-specific availability are excluded from the score.',
     },
