@@ -1,5 +1,6 @@
 // Shared by the equipment guide library and the coffee blog.
 export const beanBuyingGuides = [
+  { slug: 'best-peets-coffee-beans-by-roast', title: 'Peet’s beans by roast and cup', topic: 'flavor' },
   { slug: 'best-espresso-beans-with-brew-recipes', title: 'Espresso beans with brew recipes', topic: 'brewer' },
   { slug: 'best-coffee-beans-for-espresso-and-drip', title: 'Beans for espresso and drip', topic: 'brewer' },
   { slug: 'best-coffee-beans-for-milk-drinks', title: 'Beans for milk drinks', topic: 'brewer' },
