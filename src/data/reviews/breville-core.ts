@@ -530,8 +530,8 @@ export const baristaProReview: MachineReviewData = buildResearchReview({
             { name: 'Barista Pro', href: '/espresso-machine/breville-barista-pro-bes878/', priceClass: '$849.95 official check', quickDecision: 'Choose speed, LCD feedback and 30 grinder steps.', dimensions: '16.1 × 13.8 × 13.1 in (official W×D×H label)', heating: 'ThermoJet; claimed 3-second readiness', coffeeSetup: '30-step Baratza-burr grinder; manual tamp', milkWorkflow: 'Manual and sequential; quick transition', bestFor: 'Hands-on users who dislike waiting' },
             { name: 'Barista Express', href: '/espresso-machine/breville-barista-express-bes870xl/', priceClass: '$699.95 official check', quickDecision: 'Save $150 and keep the analog pressure-gauge routine.', dimensions: '15.9 × 13.1 × 12.4 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '16-step integrated grinder; manual tamp', milkWorkflow: 'Manual and sequential', bestFor: 'A stable recipe and lower entry price' },
             { name: 'Barista Express Impress', href: '/espresso-machine/breville-barista-express-impress-bes876/', priceClass: '$799.95 official check', quickDecision: 'Choose dose correction and a lever-assisted tamp.', dimensions: '16.6 × 14.4 × 12.2 in (official W×D×H label)', heating: 'PID thermocoil', coffeeSetup: '25-step grinder; intelligent dose; assisted tamp', milkWorkflow: 'Manual and sequential', bestFor: 'Multiple users who want consistent puck preparation' },
-            { name: 'Breville Dual Boiler', href: '/espresso-machine/breville-dual-boiler-bes920xl/', priceClass: '$1,599.95; official page out of stock', quickDecision: 'Add a separate grinder for simultaneous steam and deeper control.', dimensions: '37.9 × 40.3 × 37.1 cm (official W×D×H label)', heating: 'Dual stainless boilers; heated group', coffeeSetup: 'Separate grinder; 58 mm manual preparation', milkWorkflow: 'Manual; simultaneous brew and steam', bestFor: 'Enthusiasts and repeated milk drinks' },
-          ], 'Prices and official availability were observed September 15, 2026. Dimensions are reproduced in the manufacturers’ displayed order; verify fit and the exact regional model.')}
+            { name: 'Breville Dual Boiler', href: '/espresso-machine/breville-dual-boiler-bes920xl/', priceClass: '$1,599.95; direct Add to cart shown Dec 9', quickDecision: 'Add a separate grinder for simultaneous steam and deeper control.', dimensions: '37.9 × 40.3 × 37.1 cm (official W×D×H label)', heating: 'Dual stainless boilers; heated group', coffeeSetup: 'Separate grinder; 58 mm manual preparation', milkWorkflow: 'Manual; simultaneous brew and steam', bestFor: 'Enthusiasts and repeated milk drinks' },
+          ], 'Other prices and availability were observed September 15, 2026; the Dual Boiler US listing was rechecked December 9, 2026. Dimensions are reproduced in the manufacturers’ displayed order; verify fit and the exact regional model.')}
           <p>One daily flat white favors Pro's pace. A drink queue favors Dual Boiler, while inconsistent household tamping favors Impress.</p>
         `,
       },
@@ -1038,7 +1038,7 @@ export const baristaExpressImpressReview: MachineReviewData = buildResearchRevie
 });
 
 // Canonical identity: Breville Dual Boiler BES920XL / CD-EM-000070.
-// Evidence packet checked 2026-09-15. This is a research-led assessment, not a Coffeedant hands-on test.
+// Original evidence packet checked 2026-09-15; US listing rechecked 2026-12-09. This is a research-led assessment, not a Coffeedant hands-on test.
 export const dualBoilerReview: MachineReviewData = buildResearchReview({
   slug: '/espresso-machine/breville-dual-boiler-bes920xl/',
   productId: 'CD-EM-000070',
@@ -1050,25 +1050,25 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
   title: 'Breville Dual Boiler BES920XL review: serious control without the traditional-machine ritual',
   description: 'A research-led Breville Dual Boiler BES920XL review covering espresso and steam performance, current US availability, ownership, maintenance, alternatives and long-term owner reports.',
   verdictLabel: 'Best for control per dollar, if support fits',
-  verdict: 'The Breville Dual Boiler offers the controls that matter to an ambitious home barista: separate brew and steam boilers, a heated group, adjustable temperature and pre-infusion, a 58 mm portafilter and simultaneous brewing and steaming. It is easier to program than many traditional prosumer machines, but its appliance-style construction, service model and current official US stock gap deserve as much attention as its impressive specification.',
+  verdict: 'The Breville Dual Boiler offers the controls that matter to an ambitious home barista: separate brew and steam boilers, a heated group, adjustable temperature and pre-infusion, a 58 mm portafilter and simultaneous brewing and steaming. It is easier to program than many traditional prosumer machines, but its appliance-style construction, service model and separate-grinder cost deserve as much attention as its impressive specification. Breville US displayed an add-to-cart route when checked December 9, 2026; confirm stock and delivery at checkout.',
   assessment: 'A remarkably capable dual boiler whose value depends on accepting Breville ownership rather than expecting a compact commercial machine.',
   image: 'images/products/breville-dual-boiler-bes920xl.jpg',
   imageAlt: 'Breville Dual Boiler BES920XL espresso machine with two boilers and pressure gauge',
   published: '2025-12-12',
-  updated: '2026-09-15',
-  authorNote: 'The Dual Boiler is easy to romanticize because the feature list is unusually complete. I gave equal weight to the daily control it provides and to the less glamorous questions of grinder cost, water, service access and what an out-of-stock official listing means for a buyer today.',
+  updated: '2026-12-09',
+  authorNote: 'The Dual Boiler is easy to romanticize because the feature list is unusually complete. I gave equal weight to the daily control it provides and to the less glamorous questions of grinder cost, water, service access and the terms behind a displayed US cart route.',
   basisDisclosure: 'This rating is an editorial judgment built from Breville\'s current US BES920 page and linked instruction book, official support routes, five independent hands-on sources, a direct comparative test, and three distinct owner-community pools. Coffeedant has not physically tested this unit. Measurements and longevity examples remain attributed, and owner reports are not converted into failure-rate claims.',
   price: {
     label: 'Breville US listed price',
     msrp: '$1,599.95',
-    typical: 'Official page showed out of stock with a Notify Me control',
+    typical: 'Breville US displayed Add to cart; confirm stock and delivery at checkout',
     currency: 'USD',
     numeric: '1599.95',
-    checked,
+    checked: 'December 9, 2026',
   },
   links: [
     { label: 'Check Amazon offer', href: 'https://amzn.to/3KWjc2c', note: 'Affiliate link · confirm BES920XL, voltage, seller and warranty', affiliate: true, primary: true },
-    { label: 'Check Breville availability', href: 'https://www.breville.com/en-us/product/bes920', note: 'Official US page · out of stock when checked' },
+    { label: 'Check Breville availability', href: 'https://www.breville.com/en-us/product/bes920', note: 'Official US page · Add to cart displayed December 9, 2026; confirm checkout' },
   ],
   facts: [
     { label: 'Machine type', value: 'Semi-automatic dual boiler' },
@@ -1081,7 +1081,7 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
   quickAnswers: [
     { question: 'Can it brew and steam at the same time?', answer: 'Yes. Separate brew and steam boilers are the central reason to buy it, especially when making several milk drinks.' },
     { question: 'Does it include a grinder?', answer: 'No. Budget for a capable espresso grinder and a scale. Grinder quality will influence the cup at least as much as many of the machine\'s advanced settings.' },
-    { question: 'Is the current US model in stock?', answer: 'Breville US listed the BES920 at $1,599.95 but showed Out of stock and Notify Me on September 15, 2026. Third-party stock, condition and seller terms can differ.' },
+    { question: 'Can I order the current US model?', answer: 'Breville US displayed the BES920 at $1,599.95 with an Add to cart route on December 9, 2026. Checkout stock, delivery and terms still need confirmation. Third-party condition and seller terms can differ.' },
     { question: 'Is it a commercial machine?', answer: 'No. It borrows dual-boiler control and a 58 mm format, but remains a domestic Breville appliance with its own parts, electronics and service path.' },
     { question: 'How long should it warm up?', answer: 'The current manual recommends using Auto Start about 15 minutes before use. Boiler readiness alone does not mean every metal part and cup is equally warm.' },
     { question: 'Should I modify it?', answer: 'Not on the strength of an owner thread. Internal hydraulic, pressure or electrical changes can create injury, damage and warranty risk. Use authorized support for faults.' },
@@ -1104,7 +1104,7 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
   ],
   cons: [
     'No grinder is included, so the real setup cost is materially higher than the machine price',
-    'Official US page was out of stock on the review date',
+    'The displayed cart route does not establish a delivery date or completed checkout',
     'Appliance-style internals and electronics make service planning more important than the steel exterior suggests',
     'Published US dimensions use centimeters in an unusual labeled order, so fit needs independent verification',
   ],
@@ -1116,7 +1116,7 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
   article: {
     methodology: `
       <p>This is a <strong>research-led review, not a Coffeedant hands-on test</strong>. Current identity and operation come from Breville's BES920 page, manual and support routes; five independent publishers add attributed use context.</p>
-      <p>Home-Barista, Reddit and Whirlpool owner pools span revisions, regions and maintenance histories, so they cannot establish a failure rate. Price and availability were checked September 15, 2026. Internal parts inventory, repair cost and representative lifespan remain unknown.</p>
+      <p>Home-Barista, Reddit and Whirlpool owner pools span revisions, regions and maintenance histories, so they cannot establish a failure rate. The US product listing was rechecked December 9, 2026; checkout stock and delivery were not verified. Internal parts inventory, repair cost and representative lifespan remain unknown.</p>
     `,
     sections: [
       {
@@ -1125,7 +1125,7 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
         title: 'The Dual Boiler gives you serious controls in a domestic appliance contract',
         html: `
           <p>The BES920XL combines separate brew and steam boilers, PID, a heated group, programmable pre-infusion, a 58 mm portafilter, gauge and flexible shot control with Breville's LCD and Auto Start. It is an approachable domestic interpretation of a prosumer workflow, not a traditional commercial machine at a discount.</p>
-          <p>Breville US still listed $1,599.95 on September 15, 2026, but showed <strong>Out of stock</strong>. That does not prove discontinuation, yet any third-party offer needs exact BES920XL identity, 120 V specification, condition, seller, returns and coverage confirmed. <a href="#bdb-official">[1]</a></p>
+          <p>Breville US displayed $1,599.95 and <strong>Add to cart</strong> on December 9, 2026. That is a direct buying route, though checkout stock and delivery remain unverified. Any third-party offer still needs exact BES920XL identity, 120 V specification, condition, seller, returns and coverage confirmed. <a href="#bdb-official">[1]</a></p>
           <p>A separate espresso grinder, scale, suitable water and space belong in the initial budget. The machine removes heating and sequencing limits for measured shots and simultaneous milk; it does not choose a recipe or rescue poor grinding.</p>
         `,
       },
@@ -1182,9 +1182,9 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
       {
         id: 'value',
         eyebrow: 'The real station cost',
-        title: 'The specification is excellent value, but an unavailable bargain is not a buying plan',
+        title: 'The specification is excellent value when the whole station fits',
         html: `
-          <p>The $1,599.95 listing puts adjustable pre-infusion, a heated group and simultaneous steam below many traditional dual boilers, but the official store lacked an add-to-cart route. Compare a live, verifiable offer rather than the list price alone.</p>
+          <p>The $1,599.95 Breville US listing puts adjustable pre-infusion, a heated group and simultaneous steam below many traditional dual boilers. Its Add to cart route returned on December 9, 2026, but confirm the delivered total and actual fulfillment before treating the displayed price as a completed purchase.</p>
           <p>Third-party new or refurbished stock needs correct US identity, condition, returns and written coverage; used stock needs a full hot demonstration. Imported units add voltage and support risk. Add grinder, scale, water and maintenance before comparing system totals.</p>
           <p>Lelit Elizabeth offers another compact programmable route, Profitec Pro 600 a more traditional ownership model, and Barista Pro a cheaper integrated but sequential station. The included BES920 baskets, jug and care tools are enough to start; delay optional portafilters and baskets until the baseline is repeatable.</p>
         `,
@@ -1196,11 +1196,11 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
         html: `
           <p>Two straight shots may benefit more from a better grinder; four cappuccinos can justify the second boiler; local mechanical service may favor a specialist platform.</p>
           ${comparisonTablesHtml('Breville Dual Boiler', [
-            { name: 'Breville Dual Boiler BES920XL', href: '/espresso-machine/breville-dual-boiler-bes920xl/', priceClass: '$1,599.95 listed; officially out of stock', quickDecision: 'Choose approachable brew control and simultaneous steam if a supported offer exists.', dimensions: '37.9 × 40.3 × 37.1 cm (official W×D×H label; verify)', heating: 'PID brew boiler, steam boiler and heated group', coffeeSetup: 'Separate grinder; 58 mm; adjustable temperature and pre-infusion', milkWorkflow: 'Manual three-hole wand; simultaneous', bestFor: 'Control-focused home users making milk-drink rounds' },
+            { name: 'Breville Dual Boiler BES920XL', href: '/espresso-machine/breville-dual-boiler-bes920xl/', priceClass: '$1,599.95 listed; direct Add to cart shown Dec 9', quickDecision: 'Choose approachable brew control and simultaneous steam after checking delivery and support.', dimensions: '37.9 × 40.3 × 37.1 cm (official W×D×H label; verify)', heating: 'PID brew boiler, steam boiler and heated group', coffeeSetup: 'Separate grinder; 58 mm; adjustable temperature and pre-infusion', milkWorkflow: 'Manual three-hole wand; simultaneous', bestFor: 'Control-focused home users making milk-drink rounds' },
             { name: 'Lelit Elizabeth', href: '/espresso-machine/lelit-elizabeth/', priceClass: 'Comparable compact dual-boiler class; live price varies', quickDecision: 'Compare dealer support, steam behavior and programming rather than badges.', dimensions: '32 × 38 × 38 cm commonly specified; verify region', heating: 'PID dual boiler with saturated group approach', coffeeSetup: 'Separate grinder; 58 mm; programmable pre-infusion functions', milkWorkflow: 'Manual; simultaneous', bestFor: 'Compact setup with specialist-dealer route' },
             { name: 'Profitec Pro 600', href: '/espresso-machine/profitec-pro-600/', priceClass: 'Higher traditional prosumer class', quickDecision: 'Pay more for an E61-style build and specialist ownership path.', dimensions: 'About 12 × 17.7 × 15.5 in; confirm current sheet', heating: 'PID dual boiler; E61 group', coffeeSetup: 'Separate grinder; 58 mm; manual lever workflow', milkWorkflow: 'Manual; simultaneous', bestFor: 'Buyers prioritizing traditional hardware and dealer service' },
             { name: 'Breville Barista Pro', href: '/espresso-machine/breville-barista-pro-bes878/', priceClass: '$849.95 official check, grinder included', quickDecision: 'Spend less on a complete fast station if milk queues and 58 mm are not priorities.', dimensions: '16.1 × 13.8 × 13.1 in (official W×D×H label)', heating: 'ThermoJet; sequential brew and steam', coffeeSetup: '30-step integrated grinder; 54 mm; manual tamp', milkWorkflow: 'Manual; sequential', bestFor: 'One or two quick drinks with fewer separate purchases' },
-          ], 'The Breville prices and availability state were checked September 15, 2026. Competitor price positions and dimensions vary by market and revision. Confirm the exact machine, voltage, dealer support and installation clearance before purchase.')}
+          ], 'The Breville US listing was rechecked December 9, 2026; checkout fulfillment was not verified. Competitor price positions and dimensions vary by market and revision. Confirm the exact machine, voltage, dealer support and installation clearance before purchase.')}
           <p>Choose BES920 when a capable grinder, simultaneous milk and an acceptable seller remedy all exist. Its settings reward measured learning but do not explain themselves or automate grind, dose or milk.</p>
         `,
       },
@@ -1252,7 +1252,7 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
         eyebrow: 'Questions before checkout',
         title: 'Breville Dual Boiler BES920XL FAQ',
         html: faqHtml([
-          { question: 'Is the Breville Dual Boiler discontinued?', answer: 'The US product page remained live at $1,599.95 on September 15, 2026, but showed Out of stock and Notify Me. That is not enough evidence to declare it discontinued. Ask Breville or an authorized seller about current supply.' },
+          { question: 'Is the Breville Dual Boiler discontinued?', answer: 'Breville US displayed an Add to cart route at $1,599.95 on December 9, 2026. That supports a current direct listing, though it does not establish future production or checkout fulfillment. Ask Breville about longer-term supply if it matters to your purchase.' },
           { question: 'Can it brew and steam simultaneously?', answer: 'Yes. It has separate brew and steam boilers, which is the main workflow advantage over Breville\'s single-heater Barista machines.' },
           { question: 'What grinder should I use?', answer: 'Use an espresso-capable grinder with sufficiently small adjustments and a dosing workflow that fits you. There is no single required model, but the grinder belongs in the initial budget.' },
           { question: 'Does it use a 58 mm portafilter?', answer: 'Yes. Breville specifies a 58 mm stainless-steel portafilter and currently supplies single- and dual-wall basket options.' },
@@ -1264,7 +1264,7 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
       },
     ],
     sources: [
-      { id: 'bdb-official', label: 'Breville US the Dual Boiler BES920 product page', href: 'https://www.breville.com/en-us/product/bes920', note: 'Current $1,599.95 listing, Out of stock state, dual boilers, 58 mm system, 22 g positioning, accessories and displayed dimensions. Checked September 15, 2026.' },
+      { id: 'bdb-official', label: 'Breville US the Dual Boiler BES920 product page', href: 'https://www.breville.com/en-us/product/bes920', note: '$1,599.95 listing and Add to cart display, dual boilers, 58 mm system, 22 g positioning, accessories and displayed dimensions. Listing rechecked December 9, 2026; checkout fulfillment unverified.' },
       { id: 'bdb-manual', label: 'Breville BES920 USCM instruction book', href: 'https://assets.breville.com/BES920/BES920_USCM_IB_Y23_LR.pdf', note: 'Manual currently linked by Breville: 2.5 L tank, 950 mL steam boiler, temperature range, Auto Start, hardness settings, pre-infusion, steam and care instructions.' },
       { id: 'bdb-support', label: 'Breville BES920 product hub', href: 'https://www.breville.com/en-us/producthub/bes920', note: 'Official manual, registration and support entry point. It does not establish current local turnaround.' },
       { id: 'bdb-warranty', label: 'Breville North American warranty terms', href: 'https://www.breville.com/en-us/support/warranty', note: 'General regional warranty framework. Exact BES920XL offer eligibility and duration must be confirmed.' },
@@ -1282,7 +1282,7 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
     finalTitle: 'Buy the Dual Boiler only as a complete, supported espresso system',
     finalVerdict: [
       'The BES920XL earns its reputation through genuinely useful control. Separate boilers, a heated group, adjustable temperature and pre-infusion, a 58 mm portafilter, Auto Start and simultaneous steam make ambitious home service easier without requiring a traditional-machine interface.',
-      'Its $1,599.95 official listing was out of stock when checked, and the grinder, water plan and service route belong in the decision. Find a verifiable US offer with terms you accept, pair it with a capable grinder and resist undocumented internal fixes. Under those conditions, the Dual Boiler remains one of Breville\'s strongest arguments for appliance-led espresso engineering.',
+      'Its $1,599.95 official listing showed Add to cart on December 9, 2026, while the grinder, water plan and service route still belong in the decision. Confirm checkout fulfillment and terms, pair it with a capable grinder and resist undocumented internal fixes. Under those conditions, the Dual Boiler remains one of Breville\'s strongest arguments for appliance-led espresso engineering.',
     ],
   },
   video: {
@@ -1368,13 +1368,13 @@ export const dualBoilerReview: MachineReviewData = buildResearchReview({
       ], note: 'A high feature score does not imply automation, grinder inclusion or universal need.',
     },
     {
-      id: 'value', score: 8.0, reason: 'The $1,599.95 official listing is technically aggressive, but current out-of-stock status, grinder cost and uncertain offer-specific support reduce practical value.',
-      buyerMeaning: 'Potentially excellent for an existing grinder owner who finds supported stock; a weak impulse buy from an unclear marketplace listing.', evidenceStatus: 'Dated official price and availability with whole-system judgment',
+      id: 'value', score: 8.0, reason: 'The $1,599.95 official listing is technically aggressive, but grinder cost, unverified checkout fulfillment and offer-specific support affect practical value.',
+      buyerMeaning: 'Potentially excellent for an existing grinder owner with a supported direct checkout; a weak impulse buy from an unclear marketplace listing.', evidenceStatus: 'Dated official price and add-to-cart display with whole-system judgment',
       sourceIds: ['bdb-official', 'bdb-warranty', 'bdb-parts', 'bdb-hb-review', 'bdb-gearlab'], deepDiveId: 'value', title: 'Value exists only when price, grinder and remedy are all real',
       intro: ['The listed machine price is one line in the cost of a durable espresso station.'],
       evidence: [
-        { signal: '$1,599.95 official listing', evidence: 'Breville US retained the price on September 15, 2026.', decision: 'Strong specification benchmark, not proof that stock can be purchased.' },
-        { signal: 'Out of stock / Notify Me', evidence: 'Official US page had no direct purchase state.', decision: 'Verify seller, condition, voltage and support before comparing price.' },
+        { signal: '$1,599.95 official listing', evidence: 'Breville US displayed the price on December 9, 2026.', decision: 'Strong specification benchmark; confirm the delivered checkout total.' },
+        { signal: 'Add to cart displayed', evidence: 'Official US page showed a direct cart route; fulfillment was not verified.', decision: 'Confirm delivery, returns and support before comparing offers.' },
         { signal: 'Separate grinder required', evidence: 'No grinder is part of the BES920 package.', decision: 'Budget and compare the complete system.' },
         { signal: 'Proprietary service route', evidence: 'Warranty and parts access depend on model, seller, region and current stock.', decision: 'A clear remedy can be worth more than the lowest offer.' },
       ], note: 'Tax, temporary promotions, used condition and unverified marketplace inventory are excluded.',
