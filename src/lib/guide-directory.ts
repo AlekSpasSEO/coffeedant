@@ -134,6 +134,7 @@ const comparisons: DirectoryGuide[] = [
 ];
 
 const beanSummaries: Record<typeof beanBuyingGuides[number]['slug'], string> = {
+  'best-peets-coffee-beans-by-roast': 'Choose among five exact Peet’s whole-bean blends by roast direction and the cup you actually make.',
   'best-espresso-beans-with-brew-recipes': 'Start with three coffees whose roasters publish an espresso dose and yield for the first shot.',
   'best-coffee-beans-for-espresso-and-drip': 'Choose a bag with a starting recipe for both a shot and a carafe.',
   'best-coffee-beans-for-milk-drinks': 'Find a regular or decaf coffee for lattes and cappuccinos using the roasters’ tasting notes and recipes.',

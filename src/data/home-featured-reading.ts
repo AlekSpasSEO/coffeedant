@@ -98,6 +98,11 @@ export const grinderBlogArticles: FeaturedRead[] = [
 
 export const beanBuyingFeatures: FeaturedRead[] = [
   {
+    path: '/coffee-beans/best-peets-coffee-beans-by-roast/',
+    title: 'Choose a Peet’s bag by the cup you want',
+    description: 'Compare bright, medium and dark whole-bean blends without treating roast labels as taste scores.',
+  },
+  {
     path: '/coffee-beans/best-coffee-beans-for-espresso-and-drip/',
     title: 'One bag for espresso and drip',
     description: 'Compare coffees with a starting recipe for both brewers and see how to adjust when you move from a shot to a carafe.',
