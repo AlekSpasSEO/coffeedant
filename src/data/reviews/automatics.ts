@@ -407,21 +407,21 @@ export const brevilleBaristaTouchReview: MachineReviewData = buildResearchReview
   title: 'Breville Barista Touch review: guided drinks, manual puck work',
   description: 'A research-led Breville Barista Touch BES880 review covering its touchscreen, 30-step grinder, Auto MilQ, espresso workflow, upkeep and current alternatives.',
   verdictLabel: 'Best for guided milk drinks',
-  verdict: 'The Barista Touch is a strong bridge between manual espresso and one-touch convenience. Its touchscreen, quick ThermoJet heater and automatic milk system make lattes approachable, but it still asks you to dose, distribute, tamp, move and clean a 54 mm portafilter. At $999.95, buy it when guided recipes and Auto MilQ will serve several users. If puck preparation is the chore you want removed, compare the Barista Touch Impress instead.',
+  verdict: 'The Barista Touch is a strong bridge between manual espresso and one-touch convenience. Its touchscreen, quick ThermoJet heater and automatic milk system make lattes approachable, but it still asks you to dose, distribute, tamp, move and clean a 54 mm portafilter. Check the live total and buy it when guided recipes and Auto MilQ will serve several users. If puck preparation is the chore you want removed, compare the Barista Touch Impress instead.',
   assessment: 'An approachable all-in-one for milk drinks whose screen guides the routine without turning it into bean-to-cup automation.',
   image: 'images/products/breville-barista-touch-bes880bss.png',
   imageAlt: 'Breville Barista Touch BES880 espresso machine with touchscreen and integrated grinder',
   published: '2025-10-02',
-  updated: '2026-11-10',
+  updated: '2026-12-09',
   authorNote: 'I focused on the gap between what the touchscreen suggests and what the machine actually automates. The Barista Touch can guide a beginner beautifully, but the quality of the espresso still depends on hands-on coffee preparation.',
   basisDisclosure: 'This is a research-led editorial assessment built from the current US BES880 product page, 2026 instruction book, support and parts routes, five independent hands-on perspectives, one five-year owner review and separate community discussions. Coffeedant has not physically tested this machine. External measurements and recipes remain attributed, and owner anecdotes are not defect-rate evidence.',
   price: {
     label: 'Breville US price',
-    msrp: '$999.95',
-    typical: 'Listed with an add-to-cart control; color and retailer promotions vary',
+    msrp: 'Check price',
+    typical: 'Direct cart display changed since the September list reference; confirm finish and checkout total',
     currency: 'USD',
-    numeric: '999.95',
-    checked,
+    numeric: '',
+    checked: 'December 9, 2026',
   },
   links: [
     { label: 'Check Amazon price', href: 'https://www.amazon.com/Breville-BES880BSS-Barista-Espresso-Stainless/dp/B078WMLXXG?th=1', note: 'Affiliate retailer · confirm BES880, color and seller', affiliate: true, primary: true },
@@ -441,7 +441,7 @@ export const brevilleBaristaTouchReview: MachineReviewData = buildResearchReview
     { question: 'Can it brew and steam together?', answer: 'No. The ThermoJet system handles coffee and milk sequentially. The transition is quick, but the two jobs do not overlap.' },
     { question: 'How automatic is the milk?', answer: 'Select temperature and texture, place the supplied jug on the sensor and start. The machine stops automatically; you still fill, position, pour, wipe and purge.' },
     { question: 'Does three-second heat-up mean a three-second drink?', answer: 'No. That is Breville\'s heater-readiness claim. Grinding, puck preparation, cup and portafilter warming, extraction, milk and cleanup take additional time.' },
-    { question: 'Is it current in the US?', answer: 'Yes. Breville listed the BES880 with an add-to-cart control at $999.95 on September 15, 2026.' },
+    { question: 'Is it current in the US?', answer: 'Breville showed an add-to-cart control on December 9, 2026. Confirm the selected finish and live checkout total.' },
   ],
   bestFor: [
     'A latte or cappuccino household that wants automatic milk and touchscreen guidance',
@@ -484,7 +484,7 @@ export const brevilleBaristaTouchReview: MachineReviewData = buildResearchReview
           <p>Breville markets the Barista Touch as an automatic espresso machine, but its physical workflow is assisted semi-automatic. The grinder deposits coffee into a 54 mm portafilter. A person settles the grounds, tamps, removes the dosing funnel, locks the portafilter into the group, starts the shot, then knocks out and rinses the basket. The screen tells you what happens next; it does not move the coffee through those steps.</p>
 
           <p>The current BES880 is also different from the Barista Touch Impress BES881. The Impress adds assisted dosing and a tamp lever, while this model leaves both distribution and tamping manual. The original Touch does include a dosing funnel, which reduces spill during grinding and puck preparation, but pressure and level still come from the user. Retailer titles sometimes omit the model number, so confirm BES880 on the offer.</p>
-          <p>At $999.95 on Breville's US page, the value is not merely the touchscreen. The package includes a current 30-setting grinder, ThermoJet heating, adjustable brew temperature, automatic milk, dedicated hot water, a 54 mm stainless-steel portafilter and a broad starter kit. It is a coordinated station. The cost also buys two appliance systems in one chassis, which narrows the upgrade path and makes service of either system a whole-machine concern. <a href="#bt-official">[1]</a></p>
+          <p>The value is not merely the touchscreen. The package includes a current 30-setting grinder, ThermoJet heating, adjustable brew temperature, automatic milk, dedicated hot water, a 54 mm stainless-steel portafilter and a broad starter kit. It is a coordinated station. The cost also buys two appliance systems in one chassis, which narrows the upgrade path and makes service of either system a whole-machine concern. Breville's direct cart display differed from its September list reference on December 9; verify the selected finish and checkout total. <a href="#bt-official">[1]</a></p>
 
         `,
       },
@@ -601,11 +601,11 @@ export const brevilleBaristaTouchReview: MachineReviewData = buildResearchReview
         html: `
 
           ${comparisonTablesHtml('Breville Barista Touch BES880', [
-            { name: 'Barista Touch BES880', href: '/espresso-machine/breville-barista-touch-bes880bss/', priceClass: '$999.95 official check', quickDecision: 'Choose screen guidance and automatic milk while keeping manual puck control.', dimensions: '15.7 × 12.6 × 12.4 in (official W×D×H label)', heating: 'ThermoJet with PID; sequential', coffeeSetup: '30-step grinder; manual distribution and tamp', milkWorkflow: 'Auto MilQ or manual steam', bestFor: 'Guided lattes for a shared household' },
+            { name: 'Barista Touch BES880', href: '/espresso-machine/breville-barista-touch-bes880bss/', priceClass: 'Check live price', quickDecision: 'Choose screen guidance and automatic milk while keeping manual puck control.', dimensions: '15.7 × 12.6 × 12.4 in (official W×D×H label)', heating: 'ThermoJet with PID; sequential', coffeeSetup: '30-step grinder; manual distribution and tamp', milkWorkflow: 'Auto MilQ or manual steam', bestFor: 'Guided lattes for a shared household' },
             { name: 'Barista Touch Impress BES881', href: '/espresso-machine/breville-barista-touch-impress-bes881/', priceClass: 'Higher current tier', quickDecision: 'Pay to reduce dose and tamp inconsistency.', dimensions: 'Check current BES881 page', heating: 'ThermoJet; sequential', coffeeSetup: 'Integrated grinder with intelligent dosing and assisted tamp', milkWorkflow: 'Auto MilQ or manual', bestFor: 'Users who want less puck-prep technique' },
             { name: 'Barista Pro BES878', href: '/espresso-machine/breville-barista-pro-bes878/', priceClass: '$849.95 official check', quickDecision: 'Save money and steam manually while keeping speed and grinder range.', dimensions: '16.1 × 13.8 × 13.1 in (official W×D×H label)', heating: 'ThermoJet; sequential', coffeeSetup: '30-step grinder; manual distribution and tamp', milkWorkflow: 'Manual steam wand', bestFor: 'A hands-on owner who does not need touch recipes' },
             { name: 'Oracle Touch BES990', href: '/espresso-machine/breville-oracle-touch-bes990/', priceClass: 'Discontinued; secondary-market pricing', quickDecision: 'Choose only with a strong remedy when 58 mm auto tamp and simultaneous steam matter.', dimensions: '16.2 × 15.2 × 14.4 in (official W×D×H label)', heating: 'Dual boiler with heated group', coffeeSetup: '45-step grinder; automatic dose and tamp', milkWorkflow: 'Auto MilQ; simultaneous capability', bestFor: 'Faster automated portafilter service' },
-            { name: 'Bambino Plus + grinder', href: '/espresso-machine/breville-bambino/', priceClass: '$499.95 machine plus grinder', quickDecision: 'Separate the grinder while retaining automatic milk.', dimensions: 'Compact brewer plus chosen grinder', heating: 'ThermoJet; sequential', coffeeSetup: 'Separate grinder; manual puck preparation', milkWorkflow: 'Automatic or manual', bestFor: 'Upgrade flexibility and a smaller brewer' },
+            { name: 'Bambino Plus + grinder', href: '/espresso-machine/breville-bambino/', priceClass: 'Check machine and grinder totals', quickDecision: 'Separate the grinder while retaining automatic milk.', dimensions: 'Compact brewer plus chosen grinder', heating: 'ThermoJet; sequential', coffeeSetup: 'Separate grinder; manual puck preparation', milkWorkflow: 'Automatic or manual', bestFor: 'Upgrade flexibility and a smaller brewer' },
           ], 'Official prices, lifecycle and manufacturer dimensions were checked September 15, 2026. Retail promotions and dimensions by color or regional model can change; confirm the exact offer.')}
           <p>The right step depends on the repeated annoyance. If milk technique is the problem, BES880 solves it. If inconsistent tamping or countertop grounds are the problem, Touch Impress goes farther. If automatic milk is unnecessary, Pro can preserve much of the coffee hardware for less. If several drinks must move quickly, a dual-boiler Oracle-class machine changes cadence, but current support and product lifecycle matter more than a tempting used price.</p>
         `,
@@ -613,9 +613,9 @@ export const brevilleBaristaTouchReview: MachineReviewData = buildResearchReview
       {
         id: 'value',
         eyebrow: 'The complete budget',
-        title: 'A thousand dollars makes sense only when the integrated workflow stays intact',
+        title: 'The live price makes sense only when the integrated workflow stays intact',
         html: `
-          <p>Breville US showed $999.95 with an add-to-cart control on September 15, 2026. That is the price reference for this review, not a claim about every color or retailer promotion. Confirm BES880 rather than Touch Impress, plus seller, return terms, bundle and accessories before comparing a lower offer. <a href="#bt-official">[1]</a></p>
+          <p>Breville US showed a $999.95 list reference on September 15, 2026, but its direct cart display differed on December 9. Treat the older amount as historical. Confirm BES880 rather than Touch Impress, plus selected finish, checkout total, seller, return terms, bundle and accessories before comparing offers. <a href="#bt-official">[1]</a></p>
 
 
           <p>The value weakens sharply if a separate grinder arrives immediately. The brewer can accept coffee from one, but the built-in hopper and burrs still occupy the machine. Buyers already curious about single dosing, frequent bean changes or lighter-roast adjustment should price a Bambino Plus, Dual Boiler or another grinder-free machine with the grinder they actually want.</p>
@@ -649,12 +649,12 @@ export const brevilleBaristaTouchReview: MachineReviewData = buildResearchReview
           { question: 'Does Auto MilQ work with oat milk?', answer: 'The interface includes settings intended for several milk types, including oat. Results still vary by formula, fill level and chosen texture, so repeat one product while learning.' },
           { question: 'Should I use the dual-wall basket?', answer: 'Use it for suitable preground or older coffee when added basket restriction helps. Use the single-wall basket with fresh beans when you want the puck and grinder to control the shot.' },
           { question: 'How often should the water filter be changed?', answer: 'The 2026 manual recommends after three months or 10.6 US gallons / 40 liters, while water quality and use remain relevant. Follow the matching regional manual.' },
-          { question: 'Is the Barista Touch worth $999.95?', answer: 'It can be when screen guidance and automatic milk serve several users and the integrated grinder remains your grinder. It is poor value if you immediately replace the grinder or expected one-touch bean-to-cup coffee.' },
+          { question: 'Is the Barista Touch worth its current price?', answer: 'It can be when screen guidance and automatic milk serve several users and the integrated grinder remains your grinder. Check the live total; it is poor value if you immediately replace the grinder or expected one-touch bean-to-cup coffee.' },
         ]),
       },
     ],
     sources: [
-      { id: 'bt-official', label: 'Breville US Barista Touch BES880 product page', href: 'https://www.breville.com/en-us/product/bes880', note: 'Current identity, $999.95 price, 30-setting grinder, 54 mm system, Auto MilQ range, profiles, accessories and manufacturer dimensions. Checked September 15, 2026.' },
+      { id: 'bt-official', label: 'Breville US Barista Touch BES880 product page', href: 'https://www.breville.com/en-us/product/bes880', note: 'Current identity, 30-setting grinder, 54 mm system, Auto MilQ range, profiles, accessories and manufacturer dimensions. September $999.95 list reference differed from the December 9, 2026 direct cart display; finish and checkout terms unverified.' },
       { id: 'bt-manual', label: 'Breville BES880 USCM instruction book (2026)', href: 'https://assets.breville.com/BES880/BES880_USCM_IB_AB26_LR.pdf', note: 'Model-matched setup, operation, water-filter, grinder, cleaning and descaling instructions.' },
       { id: 'bt-support', label: 'Breville BES880 product hub', href: 'https://www.breville.com/en-us/producthub/bes880', note: 'Official tutorials, documentation, registration and support route. Response time and repair cost were not established.' },
       { id: 'bt-warranty', label: 'Breville North American warranty terms', href: 'https://www.breville.com/en-us/support/warranty', note: 'Current general claim route and terms. Exact unit coverage must be confirmed for purchase, seller and region.' },
@@ -673,7 +673,7 @@ export const brevilleBaristaTouchReview: MachineReviewData = buildResearchReview
     finalTitle: 'The final verdict',
     finalVerdict: [
       'Buy the BES880 when a touchscreen and automatic milk help several people make good, repeatable lattes while one person is willing to learn dosing, distribution and tamping. The fast heater and current 30-setting grinder create a coherent all-in-one station.',
-      'Skip it when you want one-touch bean-to-cup coffee, simultaneous brewing and steaming, or a grinder that can be upgraded independently. At the $999.95 official price checked September 15, 2026, compare the Barista Touch Impress for puck help and the Bambino Plus route for grinder flexibility before deciding.',
+      'Skip it when you want one-touch bean-to-cup coffee, simultaneous brewing and steaming, or a grinder that can be upgraded independently. Compare current totals for the Barista Touch Impress and the Bambino Plus route before deciding.',
     ],
   },
   video: {
@@ -772,14 +772,14 @@ export const brevilleBaristaTouchReview: MachineReviewData = buildResearchReview
     },
     {
       id: 'value', score: 7.7,
-      reason: 'The complete station is useful at $999.95 when milk automation and profiles are used, but poor when the grinder or screen is quickly bypassed.',
+      reason: 'The complete station can justify its live price when milk automation and profiles are used, but offers poor value when the grinder or screen is quickly bypassed.',
       buyerMeaning: 'Value comes from sustained workflow fit, not from counting integrated components.',
       evidenceStatus: 'Dated official price with alternatives and ownership cost',
       sourceIds: ['bt-official', 'bt-foodwine', 'bt-homecoffee', 'bt-coffeekev'],
       deepDiveId: 'value', title: 'When the integrated station earns a thousand-dollar price',
       intro: ['The Touch can replace several separate purchases. It can also leave an unused grinder and screen when the owner outgrows its workflow.'],
       evidence: [
-        { signal: 'Official price', evidence: '$999.95 on Breville US on September 15, 2026.', decision: 'Compare Touch Impress, Pro and a Bambino-plus-grinder station at live prices.' },
+        { signal: 'Official price', evidence: 'September $999.95 list reference; December 9 direct cart display differed.', decision: 'Compare Touch Impress, Pro and a Bambino-plus-grinder station at live checkout totals.' },
         { signal: 'Included kit', evidence: 'Portafilter, four baskets, funnel, jug, tamper, filter pieces and cleaning tools are included.', decision: 'Add a scale and coffee before buying upgrades.' },
       ],
       diagnosis: [
