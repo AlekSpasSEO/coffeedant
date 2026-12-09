@@ -75,8 +75,8 @@ for (const route of migratedLegacyPaths) {
   const scopeNodes = scopes.flatMap((scope) => descendants(scope, []));
   const imageCounts = articles.map((article) => {
     const images = descendants(article, []).filter((node) => node.tagName === 'img' && !isAmazonBannerImage(node));
-    // Brand cards on home and the espresso hub have one identity mark in addition to product images.
-    const isDirectoryCard = ['/', '/espresso-machine/'].includes(route) && hasClass(article.parentNode, 'brand-card')
+    // Brand cards on home and the machine/grinder hubs have one identity mark in addition to product images.
+    const isDirectoryCard = ['/', '/espresso-machine/', '/grinder/'].includes(route) && hasClass(article.parentNode, 'brand-card')
       && ['home-brand-list', 'home-grinder-brand-list'].includes(attribute(article.parentNode.parentNode, 'id'));
     const hasBrandMark = isDirectoryCard && images.some((image) => hasClass(image.parentNode, 'maker-mark')
       && /\/images\/brand-marks\//.test(attribute(image, 'src')));
