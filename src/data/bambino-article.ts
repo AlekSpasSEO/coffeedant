@@ -94,7 +94,7 @@ export const bambinoArticle: ResearchArticle = {
       eyebrow: 'Value',
       title: 'Judge the machine inside the full setup budget',
       html: `
-        <p>Breville US displayed the Bambino Plus at <strong>$499.95 on September 25, 2026</strong>. The standard Bambino was $299.95 at the same check. These are dated manufacturer prices, not automatically refreshed offers. A separate grinder, scale, coffee, and care supplies belong in the first-year budget.</p>
+        <p>Breville US displayed a <strong>$499.95 list reference on September 25, 2026</strong>, but its BES500 page showed a different cart price on December 9. The standard Bambino was $299.95 at the September check; that is not a current comparison. Check the selected finish and both live checkout totals before deciding what milk automation costs you. A separate grinder, scale, coffee, and care supplies belong in the first-year budget.</p>
         <div class="review-table-wrap" role="region" aria-label="Quick alternative comparison" tabindex="0"><table class="review-table"><caption>Choose by the work you want to keep</caption><thead><tr><th scope="col">Option</th><th scope="col">Best reason to choose it</th><th scope="col">Main compromise</th></tr></thead><tbody>
           <tr><th scope="row">Bambino Plus BES500</th><td data-label="Best reason">Automatic milk with a separate grinder</td><td data-label="Compromise">Highest machine price in this family</td></tr>
           <tr><th scope="row">Bambino BES450</th><td data-label="Best reason">More budget left for the grinder</td><td data-label="Compromise">Manual milk only</td></tr>
@@ -162,7 +162,7 @@ export const bambinoArticle: ResearchArticle = {
     },
   ],
   sources: [
-    { id: 'source-breville-plus', label: '[1] Breville US: Bambino Plus BES500', href: 'https://www.breville.com/en-us/product/bes500', note: 'Official US features, included equipment, and $499.95 displayed price. Checked September 25, 2026; the dimension-axis disagreement remains unresolved.' },
+    { id: 'source-breville-plus', label: '[1] Breville US: Bambino Plus BES500', href: 'https://www.breville.com/en-us/product/bes500', note: 'Official US features and included equipment. September 25 list reference was $499.95; direct page showed a different cart price December 9, 2026. Finish, checkout total, terms and expiry were not established; the dimension-axis disagreement remains unresolved.' },
     { id: 'source-plus-manual', label: '[2] Breville BES500 US/Canada/Mexico manual', href: 'https://assets.breville.com/BES500/BES500_USCM_IB_Y25_LR.pdf', note: 'Current product-linked booklet covering baskets, dose range, controls, milk, water, cleaning, and maintenance. Cleaning and descaling instructions rechecked October 13, 2026.' },
     { id: 'source-plus-support', label: '[3] Breville BES500 support hub', href: 'https://www.breville.com/en-us/producthub/bes500', note: 'Official setup, extraction, cleaning, manual, support, warranty, and parts route. Checked September 25, 2026.' },
     { id: 'source-breville-warranty', label: '[4] Breville North American warranty terms', href: 'https://www.breville.com/en-us/support/warranty', note: 'Official claim route and terms. Checked September 25, 2026; exact BES500 duration was not established.' },
