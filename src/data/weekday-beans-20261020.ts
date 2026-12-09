@@ -46,7 +46,7 @@ const beans: Bean[] = [
       'Geometry earns consideration for two documented brew pathways and unusually clear component-change disclosure. If you only make a large chocolate-led latte, paying for a floral blend and then masking it in milk may be poor fit regardless of the displayed bag price.'
     ],
     compare:[
-      'Onyx Southern Weather has a more moderate roast and milk-chocolate brief; Onyx Monarch is darker and explicitly aimed at larger milk drinks. Geometry is the light, tea-and-fruit branch of that family. These are product-positioning differences, not a shared Coffeedant tasting ranking. [1] [7]',
+      'Onyx Southern Weather has a more moderate roast and milk-chocolate brief, and Onyx now publishes filter and espresso starts for it too. Monarch is darker and explicitly aimed at larger milk drinks. Geometry is the light, tea-and-fruit branch, not the only two-method option. These are product-positioning differences, not a shared Coffeedant tasting ranking. [1] [7]',
       'Counter Culture Apollo is another floral/citrus direction with its own rotating components. Read its full review if that flavor target matters more than Onyx’s published Geometry espresso and cone recipes.'
     ],
     independent:{title:'Leaf & Grain Society: Geometry sample account',url:'https://www.leafngrainsociety.com/pairings/onyx-geometery-a-f1-car-kind-of-coffee/',note:'Older personal sample impression; date and extraction do not verify a current bag.'},
@@ -60,9 +60,9 @@ const beans: Bean[] = [
     roast:'Moderate; Onyx lists ground Agtron 123', origin:'Honduras, Colombia and Ethiopia; rotating microlots', process:'Washed', variety:'Mixed; exact lots rotate',
     notes:'milk chocolate, plum, candied walnuts, juicy citrus finish', sizes:'10 oz whole bean shown; verify other live selectors', price:'Check current 10 oz price',
     hook:'a moderate washed blend for a chocolate-and-citrus filter cup',
-    verdict:'Southern Weather suits a buyer seeking a moderate Onyx blend with chocolate and nut cues plus a citrus finish. Its official page foregrounds filter brewing, while Fellow publishes a separate espresso starting recipe for a sampled bag. That makes espresso plausible, but neither source establishes the taste of a future lot or a universal milk-drink winner.',
+    verdict:'Southern Weather suits a buyer seeking a moderate Onyx blend with chocolate and nut cues plus a citrus finish. Onyx prefers filter for this blend but now publishes its own espresso start too. Those separate guides make a two-method trial more concrete; neither establishes the taste of a future lot or a universal milk-drink winner.',
     best:['A balanced filter brief with chocolate and fruit','A moderate Onyx roast instead of Geometry’s lighter direction','Someone willing to check a changing component panel'],
-    skip:['You require one fixed origin or variety','You want a heavy, fruit-free dark roast','You need a verified current espresso recipe from Onyx itself'],
+    skip:['You require one fixed origin or variety','You want a heavy, fruit-free dark roast','You need an espresso result without dialing the delivered bag'],
     identity:[
       'Onyx lists Honduras, Colombia and Ethiopia for the current Southern Weather blend, with washed processing and mixed varieties. It calls the roast “moderate” and gives ground Agtron 123. The microlots rotate, so these are the checked page’s current broad origins rather than a permanent farm recipe. [1]',
       'Southern Weather whole bean should not be confused with Onyx’s instant coffee of the same name. The instant version is a separately processed soluble product and does not supply evidence for whole-bean price, extraction or freshness. The official whole-bean bag photograph identifies the line only. [1]'
@@ -81,10 +81,10 @@ const beans: Bean[] = [
     ],
     value:[
       'The accessible store showed variant and location-dependent purchase context. We could not establish a reliable US delivered total, so no price or discount is claimed here. Confirm the selected whole-bean size, shipping, stock and current checkout before comparing it with a different roaster’s 12 oz bag. [1]',
-      'Its practical value lies in the moderate roast and documented filter focus. If espresso is your only use, a product with a current roaster-published shot recipe may remove more uncertainty; Onyx Geometry provides one but has a much lighter flavor brief.'
+      'Its practical value lies in the moderate roast and filter-first profile, now with a separate Onyx espresso starting recipe. If espresso is your only use, compare that recipe and flavor brief with Geometry’s lighter route; neither removes the need to dial the delivered bag.'
     ],
     compare:[
-      'Geometry is a lighter washed Colombia/Ethiopia blend with explicit filter and espresso starts. Monarch leans darker and has an Onyx milk-drink rationale. Southern Weather occupies the moderate, filter-first space with chocolate, nuts and fruit in its roaster description. [1] [7]',
+      'Geometry is a lighter washed Colombia/Ethiopia blend with its own filter and espresso starts. Monarch leans darker and has an Onyx milk-drink rationale. Southern Weather also has two roaster-published starts, but its moderate, filter-preferred profile leads with chocolate, nuts and citrus. [1] [7]',
       'Stumptown Holler Mountain is another daily filter option with its own flavor and availability record. Compare current bag size and roast dates rather than treating a years-old tasting post as the same lot.'
     ],
     independent:{title:'What The Froth: Onyx blend home tasting',url:'https://whatthefroth.com/onyx-coffee-lab/',note:'Older first-person Southern Weather/Tropical Weather comparison; not current-lot evidence.'},
@@ -222,10 +222,10 @@ const reviews: BeanReviewData[] = beans.map((r) => ({
   description:`Research-led US review of ${r.roaster} ${r.coffee}: exact whole-bean identity, attributed flavor, brewing role, freshness and buying limits.`,
   image:r.image, imageAlt:`Official ${r.roaster} ${r.coffee} whole-bean bag`,
   imageCredit:`Official ${r.roaster} product image for identification. Packaging is not proof of current contents or a Coffeedant tasting photo.`,
-  imageSource:r.official, published:date, updated:date, market:'United States', price:r.price,
+  imageSource:r.official, published:date, updated:['CD-BN-000021','CD-BN-000022'].includes(r.id) ? '2026-12-09' : date, market:'United States', price:r.price,
   priceChecked:'October 20, 2026', officialUrl:r.official, verdict:r.verdict,
   bestFor:r.best, skipIf:r.skip,
-  authorNote:'I checked the exact US-facing product listing, independent sample context and owner accounts on October 20, 2026. I have not bought, brewed or tasted this bag.',
+  authorNote:r.id === 'CD-BN-000022' ? 'I checked the exact US-facing product listing, independent sample context and owner accounts on October 20, 2026, then rechecked Onyx’s filter and espresso guides on December 9. I have not bought, brewed or tasted this bag.' : r.id === 'CD-BN-000021' ? 'I checked the exact US-facing product listing, independent sample context and owner accounts on October 20, 2026, then rechecked Onyx’s method support for the Southern Weather comparison on December 9. I have not bought, brewed or tasted this bag.' : 'I checked the exact US-facing product listing, independent sample context and owner accounts on October 20, 2026. I have not bought, brewed or tasted this bag.',
   facts:[
     {label:'Identity',value:`${r.roaster} ${r.coffee}, whole-bean option`},
     {label:'Roast',value:r.roast}, {label:'Roaster notes',value:`${r.notes}; not Coffeedant tasting`},
@@ -251,7 +251,7 @@ const reviews: BeanReviewData[] = beans.map((r) => ({
     {question:`Can I use ${r.coffee} for espresso?`,answer:r.brew[0].replace(/ \[\d+\]/g,'')},
   ],
   sources:[
-    {id:'s1',title:`${r.roaster}: ${r.coffee} product listing`,href:r.official,note:'Exact identity, current roast, notes, origin scope, formats and any seller price or stock ambiguity.',checked:date},
+    {id:'s1',title:`${r.roaster}: ${r.coffee} product listing`,href:r.official,note:'Exact identity, current roast, notes, origin scope, formats and any seller price or stock ambiguity.',checked:['CD-BN-000021','CD-BN-000022'].includes(r.id) ? '2026-12-09' : date},
     {id:'s2',title:r.method.title,href:r.method.url,note:r.method.note,checked:date},
     {id:'s3',title:r.independent.title,href:r.independent.url,note:r.independent.note,checked:date},
     {id:'s4',title:r.owner.title,href:r.owner.url,note:r.owner.note,checked:date,community:true},
@@ -261,7 +261,7 @@ const reviews: BeanReviewData[] = beans.map((r) => ({
   ],
   methodology:[
     'This is a research-led US assessment of the exact whole-bean product. The current roaster listing controls identity and attributed notes. Independent samples and owner anecdotes are limited by their date, bag and recipe. Coffeedant has not bought, brewed, tasted, measured or photographed this coffee and assigns no numeric sensory score.',
-    'Sources were checked October 20, 2026. Check the delivered roast date, component panel, stock, exact size and checkout total. A package note is a starting expectation rather than a measured result.'
+    ['CD-BN-000021','CD-BN-000022'].includes(r.id) ? 'The original evidence packet was checked October 20, 2026; Onyx’s current product and method panel was rechecked December 9. Check the delivered roast date, component panel, stock, exact size and checkout total. A roaster recipe is a starting point rather than a measured Coffeedant result.' : 'Sources were checked October 20, 2026. Check the delivered roast date, component panel, stock, exact size and checkout total. A package note is a starting expectation rather than a measured result.'
   ],
   finalTitle:`Buy ${r.coffee} for its documented role`,
   finalVerdict:`${r.verdict} Start with a smaller whole-bean pack and let the delivered bag and your repeatable recipe decide any larger order.`
