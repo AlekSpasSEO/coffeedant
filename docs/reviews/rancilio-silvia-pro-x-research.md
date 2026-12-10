@@ -6,6 +6,15 @@
 - Research date: September 25, 2026
 - Method: research-led. Coffeedant did not possess, operate, measure, taste from, photograph, repair or service this machine.
 
+## December 10 buyer questions
+
+The December 10, 2026 update covers the stainless North American model sold on Amazon US under ASIN B09MV4KTXH. The buying link uses the existing exact-product mapping and lets the seller show the current price.
+
+The December 3 US Google Ads Keyword Planner export covers November 2025–October 2026. It lists 3,600 monthly searches for the model name and 40 for the dimensions query. Search Console, November 11–December 8, put the exact review query at position 10.6 in the US. Worldwide queries for this URL also included warm-up time and a comparison with the Breville Dual Boiler.
+
+- For the first shot, the January 2026 manual recommends allowing 15–20 minutes after startup. Kaffeemacher measured its espresso-only setup with steam off and a portafilter flush, and reported a separate window with steam enabled for cappuccino. [Rancilio manual, page 22](https://www.ranciliogroupna.com/wp-content/uploads/2026/03/Manual-User-Silvia-Pro-X-2026-01.pdf#page=22) · [Kaffeemacher’s measurements](https://kaffeemacher.de/en/blogs/coffee-knowledge/rancilio-silvia-pro)
+- For milk, Whole Latte Love’s 15 seconds applies to five ounces of refrigerated milk heated to 140°F. Seattle Coffee Gear’s five-year account supplies context for larger drinks. Neither source timed an entire two-drink breakfast. [Whole Latte Love](https://www.wholelattelove.com/blogs/reviews/rancilio-silvia-pro-x-review-1) · [Seattle Coffee Gear](https://www.seattlecoffeegear.com/blogs/scg-blog/crew-review-rancilio-silvia-pro-x)
+
 ## Identity boundary
 
 The current North American factory page, September 2024 spec sheet and January 2026 user manual define the scored product. It is a reservoir-fed dual-boiler semi-automatic with an insulated 0.3 L brass coffee boiler, 1 L steam boiler, one PID controller per boiler, 58 mm commercial-style brass group, pressure gauge, automatic shot timer and adjustable zero-to-six-second ambient-pressure soft infusion.

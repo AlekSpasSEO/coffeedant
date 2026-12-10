@@ -23,6 +23,7 @@ export type ReviewBuyingGuide = {
   officialPhotos: string;
   videoIntro: string;
   actionLabel?: string;
+  leadWithAmazon?: boolean;
   setupLabel?: string;
   heroPhoto?: { width: number; height: number; caption: string };
   navigation?: { id: string; label: string }[];
@@ -60,6 +61,12 @@ export const reviewBuyingGuides: Partial<Record<string, ReviewBuyingGuide>> = {
   },
   [proXPath]: {
     otherPath: silviaPath, otherName: rancilioModels[silviaPath].name, officialPhotos: rancilioModels[proXPath].official,
+    leadWithAmazon: true,
+    navigation: [
+      { id: 'espresso', label: 'Warm-up & espresso' }, { id: 'milk', label: 'Milk drinks' },
+      { id: 'comparisons', label: 'Alternatives' }, { id: 'setup', label: 'Counter fit' },
+      { id: 'ownership', label: 'Care' }, { id: 'verdict', label: 'Where to buy' },
+    ],
     videoIntro: 'Seattle Coffee Gear demonstrates the Pro X controls and drink workflow in its retailer review.',
   },
   [unoPath]: {

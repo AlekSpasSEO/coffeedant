@@ -175,7 +175,7 @@ const schema = {
       <span aria-current="page">{review.model}</span>
     </nav>
     {guide
-      ? <BuyingGuideSummary review={review} guide={guide} aliases={anchorAliases} />
+      ? <BuyingGuideSummary review={reviewWithPurchaseLinks} guide={guide} aliases={anchorAliases} />
       : <ReviewSummary review={reviewWithPurchaseLinks} anchorAliases={anchorAliases} showMachineFinder={reviewRoute.family === 'espresso-machine'} />}
     {!compact && <section class="quick-answer-panel" aria-labelledby="quick-answer-title">
       <header class="quick-answer-heading"><p class="review-overline">At a glance</p><h2 id="quick-answer-title">Before you choose</h2></header>

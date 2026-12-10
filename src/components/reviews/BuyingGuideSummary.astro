@@ -10,6 +10,7 @@ const { review, guide, aliases } = Astro.props as {
   aliases: Record<string, string[]>;
 };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const amazonLink = review.links.find(link => link.retailer === 'Amazon' && link.affiliate && link.exactProduct);
 const updated = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(review.updated));
 ---
 <header class="review-summary buying-guide-hero buying-guide-review-hero" id="summary">
@@ -19,11 +20,23 @@ const updated = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short
     <h1 id="review-title">{review.title}</h1>
     <p class="buying-guide-byline">By <a href={`${base}/about/`}>{review.author.name}</a> · Updated <time datetime={review.updated}>{updated}</time></p>
     <p class="buying-guide-verdict">{review.verdict}</p>
-    <ReviewMatchups path={review.slug} />
-    <div class="buying-guide-actions">
-      <a class="buying-guide-button" href="#verdict">{guide.actionLabel ?? 'See where to buy'}</a>
-      <a href={`${base}${guide.otherPath}`}>Read the {guide.otherName} review <span aria-hidden="true">→</span></a>
-    </div>
+    {guide.leadWithAmazon ? (
+      <>
+        {amazonLink && <p id="amazon-disclosure" class="buying-guide-disclosure" data-us-review-buying>As an Amazon Associate, Coffeedant earns from qualifying purchases.</p>}
+        <div class="buying-guide-actions">
+          {amazonLink && <a class="buying-guide-button" href={amazonLink.href} rel="sponsored nofollow" aria-describedby="amazon-disclosure" data-us-review-buying>{amazonLink.label}</a>}
+          <a href="#verdict">Seller and warranty details</a>
+        </div>
+      </>
+    ) : (
+      <>
+        <ReviewMatchups path={review.slug} />
+        <div class="buying-guide-actions">
+          <a class="buying-guide-button" href="#verdict">{guide.actionLabel ?? 'See where to buy'}</a>
+          <a href={`${base}${guide.otherPath}`}>Read the {guide.otherName} review <span aria-hidden="true">→</span></a>
+        </div>
+      </>
+    )}
   </div>
   <figure class="buying-guide-figure">
     <img class="review-product-image" src={`${base}/${review.image}`} width={guide.heroPhoto?.width ?? 1200} height={guide.heroPhoto?.height ?? 630} style={guide.heroPhoto ? `aspect-ratio: ${guide.heroPhoto.width} / ${guide.heroPhoto.height}; max-width: ${guide.heroPhoto.width}px; margin-inline: auto` : undefined} alt={review.imageAlt} decoding="async" fetchpriority="high" />
