@@ -91,7 +91,7 @@ Unknown evidence includes representative brew temperature, pressure, flow, full-
 
 ## Editorial decisions
 
-- The hero and two inline images come from the exact current Seattle Coffee Gear product listing and are credited as retailer product-listing media.
+- The current review uses Rancilio Group North America’s stainless steel Silvia Pro X photograph as its lead image. [Manufacturer product page](https://www.ranciliogroupna.com/equipment/rancilio-silvia-pro-x/) · [Original photograph](https://www.ranciliogroupna.com/wp-content/uploads/2021/11/Equipment-Pages_SilviaProX.2.png)
 - Community evidence is summarized inside Coffeedant without outbound links in that panel. Original URLs remain in the annotated source ledger.
 - Scores are editorial judgments supported by current architecture and bounded evidence, not lab measurements.
 - The selected video is a unique exact-model independent retailer demonstration with matching `VideoObject` metadata.

@@ -61,6 +61,7 @@ export const reviewBuyingGuides: Partial<Record<string, ReviewBuyingGuide>> = {
   },
   [proXPath]: {
     otherPath: silviaPath, otherName: rancilioModels[silviaPath].name, officialPhotos: rancilioModels[proXPath].official,
+    heroPhoto: { width: 900, height: 870, caption: 'Silvia Pro X in stainless steel. Photo by Rancilio Group North America.' },
     leadWithAmazon: true,
     navigation: [
       { id: 'espresso', label: 'Warm-up & espresso' }, { id: 'milk', label: 'Milk drinks' },
