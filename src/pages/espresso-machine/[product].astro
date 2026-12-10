@@ -43,7 +43,7 @@ const { review, draft } = Astro.props as { review?: MachineReviewData; draft?: M
   imageAlt={draft.photo?.alt}
   ogType="article"
   published={draft.published}
-  updated={draft.published}
+  updated={draft.updated ?? draft.published}
 >
   <MachineDraft draft={draft} />
 </HomeLayout>}

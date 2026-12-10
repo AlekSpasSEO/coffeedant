@@ -10,7 +10,7 @@ const brandHub = brandPageForReview(draft.slug);
 const author = { '@type': 'Organization', '@id': 'https://coffeedant.com/#organization', name: 'Coffeedant', url: 'https://coffeedant.com/about/' };
 const schema = {
   '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', '@id': canonical + '#article', headline: draft.model + ' review', description: draft.verdict, genre: 'Research-led product review', url: canonical, author, publisher: author, inLanguage: 'en-US', datePublished: draft.published, dateModified: draft.published, about: { '@id': canonical + '#machine' }, citation: draft.sources.map(source => source.url) },
+    { '@type': 'Article', '@id': canonical + '#article', headline: draft.model + ' review', description: draft.verdict, genre: 'Research-led product review', url: canonical, author, publisher: author, inLanguage: 'en-US', datePublished: draft.published, dateModified: draft.updated ?? draft.published, about: { '@id': canonical + '#machine' }, citation: draft.sources.map(source => source.url) },
     { '@type': 'Thing', '@id': canonical + '#machine', name: draft.model, identifier: draft.sku || undefined, sameAs: draft.sourceUrl },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Espresso machines', item: 'https://coffeedant.com/espresso-machine/' }, { '@type': 'ListItem', position: 2, name: draft.model, item: canonical }] }
   ]
@@ -29,7 +29,7 @@ const taggedOffer = tagVerifiedAmazonUsListing(draft.offerUrl);
       <p class="eyebrow">{draft.category}</p>
       <h1>{draft.model} review</h1>
       <p class="verdict">{draft.verdict}</p>
-      <p class="byline"><a href={`${base}/about/`}>Coffeedant editorial team</a> · <time datetime={draft.published}>December 4, 2026</time> · US edition</p>
+      <p class="byline"><a href={`${base}/about/`}>Coffeedant editorial team</a> · <time datetime={draft.published}>{new Date(`${draft.published}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time>{draft.updated && draft.updated !== draft.published && <> · Updated <time datetime={draft.updated}>{new Date(`${draft.updated}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time></>} · US edition</p>
     </header>
     <ReviewMatchups path={draft.slug} alternative={draft.alternative} />
     <div class="body-grid">
