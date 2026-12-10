@@ -20,6 +20,11 @@ export const homeMachineGuides: FeaturedRead[] = [
     title: 'How much should you spend on your first setup?',
     description: 'Two worked budgets show what’s left for the machine once you’ve accounted for the grinder, beans and tools.',
   },
+  {
+    path: '/espresso-machine/best-assisted-tamping-espresso-machines/',
+    title: 'Which assisted-tamping machine fits your milk routine?',
+    description: 'Choose the manual milk controls of BES876 or the guided Auto MilQ routine of BES881.',
+  },
 ];
 
 export const homeCoffeeArticles: FeaturedRead[] = [
