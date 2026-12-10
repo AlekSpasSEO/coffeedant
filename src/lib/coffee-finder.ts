@@ -264,7 +264,7 @@ const researchFinderItem = (review: MachineReviewDraft): CoffeeFinderItem => {
     workflow, grinder, drink, footprint, experience: inferExperience(identity,workflow),
     volume: workflow === 'commercial' ? 'six-plus' : ['one-touch','guided'].includes(workflow) ? 'three-five' : 'one-two',
     availability: limited ? 'limited' : 'catalog', availabilityLabel: limited ? 'Used offer; check condition' : 'Current Coffeedant review',
-    updated: review.published,
+    updated: review.updated ?? review.published,
   };
 };
 

@@ -19,6 +19,7 @@ export interface MachineReviewDraft {
   alternative: { name: string; path: string };
   question: { question: string; answer: string };
   published: string;
+  updated?: string;
   offerUrl: string;
   offerCondition: string;
   photo?: { path: string; sourceUrl: string; credit: string; alt: string; width: number; height: number };
