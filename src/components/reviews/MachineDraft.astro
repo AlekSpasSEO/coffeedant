@@ -51,6 +51,7 @@ const taggedOffer = tagVerifiedAmazonUsListing(draft.offerUrl);
           <h2>How we researched this review</h2>
           <p>We checked the manufacturer’s product records for the controls, brewing method and model details used here. Our buying advice follows from those documented features. We did not run a Coffeedant taste test or measure this machine’s performance.</p>
           <ul>{draft.sources.map(source => <li><a href={source.url} rel="noopener">{source.label}</a></li>)}</ul>
+          <p><a href={`${base}/testing/`}>How we research reviews</a></p>
         </section>
       </div>
       <aside aria-label="Machine details">

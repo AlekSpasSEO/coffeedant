@@ -5,11 +5,6 @@ import ResponsiveTable from './ResponsiveTable.astro';
 
 const { evaluation, productName, anchorAliases = [] } = Astro.props as { evaluation: ReviewEvaluation; productName: string; anchorAliases?: string[] };
 const overall = getReviewOverallScore(evaluation);
-const heading = evaluation.basis.kind === 'hands-on'
-  ? 'What our testing showed'
-  : evaluation.basis.kind === 'hybrid'
-    ? 'What testing and market evidence support'
-    : 'What the evidence supports';
 const dimensionLabels = new Intl.ListFormat('en-US', { style: 'long', type: 'conjunction' }).format(
   evaluation.dimensions.map((dimension) => (
     dimension.label.length
@@ -39,7 +34,7 @@ const summaryTable: ReviewTable = {
   {anchorAliases.map(alias => <span id={alias} class="review-anchor-alias" data-legacy-anchor-target="ratings" aria-hidden="true"></span>)}
   <header class="review-section-heading">
     <p class="review-overline"><span class="review-section-number">01</span>Evidence first</p>
-    <h2 id="ratings-title">{heading}</h2>
+    <h2 id="ratings-title">What the evidence supports</h2>
   </header>
   <div class="review-section-body">
     <div class="review-rating-intro">

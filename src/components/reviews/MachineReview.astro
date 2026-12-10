@@ -298,6 +298,7 @@ const schema = {
         <header class="review-section-heading">{!compact && <p class="review-overline">Why I trust the verdict</p>}<h2 id="methodology-title">{compact ? 'How we researched this review' : 'What the evidence lets me say with confidence'}</h2></header>
         <div class="review-section-body">
           {review.article.methodology.trim().startsWith('<') ? <Fragment set:html={review.article.methodology} /> : <p>{review.article.methodology}</p>}
+          {!review.article.methodology.includes('/testing/') && <p><a href={`${base}testing/`}>How we research reviews</a></p>}
         </div>
       </section>
       <section class="review-section" id="sources" aria-labelledby="sources-title">

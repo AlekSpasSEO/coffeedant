@@ -13,6 +13,8 @@ import {journalRedirects} from '../lib/journal-routes';
 import { isMigratedLegacyPath, migrateLegacyHtml } from '../lib/legacy-content-migration';
 export function getStaticPaths(){
   const reserved = new Set([
+    '/about/',
+    '/testing/',
     '/espresso-machine/',
     '/espresso-machine/built-in-grinder/',
     '/espresso-machine/without-grinder/',
@@ -51,10 +53,6 @@ const linkedSupportingHtml = ['/privacy-policy/', '/tos/'].includes(page?.path)
   : supportingHtml;
 const pageHtml = migratedLegacyPage ? migrateLegacyHtml(linkedSupportingHtml) : linkedSupportingHtml;
 const supportingMeta: Record<string, { description: string; heading?: string }> = {
-  '/about/': {
-    description: 'Meet Coffeedant and learn how Aleksandar Spasevski researches espresso machines, grinders, brewing technique and practical ownership decisions.',
-    heading: 'About Coffeedant',
-  },
   '/coffee-machine/': {
     description: 'Research-led coffee machine reviews and comparisons covering drip brewers, pod systems and machines designed for everyday coffee routines.',
   },
@@ -65,10 +63,6 @@ const supportingMeta: Record<string, { description: string; heading?: string }> 
   '/privacy-policy/': {
     description: 'Read the Coffeedant privacy policy, including what information may be collected, how it is used and the choices available to site visitors.',
     heading: 'Privacy Policy',
-  },
-  '/testing/': {
-    description: 'See how Coffeedant researches coffee equipment, separates documented specifications from observed evidence and keeps recommendations within their limits.',
-    heading: 'How Coffeedant Researches and Reviews',
   },
   '/tos/': {
     description: 'Read the Coffeedant terms of service covering site use, editorial information, intellectual property, external links and limitations.',

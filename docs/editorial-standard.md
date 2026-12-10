@@ -7,7 +7,7 @@ The Breville Barista Express BES870XL review is the canonical product-review ref
 Use this name internally. Keep the article's credited author and research disclosure visible to readers.
 
 - **Voice.** Write like the coffee-obsessed friend who knows you have ten minutes before work. Give a clear recommendation, name the person it suits and explain the compromise. Let a little wit come from a recognizable detail. A cupboard that blocks the tank lid says more than a string of adjectives.
-- **Evidence.** Confirm the model code, controls and market against the maker's documentation. Attribute a reviewer's measurement or observation to the person who made it. Name the test conditions when they change the meaning. Use owners' reports for the routines and annoyances a short test can miss. Say when accounts disagree. Reserve “we tested” and “we measured” for documented Coffeedant work.
+- **Evidence.** Confirm the model code, controls and market against the maker's documentation. Attribute a reviewer's measurement or observation to the person who made it. Name the test conditions when they change the meaning. Use owners' reports for the routines and annoyances a short test can miss. Say when accounts disagree. Describe Coffeedant’s work as desk research. Credit the source who handled the product, timed the shot or tasted the coffee. The public explanation lives at `/testing/`.
 - **Original reporting through comparison.** Read the relevant firsthand reviews, trace repeated claims to their original source and ask what the evidence changes for a buyer. Explain one consequence in everyday terms. A steam recovery measurement can tell someone whether their second cappuccino will keep the first drinker waiting.
 - **Questions and structure.** Use the page's Search Console queries, available Google Ads Keyword Planner data and reader questions to choose what deserves space. Record the market, period and source with the research. Search volume belongs to the planning notes. Give each buying question one main answer. Use the FAQ for practical questions still open after the body.
 - **Model identity.** When listings reuse a version name, give the reader a visible control, model code or other reliable way to tell the machines apart. Keep the title, description, structured data and verdict specific to the reviewed machine. Link a related review once its page is live.
@@ -39,8 +39,7 @@ A product review is complete only when it meets all of these requirements in the
 - One simple comparison table and one detailed linked comparison table
 - Four relevant internal recommendation cards
 - At least ten annotated evidence records, including official documentation, independent evaluation, and owner or community context
-- A clear research-led, hands-on, or hybrid methodology disclosure
-- No first-person testing claim unless a documented Coffeedant protocol supports it
+- A research disclosure that identifies the documents, independent reviewers and owner reports behind the verdict, with the main remaining uncertainty
 - One independent video with matching `VideoObject` data and a source record
 - At least six fully visible FAQ answers, with no FAQ dropdown controls
 - Owner evidence summarized on the page without outbound links inside the evidence panel; original discussions remain in the source ledger

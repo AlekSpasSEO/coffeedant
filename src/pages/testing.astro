@@ -1,0 +1,29 @@
+---
+import EditorialPage from '../layouts/EditorialPage.astro';
+const base = import.meta.env.BASE_URL;
+---
+<EditorialPage
+  title="How Coffeedant researches coffee reviews"
+  description="See how we check model details, weigh independent reviews and owner reports, and turn that research into advice on coffee gear and beans."
+  path="/testing/"
+>
+  <p>Coffeedant reviews are based on desk research. We read manuals, track down independent reviews and compare owner accounts to answer the questions that can change a purchase. Hands-on measurements and tasting notes come from the people we cite.</p>
+
+  <h2>What each source can tell you</h2>
+  <ul>
+    <li><strong>Manufacturer documents.</strong> We start with the model number, market and manual. Two machines sold under the same name can have different steam wands, electrical requirements or bundled grinders.</li>
+    <li><strong>Independent reviews and demonstrations.</strong> We look for who used the product, which version they had and how they reached their result. A measured steaming time belongs to that reviewer, with their milk volume and steam setting.</li>
+    <li><strong>Owner reports.</strong> Owners can flag a tank that is awkward to refill or a part that is hard to source. A reported failure gives us a question to investigate. Estimating how often it happens would require evidence from a representative group of owners.</li>
+    <li><strong>Roaster and retailer listings.</strong> Roasters supply details such as origin, roast and intended flavor profile. We attribute their tasting notes. Retail listings help identify the exact bundle, seller and current offer.</li>
+  </ul>
+
+  <h2>How we reach a verdict</h2>
+  <p>We compare the options someone would actually buy and ask what changes in daily use. Does the machine need a separate grinder? Can you steam while the shot runs? Can you get the right milk-system part in your market? Our verdict names who benefits, the compromise they would live with, and an alternative when that compromise matters.</p>
+  <p>In our Lelit Elizabeth review, Coffee Kev’s timing for steaming one small pitcher helps answer a two-latte question. Lelit’s documentation establishes that brewing and steaming can overlap. How quickly the machine can finish several large pitchers remains an open question.</p>
+  <p><a href={base + 'espresso-machine/lelit-elizabeth/#milk'}>Read the Lelit Elizabeth milk analysis and its sources</a></p>
+
+  <h2>Scores, disagreements and corrections</h2>
+  <p>Scores express the editor’s judgment about the documented strengths and trade-offs. When sources disagree, we check the version, settings and conditions and say which conclusion the evidence supports. A seller’s price is useful only for the listing and time checked. Some retailer links earn Coffeedant a commission. The editor decides which products to recommend.</p>
+  <p>An earlier version of this page incorrectly described Coffeedant as running bench tests and blind tastings. This page corrects that account. If a review cites the wrong revision or misses a source that changes its verdict, send the page address, model number and supporting link.</p>
+  <p><a href={base + 'contact/'}>Send an editorial correction</a></p>
+</EditorialPage>

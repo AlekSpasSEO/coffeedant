@@ -1,0 +1,20 @@
+---
+import EditorialPage from '../layouts/EditorialPage.astro';
+const base = import.meta.env.BASE_URL;
+---
+<EditorialPage
+  title="About Coffeedant"
+  description="Meet Aleksandar Spasevski, the editor behind Coffeedant’s research on espresso machines, grinders, beans and the practical costs of making coffee at home."
+  path="/about/"
+>
+  <p>I’m Aleksandar Spasevski, the editor of Coffeedant. I research coffee gear and beans for people choosing what to bring into their kitchen. I want a review to answer the question that remains after you’ve read the spec sheet. Will that machine let you make two cappuccinos before work? Can you refill it under your cabinets? What else will you need to buy?</p>
+  <p>I check the exact model against its manual, compare what independent reviewers observed and look for recurring questions from owners. For beans, I trace roast and flavor descriptions to the roaster or the person who tasted the coffee. The recommendation is my judgment about how that evidence fits your routine.</p>
+  <p><a href={base + 'testing/'}>How Coffeedant researches coffee reviews</a></p>
+
+  <h2>How Coffeedant is funded</h2>
+  <p>Some links earn Coffeedant a commission when you buy through them, at the same price to you. I choose which products to cover and explain when a different machine or a simpler setup is the better buy.</p>
+
+  <h2>Contact the editor</h2>
+  <p>If a manufacturer changes a model or you spot an error, send me the page address and the source you would like me to check.</p>
+  <p><a href={base + 'contact/'}>Send an editorial correction</a></p>
+</EditorialPage>

@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "sourcePages": [
+    {
+      "sourcePath": "/about/",
+      "sourceHash": "11a3d3bcfc3bae53c3470e91ead004e5f15eb527ca1d19b938eb75911d02d3c4"
+    },
+    {
+      "sourcePath": "/testing/",
+      "sourceHash": "2b6b6227bb584dac3fe79b1329a87abab67de4404516bf24fbc73034fca7e688"
+    }
+  ],
+  "policyHash": "8550283137c7c26eebe9be207cedcc641b663c37b28198a683c81b0c1ee67cdb",
+  "segments": [
+    {
+      "id": "70d303d0b4e6acddf386909936eb168443b3432d9d5f956a012e873d71509cf2",
+      "source": "Meet Aleksandar Spasevski, the editor behind Coffeedant’s research on espresso machines, grinders, beans and the practical costs of making coffee at home.",
+      "kind": "metadata",
+      "context": "(function(){const measurementId = \"G-270R14ZHVX\";\nconst googleTagId = \"GT-KT5DM5FP\";\nconst productionRegions = {\"coffeedant.com\":\"us\",\"uk.coffeedant.com\":\"uk\",\"au.coffeedant.com\":\"au\",\"nz.coffeedant.com\":\"nz\",\"nl.coffeedant.com\":\"nl\",\"es.coffeedant.com\":\"es\",\"latam.coffeedant.com\":\"latam\",\"pt.coffeedant.com\":\"pt\",\"br.coffeedant.com\":\"br\",\"fr.coffeedant.com\":\"fr\",\"ca.coffeedant.com\":\"ca\",\"de.coffeedant.com\":\"de\",\"at.coffeedant.com\":\"at\",\"ch.coffeedant.com\":\"ch\",\"it.coffeedant.com\":\"it\",\"www.coffeedant.com\":\"us\"};\n\n  (() => {\n    // Never send localhost, GitHub Pages or Cloudflare preview traffic to GA4.\n    if (!Object.prototype.hasOwnProperty.call(productionRegions, location.hostname)) return;\n    // A repeated template/bootstrap must never configure a second page view.\n    if (window.__coffeedantAnalyticsInitialized) return;\n    window.__coffeedantAnalyticsInitialized = true;\n    const storageKey = 'coffeedant.analytics-consent.v1';\n    const maxAge = 180 * 24 * 60 * 60 * 1000;\n    let choice = null;\n    let configured = false;\n    let tagState = 'idle';\n    let attempts = 0;\n    let retryTimer;\n    let regionalMode = null;\n    let policyPending = false;\n    let policyResolved = false;\n    let serverBrowserOptOut = false;\n    let lookupController;\n    let lookupVersion = 0;\n    let preferencesOpener = null;\n    const nativeBrowserOptOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';\n    const browserOptOut = () => nativeBrowserOptOut || serverBrowserOptOut;\n    window.dataLayer = window.dataLayer || [];\n    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };\n    window.gtag('consent', 'default', {\n      analytics_storage: 'denied', ad_storage: 'denied',\n      ad_user_data: 'denied', ad_personalization: 'denied',\n "
+    },
+    {
+      "id": "8b7786acfb702f13802537771bfc60140ce511153e32a567443c76939481b004",
+      "source": "Compare grinders",
+      "kind": "text",
+      "context": "Compare grinders"
+    },
+    {
+      "id": "0ff48b2e8c8ee02722c165ec2ecdfa91d6f0013538eb2350bd0bedd463b0c796",
+      "source": "See how two grinders handle the same daily routine",
+      "kind": "text",
+      "context": "See how two grinders handle the same daily routine"
+    },
+    {
+      "id": "250c8aaf281aea8392c3288b2f06c0a8cdb45fb5434287690bbc6352864e6352",
+      "source": "How we research reviews",
+      "kind": "text",
+      "context": "How we research reviews"
+    },
+    {
+      "id": "e33f15cf93d1c2c0408cb28c5d0e6959f9b9d336c6d2c26adb42afece0453c64",
+      "source": "Where our evidence comes from",
+      "kind": "text",
+      "context": "Where our evidence comes from"
+    },
+    {
+      "id": "5e20fcb263075032d0b818cfc3f9e644795cee8324bd9922bc712fdf857e9c75",
+      "source": "I’m Aleksandar Spasevski, the editor of Coffeedant. I research coffee gear and beans for people choosing what to bring into their kitchen. I want a review to answer the question that remains after you’ve read the spec sheet. Will that machine let you make two cappuccinos before work? Can you refill it under your cabinets? What else will you need to buy?",
+      "kind": "text",
+      "context": "I’m Aleksandar Spasevski, the editor of Coffeedant. I research coffee gear and beans for people choosing what to bring into their kitchen. I want a review to answer the question that remains after you’ve read the spec sheet. Will that machine let you make two cappuccinos before work? Can you refill it under your cabinets? What else will you need to buy?"
+    },
+    {
+      "id": "7514f1313fc84f52b201e310ce64381a21dc6a481266cb998d870cf1d66ae977",
+      "source": "I check the exact model against its manual, compare what independent reviewers observed and look for recurring questions from owners. For beans, I trace roast and flavor descriptions to the roaster or the person who tasted the coffee. The recommendation is my judgment about how that evidence fits your routine.",
+      "kind": "text",
+      "context": "I check the exact model against its manual, compare what independent reviewers observed and look for recurring questions from owners. For beans, I trace roast and flavor descriptions to the roaster or the person who tasted the coffee. The recommendation is my judgment about how that evidence fits your routine."
+    },
+    {
+      "id": "19e40dae869efecdb27ff3b53770c979b257ff038e056d628fde5c148735a3b4",
+      "source": "How Coffeedant researches coffee reviews",
+      "kind": "text",
+      "context": "How Coffeedant researches coffee reviews"
+    },
+    {
+      "id": "652db19525e9832bc2bc19d083554c75f8b20d811f3c2cf6c02c450d0681f799",
+      "source": "How Coffeedant is funded",
+      "kind": "text",
+      "context": "How Coffeedant is funded"
+    },
+    {
+      "id": "463e9ea772f776ce78b91558349128e16f0e7cd50ecc5ef612e7c8027bfb0f99",
+      "source": "Some links earn Coffeedant a commission when you buy through them, at the same price to you. I choose which products to cover and explain when a different machine or a simpler setup is the better buy.",
+      "kind": "text",
+      "context": "Some links earn Coffeedant a commission when you buy through them, at the same price to you. I choose which products to cover and explain when a different machine or a simpler setup is the better buy."
+    },
+    {
+      "id": "4c688e9329376b0b44a291c57cc1416fd5a08f3a591d3125bdbff8ecf19a1742",
+      "source": "Contact the editor",
+      "kind": "text",
+      "context": "Contact the editor"
+    },
+    {
+      "id": "36be2ddeaa265b2b8c4107dfb2318df18d57e82b09938c2b7787fd1196b7bdfb",
+      "source": "If a manufacturer changes a model or you spot an error, send me the page address and the source you would like me to check.",
+      "kind": "text",
+      "context": "If a manufacturer changes a model or you spot an error, send me the page address and the source you would like me to check."
+    },
+    {
+      "id": "a4974837dfe2d40aef7d0675160ae15416548a09957e9a3b750778e4c4cee58a",
+      "source": "Send an editorial correction",
+      "kind": "text",
+      "context": "Send an editorial correction"
+    },
+    {
+      "id": "9315dd2908ef08c1ad9daf66d3f63cce26b80f6f621f6ad241a2957099f9922e",
+      "source": "Independent research on coffee gear and beans.",
+      "kind": "text",
+      "context": "CoffeedantIndependent research on coffee gear and beans."
+    },
+    {
+      "id": "c0aa1573c6fad741ee9e261db41ba308ad787c07aa08f5a21596fc927449feaf",
+      "source": "Meet Aleksandar Spasevski, the editor behind Coffeedant’s research on espresso machines, grinders, beans and the practical costs of making coffee at home.",
+      "kind": "json",
+      "context": "description"
+    },
+    {
+      "id": "6dc6822bdc405d12a50b2dad4697e23fec6365f57633db1044a11493f4706274",
+      "source": "See how we check model details, weigh independent reviews and owner reports, and turn that research into advice on coffee gear and beans.",
+      "kind": "metadata",
+      "context": "(function(){const measurementId = \"G-270R14ZHVX\";\nconst googleTagId = \"GT-KT5DM5FP\";\nconst productionRegions = {\"coffeedant.com\":\"us\",\"uk.coffeedant.com\":\"uk\",\"au.coffeedant.com\":\"au\",\"nz.coffeedant.com\":\"nz\",\"nl.coffeedant.com\":\"nl\",\"es.coffeedant.com\":\"es\",\"latam.coffeedant.com\":\"latam\",\"pt.coffeedant.com\":\"pt\",\"br.coffeedant.com\":\"br\",\"fr.coffeedant.com\":\"fr\",\"ca.coffeedant.com\":\"ca\",\"de.coffeedant.com\":\"de\",\"at.coffeedant.com\":\"at\",\"ch.coffeedant.com\":\"ch\",\"it.coffeedant.com\":\"it\",\"www.coffeedant.com\":\"us\"};\n\n  (() => {\n    // Never send localhost, GitHub Pages or Cloudflare preview traffic to GA4.\n    if (!Object.prototype.hasOwnProperty.call(productionRegions, location.hostname)) return;\n    // A repeated template/bootstrap must never configure a second page view.\n    if (window.__coffeedantAnalyticsInitialized) return;\n    window.__coffeedantAnalyticsInitialized = true;\n    const storageKey = 'coffeedant.analytics-consent.v1';\n    const maxAge = 180 * 24 * 60 * 60 * 1000;\n    let choice = null;\n    let configured = false;\n    let tagState = 'idle';\n    let attempts = 0;\n    let retryTimer;\n    let regionalMode = null;\n    let policyPending = false;\n    let policyResolved = false;\n    let serverBrowserOptOut = false;\n    let lookupController;\n    let lookupVersion = 0;\n    let preferencesOpener = null;\n    const nativeBrowserOptOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';\n    const browserOptOut = () => nativeBrowserOptOut || serverBrowserOptOut;\n    window.dataLayer = window.dataLayer || [];\n    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };\n    window.gtag('consent', 'default', {\n      analytics_storage: 'denied', ad_storage: 'denied',\n      ad_user_data: 'denied', ad_personalization: 'denied',\n "
+    },
+    {
+      "id": "04802d35ae443efd275f1c54087c83d248ffc10bdabd502f904e11fd60a0b759",
+      "source": "How Coffeedant researches coffee reviews",
+      "kind": "metadata",
+      "context": "(function(){const measurementId = \"G-270R14ZHVX\";\nconst googleTagId = \"GT-KT5DM5FP\";\nconst productionRegions = {\"coffeedant.com\":\"us\",\"uk.coffeedant.com\":\"uk\",\"au.coffeedant.com\":\"au\",\"nz.coffeedant.com\":\"nz\",\"nl.coffeedant.com\":\"nl\",\"es.coffeedant.com\":\"es\",\"latam.coffeedant.com\":\"latam\",\"pt.coffeedant.com\":\"pt\",\"br.coffeedant.com\":\"br\",\"fr.coffeedant.com\":\"fr\",\"ca.coffeedant.com\":\"ca\",\"de.coffeedant.com\":\"de\",\"at.coffeedant.com\":\"at\",\"ch.coffeedant.com\":\"ch\",\"it.coffeedant.com\":\"it\",\"www.coffeedant.com\":\"us\"};\n\n  (() => {\n    // Never send localhost, GitHub Pages or Cloudflare preview traffic to GA4.\n    if (!Object.prototype.hasOwnProperty.call(productionRegions, location.hostname)) return;\n    // A repeated template/bootstrap must never configure a second page view.\n    if (window.__coffeedantAnalyticsInitialized) return;\n    window.__coffeedantAnalyticsInitialized = true;\n    const storageKey = 'coffeedant.analytics-consent.v1';\n    const maxAge = 180 * 24 * 60 * 60 * 1000;\n    let choice = null;\n    let configured = false;\n    let tagState = 'idle';\n    let attempts = 0;\n    let retryTimer;\n    let regionalMode = null;\n    let policyPending = false;\n    let policyResolved = false;\n    let serverBrowserOptOut = false;\n    let lookupController;\n    let lookupVersion = 0;\n    let preferencesOpener = null;\n    const nativeBrowserOptOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';\n    const browserOptOut = () => nativeBrowserOptOut || serverBrowserOptOut;\n    window.dataLayer = window.dataLayer || [];\n    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };\n    window.gtag('consent', 'default', {\n      analytics_storage: 'denied', ad_storage: 'denied',\n      ad_user_data: 'denied', ad_personalization: 'denied',\n "
+    },
+    {
+      "id": "9dd83e9f47170bb27c8a7dfd7332674d6eda471fe7de915a265fcc73eb5d3809",
+      "source": "Coffeedant reviews are based on desk research. We read manuals, track down independent reviews and compare owner accounts to answer the questions that can change a purchase. Hands-on measurements and tasting notes come from the people we cite.",
+      "kind": "text",
+      "context": "Coffeedant reviews are based on desk research. We read manuals, track down independent reviews and compare owner accounts to answer the questions that can change a purchase. Hands-on measurements and tasting notes come from the people we cite."
+    },
+    {
+      "id": "3cf432a7b121ef88049d9c413cb6b4bfd7463f2c650e1acf87685a51c27d94a1",
+      "source": "What each source can tell you",
+      "kind": "text",
+      "context": "What each source can tell you"
+    },
+    {
+      "id": "12f556dabe410943055b52123671b6ef18084ea0420b11106b6035bb3cd7b337",
+      "source": "Manufacturer documents.",
+      "kind": "text",
+      "context": "Manufacturer documents."
+    },
+    {
+      "id": "61b2912909013b33826ff3db08dc9190bc89324fc7713febb359fdf0a8187260",
+      "source": "We start with the model number, market and manual. Two machines sold under the same name can have different steam wands, electrical requirements or bundled grinders.",
+      "kind": "text",
+      "context": "Manufacturer documents. We start with the model number, market and manual. Two machines sold under the same name can have different steam wands, electrical requirements or bundled grinders."
+    },
+    {
+      "id": "1810add56e01ddf343abe468559e527f0566f3242adaa272cba385c53ddf6153",
+      "source": "Independent reviews and demonstrations.",
+      "kind": "text",
+      "context": "Independent reviews and demonstrations."
+    },
+    {
+      "id": "9873cf2fea3d497de27cefd6062874fd3fbcb0f66810e256061f8e241ce277e5",
+      "source": "We look for who used the product, which version they had and how they reached their result. A measured steaming time belongs to that reviewer, with their milk volume and steam setting.",
+      "kind": "text",
+      "context": "Independent reviews and demonstrations. We look for who used the product, which version they had and how they reached their result. A measured steaming time belongs to that reviewer, with their milk volume and steam setting."
+    },
+    {
+      "id": "d5a75ce3232bae7f87f99de6e0615a207c71732437adeb85551933334bc28b15",
+      "source": "Owner reports.",
+      "kind": "text",
+      "context": "Owner reports."
+    },
+    {
+      "id": "9fd0b918bd2788368ce1bcdc16aa7061440b5971f53b1121e238d93637b29211",
+      "source": "Owners can flag a tank that is awkward to refill or a part that is hard to source. A reported failure gives us a question to investigate. Estimating how often it happens would require evidence from a representative group of owners.",
+      "kind": "text",
+      "context": "Owner reports. Owners can flag a tank that is awkward to refill or a part that is hard to source. A reported failure gives us a question to investigate. Estimating how often it happens would require evidence from a representative group of owners."
+    },
+    {
+      "id": "5801d78a757c7b266ca02f397391dde5fe9efadb915cd82ad857f14c9a0dc896",
+      "source": "Roaster and retailer listings.",
+      "kind": "text",
+      "context": "Roaster and retailer listings."
+    },
+    {
+      "id": "0e3fd7894d22e429f437533afc916a464128b4b2b71139ea4968435c67b6b0a2",
+      "source": "Roasters supply details such as origin, roast and intended flavor profile. We attribute their tasting notes. Retail listings help identify the exact bundle, seller and current offer.",
+      "kind": "text",
+      "context": "Roaster and retailer listings. Roasters supply details such as origin, roast and intended flavor profile. We attribute their tasting notes. Retail listings help identify the exact bundle, seller and current offer."
+    },
+    {
+      "id": "2f4cffe325b324653bba629c5983ac282a96946cfbe7627bca7218f28e897776",
+      "source": "How we reach a verdict",
+      "kind": "text",
+      "context": "How we reach a verdict"
+    },
+    {
+      "id": "39aaabed278b6547d2d40f4538fb3da7cafb0a7d5f82f7f4a3674eaa1ccd0f8e",
+      "source": "We compare the options someone would actually buy and ask what changes in daily use. Does the machine need a separate grinder? Can you steam while the shot runs? Can you get the right milk-system part in your market? Our verdict names who benefits, the compromise they would live with, and an alternative when that compromise matters.",
+      "kind": "text",
+      "context": "We compare the options someone would actually buy and ask what changes in daily use. Does the machine need a separate grinder? Can you steam while the shot runs? Can you get the right milk-system part in your market? Our verdict names who benefits, the compromise they would live with, and an alternative when that compromise matters."
+    },
+    {
+      "id": "263d8413c6595bee0086eb1d6857233c224dd4ed5fef410a54f4c4a44775087f",
+      "source": "In our Lelit Elizabeth review, Coffee Kev’s timing for steaming one small pitcher helps answer a two-latte question. Lelit’s documentation establishes that brewing and steaming can overlap. How quickly the machine can finish several large pitchers remains an open question.",
+      "kind": "text",
+      "context": "In our Lelit Elizabeth review, Coffee Kev’s timing for steaming one small pitcher helps answer a two-latte question. Lelit’s documentation establishes that brewing and steaming can overlap. How quickly the machine can finish several large pitchers remains an open question."
+    },
+    {
+      "id": "769b45252447ea093a9157d39e0e7e9c92d312903a66738fef9cd16efbb37a8b",
+      "source": "Read the Lelit Elizabeth milk analysis and its sources",
+      "kind": "text",
+      "context": "Read the Lelit Elizabeth milk analysis and its sources"
+    },
+    {
+      "id": "76e7b8054a846c51d2b2fa2e8f0d201ceb52df524c2063d174c095d348e1ac74",
+      "source": "Scores, disagreements and corrections",
+      "kind": "text",
+      "context": "Scores, disagreements and corrections"
+    },
+    {
+      "id": "e7ef53a506a63bc429b458cbacffa8fb45867a3349228c5f8d2b41305d42a9ae",
+      "source": "Scores express the editor’s judgment about the documented strengths and trade-offs. When sources disagree, we check the version, settings and conditions and say which conclusion the evidence supports. A seller’s price is useful only for the listing and time checked. Some retailer links earn Coffeedant a commission. The editor decides which products to recommend.",
+      "kind": "text",
+      "context": "Scores express the editor’s judgment about the documented strengths and trade-offs. When sources disagree, we check the version, settings and conditions and say which conclusion the evidence supports. A seller’s price is useful only for the listing and time checked. Some retailer links earn Coffeedant a commission. The editor decides which products to recommend."
+    },
+    {
+      "id": "4006d6b4a8b068441da7f3aaa98bbafe078deab99de42106d3fd867587216ccd",
+      "source": "An earlier version of this page incorrectly described Coffeedant as running bench tests and blind tastings. This page corrects that account. If a review cites the wrong revision or misses a source that changes its verdict, send the page address, model number and supporting link.",
+      "kind": "text",
+      "context": "An earlier version of this page incorrectly described Coffeedant as running bench tests and blind tastings. This page corrects that account. If a review cites the wrong revision or misses a source that changes its verdict, send the page address, model number and supporting link."
+    },
+    {
+      "id": "855bde81be67add9b9e0e72e4b916bbd9f44b771b4d5887a5967e449ce5c6ed9",
+      "source": "How Coffeedant researches coffee reviews",
+      "kind": "json",
+      "context": "name"
+    },
+    {
+      "id": "d85cfa4196091038fcad208ec8c1e9ec1f5c0bc8e83c83c3fbd3601852ad2fb4",
+      "source": "See how we check model details, weigh independent reviews and owner reports, and turn that research into advice on coffee gear and beans.",
+      "kind": "json",
+      "context": "description"
+    }
+  ],
+  "snapshotHash": "2daae6729b5bf09e48ad08fdab0d833719f484965cb8dee41b62e14d283d6825"
+}
