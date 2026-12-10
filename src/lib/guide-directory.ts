@@ -97,6 +97,11 @@ const comparisons: DirectoryGuide[] = [
     topics: [espresso], keywords: 'latte cappuccino consecutive drinks steaming',
   },
   {
+    path: '/espresso-machine/best-assisted-tamping-espresso-machines/', title: 'Espresso machines with assisted tamping',
+    description: 'Compare the Breville BES876 and BES881 for assisted puck preparation, then choose manual or automatic milk.',
+    topics: [espresso], keywords: 'assisted tamp dosing puck express impress touch impress',
+  },
+  {
     path: '/espresso-machine/best-espresso-machines-for-espresso-drip-cold-coffee/', title: 'Machines for espresso, drip and cold coffee',
     description: 'See how two Ninja Luxe Café models handle a morning shot, a filter coffee or a cold drink on the same counter.',
     topics: [espresso, brewing], keywords: 'all in one combination combo',
