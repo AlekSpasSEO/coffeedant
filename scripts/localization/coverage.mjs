@@ -1,7 +1,6 @@
 import path from 'node:path';
 import { root, loadCache, policyHash, validateTranslation, writeJson, interfaceSource, segmentId, getEdition } from './core.mjs';
 import { collectSource } from './source.mjs';
-import { readFile } from 'node:fs/promises';
 
 export async function translationCoverage(ids = ['nl', 'de', 'fr']) {
   const source = await collectSource();
@@ -18,10 +17,9 @@ export async function translationCoverage(ids = ['nl', 'de', 'fr']) {
     const pages = [];
     for (const page of source.pages) {
       const missingText = page.segments.filter((key) => missing.has(key)).length;
-      const usesFinder = (await readFile(path.join(root, 'dist', page.file), 'utf8')).includes('data-coffee-finder');
       const route = cache.routes[page.id];
       pages.push({ sourcePath: page.sourcePath, path: route?.path ?? null, missingText,
-        textComplete: missingText === 0, ready: missingText === 0 && uiReady && Boolean(route) && (!usesFinder || finderReady) });
+        textComplete: missingText === 0, ready: missingText === 0 && uiReady && Boolean(route) && (!page.usesFinder || finderReady) });
     }
     result.editions.push({ edition: id, host: getEdition(id).host, translatedSegments: source.segments.length - missing.size,
       pendingSegments: missing.size, finderPendingSegments: source.finderSegments.filter((key) => missing.has(key)).length,

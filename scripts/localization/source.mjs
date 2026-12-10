@@ -71,6 +71,7 @@ export const collectSource = async (directory = path.join(root, 'dist')) => {
     const title = textContent(walk(document).find((node) => node.tagName === 'title') ?? { childNodes: [] });
     pages.push({ id: contentId(sourcePath), sourcePath, title,
       file: path.relative(directory, file).replaceAll('\\', '/'),
+      usesFinder: walk(document).some((node) => attr(node, 'data-coffee-finder') !== undefined),
       segments: [...new Set(pageSlots.map(({ id }) => id))],
       sourceHash: digest(JSON.stringify(pageSlots.map(({ id }) => id))) });
   }

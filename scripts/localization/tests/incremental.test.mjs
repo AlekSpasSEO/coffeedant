@@ -61,7 +61,7 @@ test('incremental editions publish complete pages, add finished translations and
     for (const segment of source.segments) cache.segments[segment.id] = { source: segment.source, text: `NL ${segment.source}`, policyHash };
     delete cache.segments[pending.id];
     const options = { source, cache, sourceDirectory: directory, markets: { markets: {} }, offers: { offers: {} }, releases: { editions: {} } };
-    const selected = await readySource(source, cache, directory);
+    const selected = await readySource(source, cache);
     assert.deepEqual(selected.pages.map(({ sourcePath }) => sourcePath).sort(), ['/', '/404/']);
     const output = await buildRegional('nl', options);
     const manifest = JSON.parse(await readFile(path.join(output, 'localization-manifest.json')));
@@ -80,7 +80,7 @@ test('incremental editions publish complete pages, add finished translations and
     assert((await readFile(path.join(output, 'sitemap.xml'), 'utf8')).includes('https://nl.coffeedant.com/artikel/'));
     assert((await readFile(path.join(output, 'index.html'), 'utf8')).includes('https://nl.coffeedant.com/artikel/?a=1#section'));
     cache.segments[pending.id].policyHash = 'outdated';
-    assert.equal((await readySource(source, cache, directory)).pages.length, 2);
+    assert.equal((await readySource(source, cache)).pages.length, 2);
     const homeSegment = source.segments.find(({ source }) => source === 'Coffee home');
     delete cache.segments[homeSegment.id];
     await assert.rejects(buildRegional('nl', options), /required translated page \/ is incomplete/);
@@ -88,6 +88,34 @@ test('incremental editions publish complete pages, add finished translations and
   } finally {
     await rm(directory, { recursive: true, force: true });
     await rm(path.join(root, 'dist-regional/nl'), { recursive: true, force: true });
+  }
+});
+
+test('untranslated Finder data gates the widget, not a selector in shared analytics', async () => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'coffeedant-finder-gate-'));
+  try {
+    await mkdir(path.join(directory, 'finder'));
+    const analytics = "<script>document.querySelector('[data-coffee-finder]')</script>";
+    await writeFile(path.join(directory, 'index.html'), analytics + '<main>Research methods</main>');
+    await writeFile(path.join(directory, 'finder/index.html'), analytics + '<main data-coffee-finder>Finder</main>');
+    await writeFile(path.join(directory, 'coffee-finder.json'), JSON.stringify({ items: [{ description: 'One compact machine' }] }));
+    const source = await collectSource(directory);
+    const cache = emptyCache('nl');
+    for (const page of source.pages) cache.routes[page.id] = { sourcePath: page.sourcePath, path: page.sourcePath };
+    for (const segment of source.segments.filter((entry) => entry.kind !== 'finder')) {
+      cache.segments[segment.id] = { source: segment.source, text: segment.source, policyHash };
+    }
+
+    const selected = await readySource(source, cache);
+    assert.deepEqual(selected.pages.map((page) => page.sourcePath), ['/']);
+    assert.deepEqual(selected.finderSegments, []);
+    const row = source.segments.find((entry) => entry.kind === 'finder');
+    cache.segments[row.id] = { source: row.source, text: 'Eén compacte machine', policyHash };
+    const translated = await readySource(source, cache);
+    assert.deepEqual(translated.pages.map((page) => page.sourcePath).sort(), ['/', '/finder/']);
+    assert.deepEqual(translated.finderSegments, [row.id]);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
   }
 });
 

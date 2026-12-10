@@ -126,7 +126,7 @@ export const buildRegional = async (editionId, options = {}) => {
   const cache = options.cache ?? await loadCache(edition.id);
   const partial = !options.preview && edition.publicationMode === 'ready-pages';
   if (partial) {
-    source = await readySource(source, cache, directory);
+    source = await readySource(source, cache);
     for (const required of ['/', '/404/']) if (!source.pages.some(({ sourcePath }) => sourcePath === required)) {
       throw new Error(`${edition.host}: required translated page ${required} is incomplete; keep the previous deployment`);
     }
@@ -136,8 +136,7 @@ export const buildRegional = async (editionId, options = {}) => {
     const pages = source.pages.filter(({ sourcePath }) => options.reviewPages.includes(sourcePath));
     if (pages.length !== new Set(options.reviewPages).size) throw new Error('Unknown review page');
     const ids = new Set(pages.flatMap(({ segments }) => segments));
-    const includeFinder = pages.some(({ segments }) => source.finderSegments.some((id) => segments.includes(id)))
-      || (await Promise.all(pages.map(async ({ file }) => (await readFile(path.join(directory, file), 'utf8')).includes('data-coffee-finder')))).some(Boolean);
+    const includeFinder = pages.some((page) => page.usesFinder);
     if (includeFinder) for (const id of source.finderSegments) ids.add(id);
     source = { ...source, pages, segments: source.segments.filter(({ id, kind }) => ids.has(id) || kind === 'interface'), finderSegments: includeFinder ? source.finderSegments : [] };
   }

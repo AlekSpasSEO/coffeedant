@@ -28,7 +28,7 @@ const publication = [];
 // point only to pages included in this same deployment, never stale manifests.
 for (const edition of targets) {
   const cache = await loadCache(edition.id); caches.set(edition.id, cache);
-  const selected = edition.publicationMode === 'ready-pages' ? await readySource(source, cache, path.join(root, 'dist')) : source;
+  const selected = edition.publicationMode === 'ready-pages' ? await readySource(source, cache) : source;
   selections.set(edition.id, selected);
   publication.push(inspectRegionalPublication({ edition, source, selected, cache, previous: releases.editions[edition.id] }));
 }

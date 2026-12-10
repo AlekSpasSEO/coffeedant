@@ -1,9 +1,7 @@
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
 import { translatedText, safeRoute, sameSourcePage } from './core.mjs';
 
 // Publication is gated per page: never render an untranslated block as English.
-export async function readySource(source, cache, directory) {
+export async function readySource(source, cache) {
   const missing = new Set(source.segments.filter((segment) => {
     try { translatedText(cache, segment.source, segment.kind); return false; }
     catch { return true; }
@@ -16,9 +14,8 @@ export async function readySource(source, cache, directory) {
     const route = cache.routes[page.id];
     if (!uiReady || page.segments.some((id) => missing.has(id)) || !sameSourcePage(route?.sourcePath,page.sourcePath)) continue;
     try { safeRoute(route.path); } catch { continue; }
-    const usesFinder = (await readFile(path.join(directory, page.file), 'utf8')).includes('data-coffee-finder');
-    if (usesFinder && !finderReady) continue;
-    includeFinder ||= usesFinder;
+    if (page.usesFinder && !finderReady) continue;
+    includeFinder ||= page.usesFinder;
     pages.push(page);
   }
   const ids = new Set(pages.flatMap(({ segments }) => segments));
