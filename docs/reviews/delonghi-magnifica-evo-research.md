@@ -75,3 +75,14 @@ Isolated rendered `<main>` QA count: 5,476 visible words. Internal links use onl
 ## Image provenance
 
 The implementation retains the existing Coffeedant product asset `public/images/products/delonghi-magnifica-evo.png`. It was not replaced or re-sourced.
+
+## US refresh of December 14, 2026
+
+The strongest reason to pay for ECAM29084SB is a single latte with a measured milk portion. A buyer wanting control of foam texture has a better reason to pick a wand. Worldwide Search Console queries for September 13 through December 12 included performance, drink options and maintenance. The article follows a custom latte from its marked fill to the last rinse, retaining the October infuser instructions.
+
+| Buyer question | Source and check date | Version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| What does My Latte do? | [Cat DeLaus, Whole Latte Love](https://www.wholelattelove.com/blogs/reviews/delonghi-magnifica-evo-review), updated March 18, 2025 and checked December 14, 2026 | ECAM29084SB US compared with a manual frother version | She tried the seven selections, preferred a minimum fill for one espresso and liked the airy foam. No froth adjustment dial. | A retailer test and one person’s taste. | Start with the smallest marked fill if standard lattes taste overly milky. |
+| Can I load milk for two? | [Seattle Coffee Gear guide](https://www.seattlecoffeegear.com/pages/product-resources/delonghi-magnifica-evo-ecam29084sb-superautomatic-espresso-machine-product-guide), December 14, 2026 | Exact US carafe | My Latte dispenses the whole milk portion before coffee. The ordinary recipes have marks for one or two portions. | Fill marks are not a universal measurement for other carafes. | Refill for each custom drink and keep enough space for foam. |
+| What will fit? | [De’Longhi US listing](https://www.delonghi.com/en-us/p/magnifica-evo-magnifica-evo-espresso-machine--automatic-milk-frother/ECAM29084SB.html?pid=0132250155), December 14, 2026 | ECAM29084SB | About 9.4 inches wide, 17.3 deep and 14.2 tall, maximum cup 5.46 inches. Seven choices include hot water. | Body depth excludes access to the infuser door. | Allow access on the right and compare the actual panel before shopping. |
+| Can I predict cleaning intervals? | [Cafelista discussion, greyoldguy58 comment](https://www.reddit.com/r/superautomatic/comments/1en7jtd/delonghi_magnifica_evo_review/), December 14, 2026 | Evo household, exact suffix unconfirmed | At about six coffees a day, the first descale arrived earlier than expected after changing from capsules. | Local water and settings unknown. The original post is by the video reviewer, so it adds no independent test. | Set hardness for the household’s own water and follow the prompts. |

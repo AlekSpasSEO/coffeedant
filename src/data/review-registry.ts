@@ -3,6 +3,9 @@ import { applyReviewRefresh } from './review-refreshes';
 import { applyPriorityReviewUpgrade } from './reviews/priority-review-upgrades';
 import { applyRancilioBuyingAudit } from './reviews/rancilio-buying-audit';
 import { applyAscasoBuyingAudit } from './reviews/ascaso-buying-audit';
+import { applyGaggiaAutomaticDecember } from './reviews/gaggia-automatic-december';
+import { applyBoschEvoDecember } from './reviews/bosch-evo-december';
+import { applyManualDecember } from './reviews/manual-december';
 import manifest from './review-batch-manifest.json';
 import { automaticReviews } from './reviews/automatics';
 import { brevilleCoreReviews } from './reviews/breville-core';
@@ -254,7 +257,8 @@ export const modernReviews: MachineReviewData[] = manifest.map((item) => {
     throw new Error(`${item.slug} uses ${review.productId}; expected ${item.productId}.`);
   }
   const refreshed = applyPriorityReviewUpgrade(applyReviewRefresh(review));
-  return applyAscasoBuyingAudit(applyRancilioBuyingAudit(refreshed));
+  const audited = applyAscasoBuyingAudit(applyRancilioBuyingAudit(refreshed));
+  return applyManualDecember(applyBoschEvoDecember(applyGaggiaAutomaticDecember(audited)));
 });
 
 export const modernReviewSlugs = new Set(modernReviews.map((review) => review.slug));
