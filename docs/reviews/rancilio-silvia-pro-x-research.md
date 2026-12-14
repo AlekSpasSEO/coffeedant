@@ -6,6 +6,12 @@
 - Research date: September 25, 2026
 - Method: research-led. Coffeedant did not possess, operate, measure, taste from, photograph, repair or service this machine.
 
+## December 14 upgrade decision
+
+The stock V6 owner and original Silvia Pro owner start from different machines. Rancilio’s contemporary lineup catalogue documents dual boilers on both Pro models and identifies the brew-pressure gauge and adjustable soft infusion as X features. That makes the second boiler a reason to upgrade a V6 for frequent milk drinks. A functioning original Pro already offers simultaneous brewing and steaming. Identify used machines by their label and controls. [Rancilio Home Line catalogue](https://www.ranciliogroup.com/app/uploads/2019/09/2022_Rancilio_Homeline_Catalogue_ENG.pdf) · [Single-boiler Silvia workflow](https://www.ranciliogroupna.com/rancilio-silvia-workflow/)
+
+The December 10 timing evidence still holds. Keep the manual’s preheat recommendation distinct from Kaffeemacher’s measured endpoints. A small-pitcher steam test establishes a useful quantity and temperature. John’s five-year experience adds a limit for rounds of large drinks. Working counter depth with the handle and cord remains unmeasured here. Compare timed, volumetric and manual shot stopping according to how much attention the pitcher needs. For readers considering a MOVE, Profitec documents programmable switch-on and switch-off times. [Rancilio manual, p. 22](https://www.ranciliogroupna.com/wp-content/uploads/2026/03/Manual-User-Silvia-Pro-X-2026-01.pdf#page=22) · [Kaffeemacher](https://kaffeemacher.de/en/blogs/coffee-knowledge/rancilio-silvia-pro) · [Whole Latte Love](https://www.wholelattelove.com/blogs/reviews/rancilio-silvia-pro-x-review-1) · [Seattle Coffee Gear](https://www.seattlecoffeegear.com/blogs/scg-blog/crew-review-rancilio-silvia-pro-x) · [Profitec MOVE](https://www.profitec-espresso.com/en/products/move)
+
 ## December 10 buyer questions
 
 The December 10, 2026 update covers the stainless North American model sold on Amazon US under ASIN B09MV4KTXH. The buying link uses the existing exact-product mapping and lets the seller show the current price.

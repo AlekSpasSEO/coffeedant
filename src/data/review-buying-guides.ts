@@ -64,9 +64,10 @@ export const reviewBuyingGuides: Partial<Record<string, ReviewBuyingGuide>> = {
     heroPhoto: { width: 900, height: 870, caption: 'Silvia Pro X in stainless steel. Photo by Rancilio Group North America.' },
     leadWithAmazon: true,
     navigation: [
-      { id: 'espresso', label: 'Warm-up & espresso' }, { id: 'milk', label: 'Milk drinks' },
-      { id: 'comparisons', label: 'Alternatives' }, { id: 'setup', label: 'Counter fit' },
-      { id: 'ownership', label: 'Care' }, { id: 'verdict', label: 'Where to buy' },
+      { id: 'models', label: 'V6, Pro or Pro X?' }, { id: 'milk', label: 'Two cappuccinos' },
+      { id: 'espresso', label: 'Warm-up & espresso' }, { id: 'setup', label: 'Counter fit' },
+      { id: 'ownership', label: 'Care & buying used' }, { id: 'comparisons', label: 'Alternatives' },
+      { id: 'verdict', label: 'Where to buy' },
     ],
     videoIntro: 'Seattle Coffee Gear demonstrates the Pro X controls and drink workflow in its retailer review.',
   },

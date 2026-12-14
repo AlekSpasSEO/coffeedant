@@ -62,6 +62,12 @@ For an implemented review, follow the registered page format and the project's v
 
 Check the rendered title, H1, description, author, disclosure, canonical, visible claims, schema and commercial links together. Read the opening and use the navigation at a phone width. Run the applicable build, review, originality and SEO checks from the site checkout. For a published update, verify the live URL. To evaluate search performance, compare the exact page and query family across comparable windows, recording impressions alongside positions. A handful of impressions is weak evidence for changing course.
 
+## 6. Inspect the published URL and request indexing
+
+After the new or updated review is visible on its production canonical URL, open the Coffeedant property in Google Search Console. Inspect that exact URL. Record the reported page indexing status, last crawl and Google-selected canonical when available. A new URL may have no crawl history yet. If inspection flags an issue, test the live URL and address any active indexing blocker before submitting.
+
+Select **Request indexing** for the published review, including an already indexed URL whose article changed. Wait for Google's confirmation. Report the inspected URL, date, observed status and request outcome. If access, quota or an error prevents submission, report the actual message and leave the request pending. Google schedules the recrawl. A submission confirms only that the request was received.
+
 ## Reusable assignment
 
 > Use the Coffeedant review workflow to [create / refresh] [product or URL] for [market]. Focus on [buyer decision, or discover it from the research]. Deliver [change outline / draft / implemented review]. Keep what already helps buyers. Find the best attributed evidence, choose a title that names the product and explains its appeal or trade-off, and show who should choose the closest alternative.
