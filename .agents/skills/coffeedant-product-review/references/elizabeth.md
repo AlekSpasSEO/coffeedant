@@ -1,0 +1,15 @@
+# What the Elizabeth prompts changed
+
+The November 25 rewrite grew out of three successive requests. The descriptions below paraphrase the original instructions. The reusable prompts in the workflow are new.
+
+| What the editor asked | What changed in the Elizabeth review | What to carry forward |
+| --- | --- | --- |
+| Use Search Console to identify the pages that lost ground and explain what the top five competing review sites did better. | Version queries had lost visibility. The article already explained some of the distinctions, but readers had to find them under “Features.” The rewrite moved model identification to the top. | Look for an answer that is missing, outdated **or buried**. Check the actual query and compare pages serving the same reader. |
+| Start with Elizabeth. Read the current article, synthesize the available firsthand reviews and community feedback, and outline the changes. Coffeedant had no hands-on experience with it. | A tester's ready-light observation and another tester's first-shot measurements described different endpoints. The review explains both, then gives the reader a way to diagnose a disappointing first shot. Contrasting long-term owner accounts became a checklist for inspecting a used unit. | Separate what each source observed from the conclusion the editor draws. The original contribution is a useful interpretation a reader would otherwise have to assemble. |
+| Update the classic model now, keep the distinct Pagaia for a later page, use Keyword Planner, answer buyer questions, cut repetition and develop a direct, concise, lightly playful house voice. | The title identifies the classic and gives it a household use case. The opening also names a reason to pass. The model-plate comparison, counter measurements, timed controls and alternatives each answer a different purchase question. | Set the product boundary before writing. Make the headline a promise the opening keeps. Let humor come from a recognizable detail, and give each answer one home. |
+
+The title worked editorially because a buyer could recognize both the machine and the reason to read. Its model alias addressed a documented ambiguity. An unmistakable machine can earn a better title with a compatibility limit, a repair decision or a control that changes the user's routine. The first-cup timings, drink count, section order, number of sources and FAQ topics belong to this particular review.
+
+The earlier comparison in Search Console found the clearest visibility gain around the V2 term. The generic review term showed a much smaller position change. A useful editorial choice and a measured search outcome answer different questions. Record the outcome per query family and keep causal claims proportional to the evidence.
+
+[Published review](https://coffeedant.com/espresso-machine/lelit-elizabeth/) · [Research brief at publication](https://github.com/AlekSpasSEO/coffeedant/blob/32b77a569507e59e6a728a00b22f99b8875744a7/docs/reviews/lelit-elizabeth-research.md) · [November 25 revision](https://github.com/AlekSpasSEO/coffeedant/commit/32b77a569507e59e6a728a00b22f99b8875744a7)
