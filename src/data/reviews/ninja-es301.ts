@@ -89,12 +89,12 @@ const copy: Record<string, [string, string, string]> = {
     <p>Over Ice starts with a glass full of ice. Freeman liked how well the drink held up as the cubes melted, and Brauner came to much the same conclusion. That agreement matters because the two reviewers had different experiences with espresso. If you buy an iced coffee most afternoons, try that drink during the first week.</p>
     <p>For coffee extracted cold, compare the ${cite(9, 'Premier ES601')}. The Mini makes iced coffee by brewing onto ice. It has no separate cold brew program.</p>`],
   value: ['Price', 'What else does $50 buy?', `
-    <p>On December 15, 2026 the black ES301 showed <strong>$449.99</strong> at SharkNinja US. The Mini Plus showed $499.99. So did the stainless Premier on its own page. Those are three manufacturer listings, with no guarantee that a marketplace offer or your final cart will match.</p>
+    <p>On December 14, 2026 the black ES301 showed <strong>$449.99</strong> at SharkNinja US. The Mini Plus showed $499.99. So did the stainless Premier on its own page. Those are three manufacturer listings, with no guarantee that a marketplace offer or your final cart will match.</p>
     <p>For a buyer who mainly drinks drip and espresso, the Mini already includes the grinder, scale, spring-loaded tamper, funnel, milk jug and both baskets. The extra $50 buys little for those two drinks. For a family making lattes every morning, the Plus saves the job of texturing milk by hand without adding any width.</p>
     <p>If the Plus and Premier still cost the same when you shop, check how much room you have first. The Premier adds rapid cold brew and automatic cold foam. Its published dimensions vary between sources, so ask the seller for measurements of the assembled machine before committing a shelf to it.</p>`],
   comparisons: ['Which Mini?', 'The four models a US buyer is likely to meet',
     '<p>Check the model number beside the price, particularly on store pages that combine several finishes. The ES300 entry reflects one US retailer’s stainless version. Check the box for other bundles.</p>' +
-    comparisonTablesHtml('Ninja Luxe Café Mini ES301', comparisons, 'US manufacturer prices shown on December 15, 2026. Tax, delivery, stock and final checkout can vary. The ES300 has no verified comparison price here.', { heating: 'Drink menu' })],
+    comparisonTablesHtml('Ninja Luxe Café Mini ES301', comparisons, 'US manufacturer prices shown on December 14, 2026. Tax, delivery, stock and final checkout can vary. The ES300 has no verified comparison price here.', { heating: 'Drink menu' })],
   ownership: ['Care and upkeep', 'Yes, you can reach the upper burr', `
     <p>Freeman couldn’t see an obvious way into the grinder. The ${cite(11, 'ES301 guide’s conical burr cleaning instructions')} fill in the missing detail. The upper burr comes out beneath the removable hopper. Follow the illustrated purge sequence and switch off and unplug the machine before removing parts. Use the supplied brush and keep the burrs dry.</p>
     <p>For daily use, Ninja recommends brushing the grinder at least weekly and more often with oily beans. It also recommends cleaning before changing beans. That matters if you planned to give the first drinker regular coffee and the second a different bag of decaf every morning.</p>
@@ -117,7 +117,7 @@ const copy: Record<string, [string, string, string]> = {
 };
 
 const references: Finding[] = [
-  ['SharkNinja US, black ES301', miniUS, 'Model number, price, dimensions, accessories, electrical rating and warranty checked December 15, 2026.'],
+  ['SharkNinja US, black ES301', miniUS, 'Model number, price, dimensions, accessories, electrical rating and warranty checked December 14, 2026.'],
   ['SharkNinja US model comparison', miniUS, 'The model-specific Mini description specifies manual frothing despite an inconsistent feature bullet.'],
   ['Ninja Barista Assist on the ES301', miniUS, 'Manufacturer description of 60 grind positions and weight-based dosing.'],
   ['Karen Freeman tests the Ninja Mini at TechRadar', 'https://www.techradar.com/home/coffee-machines/ninja-luxe-cafe-mini-review', 'Repeated drinks across all five settings, occasional short shots, milk texture and the effort needed to lock the handle.'],
@@ -125,10 +125,10 @@ const references: Finding[] = [
   ['Amanda Buy or Bye? demonstrates the Mini', 'https://www.youtube.com/watch?v=MlAhtvWD66U', 'August 3, 2026. A short demonstration with affiliate links for seeing the ES301 in use.'],
   ['Best Buy ES301 owner accounts', 'https://www.bestbuy.com/product/ninja-luxe-cafe-mini-espresso-machine-drip-coffee-maker-with-built-in-grinder-manual-steam-wand-black/JXJVXLXK68/sku/6681798/reviews?pageSize=20', 'ANGELA’s two-week verified purchase review carries an incentive disclosure.'],
   ['_ChineseName on learning the Mini', 'https://www.reddit.com/r/espresso/comments/1wdgy5z/brand_new_to_espresso/', 'A beginner describes working with grind suggestions after calibration. No independent scale check.'],
-  ['SharkNinja US Premier ES601', 'https://www.sharkninja.com/ninja-luxe-cafe-premier-3-in-1-espresso-coffee-cold-brew/ES601.html', 'US stainless listing checked December 15, 2026 for rapid cold brew, hands-free milk and the displayed price.'],
+  ['SharkNinja US Premier ES601', 'https://www.sharkninja.com/ninja-luxe-cafe-premier-3-in-1-espresso-coffee-cold-brew/ES601.html', 'US stainless listing checked December 14, 2026 for rapid cold brew, hands-free milk and the displayed price.'],
   ['SharkNinja US Pro ES701', 'https://www.sharkninja.com/ninja-luxe-cafe-pro-4-in-1-espresso-coffee-cold-brew-hot-water/ES701.html', 'Built-in lever tamper, hot water and extra milk choices.'],
   ['Ninja ES301 owner’s guide, hosted by ManualsFile', guide, 'US guide ES301, revision 260313. Pages 7–10 cover basket choice, grind, dose and tamping. The maintenance section shows removal of the upper burr.'],
-  ['SharkNinja US Mini Plus ES351', plusUS, 'Three automatic milk options, case width and price checked December 15, 2026.'],
+  ['SharkNinja US Mini Plus ES351', plusUS, 'Three automatic milk options, case width and price checked December 14, 2026.'],
   ['Walmart US stainless ES300', 'https://www.walmart.com/ip/17738271338', 'Retailer lists Classic and Rich for hot drip, a manual wand and an integrated grinder and scale. Kit and drink sizes remain unconfirmed.'],
   ['TechRadar on the full-size Ninja Premier', 'https://www.techradar.com/reviews/ninja-luxe-cafe', 'Secondary size reference for the ES601. Check the assembled case with the seller.'],
 ];
@@ -139,13 +139,13 @@ export function applyNinjaES301(review: MachineReviewData): MachineReviewData {
     ...review,
     title: 'Ninja Luxe Café Mini ES301 Review – Can It Replace Your Drip Brewer?',
     description: 'Two testers liked the Mini’s drip coffee. See when it can replace a regular brewer, how the ES300 and ES301 differ and what to check on a double shot.',
-    updated: '2026-12-15',
+    updated: '2026-12-14',
     sku: 'ES301',
     verdictLabel: 'A good fit for one mug and one double',
     verdict: 'If your drip brewer makes one 8-ounce mug each morning, the Ninja Luxe Café Mini ES301 can take its place and pull a double espresso for the next person. If you carry a full pot to the breakfast table, keep the brewer. Every refill on the Mini starts with an empty basket and another turn of the handle.',
     assessment: 'Two reviewers agreed on the drip coffee. One saw the espresso finish short often enough that I’d check a few doubles before the return window closes.',
     author: { ...review.author, note: 'I went back to the basket instructions after reading that you could skip tamping for drip. The same coffee needs a different approach when you switch from an 8-ounce cup to a 12-ounce one.' },
-    price: { ...review.price, label: 'US black ES301', msrp: 'Check price', numeric: '', typical: 'Compare the delivered total with the Mini Plus ES351', checked: 'December 15, 2026' },
+    price: { ...review.price, label: 'US black ES301', msrp: 'Check price', numeric: '', typical: 'Compare the delivered total with the Mini Plus ES351', checked: 'December 14, 2026' },
     links: [
       { label: 'Check the black ES301 at SharkNinja', href: miniUS, primary: true, note: 'US model with the manual steam wand' },
       { label: 'Compare the Mini Plus ES351', href: plusUS, note: 'Hands-free milk in the same width' },
@@ -165,7 +165,7 @@ export function applyNinjaES301(review: MachineReviewData): MachineReviewData {
       ['Is the grinder fully automatic?', 'The Mini recommends a number. You turn the dial to match it, then the grinder weighs out the dose.'],
       ['Does the Mini froth milk for me?', 'You hold the jug and turn the valve. Look for Mini Plus ES351 if you want hands-free milk.'],
       ['Can I make a cold brew?', 'Over Ice brews coffee onto ice. The larger Premier ES601 has a separate rapid cold brew option.'],
-      ['How much does the US Mini cost?', 'SharkNinja showed $449.99 for the black ES301 on December 15, 2026. Check the current seller’s delivered price.'],
+      ['How much does the US Mini cost?', 'SharkNinja showed $449.99 for the black ES301 on December 14, 2026. Check the current seller’s delivered price.'],
     ]),
     bestFor: ['A couple sharing one grinder for espresso and regular coffee', 'An iced coffee drinker who buys whole beans', 'A beginner who wants help with the dose and room to learn milk steaming'],
     avoidIf: ['Your household empties a pot over breakfast', 'You prefer a single shot to a double', 'You want hands-free foam or a separate cold brew program'],

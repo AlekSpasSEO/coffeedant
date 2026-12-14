@@ -1,10 +1,10 @@
 # Nespresso Vertuo Next research ledger
 
-Checked December 15, 2026 for US ENV120WG. [Amazon US](https://www.amazon.com/dp/B0GLFSV2XD) displayed the matching ASIN, in stock with an enabled cart at the time of review. Keep the original publication date and route. Nespresso’s current US FAQ supersedes the older suggestion that only the Next can brew the carafe. The machine and accessory are sold in several packages.
+Checked December 14, 2026 for US ENV120WG. [Amazon US](https://www.amazon.com/dp/B0GLFSV2XD) displayed the matching ASIN, in stock with an enabled cart at the time of review. Keep the original publication date and route. Nespresso’s current US FAQ supersedes the older suggestion that only the Next can brew the carafe. The machine and accessory are sold in several packages.
 
 Search Console Web, worldwide, September 13 to December 12, 2026. The exact page appears for Next reviews and questions about carafe and capsule formats. Eight ounces plus eight ounces fits. Two 12-ounce cups fall short by six ounces. The short history since publication on December 4 supports no ranking conclusions.
 
-| Buyer question | Source checked Dec 15 | Version | Observation | Limitation | Consequence |
+| Buyer question | Source checked Dec 14 | Version | Observation | Limitation | Consequence |
 | --- | --- | --- | --- | --- | --- |
 | What is in the box? | [US model list for the ENV120WG and accessory packages](https://www.breville.com/content/dam/breville-brands/us/legal/Nespresso_Mothers_Day_26_TCs.pdf#page=4), [Nespresso carafe starter package and contents](https://www.nespresso.com/us/en/order/machines/vertuo/vertuo-next-deluxe-chrome-carafe-bundle) | ENV120WG | The US promotion lists Creamy White and Gold ENV120WG separately from the bundle. Nespresso has a dedicated carafe starter kit. | The promotion establishes identity only. No historical price carried forward. | Check seller contents and the cost of a suitable vessel. |
 | Can a couple share a pot? | [Nespresso US on carafe servings and XL capsule compatibility](https://www.contact.nespresso.com/faq-3/us/en), [Nespresso carafe starter package and contents](https://www.nespresso.com/us/en/order/machines/vertuo/vertuo-next-deluxe-chrome-carafe-bundle) | ENV120WG | The 18 fl oz serving divides into two portions of 9 fl oz. Pop+ also takes the XL capsule. | Portion arithmetic assumes an even split, with no spills or changed settings. | Check actual cup volumes. Separate capsules may serve two coffee preferences better. |
