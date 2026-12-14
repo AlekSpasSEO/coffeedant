@@ -102,6 +102,11 @@ const comparisons: DirectoryGuide[] = [
     topics: [espresso], keywords: 'assisted tamp dosing puck express impress touch impress',
   },
   {
+    path: '/espresso-machine/best-espresso-machines-with-adjustable-brew-temperature/', title: 'Espresso machines with adjustable brew temperature',
+    description: 'Choose between a compact single boiler and a dual boiler when you want to change the extraction-temperature setting.',
+    topics: [espresso], keywords: 'PID setpoint extraction temperature single dual boiler',
+  },
+  {
     path: '/espresso-machine/best-espresso-machines-for-espresso-drip-cold-coffee/', title: 'Machines for espresso, drip and cold coffee',
     description: 'See how two Ninja Luxe Café models handle a morning shot, a filter coffee or a cold drink on the same counter.',
     topics: [espresso, brewing], keywords: 'all in one combination combo',
