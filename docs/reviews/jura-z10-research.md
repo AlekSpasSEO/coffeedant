@@ -26,7 +26,9 @@ Dates in the source column are access dates unless the original year is specifie
 | How much is the convenience worth? | [ShopJURA](https://shopjura.com/z-10-aluminum-black-15702-nab.html), Dec 14, 2026 | US new NAB 15702 | $4,499 shown, out of stock, matching the September 23 observation. | No marketplace price inferred. The $1,000 difference and 50 or 500 drinks are hypothetical. | Keep Check price and divide any real premium by expected cups. |
 | Which buyer should skip it? | [E8 NAD 15722](https://us.jura.com/en/homeproducts/machines/e8-midnight-silver-nad-15722) and [J8 twin 15657](https://us.jura.com/en/homeproducts/machines/j8-twin-diamond-white-naa-15657), Dec 14, 2026 | US comparison models | The E8 covers hot milk drinks and sweet foam. The J8 twin has two grinders. The Z10 has one bean hopper. | No price difference claimed from those product pages. | Choose by whether a second bean or a cold recipe is the priority. |
 
-## Limits of the evidence
+## Independent testing and its limits
+
+Arne Preuss tested a European second-generation Z10 for Coffeeness. His comparison of two hot drinks supports the recommendation to save separate grind settings. We relied on JURA’s US manual for the 15702 controls and package list. The grinder preferences, temperatures and impressions of foam belong to his test unit. The community account below the manufacturer evidence in the table raises a separate usability question and cannot establish a defect rate.
 
 Unknown evidence includes Coffeedant-measured extraction yield, cold-drink temperature, caffeine content, milk texture, noise, energy use, reliability and service life. The review does not turn JURA feature names into laboratory claims. It also does not assume that 51 menu entries equal 51 materially distinct extraction methods.
 
