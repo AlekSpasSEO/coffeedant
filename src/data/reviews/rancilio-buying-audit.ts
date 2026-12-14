@@ -77,25 +77,37 @@ const silviaSections = [
 ];
 
 const proXSections = [
-  section('espresso', 'How long before the first espresso or cappuccino?', `
-    <p><strong>Allow 15–20 minutes from a cold start for your first espresso.</strong> That is Rancilio’s guidance for brewing. Kaffeemacher’s test explains why shorter times also get quoted. With steam off, its brew boiler reached temperature in about eight minutes. Its tester got a suitable brewing temperature at ten minutes with a flush to warm the portafilter. With steam on from startup, the tester allowed 11–12 minutes for a cappuccino. Those results describe one machine and routine. ${source('prox-manual', 'Rancilio manual, p. 22')} · ${source('prox-warmup', 'Kaffeemacher’s temperature measurements')}</p>
-    <p>Once warm, the Pro X lets you set brew temperature and choose up to six seconds of gentle puck wetting before extraction. The display times the shot, and you stop the coffee at the switch. If you want the same weight in the cup each morning, that still takes a scale and your attention. ${source('prox-global', 'Rancilio’s controls overview')}</p>`),
-  section('milk', 'Can it make two cappuccinos back to back?', `
-    <p><strong>Yes. Once both boilers are ready, you can steam milk while the first espresso pours. The brew boiler stays ready for the second shot.</strong> In Whole Latte Love’s test, the four-hole wand heated five ounces of refrigerated milk to 140°F in 15 seconds. That measures steaming one small pitcher. Allow extra time to grind, pull the shots and pour both drinks. ${source('prox-spec', 'Boiler specifications')} · ${source('prox-pitcher', 'Whole Latte Love’s milk test')}</p>
-    <p>John at Seattle Coffee Gear used his Pro X for five years, making three or four drinks a day. He found it comfortable for a few small drinks and slower with rounds of large lattes. If you usually fill two big mugs, allow time to steam the extra milk. ${source('prox-owner', 'Seattle Coffee Gear’s ownership review')}</p>`),
-  section('comparisons', 'Which alternative fits your morning?', `
+  section('models', 'Which Silvia are you upgrading from?', `
+    <div class="review-table-wrap" role="region" aria-label="Silvia model differences" tabindex="0"><table class="review-table">
+      <caption>What changes when you move to the Silvia Pro X</caption>
+      <thead><tr><th scope="col">Your starting point</th><th scope="col">How to recognize it</th><th scope="col">What the X buys you</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Stock Silvia V6</th><td>Rocker switches and heating light. One boiler switches between brewing and steaming.</td><td>A dedicated steam boiler and a brew temperature you can set on the display. You can start the next espresso as soon as the puck is ready.</td></tr>
+        <tr><th scope="row">Original Silvia Pro</th><td>Digital display and two boilers. The factory front panel lacks the X’s round brew-pressure gauge.</td><td>A pressure readout and up to six seconds of gentle puck wetting. A working Pro already handles the milk-drink routine that makes the X appealing.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Buying used? Ask for a model-label photo as well as a front view. A modified Silvia can have an aftermarket temperature controller. A display alone is a poor way to identify the machine. ${source('prox-lineup', 'Rancilio’s Silvia, Pro and Pro X catalogue')} · ${source('prox-v6', 'Rancilio’s single-boiler workflow')}</p>`),
+  section('milk', 'What changes between the first and second cappuccino?', `
+    <p>On a V6 you might pull both shots, switch to steam and leave the cups waiting while the boiler heats. On the Pro X, the 1 L steam boiler can be ready as the first shot starts. If you like doing one thing at a time, finish the espresso, steam its milk straight away, then grind for the next cup. The 0.3 L brew boiler has stayed at brewing temperature. ${source('prox-spec', 'North American boiler specifications')}</p>
+    <p>You can also steam during the shot. Put the cup on a scale where you can see it past the pitcher. The timer counts up, and the brew switch is yours to turn off. If watching the milk and the scale at once sounds like a nuisance, the Elizabeth’s timed buttons are worth a look.</p>
+    <p>Whole Latte Love heated 5 oz of cold milk to 140°F in 15 seconds with the four-hole tip. That gives you a feel for one cappuccino-sized pitcher. John at Seattle Coffee Gear, who used his machine for five years, found a few small drinks comfortable and rounds of large lattes slow. For a household serving guests in big mugs, I’d ask the dealer to steam two of your usual pitchers in succession. ${source('prox-pitcher', 'Whole Latte Love’s steam test')} · ${source('prox-owner', 'John’s five-year ownership account')}</p>`),
+  section('espresso', 'How long until the first espresso?', `
+    <p><strong>Budget 15–20 minutes from cold</strong>, following Rancilio’s manual. The shorter figures you’ll see come from different starting conditions. Kaffeemacher recorded about eight minutes for the brew boiler with steam switched off. At ten minutes, a flush through the portafilter brought its setup to a suitable brewing temperature. For a cappuccino with steam switched on from startup, the testers allowed 11–12 minutes. For a weekday with little time to experiment, use the manual’s window. ${source('prox-manual', 'User manual, p. 22')} · ${source('prox-warmup', 'Kaffeemacher’s temperature tests')}</p>
+    <p>For straight espresso, the reason to consider the X over a stock V6 is the brew-temperature setting. You can return to the same setting tomorrow while changing the grind today. The X also lets you wet the puck for up to six seconds before full pump pressure. The round gauge reports brew-boiler pressure. You still choose the dose and stop the shot at your target weight. ${source('prox-global', 'Rancilio’s controls')} · ${source('prox-lineup', 'What the gauge measures')}</p>`),
+  section('setup', 'Will it fit where your Silvia sits?', `
+    <p>The US Pro X is <strong>9.8 in wide, 16.5 in deep and 15.3 in high</strong>. Compared with the stock V6, that is just 0.6 in extra width but 5.1 in extra depth. Measure from the backsplash and mark the new front edge with tape. Picture the handle sticking out past it, then check whether you can pull the drip tray clear and reach the 2 L tank from above. The published depth is the body measurement. ${source('prox-spec', 'Pro X dimensions')} · ${link(silviaPath, 'Silvia V6 dimensions')}</p>
+    <p>Owners moving over from a Silvia can keep using a capable ${link('/grinder/best-compact-electric-espresso-grinders/', 'espresso grinder')} and scale. If you are building a station from scratch, leave room and budget for both, plus a milk pitcher. The Pro X fills from its reservoir. A kitchen that needs a plumbed machine calls for a different shortlist.</p>`),
+  section('ownership', 'The drip tray is the part I’d try in person', `
+    <p>Pull the tray out before you buy. Whole Latte Love found a nearly full tray awkward to carry, and Kaffeemacher reported spilling water while emptying theirs. If you flush the portafilter each morning, catching the flush in a spare cup will save a trip to the sink with a brimming tray. ${source('prox-pitcher', 'Whole Latte Love’s tray observations')} · ${source('prox-warmup', 'Kaffeemacher’s handling notes')}</p>
+    <p>For a used Pro X, ask the seller to start it cold, pull a shot and steam a pitcher. Watch the group seal during the shot and the wand after the valve is closed. Ask what water the owner used and when the machine was last serviced. Rancilio’s manual covers group cleaning, including the automatic cleaning cycle. Its North American parts diagrams give you a way to check a repair estimate against the exact model. ${source('prox-manual', 'Cleaning instructions, p. 24')} · ${source('rancilio-parts', 'Rancilio parts diagrams')}</p>`),
+  section('comparisons', 'Who should buy a different machine?', `
     <ul>
-      <li><strong>Mostly straight espresso?</strong> The single-boiler ${link(silviaPath, 'Silvia V6')} saves 5.1 inches of counter depth. For a cappuccino, you’ll wait between brewing and steaming. <span data-us-machine-lineup data-matchup-entry="review">${link(pairPath('rancilio-silvia-v6', 'rancilio-silvia-pro-x'), 'V6 vs Pro X')}</span></li>
-      <li><strong>Want the shot to stop while you steam?</strong> Like the Pro X, the classic ${link('/espresso-machine/lelit-elizabeth/', 'Lelit Elizabeth PL92T')} brews and steams together. It adds two programmable shot times. ${source('prox-elizabeth', 'Lelit specifications')}</li>
-      <li><strong>Prefer to program by volume?</strong> The ${link('/espresso-machine/breville-dual-boiler-bes920xl/', 'Breville Dual Boiler BES920')} can stop a shot by water volume or elapsed time. On the Pro X, you stop it at the switch. ${source('prox-breville', 'Breville manual, p. 17')} <span data-us-machine-lineup data-matchup-entry="review">· ${link(pairPath('breville-the-dual-boiler', 'rancilio-silvia-pro-x'), 'BES920 vs Pro X')}</span></li>
+      <li><strong>Keep a working ${link(silviaPath, 'Silvia V6')}</strong> if most of your drinks are straight espresso and you are happy with your shots. The occasional weekend cappuccino is a small return on a second boiler and five more inches of counter depth. <span data-us-machine-lineup data-matchup-entry="review">${link(pairPath('rancilio-silvia-v6', 'rancilio-silvia-pro-x'), 'Compare the two Silvias')}</span></li>
+      <li><strong>Choose the classic ${link('/espresso-machine/lelit-elizabeth/', 'Lelit Elizabeth PL92T')}</strong> if you want to give the pitcher your full attention. Its two coffee buttons can stop a shot after a saved time. Recheck the cup weight when you change beans or grind. ${source('prox-elizabeth', 'Lelit’s programmable delivery')}</li>
+      <li><strong>Look at the ${link('/espresso-machine/breville-dual-boiler-bes920xl/', 'Breville Dual Boiler BES920')}</strong> if you want dosing by water volume. The US manual offers that option as well as timed dosing. <span data-us-machine-lineup data-matchup-entry="review">${link(pairPath('breville-the-dual-boiler', 'rancilio-silvia-pro-x'), 'BES920 vs Pro X')} · </span>${source('prox-breville', 'Breville manual, p. 17')}</li>
+      <li><strong>Consider the ${link('/espresso-machine/profitec-move/', 'Profitec MOVE')}</strong> if you want the machine to warm up before your alarm goes off. Its programmable switch-on and switch-off times suit someone who makes the first espresso at a predictable hour. ${source('prox-move', 'Profitec’s timer and dosing controls')}</li>
     </ul>
     <p data-us-machine-lineup data-matchup-entry="review">${link(machineDirectory('rancilio-silvia-pro-x'), 'All Rancilio Silvia Pro X comparisons')}</p>`),
-  section('setup', 'Will it fit under your cabinets?', `
-    <p>The US model is <strong>9.8 inches wide, 16.5 deep and 15.3 high</strong>. The top must stay accessible to fill its 2 L reservoir. The front needs room for the portafilter handle and space to pull out the tray. This is a tank-fed machine with no direct water connection. ${source('prox-na', 'North American model details')}</p>
-    <p>Budget for a ${link('/grinder/best-compact-electric-espresso-grinders/', 'separate espresso grinder')}, scale and milk pitcher. Check the voltage and included baskets on the seller’s listing.</p>`),
-  section('ownership', 'Cleaning, service and buying used', `
-    <p>The shallow drip tray is the daily nuisance worth knowing about. Whole Latte Love found it awkward to carry when nearly full. Group cleaning, wand care and suitable water are part of owning the machine. ${source('prox-pitcher', 'Whole Latte Love’s tray observations')} · ${source('prox-manual', 'Rancilio’s care instructions')}</p>
-    <p>For a used machine, ask for a photo of the model label and its service history. The earlier <em>Silvia Pro</em> lacks the Pro X’s adjustable soft infusion. For a new purchase, check who covers parts, labor and return shipping under warranty. ${source('rancilio-support', 'Rancilio support')} · ${source('rancilio-parts', 'Parts diagrams')}</p>`),
 ];
 
 const commonSources = [
@@ -110,6 +122,9 @@ export const applyRancilioBuyingAudit = (review: MachineReviewData): MachineRevi
   const sources = pro ? [
     { id: 'prox-na', label: 'Rancilio North America: Silvia Pro X', href: model.official, note: 'Specifications, included hardware, official product photos and distribution.' },
     { id: 'prox-spec', label: 'Rancilio North America: Silvia Pro X spec sheet (PDF)', href: 'https://www.ranciliogroupna.com/wp-content/uploads/2024/09/SPEC-HL_SPX.pdf', note: 'North American body dimensions, boiler sizes and manual controls.' },
+    { id: 'prox-lineup', label: 'Rancilio Home Line catalogue (PDF)', href: 'https://www.ranciliogroup.com/app/uploads/2019/09/2022_Rancilio_Homeline_Catalogue_ENG.pdf', note: 'Compares the Silvia, original Pro and Pro X and identifies the X-specific gauge and soft infusion.' },
+    { id: 'prox-v6', label: 'Rancilio North America: Silvia workflow', href: 'https://www.ranciliogroupna.com/rancilio-silvia-workflow/', note: 'Shows the brew, steam and refill sequence on the single-boiler Silvia.' },
+    { id: 'prox-move', label: 'Profitec MOVE specifications', href: 'https://www.profitec-espresso.com/en/products/move', note: 'Documents the switch-on and switch-off programming and dosing buttons.' },
     { id: 'prox-global', label: 'Rancilio: Silvia Pro X controls', href: 'https://www.ranciliogroup.com/rancilio/silvia-pro-x/', note: 'Two PIDs, shot timer and soft infusion controls.' },
     { id: 'prox-manual', label: 'Rancilio Silvia Pro X user manual, January 2026 (PDF)', href: 'https://www.ranciliogroupna.com/wp-content/uploads/2026/03/Manual-User-Silvia-Pro-X-2026-01.pdf#page=22', note: 'Page 22 gives the 15–20 minute brewing guidance and describes the manual shot stop. Group cleaning starts on page 24.' },
     { id: 'prox-warmup', label: 'Kaffeemacher’s Silvia Pro X temperature measurements', href: 'https://kaffeemacher.de/en/blogs/coffee-knowledge/rancilio-silvia-pro', note: 'Distinguishes brew-boiler temperature, a warmed portafilter and cappuccino readiness on its test machine.' },
@@ -126,17 +141,17 @@ export const applyRancilioBuyingAudit = (review: MachineReviewData): MachineRevi
   ];
   return {
     ...review,
-    title: pro ? 'Rancilio Silvia Pro X Review' : 'Rancilio Silvia V6 Review: Is the Single Boiler Enough?',
+    title: pro ? 'Rancilio Silvia Pro X Review – I’d Upgrade a V6 for Cappuccinos' : 'Rancilio Silvia V6 Review: Is the Single Boiler Enough?',
     description: pro
-      ? 'Is the Rancilio Silvia Pro X worth it for milk drinks? See its warm-up time, small-pitcher steaming results and how it compares with the Silvia V6 and Lelit Elizabeth.'
+      ? 'When the Silvia Pro X earns its second boiler, what changes from the original Silvia Pro, and why manual shot stopping matters when you steam milk.'
       : 'Is the stock Rancilio Silvia V6 right for you? See what temperature surfing involves, how it handles two milk drinks and when to buy the Pro X instead.',
-    updated: pro ? '2026-12-10' : '2026-11-17',
+    updated: pro ? '2026-12-14' : '2026-11-17',
     sku: '',
     verdictLabel: pro ? 'For frequent back-to-back milk drinks' : 'For mostly espresso',
     verdict: pro
-      ? 'Choose the Silvia Pro X for back-to-back cappuccinos. You can steam milk while each espresso pours. You still stop the shot yourself and need a separate grinder.'
+      ? 'I’d trade a single-boiler Silvia for the Pro X if a second person regularly asks for a cappuccino just as the first is ready. Steam the first pitcher, knock out the puck and go straight back to brewing. You can also steam during a shot if you’re happy to keep one eye on the scale and stop the pour yourself. For mostly straight espresso, I’d keep the V6. Owners of the original Silvia Pro already have the second boiler.'
       : 'Choose the stock Silvia V6 if you mostly drink espresso, make milk drinks occasionally and enjoy a manual warm-up routine. If two lattes are an everyday order, compare the Pro X before buying.',
-    assessment: pro ? 'Two cappuccinos from a narrow dual boiler, with a manual shot stop and steam wand.' : 'A shallower machine for an espresso-first routine.',
+    assessment: pro ? 'A substantial milk-drink upgrade from the single-boiler Silvia. Owners of the earlier Pro already have simultaneous brewing and steaming.' : 'A shallower machine for an espresso-first routine.',
     image: model.image, imageAlt: model.imageAlt,
     price: { msrp: 'Check seller pricing', numeric: '', typical: 'Grinder sold separately', currency: 'USD', checked: '', label: 'Check seller pricing' },
     links: [
@@ -164,7 +179,7 @@ export const applyRancilioBuyingAudit = (review: MachineReviewData): MachineRevi
       sources: [...sources, ...commonSources],
       finalTitle: `Where to buy the ${model.name}`,
       finalVerdict: [pro
-        ? 'Confirm the listing says Silvia Pro X, select the correct voltage, and compare the delivered price, return terms and warranty service.'
+        ? 'For a North American purchase, confirm the Pro X model label, voltage and included baskets. Compare the delivered price and ask who pays parts, labor and shipping if the machine needs warranty service.'
         : 'Select the stock, no-PID model for the setup covered here. Confirm the voltage, included accessories and who handles warranty repairs.'],
     },
   };

@@ -6,6 +6,8 @@ The Breville Barista Express BES870XL review is the canonical product-review ref
 
 Use this name internally. Keep the article's credited author and research disclosure visible to readers.
 
+For a new product review or a refresh, use the [review workflow and assignment prompt](../.agents/skills/coffeedant-product-review/SKILL.md). The [Elizabeth case notes](../.agents/skills/coffeedant-product-review/references/elizabeth.md) show how the competitive audit, research brief and final commission changed that article.
+
 - **Voice.** Write like the coffee-obsessed friend who knows you have ten minutes before work. Give a clear recommendation, name the person it suits and explain the compromise. Let a little wit come from a recognizable detail. A cupboard that blocks the tank lid says more than a string of adjectives.
 - **Evidence.** Confirm the model code, controls and market against the maker's documentation. Attribute a reviewer's measurement or observation to the person who made it. Name the test conditions when they change the meaning. Use owners' reports for the routines and annoyances a short test can miss. Say when accounts disagree. Describe Coffeedant’s work as desk research. Credit the source who handled the product, timed the shot or tasted the coffee. The public explanation lives at `/testing/`.
 - **Original reporting through comparison.** Read the relevant firsthand reviews, trace repeated claims to their original source and ask what the evidence changes for a buyer. Explain one consequence in everyday terms. A steam recovery measurement can tell someone whether their second cappuccino will keep the first drinker waiting.
@@ -25,7 +27,7 @@ The 164 editorial URLs must meet a type-appropriate version of this standard. Br
 
 ## Product-review acceptance criteria
 
-A product review is complete only when it meets all of these requirements in the built page:
+Use the following checklist for full, scored equipment reviews. The site also supports compact buying reviews, including the classic Elizabeth. For those pages, keep the byline, research disclosure, buyer verdict, sources and working historic anchors. Their registered layout omits scorecards and quick-answer panels and uses an Article with a Thing for the reviewed product. Verify optional FAQ content and structured data against the rendered page. The [review validator](../scripts/validate-review-batch.mjs) checks both layouts. Beans and research drafts retain their own formats.
 
 - One canonical product identity, permanent product ID, exact model or generation, and regional scope
 - One H1 and one production canonical URL
