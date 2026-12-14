@@ -25,6 +25,11 @@ export const homeMachineGuides: FeaturedRead[] = [
     title: 'Which assisted-tamping machine fits your milk routine?',
     description: 'Choose the manual milk controls of BES876 or the guided Auto MilQ routine of BES881.',
   },
+  {
+    path: '/espresso-machine/best-espresso-machines-with-adjustable-brew-temperature/',
+    title: 'When should you change brew temperature?',
+    description: 'Compare the Profitec GO 2.0 and Breville BES920 for two temperature-control routines.',
+  },
 ];
 
 export const homeCoffeeArticles: FeaturedRead[] = [
