@@ -1201,24 +1201,24 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
   sku: 'EP3241/54',
   category: 'Super-automatic bean-to-cup espresso machine',
   brandPath: '/philips/',
-  title: 'Philips 3200 LatteGo review: easy milk, discontinued model',
-  description: 'A research-led Philips 3200 LatteGo EP3241/54 review covering its discontinued US status, five drinks, ceramic grinder, brew group, care and alternatives.',
-  verdictLabel: 'Only at a supported discount',
-  verdict: 'The Philips 3200 LatteGo still makes sense as a simple whole-bean convenience machine. Five direct drinks, a two-piece milk carafe and removable brew group keep the learning and daily cleanup approachable. Its espresso ceiling, limited profiles and regular internal care are the trade. Philips now lists US model EP3241/54 as discontinued, so a remaining or refurbished unit needs a clear discount, written remedy and complete accessories. At ordinary new-machine money, choose a current Philips or De’Longhi instead.',
-  assessment: 'A friendly first super-automatic whose discontinued lifecycle now matters as much as its famously simple milk carafe.',
+  title: 'Philips 3200 LatteGo Review – The Americano Button Is Worth Keeping',
+  description: 'The discontinued US EP3241/54 makes an Americano in one step. See when a used 3200 beats a new 3300 and what to test before buying one.',
+  verdictLabel: 'A keeper for Americano drinkers',
+  verdict: 'If your 3200 makes an Americano for you and a cappuccino for someone else, I’d keep it. The US 3300 trades the Americano button for iced coffee and keeps the two-piece milk carafe. Buying your first machine is a different decision. Philips discontinued the US EP3241/54, so I’d want a working demonstration, written returns and a real saving over the 3300.',
+  assessment: 'An unusually good fit for a couple who split their mornings between long black coffee and foamy cappuccinos.',
   image: 'images/products/philips-3200-lattego.png',
   imageAlt: 'Philips 3200 Series LatteGo EP3241/54 super-automatic coffee machine with milk carafe',
   published: '2025-11-12',
-  updated: '2026-09-15',
-  authorNote: 'I approached the 3200 as a convenience appliance with an unusually easy milk container, not as a portafilter replacement. The important 2026 question is whether a discounted, supported EP3241/54 is wiser than a current automatic with a clearer retail future.',
-  basisDisclosure: 'This research-led assessment uses the archived US product page, current support and HomeID routes, a current family manual, official accessories and parts channels, six independent hands-on perspectives, a current refurbished listing and three owner pools. Coffeedant has not physically tested an EP3241/54. External measurements remain attributed, regional variants are kept separate and owner anecdotes do not establish failure or satisfaction rates.',
+  updated: '2026-12-14',
+  authorNote: 'I compared the American drink panels side by side in Philips’ documentation, then looked at how the coffee held up for an office full of testers and a couple using the 3200 at home. My advice is based on that research.',
+  basisDisclosure: 'Coffeedant did not bench-test this machine. Philips documents the US buttons and care routine. Tom’s Guide tested a machine with the Americano menu, while Home Coffee Expert reviewed a version with iced coffee. The condition of any particular used machine remains an open question.',
   price: {
     label: 'Philips US lifecycle',
     msrp: 'Discontinued',
-    typical: 'Remaining stock and refurbished offers vary; no official current new price',
+    typical: 'Check condition, seller coverage and total delivered price',
     currency: 'USD',
-    numeric: '0',
-    checked,
+    numeric: '',
+    checked: 'December 14, 2026',
   },
   links: [
     { label: 'Check remaining Amazon offers', href: 'https://amzn.to/4quTSzM', note: 'Affiliate link · confirm EP3241/54, condition and seller', affiliate: true, primary: true },
@@ -1233,12 +1233,12 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
     { label: 'Care', value: 'Removable brew group; AquaClean-compatible 1.8 L tank' },
   ],
   quickAnswers: [
-    { question: 'Is Philips 3200 LatteGo discontinued?', answer: 'Yes for the US EP3241/54 reviewed here. Philips still provides support, manuals and troubleshooting, while current retail has moved to newer series.' },
-    { question: 'Which drinks are one touch?', answer: 'EP3241/54 offers espresso, coffee, Americano, cappuccino and latte macchiato, plus hot water. Closely named 3200 variants can have different drink buttons.' },
-    { question: 'Does it use whole beans?', answer: 'Yes. It grinds from a 275 g hopper, and it also has a bypass for a measured portion of suitable preground coffee.' },
-    { question: 'Is LatteGo really tubeless?', answer: 'Yes. The milk container is a two-piece external carafe without internal tubes. It is quick to separate and rinse, but still needs cleaning after milk use.' },
-    { question: 'Can it make cafe-style espresso?', answer: 'It makes convenient super-automatic espresso with limited aroma, volume and grinder adjustment. It does not offer the puck, dose and yield control of a good grinder and portafilter machine.' },
-    { question: 'Should I buy old stock?', answer: 'Only when the exact EP3241/54, written warranty, return window, parts path and discount beat current alternatives. A high marketplace list price is not a current MSRP.' },
+    { question: 'Keep a working 3200 or upgrade?', answer: 'Keep it for hot Americanos. The 3300 makes more sense if you want a dedicated iced coffee setting and a quieter grinder.' },
+    { question: 'Which 3200 is this?', answer: 'US EP3241/54. Check the label and look for Americano on the front and a clear milk carafe on the side.' },
+    { question: 'Did Philips discontinue it?', answer: 'Yes. Philips still hosts US support information. A marketplace seller can have inventory even after production ends.' },
+    { question: 'What fits in the coffee container?', answer: 'The hopper holds 275 g of whole beans. A separate chute takes a single portion of ground coffee. Spent grounds land in a third container behind the drip tray.' },
+    { question: 'How strong is the espresso?', answer: 'The Tom’s Guide office wanted a second shot in its cappuccinos. Start with a short pour and higher aroma if milk tends to swamp your coffee.' },
+    { question: 'What would make me pass on a used one?', answer: 'A missing LatteGo frame, a seller who cannot show the machine brewing or a price close to a covered 3300 would each give me pause.' },
   ],
   bestFor: [
     'A household that wants easy whole-bean coffee and simple automatic milk with minimal menu depth',
@@ -1263,150 +1263,115 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
     'Brew group, tray, grounds bin, milk carafe and water system all require care',
   ],
   alternatives: [
-    { name: 'De\'Longhi Magnifica Evo', reason: 'Compare a current entry bean-to-cup machine with a current retail and support path.', href: '/espresso-machine/delonghi-magnifica-evo/' },
+    { name: 'Philips 3300 LatteGo', reason: 'Choose quieter grinding and a dedicated iced program if you can make an Americano in two steps.', href: '/espresso-machine/philips-3300-lattego/' },
     { name: 'De\'Longhi Magnifica Plus', reason: 'Choose a broader modern drink menu and profiles when several users share the machine.', href: '/espresso-machine/delonghi-magnifica-plus/' },
     { name: 'Philips 4300 LatteGo', reason: 'Compare the related LatteGo platform with more profiles and drinks, while checking its own lifecycle.', href: '/espresso-machine/philips-4300-lattego/' },
   ],
   article: {
     methodology: `
-      <p>This is a <strong>research-led review, not a Coffeedant hands-on test</strong> of the US EP3241/54, not every 3200 configuration. Philips sources establish identity, discontinued status, maintenance and parts routes. Its family manual covers regional relatives, so voltage, drinks and accessories transfer only when US evidence agrees.</p>
-      <p>Six independent reviews and a Tom's Coffee Corner video provide outside context. Owner evidence includes two Reddit discussions and the identified Amazon review pool; none supplies incidence data. Price and availability were checked September 15, 2026. There is no official current new price, and remaining inventory, seller-specific warranty, future internal-parts stock and population-level lifespan remain unknown.</p>
+      <p>This is a research-led review. Coffeedant did not bench-test the EP3241/54. Philips’ US specification and support record establish the drink menu and discontinued status. The family manual supplies the care instructions. Tom’s Guide tried the Americano version in an office. Home Coffee Expert had an iced version, so I kept its menu separate.</p>
+      <p>Owner reports help explain how two people share the controls and how the machine fits into a morning. They cannot tell us how many years a particular pump or grinder will last. The remaining uncertainty is the service history and coverage of the machine you can actually buy.</p>
     `,
     sections: [
       {
         id: 'orientation',
-        eyebrow: 'The lifecycle first',
-        title: 'The 3200 LatteGo remains simple, while the US model is no longer current',
+        eyebrow: 'Check the front panel',
+        title: 'The button I’d look for in the listing photo',
         html: `
-          <p>Philips's US support record identifies EP3241/54 and marks the product discontinued. That does not make the machine stop brewing, and the company still provides documentation and troubleshooting. It does mean a shopper should stop treating every marketplace listing as ordinary current stock. New old stock, open-box, refurbished and used machines carry different condition and remedies. <a href="#p32-support">[2]</a></p>
-
-          <p>The five labeled beverages on US EP3241/54 are espresso, coffee, Americano, cappuccino and latte macchiato, with hot water available. Other 3200 machines can use a classic milk wand or add an iced-coffee program, and regional suffixes can change power and bundle. A listing that only says “Philips 3200” is not enough. Match EP3241/54 if you expect the facts and interface in this review. <a href="#p32-official">[1]</a></p>
-
-
-          <p>Buy only when a supported offer materially beats a current Philips or De'Longhi. A specialist refurb can be rational; expensive leftover stock with vague coverage transfers lifecycle risk to the buyer.</p>
+          <p>There’s a small pleasure in leaving a cup under the spouts and coming back to an espresso already topped up with hot water. That’s the Americano button on the <a href="#p32-official">US EP3241/54</a>. The regular Coffee button gives you a second way to make a longer drink. Try both before deciding which one suits your beans.</p>
+          <p>On the <a href="${internalHref('/espresso-machine/philips-3300-lattego/')}">3300 LatteGo EP3341/50</a> you can pull an espresso and add hot water separately. In exchange you get a slower, cooler program for brewing over ice. If that sounds like your afternoon coffee, I’d give the 3300 the edge on a new purchase.</p>
+          <p>Philips sold several machines under the 3200 name. A <a href="#p32-scg">3200 with iced coffee</a> also exists, and some boxes contain a manual frother. Get a picture of the model label, the row of drinks and the actual milk container. The words “3200 Series” settle none of those details.</p>
         `,
       },
       {
         id: 'setup',
         eyebrow: 'First week',
-        title: 'Let the brew group settle, then adjust one coffee variable at a time',
+        title: 'Use the same cup until you know which setting to change',
         html: `
-          <p>Record the model, seller, serial and remedy. Confirm the LatteGo pieces, promised filter, hardness strip, scoop and documentation against the listing. Refurbished and secondary-market packages differ; a missing carafe turns a bargain into a parts search.</p>
-          <p>Remove shipping material, wash the water tank, LatteGo and other removable food-contact parts according to the manual, and install the brew group only as directed. Set water hardness, prime and run the first-use sequence. The machine will rinse water into the tray or cup at startup and shutdown. That is part of the internal hygiene design, so leave a suitable vessel under the spouts and expect the tray to fill faster than drink volume suggests. <a href="#p32-manual">[4]</a></p>
-
-          <p>Change grinder settings only while the grinder is operating and only one notch at a time, as the manual instructs. The effect may take two or three drinks because coffee remains in the path. Finer can increase contact and strength but can also slow or stress the brew if taken too far. Coarser can reduce bitterness but may create a weak, quick cup. Another owner's dial number is not a transferable recipe.</p>
-
-          <p>For LatteGo, fill only within the marking appropriate to the selected drink and assemble the two pieces fully. Use cold milk, attach securely and watch the first cycles for splashing or a poorly seated container. Rinse immediately after use. Milk may dispense before coffee in the programmed recipe, which can produce a layered drink but differs from a cafe's exact construction.</p>
+          <p>Wash the removable parts, set water hardness and follow the <a href="#p32-manual">start-up sequence</a>. If you use AquaClean, prepare and activate it at the panel. A cartridge sitting in the tank can’t tell the machine when you installed it.</p>
+          <p>Fill the hopper with a small amount of one familiar coffee. Use one cup and keep the aroma setting fixed while you compare the shortest espresso with the next volume up. If the shorter one tastes better, keep it short. You can add hot water separately for a bigger cup.</p>
+          <p>Give the machine its initial run of coffees before touching the grinder. When you do make a change, turn the dial a single step while the grinder runs and taste the next few cups before moving it again. Changing the grind, dose setting and volume together makes tomorrow’s good cup surprisingly hard to reproduce.</p>
         `,
       },
       {
         id: 'espresso',
-        eyebrow: 'Coffee quality',
-        title: 'The 3200 prioritizes consistent convenience over traditional espresso control',
+        eyebrow: 'Strength and flavor',
+        title: 'Will the coffee stand up to a full cup of milk?',
         html: `
-          <p>The machine grinds, portions, compresses and brews inside its removable group. Philips advertises a 12-setting 100% ceramic grinder and adjustable aroma, coffee quantity and temperature. A pump-pressure headline, where shown in older materials, does not reveal the pressure at the puck or guarantee flavor. The useful controls are the ones the owner can repeat and taste. <a href="#p32-official">[1]</a></p>
-          <p>Start espresso at a strong aroma and modest volume, then taste. If it is watery, shorten the beverage before making the grinder much finer. If it is harsh, try a coarser setting or lower temperature after allowing several cups for a grinder change to reach the brew group. If it is both weak and bitter, old or very dark oily coffee may be the problem rather than a single setting.</p>
-
-          <p>Independent reviews agree more on ease than on the cup. Home Coffee Expert and Coffeeness find the machine capable and good value in the right context. Tom's Guide praises the easy cappuccino workflow but is more reserved about coffee quality. Craft Coffee Spot emphasizes adjustment and value, while Seattle Coffee Gear's review of a related iced 3200 variant highlights versatility. These conclusions reflect different coffees, variants and expectations. <a href="#p32-homecoffee">[7]</a> <a href="#p32-coffeeness">[8]</a> <a href="#p32-toms">[9]</a> <a href="#p32-craft">[10]</a> <a href="#p32-scg">[11]</a></p>
-
-
+          <p>At <a href="#p32-toms">Tom’s Guide</a>, the office liked the flavor and found little bitterness, yet some testers wanted more punch. Even with the grinder at its finest, they ended up adding an espresso to the morning cappuccino. That’s a useful warning if your usual order starts with a double.</p>
+          <p>I’d taste the espresso on its own, then put the same amount of coffee under a smaller portion of milk. If the first cup tastes good and the second disappears into the foam, the milk ratio is the easier fix. If you always want the extra shot, count the second grind and brew when deciding how much time the 3200 will save.</p>
+          <p>An Americano drinker has a little more freedom. Once you find a short espresso you like, you can dilute it by degrees with hot water. Then set the direct recipe as close to your preferred mug as the controls allow.</p>
         `,
       },
       {
         id: 'milk',
         eyebrow: 'LatteGo',
-        title: 'The two-piece carafe is genuinely easy to rinse, with limited texture control',
+        title: 'Two pieces to rinse and one style of foam',
         html: `
-          <p>LatteGo uses a milk container and frame that form a channel when assembled, with no conventional internal milk tube. Philips promotes the two-piece design as quick to clean, and independent reviewers consistently identify it as the 3200's most compelling feature. Fewer narrow milk passages reduce the number of hidden pieces an owner has to inspect. <a href="#p32-official">[1]</a></p>
-          <p>Easy is not self-cleaning. Separate both pieces after milk use, rinse all milk-contact areas and follow dishwasher guidance for the exact components and local manual. Milk left warm in the carafe should not sit on the counter between drinks. Refrigeration guidance, food-safety time and compatible dishwasher placement deserve more authority than an owner's shortcut.</p>
-          <p>The carafe produces an aerated milk texture suitable for automatic cappuccinos and latte macchiatos. It does not expose the fine steam pressure, tip position and rolling phase used for cafe microfoam. Latte-art flexibility is limited, and foam can be more separated from liquid milk. That is a fair trade for someone who presses a button and cleans two pieces under the tap.</p>
-
-
-
+          <p>Clip the clear container into its frame and the two pieces form the milk channel. Pull them apart at the sink and you can see the entire path the milk took. That’s why I’d still choose this older Philips over a machine with a milk hose for someone who makes one cappuccino before leaving home.</p>
+          <p><a href="#p32-homecoffee">Home Coffee Expert</a> found the foam rather dense on its iced-menu 3200. The <a href="#p32-toms">Tom’s Guide team</a> wanted denser foam from its machine. Different machines and milk routines make that a poor basis for promising a particular texture. What you can choose on the EP3241/54 is milk quantity. You have much less control over the bubbles than you would with a steam wand.</p>
         `,
       },
       {
         id: 'workflow',
-        eyebrow: 'Daily routine',
-        title: 'Drink selection is easy, and the hidden work returns through trays and rinsing',
+        eyebrow: 'Two cups',
+        title: 'Which drink would you make first?',
         html: `
-          <p>A direct drink needs little attention. Fill beans and water, place a cup, select beverage, adjust aroma or volume if needed and start. The machine grinds, brews and discards the compressed coffee into its grounds container. Milk recipes add the attached LatteGo but no manual jug pour is necessary. For a household leaving pods, this feels familiar while opening whole-bean choice.</p>
-          <p>Startup and shutdown rinses send water through the spouts. The tray collects that water along with internal drainage, so it can look surprisingly full even when no cup overflowed. Empty it by the indicator and household routine, not by assuming all liquid should equal spilled coffee. Rinse the grounds bin and tray, then let components dry to reduce stale odor.</p>
-
-
-
-          <p>A two-minute reset protects tomorrow: remove and rinse LatteGo, empty the puck bin when prompted, check tray and tank, wipe the spouts and exterior, and leave wet pieces able to dry. The weekly or scheduled routine adds brew-group rinsing. The machine is easy because coffee preparation is internal, but those internal parts remain accessible only if the owner actually removes and cares for them.</p>
+          <p>I’d put the Americano through first, then clip on LatteGo for the cappuccino and take the carafe straight to the sink. For two cappuccinos, have both cups ready and make them in succession before washing up.</p>
+          <p>Leave a spare cup under the spouts for startup and shutdown rinses. It catches some of the water, though a little still reaches the tray internally. The front drawer can need emptying even on a day when every drop you meant to drink landed in a mug.</p>
         `,
       },
       {
         id: 'design',
-        eyebrow: 'Build and service',
-        title: 'A removable brew group is an ownership strength, while discontinued electronics remain the risk',
+        eyebrow: 'Parts and service',
+        title: 'Check the coffee drawer as carefully as the outside',
         html: `
-          <p>The 3200 is a predominantly appliance-grade plastic machine with a front control panel, adjustable coffee spouts, side water tank, grounds container, drip tray, bean hopper and service door for the brew group. The exterior is not the reason to buy. The useful build feature is access to the part where coffee is compressed and ejected.</p>
-
-
-          <p>HomeID maintains an EP3241 support page with manuals, troubleshooting, accessories, spare-parts and repair routes. Philips also routes US parts through an Encompass storefront. Those channels are positive evidence that owners have somewhere to look. They do not prove every brew-group, valve, sensor or board is in stock now or will remain economical throughout ownership. <a href="#p32-homeid">[3]</a> <a href="#p32-parts">[6]</a></p>
-          <p>Discontinued status raises the importance of electronics and proprietary assemblies. A cracked LatteGo piece may be easy to identify; an intermittent sensor or drive fault needs diagnosis. Do not open the case around mains voltage, hot-water paths or moving mechanisms. Use the official support or a qualified appliance technician.</p>
-
+          <p>Pull out the tray and grounds container. Look for cracks at the corners, check that they slide back flush and ask the seller to show you how the machine recognizes them. A glossy front panel tells you very little about the parts you handle twice a day.</p>
+          <p>The brew group comes out through the service door. Leave enough room to remove it where you intend to use the machine. Look up EP3241/54 in the <a href="#p32-parts">parts catalog</a> before accepting a promise that a damaged part is cheap to replace. <a href="#p32-support">Philips still hosts support</a>, but an online diagram gives no assurance that a particular board is in stock.</p>
         `,
       },
       {
         id: 'owners',
         eyebrow: 'Owner evidence',
-        title: 'Owners praise the easy routine and argue over coffee strength, noise and upkeep',
+        title: 'One couple, two very different long coffees',
         html: `
-          <p>A one-year r/Coffee account covers cleaning, timing and coffee criticism. A separate r/superautomatic discussion mixes satisfaction, maintenance and alternatives; Amazon adds a larger but less controlled EP3241 pool. <a href="#p32-owner-year">[14]</a> <a href="#p32-owner-happy">[15]</a> <a href="#p32-owner-amazon">[16]</a></p>
-          <p>None is a survey. The threads can mix milk systems, while retail reviews can mix sellers or closely named items and rarely verify maintenance. Self-selected reports identify questions, not percentages.</p>
-          <p>The recurring positive pattern is low daily effort. Owners like pressing a drink button, using ordinary whole beans and rinsing the tubeless milk carafe quickly. The recurring cup criticism is weaker or shorter espresso than expected, especially from people comparing the drink with a cafe portafilter. Changing aroma, volume and grind can help within the machine's design, but it cannot turn the brew group into another category.</p>
-
-
-
+          <p>In a <a href="#p32-owner-year">one-year account</a>, one owner liked Coffee with the strength and volume both turned up. Their partner chose the Americano with high strength and the smallest volume. That’s an excellent reason for keeping both buttons, even in a home where everyone drinks their coffee black.</p>
+          <p>The same owner especially liked how quickly the carafe came apart after serving guests. The <a href="#p32-owner-happy">wider owner discussion</a> mixes 2200 and 3200 variants. I’d use those reports to decide what to listen for in a demonstration, especially grinder noise, and leave predictions of reliability out of it.</p>
         `,
       },
       {
         id: 'ownership',
-        eyebrow: 'Cleaning and water',
-        title: 'AquaClean reduces some descaling work only when activation and replacement are correct',
+        eyebrow: 'Cleaning',
+        title: 'What’s left after you wash the carafe?',
         html: `
-          <h3>Separate milk, coffee and mineral care</h3>
-          <p>LatteGo needs cleaning after milk. The brew group and coffee path collect grounds and oils. The water circuit collects mineral scale. AquaClean filters water but do not clean coffee residue or milk. Treating one filter or tablet as the whole maintenance plan is the easiest way to neglect another system.</p>
-          <p>Rinse LatteGo immediately, empty and wash the grounds container and tray regularly, clean the spouts, and rinse the removable brew group on the manual's schedule. Apply the specified food-safe lubricant at the recommended interval and points. Use the documented coffee-oil-removal and descaling products and sequences rather than household substitutes.</p>
-          <h3>Activate AquaClean rather than merely placing it in the tank</h3>
-          <p>The current family manual describes soaking or preparing the cartridge, installing it and activating the filter through the machine so the counter resets. It references replacement around 95 liters or at least every three months depending on use and conditions. Marketing claims about thousands of cups apply only under a sequence of correctly installed filters and stated conditions; they are not permission to ignore a descale alert. <a href="#p32-manual">[4]</a></p>
-
-          <h3>Buying used means inspecting the hidden coffee area</h3>
-          <p>Ask the seller to remove the brew group in the correct power state. Inspect for heavy old grounds, damaged seals, mold odor, cracked parts and excessive lubricant without dismantling the mechanism. Run espresso, coffee, hot water and both LatteGo drinks. Check grinder adjustment, spout flow, tray drainage, leaks, error lights and whether the group returns normally.</p>
-
+          <p>Rinse both LatteGo pieces after each use. Empty the grounds when prompted and wash out the tray. Once a week, remove the brew group as the manual directs, rinse it under lukewarm water and leave it to air-dry. A quick look inside the compartment at the same time catches the loose grounds that miss the bin.</p>
+          <p>The <a href="#p32-care">Philips care schedule</a> also covers coffee oil removal and lubrication. A water filter cannot do either job. If buying secondhand, ask when the previous owner last cleaned and lubricated the brew group, then check whether the machine is asking for descaling before fitting another filter.</p>
         `,
       },
       {
         id: 'compare',
-        eyebrow: 'Current and related choices',
-        title: 'Compare the 3200 with current De’Longhi models and the broader LatteGo range',
+        eyebrow: 'Alternatives',
+        title: 'What do you gain by leaving the 3200 behind?',
         html: `
-
+          <p>I’d compare the 3300 first for iced coffee and the 4400 for saved preferences. For an automatic that lets you use the milk left in the carafe for one drink, look at the Magnifica Evo’s My Latte program.</p>
           ${comparisonTablesHtml('Philips 3200 Series LatteGo EP3241/54', [
             { name: 'Philips 3200 LatteGo', href: '/espresso-machine/philips-3200-lattego/', priceClass: 'Discontinued; variable remaining stock', quickDecision: 'Choose a supported discount for simple five-drink LatteGo operation.', dimensions: 'Variant specific; verify EP3241/54', heating: 'Automatic thermoblock platform', coffeeSetup: '12-step ceramic grinder; removable brew group', milkWorkflow: 'Two-piece LatteGo carafe', bestFor: 'Simple whole-bean milk drinks' },
             { name: 'De\'Longhi Magnifica Evo', href: '/espresso-machine/delonghi-magnifica-evo/', priceClass: 'Current entry super-automatic tier', quickDecision: 'Choose the clearer current retail route and match the exact milk configuration.', dimensions: 'Check exact ECAM model', heating: 'Automatic thermoblock platform', coffeeSetup: 'Integrated grinder and removable infuser', milkWorkflow: 'LatteCrema or manual by configuration', bestFor: 'Current entry bean-to-cup ownership' },
             { name: 'De\'Longhi Magnifica Plus', href: '/espresso-machine/delonghi-magnifica-plus/', priceClass: 'Higher current tier', quickDecision: 'Pay for more recipes, display guidance and user personalization.', dimensions: 'Full-size automatic appliance', heating: 'Automatic thermoblock platform', coffeeSetup: 'Integrated grinder and removable infuser', milkWorkflow: 'Automatic LatteCrema carafe', bestFor: 'Shared households with broader preferences' },
-            { name: 'Philips 4300 LatteGo', href: '/espresso-machine/philips-4300-lattego/', priceClass: 'Related older LatteGo tier', quickDecision: 'Choose more drinks and profiles only after checking its own current lifecycle.', dimensions: 'Related Philips automatic platform', heating: 'Automatic thermoblock platform', coffeeSetup: 'Ceramic grinder and removable brew group', milkWorkflow: 'Two-piece LatteGo', bestFor: 'Several users wanting more personalization' },
-            { name: 'Philips 5400 LatteGo', href: '/espresso-machine/philips-5400-lattego/', priceClass: 'Related premium LatteGo tier', quickDecision: 'Choose a broader classic menu, subject to current regional status and price.', dimensions: 'Related Philips automatic platform', heating: 'Automatic thermoblock platform', coffeeSetup: 'Ceramic grinder and removable brew group', milkWorkflow: 'Two-piece LatteGo', bestFor: 'A larger recipe menu on familiar hardware' },
-          ], 'The EP3241/54 lifecycle was checked in the US on September 15, 2026. Closely named Philips and De’Longhi machines vary by suffix, milk system, drink list and region; confirm the exact offer.')}
-          <p>If the 3200's low complexity is the attraction, do not automatically pay for twenty recipes. If multiple users want profiles, the more advanced machine can remove daily reprogramming. If current support and a clean new purchase matter most, compare current products first and let the old 3200 win only with a transparent discount.</p>
+            { name: 'Philips 3300 LatteGo', href: '/espresso-machine/philips-3300-lattego/', priceClass: 'Compare new with a supported refurb', quickDecision: 'Choose the iced program if that drink replaces your Americano.', dimensions: 'Check EP3341/50', heating: 'Lower temperature for iced coffee', coffeeSetup: 'Integrated ceramic grinder', milkWorkflow: 'Two-piece LatteGo', bestFor: 'Cappuccino and iced coffee' },
+            { name: 'Philips 4400 LatteGo', href: '/espresso-machine/philips-4400-lattego/', priceClass: 'Step up for profiles', quickDecision: 'Save separate settings for two people.', dimensions: 'Check EP4444/90', heating: 'Hot and iced programs', coffeeSetup: 'Integrated grinder and two user profiles', milkWorkflow: 'LatteGo carafe', bestFor: 'Two different orders for the same drink' },
+          ], 'Compare the exact US models and the seller’s coverage. A used 3200 needs a complete carafe and a working brew group.')}
+          <p>For one daily Americano I’d keep the simpler panel. If two people want different versions of the same cappuccino, saving both recipes can earn its keep every morning.</p>
         `,
       },
       {
         id: 'value',
-        eyebrow: 'Lifecycle-adjusted value',
-        title: 'A $379 refurb can be interesting; an expensive marketplace unit needs much more proof',
+        eyebrow: 'Buying used',
+        title: 'Give the seller a two-drink test',
         html: `
-          <p>There is no current Philips US new price for EP3241/54 because the product is discontinued. Seattle Coffee Gear listed a B-class refurbished 3200 LatteGo at $379 during the September 15, 2026 check, subject to inventory and its own condition terms. That is useful offer context, not a universal typical price or endorsement of a unit Coffeedant has not inspected. <a href="#p32-refurb">[13]</a></p>
-          <p>A fair comparison starts with the seller remedy. Add warranty length and covered systems, return shipping, missing accessories, signs of prior use and support availability. A $379 refurb with a meaningful written return may beat a $600 private “like new” machine. A sealed old-stock unit near the price of a current 3300 or Magnifica can be the weaker value despite having no visible wear.</p>
-
-
-
-          <p>The value score assumes a properly supported discount, not every listing. At ordinary current-machine pricing it should fall. At a lower specialist-refurb price with a complete carafe, demonstrated operation and real warranty, the simple interface and maintainable brew group can still be a sensible route into whole-bean automation.</p>
+          <p>Ask for a continuous demonstration from a cold start. Watch an Americano finish dispensing both coffee and water. Next, ask for a cappuccino. You want to see milk travel into the cup, a dry joint where the carafe clips together and a machine that returns to ready without an error. A video of one espresso leaves the most expensive question about the milk system open.</p>
+          <p>Now compare the delivered price with a 3300 from a seller whose return terms you trust. Add any missing carafe pieces, immediate care supplies and the cost of shipping a faulty machine back. If replacing a single missing part eats up the saving, I’d walk away.</p>
+          <p>That calculation changes completely if the 3200 is already on your counter. A new set of filters and some time cleaning the brew group are a much smaller commitment than replacing a machine that still makes your favorite drink.</p>
         `,
       },
       {
@@ -1418,8 +1383,8 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
           ${recommendationCardsHtml([
             { kicker: 'Current entry route', title: 'De\'Longhi Magnifica Evo', text: 'Compare a current bean-to-cup model with a clearly identified milk configuration and retail remedy.', href: '/espresso-machine/delonghi-magnifica-evo/', linkLabel: 'Read the Magnifica Evo review', featured: true },
             { kicker: 'More personalization', title: 'De\'Longhi Magnifica Plus', text: 'Choose a broader recipe menu and user profiles when several people share the machine.', href: '/espresso-machine/delonghi-magnifica-plus/', linkLabel: 'Read the Magnifica Plus review' },
-            { kicker: 'More LatteGo recipes', title: 'Philips 4300 LatteGo', text: 'Keep the two-piece milk idea while adding profiles and drinks, after checking current regional status.', href: '/espresso-machine/philips-4300-lattego/', linkLabel: 'Read the Philips 4300 review' },
-            { kicker: 'Premium automatic route', title: 'Jura E8', text: 'Compare a higher-cost one-touch platform when refinement and integrated drink breadth matter more than removable-group access.', href: '/espresso-machine/jura-e8/', linkLabel: 'Read the Jura E8 review' },
+            { kicker: 'For afternoons over ice', title: 'Philips 3300 LatteGo', text: 'Get an iced program and keep the quick carafe rinse.', href: '/espresso-machine/philips-3300-lattego/', linkLabel: 'Read the 3300 review' },
+            { kicker: 'For two regulars', title: 'Philips 4400 LatteGo', text: 'Save two different versions of the same morning coffee.', href: '/espresso-machine/philips-4400-lattego/', linkLabel: 'Read the 4400 review' },
           ])}
         `,
       },
@@ -1440,8 +1405,11 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
       },
     ],
     sources: [
-      { id: 'p32-official', label: 'Philips US Series 3200 LatteGo EP3241/54 product page', href: 'https://www.usa.philips.com/c-p/EP3241_54/3200-series-fully-automatic-espresso-machines-lattego', note: 'Official archived identity, five drinks, LatteGo, ceramic grinder, controls, capacities and removable brew-group context.' },
-      { id: 'p32-support', label: 'Philips US EP3241/54 support page', href: 'https://www.usa.philips.com/c-p/EP3241_54/series-3200-fully-automatic-espresso-machines/support', note: 'Official discontinued US status, manuals, FAQs, troubleshooting and support route. Checked September 15, 2026.' },
+      { id: 'p32-official', label: 'Philips US EP3241/54 product specification', href: 'https://www.documents.philips.com/assets/20211008/8679050819e4404e8301adbb008db1ea.pdf', note: 'US drink menu including Americano, capacities and controls.' },
+      { id: 'p32-care', label: 'Philips espresso machine care guide', href: 'https://www.usa.philips.com/c-f/XC000004116/how-to-clean-and-maintain-my-philipssaeco-espresso-machine', note: 'LatteGo washing, brew group care and cleaning intervals.' },
+      { id: 'p32-3300', label: 'Philips US EP3341/50', href: 'https://www.usa.philips.com/c-p/EP3341_50/series-3300-fully-automatic-espresso-machine', note: 'Verifies the iced coffee setting on the 3300.' },
+      { id: 'p32-4400', label: 'Philips US EP4444/90', href: 'https://www.usa.philips.com/c-p/EP4444_90/4400-series-fully-automatic-espresso-machine', note: 'Two saved profiles on the 4400.' },
+      { id: 'p32-support', label: 'Philips US EP3241/54 support page', href: 'https://www.usa.philips.com/c-p/EP3241_54/series-3200-fully-automatic-espresso-machines/support', note: 'US discontinuation notice, manuals and troubleshooting. Rechecked December 14, 2026.' },
       { id: 'p32-homeid', label: 'HomeID EP3241 support hub', href: 'https://www.home.id/en-US/EP3241', note: 'Current official-platform manual, care, troubleshooting, accessories, spare-parts and repair routes.' },
       { id: 'p32-manual', label: 'Philips 800/1200/2200/3200 family manual (2025)', href: 'https://dam.versuni.com/m/43f5d99f5574a42e/original/CO_2025_800-Series_1200-Series_2200-Series_3200-Series_Manual-Philips_EU9.pdf', note: 'Current family instructions for setup, grinder changes, AquaClean, cleaning and brew-group care. Regional scope means US voltage and buttons were checked separately.' },
       { id: 'p32-accessories', label: 'Philips US espresso-machine accessories', href: 'https://us.home-appliances.philips/collections/accessories-collection', note: 'Current filters, descaler and LatteGo accessory route. Compatibility must be checked by exact model.' },
@@ -1452,17 +1420,17 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
       { id: 'p32-craft', label: 'Craft Coffee Spot Philips 3200 LatteGo review', href: 'https://craftcoffeespot.com/espresso/philips-3200-lattego-review/', note: 'Independent adjustment, maintenance and value context.' },
       { id: 'p32-scg', label: 'Seattle Coffee Gear Philips 3200 LatteGo Iced Coffee review', href: 'https://www.seattlecoffeegear.com/blogs/scg-blog/philips-3200-lattego-iced-coffee-crew-review', note: 'Independent related-variant demonstration. Iced-coffee features are not assigned to EP3241/54.' },
       { id: 'p32-geardiary', label: 'GearDiary Philips 3200 LatteGo review', href: 'https://geardiary.com/2019/12/02/philips-3200-lattego-super-automatic-espresso-machine-review/', note: 'Independent early ownership and operation perspective. Older market context.' },
-      { id: 'p32-refurb', label: 'Seattle Coffee Gear B-class refurbished Philips 3200 listing', href: 'https://www.seattlecoffeegear.com/products/philips-3200-lattego-superautomatic-espresso-machine-b-class-refurbished', note: '$379 and a 90-day retailer warranty observed September 15, 2026. Inventory, condition and terms can change; not a universal price.' },
+      { id: 'p32-refurb', label: 'Seattle Coffee Gear B-class refurbished Philips 3200 listing', href: 'https://www.seattlecoffeegear.com/products/philips-3200-lattego-superautomatic-espresso-machine-b-class-refurbished', note: 'An example of a retailer grading a refurbished machine. Check current stock and coverage directly.' },
       { id: 'p32-owner-year', label: 'r/Coffee Philips 3200 LatteGo one-year account', href: 'https://www.reddit.com/r/Coffee/comments/mmqfxy/philips_3200_lattego_my_experience_after_1_year/', note: 'Detailed self-reported one-machine experience. No independent verification or denominator.' },
       { id: 'p32-owner-happy', label: 'r/superautomatic Philips 2200 and 3200 owner discussion', href: 'https://www.reddit.com/r/superautomatic/comments/18576px/are_people_happy_with_the_philips_2200_and_3200/', note: 'Mixed owner reports across related configurations. Used for themes, not rates.' },
       { id: 'p32-owner-amazon', label: 'Amazon EP3241/54 customer-review pool', href: 'https://www.amazon.com/product-reviews/B07VFY4MXM', note: 'Large self-selected retail review pool with possible seller, incentive and variant mixing. No prevalence inference.' },
       { id: 'p32-video', label: 'Tom\'s Coffee Corner Philips 3200 LatteGo review video', href: 'https://www.youtube.com/watch?v=QPLrEOgN6SE', note: 'Independent demonstration published June 7, 2024. Results belong to its unit and variant.' },
       { id: 'p32-warranty', label: 'Philips US warranty support route', href: 'https://www.usa.philips.com/c-w/support-home/warranty.html', note: 'General warranty-information route. Exact coverage for EP3241/54 old stock, refurbished or used offers must be confirmed with the seller.' },
     ],
-    finalTitle: 'The final verdict',
+    finalTitle: 'Keep the 3200 you know. Be picky about the one for sale.',
     finalVerdict: [
-      'The Philips 3200 LatteGo remains appealing because it does a few useful things plainly: five whole-bean drinks, basic adjustment, an accessible brew group and a genuinely simple two-piece milk carafe. It is a strong convenience machine for someone who accepts super-automatic espresso and regular internal care.',
-      'US model EP3241/54 is discontinued, so buy only at a lifecycle-adjusted price with complete parts, demonstrated operation, written coverage and a clear return. A $379 supported refurb can be interesting; an expensive marketplace unit should lose to a current Philips or De’Longhi with a cleaner ownership path.',
+      'The best reason to keep a 3200 EP3241/54 is sitting on the front panel. One person can brew an Americano and the next can make a cappuccino without changing machines or learning to steam.',
+      'For a first purchase, I’d take a complete, demonstrated 3200 at a worthwhile discount. If the seller can’t show both drinks or the saving is small, I’d buy a covered 3300 and press the extra button for hot water.',
     ],
   },
   video: {
@@ -1569,7 +1537,7 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
       intro: ['There is no reliable universal street price across old stock, refurbs and private units. Compare each offer as machine plus condition, accessories, shipping and remedy.'],
       evidence: [
         { signal: 'Official status', evidence: 'EP3241/54 is discontinued and has no normal official current new price.', decision: 'Ignore historical MSRP as a discount anchor.' },
-        { signal: 'Dated offer', evidence: 'A Seattle Coffee Gear B-class refurb was listed at $379 with a 90-day retailer warranty on September 15, 2026.', decision: 'Useful benchmark only after reading its live condition and terms.' },
+        { signal: 'Milk system', evidence: 'The carafe needs both its frame and container.', decision: 'Add the delivered cost of missing pieces before comparing offers.' },
       ],
       diagnosis: [
         { signal: 'Marketplace price nears a current machine', guidance: 'Choose current lifecycle unless the 3200 has a specific, documented advantage.' },

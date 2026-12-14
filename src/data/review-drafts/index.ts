@@ -6,6 +6,8 @@ export interface MachineReviewDraft {
   slug: string;
   brand: string;
   model: string;
+  title?: string;
+  description?: string;
   sku: string | null;
   category: string;
   format: string;

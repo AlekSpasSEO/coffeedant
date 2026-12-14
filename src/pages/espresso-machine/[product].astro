@@ -36,8 +36,8 @@ const { review, draft } = Astro.props as { review?: MachineReviewData; draft?: M
   <MachineReview review={review} />
 </HomeLayout>}
 {draft && <HomeLayout
-  title={`${draft.model} review | Coffeedant`}
-  description={draft.verdict}
+  title={`${draft.title ?? draft.model + ' review'} | Coffeedant`}
+  description={draft.description ?? draft.verdict}
   canonicalPath={draft.slug}
   image={draft.photo?.path}
   imageAlt={draft.photo?.alt}

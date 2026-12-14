@@ -24,3 +24,15 @@ Unknown evidence includes representative extraction temperature, internal dose r
 ## Editorial decisions
 
 The article positions the 300 as the simple one-cup Bosch. Removable brewing and direct controls raise workflow; the smaller menu, limited adjustment, in-cup milk, plastic construction, and appliance-service dependence constrain other scores. The warranty is stated exactly with its cup limit instead of simplified to two years.
+
+## US refresh of December 14, 2026
+
+This update supersedes the September capacity figure and the description of the owner thread as exact-model evidence. A single milk-drink buyer is deciding whether an in-cup frother is easier to live with than the 500’s hose. Worldwide Search Console review queries for September 13 through December 12 favored the 300 espresso machine name. The US product code remains visible in the opening controls and identification advice.
+
+| Buyer question | Source and check date | Version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| How much milk goes in? | [Bosch instructions](https://media3.bsh-group.com/Documents/8001286401_C.pdf), December 14, 2026, sections 7.5 and 10.5 | TIU20 US series | About 100 ml for cappuccino or 150 ml for latte macchiato. Use the water-glass cycle and wash the cooled removable frother after each use. | Starting amounts exclude the foam and coffee. | Check liquid depth and space above it in the intended vessel. |
+| Does the tank hold 1.4 liters? | [Bosch specification](https://media3.bosch-home.com/Documents/24474896_TIU20307_Spec_Sheet.pdf), December 14, 2026 | Silver TIU20307 US | The sheet lists 45 oz water capacity, 5½-inch spout clearance and 9¾-inch width. | Coffeeness describes a related European model. | Use the US sheet for fit and refills. |
+| Can the wand make less foam? | [Arne Preuss, Coffeeness](https://www.coffeeness.de/en/bosch-300-series-verocafe-review/), August 12, 2025, checked December 14, 2026 | VeroCup 100, Europe | Preuss liked the texture but found the cappuccino foam excessive. Bosch documents a timed adjustment in the US manual. | Different hardware market, no independent US measurement. | Try the shorter frothing time before swapping milk. |
+| How easy is the wash? | [300 owner discussion](https://www.reddit.com/r/superautomatic/comments/1inpoxb/anyone_experience_with_bosch_300/), December 14, 2026 | TIU20109 sibling linked by the original poster | A Sam’s Club buyer liked the wand at two weeks. | The brief account cannot establish long-term performance or TIU20307 accessories. | See the wand demonstration and budget for cleaning each time. |
+| Does the 500 need a wider counter? | [US 500 specification](https://media3.bosch-home.com/Documents/25986740_TPU40109_Spec_Sheet.pdf), December 14, 2026 | TPU40109 | Body width 9½ inches, depth 16⅝ inches. | Milk supply needs its own space. | Set the carton next to the proposed footprint before choosing. |
