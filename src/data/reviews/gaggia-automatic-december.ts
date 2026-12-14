@@ -52,10 +52,10 @@ const models: Record<Key, ComparisonInput & { id: string; official: string; manu
 };
 
 const anima: ReviewCopy = {
-  title: 'Gaggia Anima Review – I’d Buy It for the Lungo',
+  title: 'Gaggia Anima Review – One Button for a Lungo in a Tall Mug',
   description: 'A light-roast test explains where the Anima’s five-step grinder runs out of room. See how the tall spouts, top-fill tank and manual wand fit your morning.',
   verdictLabel: 'For a longer black coffee',
-  verdict: 'I’d choose the standard Anima for a mug of black coffee before work. It remembers how long you like your lungo, takes cups up to 5.9 inches tall and leaves you with no milk system to wash on espresso-only days. If your favorite coffee is a short shot of a delicate light roast, I’d want more control over the grind.',
+  verdict: 'The standard Anima has two things going for it at breakfast. It remembers how long you like your lungo and takes cups up to 5.9 inches tall. Leave the steam wand alone and there’s no milk system to wash. If your favorite coffee is a short shot of a delicate light roast, I’d want more control over the grind.',
   assessment: 'The best reason to keep the basic model is the separate hot-water button. With the same beans you can compare a lungo with a short espresso topped up to the same level. That tells you more about the Anima’s fit than the size of its drink menu.',
   facts: [['US version', 'Black Anima with manual pannarello, 110–120 V'], ['Body', models.anima.dimensions], ['Spout height', '4.33–5.9 in'], ['Grinder', 'Flat ceramic burrs, 5 positions'], ['Adjustments', '5 strengths, 3 temperatures, saved volumes'], ['Water and beans', '1.8 L tank, 8.8 oz hopper, both on top'], ['Waste capacity', 'Up to 15 pucks']],
   answers: [
@@ -154,7 +154,7 @@ const velasca: ReviewCopy = {
   title: 'Gaggia Velasca Review – The Tank Slides Out Under Low Cabinets',
   description: 'The US Velasca puts water and waste drawers up front. Check its 4.5-inch cup limit, ten grind settings and manual milk routine against the Anima and Prestige.',
   verdictLabel: 'Easy refills under a wall cabinet',
-  verdict: 'I’d pick the Velasca over the slimmer Anima if the coffee machine lives under a cupboard. You pull the water tank and grounds drawer toward you, so the machine can stay put at refill time. There’s one catch for mug drinkers. The coffee spouts stop at 4.5 inches.',
+  verdict: 'A low cupboard is a good reason to pick the Velasca over the slimmer Anima. You pull the water tank and grounds drawer toward you, so the machine can stay put at refill time. There’s one catch for mug drinkers. The coffee spouts stop at 4.5 inches.',
   assessment: 'Check the path of the water drawer, the height of your cup and the space above the bean lid. If all three work, the basic Velasca gives you the Prestige’s ten grinder positions while letting you decide how much milk to steam in a pitcher.',
   facts: [['US model', 'Black Velasca with steam wand, 110–120 V'], ['Case', models.velasca.dimensions], ['Cup range', '2.75–4.5 in'], ['Water', 'Front-loading 1.6 L tank'], ['Beans', '10.58 oz hopper, 10 grind positions'], ['Waste bin', '10 pucks'], ['Coffee', '5 strengths and 3 temperatures']],
   answers: [

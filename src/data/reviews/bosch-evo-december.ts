@@ -76,7 +76,7 @@ const three: Edit = {
   title: 'Bosch 300 Series VeroCafe Review – One Cappuccino, No Milk Carafe',
   description: 'The Bosch TIU20307 froths milk in your cup. See how much to pour, what needs washing and when the 500’s hose makes more sense for a second drink.',
   verdictLabel: 'For one milk drink at a time',
-  verdict: 'I’d buy the Bosch 300 Series VeroCafe if I made one cappuccino before leaving for work. Pour the milk into the mug you’ll drink from, lower the frother and let the machine take it from there. Nothing goes back in the fridge except the carton. If somebody else is already waiting for a latte, I’d take the Bosch 500. Its hose saves you measuring milk into each cup.',
+  verdict: 'For one cappuccino before work, the best thing about the Bosch 300 is that your mug doubles as the milk pitcher. Pour in the milk, lower the frother and let the machine take it from there. Nothing goes back in the fridge except the carton. If somebody else is already waiting for a latte, I’d take the Bosch 500. Its hose saves you measuring milk into each cup.',
   assessment: 'The in-cup frother saves a carafe, but it still needs a wash after each drink.',
   scope: 'I checked how much of a cappuccino the TIU20307 makes for you, right down to the glass of water Bosch asks you to bring back for cleaning.',
   quick: [
@@ -163,10 +163,10 @@ const three: Edit = {
 };
 
 const eight: Edit = {
-  title: 'Bosch 800 Series VeroCafe Review – I’d Upgrade for the Ten Favorites',
+  title: 'Bosch 800 Series VeroCafe Review – It Remembers Ten Favorite Drinks',
   description: 'The US TPU60309 saves ten drinks. See how far that goes in a shared kitchen, how Cold Brew works and what the Bosch 500 already does.',
   verdictLabel: 'For people who order the same coffee differently',
-  verdict: 'I’d pay extra for the Bosch 800 if two people in my kitchen ordered a cappuccino and meant two different things. The TPU60309 lets you save a short, strong version and a larger, milkier one, then call up either from the screen. If everyone likes the same recipe, I’d buy the 500. It already draws milk through a hose and makes a flat white.',
+  verdict: 'Two people can ask for a cappuccino and mean two different things. That’s when I’d pay extra for the Bosch 800. The TPU60309 lets you save a short, strong version and a larger, milkier one, then call up either from the screen. If everyone likes the same recipe, I’d buy the 500. It already draws milk through a hose and makes a flat white.',
   assessment: 'Ten custom drinks go a long way in a shared kitchen until each person wants a whole menu.',
   scope: 'I checked what the US black TPU60309 actually saves and what you get with the 500 before spending extra on the touchscreen.',
   quick: [
@@ -257,7 +257,7 @@ const magnifica: Edit = {
   title: 'De’Longhi Magnifica Evo Review – My Latte Lets You Pick the Milk Ratio',
   description: 'The ECAM29084SB lets you choose how much milk goes into one latte. See how the coffee holds up, which drinks you get and what the carafe takes to clean.',
   verdictLabel: 'For lattes that still taste like coffee',
-  verdict: 'I’d choose the Magnifica Evo with LatteCrema if most automatic lattes taste like a glass of milk with a little coffee in it. On the US ECAM29084SB, My Latte froths the portion you put in the carafe. Start at the minimum mark and work up. If you want less foam as well as less milk, look at a steam wand. This carafe gives you no texture dial.',
+  verdict: 'If an automatic latte usually tastes like a glass of milk with a little coffee in it, the Magnifica Evo has a button for you. On the US ECAM29084SB, My Latte froths the portion you put in the carafe. Start at the minimum mark and work up. If you want less foam as well as less milk, look at a steam wand. This carafe gives you no texture dial.',
   assessment: 'You get to choose how much milk goes in. LatteCrema decides how it foams.',
   scope: 'I followed the My Latte button through the US instructions and compared it with Cat DeLaus’s test of both Magnifica Evo versions.',
   quick: [

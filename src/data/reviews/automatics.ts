@@ -1201,7 +1201,7 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
   sku: 'EP3241/54',
   category: 'Super-automatic bean-to-cup espresso machine',
   brandPath: '/philips/',
-  title: 'Philips 3200 LatteGo Review – I’d Keep It for the Americano Button',
+  title: 'Philips 3200 LatteGo Review – The Americano Button Is Worth Keeping',
   description: 'The discontinued US EP3241/54 makes an Americano in one step. See when a used 3200 beats a new 3300 and what to test before buying one.',
   verdictLabel: 'A keeper for Americano drinkers',
   verdict: 'If your 3200 makes an Americano for you and a cappuccino for someone else, I’d keep it. The US 3300 trades the Americano button for iced coffee and keeps the two-piece milk carafe. Buying your first machine is a different decision. Philips discontinued the US EP3241/54, so I’d want a working demonstration, written returns and a real saving over the 3300.',
@@ -1308,7 +1308,7 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
         eyebrow: 'LatteGo',
         title: 'Two pieces to rinse and one style of foam',
         html: `
-          <p>Clip the clear container into its frame and the two pieces form the milk channel. Pull them apart at the sink and you can see the surfaces the milk touched. That’s why I’d still choose this older Philips over a machine with a milk hose for someone who makes one cappuccino before leaving home.</p>
+          <p>Clip the clear container into its frame and the two pieces form the milk channel. Pull them apart at the sink and you can see the entire path the milk took. That’s why I’d still choose this older Philips over a machine with a milk hose for someone who makes one cappuccino before leaving home.</p>
           <p><a href="#p32-homecoffee">Home Coffee Expert</a> found the foam rather dense on its iced-menu 3200. The <a href="#p32-toms">Tom’s Guide team</a> wanted denser foam from its machine. Different machines and milk routines make that a poor basis for promising a particular texture. What you can choose on the EP3241/54 is milk quantity. You have much less control over the bubbles than you would with a steam wand.</p>
         `,
       },
@@ -1409,7 +1409,7 @@ export const philips3200LatteGoReview: MachineReviewData = buildResearchReview({
       { id: 'p32-care', label: 'Philips espresso machine care guide', href: 'https://www.usa.philips.com/c-f/XC000004116/how-to-clean-and-maintain-my-philipssaeco-espresso-machine', note: 'LatteGo washing, brew group care and cleaning intervals.' },
       { id: 'p32-3300', label: 'Philips US EP3341/50', href: 'https://www.usa.philips.com/c-p/EP3341_50/series-3300-fully-automatic-espresso-machine', note: 'Verifies the iced coffee setting on the 3300.' },
       { id: 'p32-4400', label: 'Philips US EP4444/90', href: 'https://www.usa.philips.com/c-p/EP4444_90/4400-series-fully-automatic-espresso-machine', note: 'Two saved profiles on the 4400.' },
-      { id: 'p32-support', label: 'Philips US EP3241/54 support page', href: 'https://www.usa.philips.com/c-p/EP3241_54/series-3200-fully-automatic-espresso-machines/support', note: 'Official discontinued US status, manuals, FAQs, troubleshooting and support route. Checked September 15, 2026.' },
+      { id: 'p32-support', label: 'Philips US EP3241/54 support page', href: 'https://www.usa.philips.com/c-p/EP3241_54/series-3200-fully-automatic-espresso-machines/support', note: 'US discontinuation notice, manuals and troubleshooting. Rechecked December 14, 2026.' },
       { id: 'p32-homeid', label: 'HomeID EP3241 support hub', href: 'https://www.home.id/en-US/EP3241', note: 'Current official-platform manual, care, troubleshooting, accessories, spare-parts and repair routes.' },
       { id: 'p32-manual', label: 'Philips 800/1200/2200/3200 family manual (2025)', href: 'https://dam.versuni.com/m/43f5d99f5574a42e/original/CO_2025_800-Series_1200-Series_2200-Series_3200-Series_Manual-Philips_EU9.pdf', note: 'Current family instructions for setup, grinder changes, AquaClean, cleaning and brew-group care. Regional scope means US voltage and buttons were checked separately.' },
       { id: 'p32-accessories', label: 'Philips US espresso-machine accessories', href: 'https://us.home-appliances.philips/collections/accessories-collection', note: 'Current filters, descaler and LatteGo accessory route. Compatibility must be checked by exact model.' },
