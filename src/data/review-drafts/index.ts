@@ -18,13 +18,14 @@ export interface MachineReviewDraft {
   facts: { label: string; value: string }[];
   sections: { heading: string; paragraphs: string[] }[];
   sources: { label: string; url: string }[];
+  methodology?: string;
   alternative: { name: string; path: string };
   question: { question: string; answer: string };
   published: string;
   updated?: string;
   offerUrl: string;
   offerCondition: string;
-  photo?: { path: string; sourceUrl: string; credit: string; alt: string; width: number; height: number };
+  photo?: { caption?: string; path: string; sourceUrl: string; credit: string; alt: string; width: number; height: number };
   video?: { id: string; title: string; creator: string; url: string; thumbnail?: string };
 }
 

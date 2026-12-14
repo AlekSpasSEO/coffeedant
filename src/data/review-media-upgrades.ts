@@ -1572,7 +1572,7 @@ export const reviewMediaUpgrades: Record<string, ReviewMediaSeed[]> = {
       {
         src: 'https://us.jura.com/_next/image?url=https%3A%2F%2Fapi.jura.com%2Fmedia%2Fglobal%2Fimages%2Fhome-products%2Fhero%2Fimg%2FE6_ec_darkinox_hero.jpg%3Fcb%3D788857&w=3840&q=75',
         alt: 'JURA E6 Dark Inox automatic coffee machine serving coffee',
-        caption: 'Official family media shows the E6 scale and front service area; specifications and article identity are anchored to current NAC 15621 documentation.',
+        caption: 'JURA shows the Dark Inox E6 (15621) here. The US offer in this review is the Platinum E6 (15465).',
         width: 2560,
         height: 1097,
       },

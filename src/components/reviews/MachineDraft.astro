@@ -42,6 +42,7 @@ const taggedOffer = tagVerifiedAmazonUsListing(draft.offerUrl);
         <section>
           <h2>{draft.question.question}</h2>
           <p>{draft.question.answer}</p>
+          {draft.methodology && <p>Read our <a href={base + draft.alternative.path}>{draft.alternative.name} review</a>.</p>}
         </section>
         {draft.video && <section class="research-video">
           <h2>Video overview</h2>
@@ -50,13 +51,13 @@ const taggedOffer = tagVerifiedAmazonUsListing(draft.offerUrl);
         </section>}
         <section class="sources" id="methodology">
           <h2>How we researched this review</h2>
-          <p>We checked the manufacturer’s product records for the controls, brewing method and model details used here. Our buying advice follows from those documented features. We did not run a Coffeedant taste test or measure this machine’s performance.</p>
-          <ul>{draft.sources.map(source => <li><a href={source.url} rel="noopener">{source.label}</a></li>)}</ul>
+          <p>{draft.methodology ?? "We checked the manufacturer’s product records for the controls, brewing method and model details used here. Our buying advice follows from those documented features. We did not run a Coffeedant taste test or measure this machine’s performance."}</p>
+          <ul>{draft.sources.map(source => <li><a href={source.url} rel={source.url.includes("reddit.com/") ? "ugc noopener" : "noopener"}>{source.label}</a></li>)}</ul>
           <p><a href={`${base}/testing/`}>How we research reviews</a></p>
         </section>
       </div>
       <aside aria-label="Machine details">
-        {draft.photo && <figure><img src={`${base}/${draft.photo.path}`} width={draft.photo.width} height={draft.photo.height} alt={draft.photo.alt} loading="eager" decoding="async" /><figcaption>Manufacturer photo from <a href={draft.photo.sourceUrl}>{draft.brand}</a>.</figcaption></figure>}
+        {draft.photo && <figure><img src={`${base}/${draft.photo.path}`} width={draft.photo.width} height={draft.photo.height} alt={draft.photo.alt} loading="eager" decoding="async" /><figcaption>Manufacturer photo from <a href={draft.photo.sourceUrl}>{draft.brand}</a>.{draft.photo.caption && ` ${draft.photo.caption}`}</figcaption></figure>}
         <h2>At a glance</h2>
         <dl>
           <dt>Machine type</dt><dd>{draft.category}</dd>
