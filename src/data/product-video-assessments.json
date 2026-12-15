@@ -1364,6 +1364,12 @@
   "/coffee-beans/lavazza-dolcevita-classico/": {"checkedAt":"2026-12-15","status":"no-suitable-third-party-video","pendingVideoIds":[],"note":"Current US 12 oz whole-bean identity is verified; no independently documented exact-bag video with complete title, creator, date and duration was selected."},
   "/coffee-beans/lavazza-house-blend-perfetto/": {"checkedAt":"2026-12-15","status":"no-suitable-third-party-video","pendingVideoIds":[],"note":"The current US maker page has unresolved roast wording and available clips do not resolve the exact delivered whole-bean bag. No suitable VideoObject selected."},
   "/coffee-beans/lavazza-qualita-rossa/": {"checkedAt":"2026-12-15","status":"no-suitable-third-party-video","pendingVideoIds":[],"note":"Several written older whole-bean tasters are attributed, but available videos do not establish the exact current US 2.2 lb bag and complete provenance. No VideoObject selected."},
+  "/espresso-machine/ecm-estetika/": {
+    "checkedAt": "2026-12-15",
+    "status": "selected",
+    "pendingVideoIds": [],
+    "note": "Kaffeemacher exact-product European test video vj244UbJ408 selected December 15, 2026. Public watch-page metadata verified original German title, creator, July 11 2026 upload and 39:39 duration; US electrical and thermal identity comes from ECM's manual."
+  },
   "/espresso-machine/ninja-luxe-cafe-mini-es301/": {
     "checkedAt": "2026-11-12",
     "status": "selected",

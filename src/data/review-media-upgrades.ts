@@ -33,6 +33,14 @@ const retailerProductMedia = (
 }));
 
 export const reviewMediaUpgrades: Record<string, ReviewMediaSeed[]> = {
+  '/espresso-machine/ecm-estetika/': officialProductMedia(
+    'ECM Estetika official product gallery',
+    'https://www.ecm.de/en/products/estetika/',
+    [
+      { src:'https://www.ecm.de/wp-content/uploads/2025/09/ECM_Estetika-Display-768x504-1.jpg', alt:'ECM Estetika official gallery detail of the two displays and adjustment dial', caption:'The two displays separate brew status from menus. Try the dial with the exact delivered US machine; an image cannot establish how its early firmware behaves.', width:768, height:504 },
+      { src:'https://www.ecm.de/wp-content/uploads/2025/09/ECM_Estetika-Bruehgruppe_von_oben-768x504-1.jpg', alt:'ECM Estetika official gallery detail of the brew group and three volumetric buttons', caption:'The three buttons program water volume through the flow meter. The image does not show cup weight or a US first-shot temperature.', width:768, height:504 },
+    ],
+  ),
   '/espresso-machine/jura-c9-15739/': officialProductMedia(
     'JURA US C9 NAA product-page gallery',
     'https://us.jura.com/en/homeproducts/machines/c9piano-black-naa-15739',
