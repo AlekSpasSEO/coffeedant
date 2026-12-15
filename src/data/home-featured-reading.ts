@@ -30,6 +30,11 @@ export const homeMachineGuides: FeaturedRead[] = [
     title: 'When should you change brew temperature?',
     description: 'Compare the Profitec GO 2.0 and Breville BES920 for two temperature-control routines.',
   },
+  {
+    path: '/espresso-machine/best-superautomatic-espresso-machines-with-removable-brew-groups/',
+    title: 'Which automatic machine is easier to live with?',
+    description: 'Compare removable brew-group schedules and milk-carafe care on two exact US models.',
+  },
 ];
 
 export const homeCoffeeArticles: FeaturedRead[] = [

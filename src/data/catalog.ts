@@ -180,6 +180,7 @@ export const decisionGuides = [
   { path: '/espresso-machine/best-espresso-machines-with-adjustable-brew-temperature/', label: 'Brew control', title: 'Adjustable brew temperature', note: 'Compare a compact single boiler with a dual boiler when you want to set extraction temperature.', tone: 'paper' },
   { path: '/espresso-machine/best-espresso-machines-for-espresso-drip-cold-coffee/', label: 'Three drink formats', title: 'Espresso, drip and cold coffee', note: 'Compare exact US machines by drink modes and Pro extras.', tone: 'paper' },
   { path: '/espresso-machine/best-bean-switching-superautomatic-espresso-machines/', label: 'Regular and decaf', title: 'Bean-switching superautomatics', note: 'Compare exact US machines with swappable hoppers for two bean choices.', tone: 'paper' },
+  { path: '/espresso-machine/best-superautomatic-espresso-machines-with-removable-brew-groups/', label: 'Cleaning access', title: 'Removable brew groups', note: 'Compare the hands-on brew-group and milk cleaning routines of two US superautomatics.', tone: 'paper' },
   { path: '/espresso-machine/best-espresso-machines-for-americanos/', label: 'Americano routine', title: 'Espresso plus hot water', note: 'Compare one-touch, guided portafilter and assisted hot-water workflows.', tone: 'paper' },
 ];
 
