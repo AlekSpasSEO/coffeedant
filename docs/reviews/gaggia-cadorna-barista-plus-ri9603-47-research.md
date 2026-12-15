@@ -1,27 +1,26 @@
-# Gaggia Cadorna Barista Plus RI9603/47 research ledger
+# Gaggia Cadorna Barista Plus review research
 
-- Canonical route: `/espresso-machine/gaggia-cadorna-barista-plus-ri9603-47/`
-- Permanent product ID: `CD-EM-000169`
-- Research checked: September 23, 2026
-- Method: research-led; Coffeedant did not physically test this machine
+[Canonical review](https://coffeedant.com/espresso-machine/gaggia-cadorna-barista-plus-ri9603-47/) · CD-EM-000169 · First published 2026-07-27 · Refresh and source check 2026-12-15
 
-## Identity and region
+## Gaggia Cadorna Barista Plus Review – Automate the Shot, Keep the Steam Wand
 
-This route covers North American RI9603/47 with black ABS body, full-color TFT, four profiles and two-hole stainless manual steam wand. European Cadorna Plus Barista codes and Cadorna Milk or Prestige carafe models are kept separate.
+Exact-page worldwide Web queries in Search Console, September 13–December 12, 2026, had clicks for the model, Plus and review variants. The key distinction is where automatic preparation ends. A flat-white drinker can save the base espresso, then set milk texture and quantity in the pitcher. Someone who would rather leave the pitcher in the cupboard can spend less on the Cadorna Milk at the prices checked. The refreshed copy follows those two decisions through one recipe, a second drinker and cleanup.
 
-## Current market evidence
+## Identity correction
 
-Gaggia North America listed RI9603/47 at $899 on the check date. This is a dated US direct reference; tax, stock and warranty vary.
+The route and old research heading included RI9603/47, which identifies the Milk. Preserve the historical URL, image paths and offer. [Amazon US B089DP1KVD](https://www.amazon.com/dp/B089DP1KVD) records the black Cadorna Barista Plus as RI9601/47 and showed stock for Greenville 48838 on December 15. The [RI9601/47 manual listing](https://manualsfile.com/product/p08p0v4x4c.html) agrees. A [family service document, revision 02](https://www.vendingbar.gr/vb2/wp-content/uploads/2025/06/SMA_GAGGIA_CADORNA_rev02_EN.pdf) lists a US steam-wand variant as RI9601/46 alongside product code 886960147540. Keep the retail model in this review and defer to the actual machine label for parts. No assumption of interchangeability.
 
-## Evidence decisions
+| Buyer question | Source and date | Version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| What does the Plus automate? | Official [Gaggia North America](https://www.gaggia-na.com/products/gaggia-cadorna-barista-plus) and [Gaggia global](https://www.gaggia.com/automatic-machines/cadorna-plus-barista/), checked December 15 | US Barista Plus and international Plus Barista | US menu has six choices counting hot water, plus a separate steam function. Four profiles, ten grind steps, five strengths, three coffee temperatures. Two-hole pivoting steel wand has 3.75 inches usable length. | International mention of over ice does not confirm the same US menu. | A saved espresso can anchor a flat white. The drinker still prepares its milk. |
+| Will it fit? | US specification above, December 15 | US black machine | Width 10.2 in, height 15 in, depth 17.3 in, cup range 2.7–6.1 in and 1.5 L tank. | Bare dimensions omit a moving pitcher and maintenance access. | Try the pitcher movement and top clearance before placing the unit under cabinets. |
+| How do I steam and clean? | Official [North America manual library](https://www.gaggia-na.com/pages/gaggia-cadorna-barista-plus-manuals) and [US 120 V instructions](https://www.gaggia.com/app/uploads/2023/07/DFU_CADORNA_STYLEPLUS_US120.pdf), pp. 20, 26 | Shared guide, Plus wand instructions only | Select steam and use Start/Stop. Begin with a jug about one-third full, tip off center, raising the jug as foam develops. Wipe and purge for one to two seconds. | Style has a different wand. No measured time to reach a specific milk temperature. | Use the manual steam controls for texture and clean after each use. |
+| Can two people keep different recipes? | US guide above, pp. 21–23, and RI9601/47 reproduction | US Cadorna Plus | Save via the drink-screen heart. The panel My Favourites button can abandon edits. Preground, hot water and Americano lack a two-cup selection. Adjust grind one click while running, then wait two or three coffees. | A second copy of instructions is corroboration of labeling only. | Use two profile colors when people want different lengths of espresso. |
+| How much coffee works in a flat white? | Independent creator [Jess at Gadgets, Gear, Coffee](https://www.gadgetsgearcoffee.com/gaggia-cadorna-barista-plus-unboxing-features-review-superautomatic-espresso-latte-art-steam-wand), November 24, 2020, [companion video](https://www.youtube.com/watch?v=66liV-9I5-U) and [community recipe and follow-up](https://www.reddit.com/r/Coffee/comments/juxp3u/gaggia_cardorna_barista_plus_review_recipe_so_far/), November 16, 2020 | US-style Barista Plus manual wand | With Lavazza Super Crema, Jess used grind 5 after finding 3 bitter, maximum aroma, two 1.01 fl oz coffees and about 4 oz milk. She wanted more intensity and later returned it. | All three sources describe one creator’s experience. No measured extraction yield. | Taste the base first, then pour less milk before chasing intensity with a finer grind. |
+| What do other reports add? | Community posts by [triodefan38](https://www.reddit.com/r/superautomatic/comments/1buyys7/gaggia_cadorna_barista_plus_user_experience/), April 3, 2024 and [guzzijason](https://www.reddit.com/r/superautomatic/comments/1pf219m/my_comparison_of_gaggia_accademia_vs_cadorna/), December 5, 2025 | Refurbished Barista Plus and separate Cadorna profile report | One poster recorded about 135°F and 142°F after changing preheating and steaming order, then returned the unit. Another encountered duplicate-recipe limits and a return to the default screen. | No calibrated heat comparison or matched firmware. | Try a warm cup and check the active profile before starting another drink. |
+| Can it froth fine milk? | Independent [Sasha Muller at The Guardian](https://www.theguardian.com/thefilter/2026/apr/05/best-bean-cup-coffee-machines-tested-uk), April 5, 2026 | UK Cadorna Plus | Positive control feedback, coarse milk in that test. | Exact equivalence of the UK steam tip to the US two-hole wand is unknown. | Use the result as a caution about learning texture. Avoid a blanket claim for US foam. |
+| Which alternative is worth it? | Official [Cadorna Milk](https://www.gaggia-na.com/products/gaggia-cadorna-milk), [Prestige](https://www.gaggia-na.com/products/gaggia-cadorna-prestige), [Brera specifications](https://www.gaggia.com/automatic-machines/brera/), [Anima](https://www.gaggia-na.com/products/gaggia-anima) and retail [black Brera](https://www.wholelattelove.com/products/gaggia-brera-espresso-machine-in-black), December 15 | US comparison and global Brera specifications | Gaggia showed $899 for Barista Plus, $849 for Milk and $1,099 for Prestige. Whole Latte Love showed $389 for the Brera. Anima is 8.7 inches wide with five strengths. | Point-in-time prices from named sellers. Price gaps will move. | Milk saves $50 and automates three milk coffees. Brera and Anima suit assisted frothing. Prestige adds the integrated carafe and more recipes. |
 
-- Current Gaggia North America specifications control dimensions, capacities, drinks, adjustments and 120 V electrical data.
-- Gaggia’s global Cadorna Plus Barista page supplies family-level menu and care context without overwriting RI9603/47 regional data.
-- Jess’s November 24, 2020 independent video documents setup, interface, drinks and the reviewer’s return decision.
-- Owner temperature and workflow reports are individual context, not universal output measurements.
+## Unknowns and editorial checks
 
-## Media and rights
-
-The hero and two inline images are externally embedded from Gaggia North America and credited as manufacturer media. They are not represented as Coffeedant test photographs.
-
-Evidence classes are explicit: official evidence controls specifications, independent evidence supplies workflow context, community evidence supplies owner questions, and unknown evidence such as failure incidence stays unknown.
+Milk texture at matched settings, recovery between pitchers, exact brew temperature and firmware differences remain unknown. No Coffeedant bench measurements. Keep original scored dimensions, published date, media and section IDs. The existing creator video is attributed in the source list. The owner aside remains link-free. Batch operations record deployment and Search Console outcomes separately.

@@ -3338,45 +3338,104 @@
     "category": "Semi-automatic espresso machine",
     "format": "semi",
     "sourceUrl": "https://www.dilettaespresso.com/mio-espresso-machine",
-    "verdict": "The Diletta Mio is the better fit when you want to set a brew temperature for straight espresso and still steam milk for a guest without changing boiler modes.",
+    "verdict": "I’d buy the Diletta Mio for a kitchen where the first coffee is always espresso and the next order might be a latte. Leave the steam heater off for your own shot. If someone wants milk, flip the side switch and the Mio can steam while you pull their espresso. If you’re filling a large pitcher every morning, I’d favor the Diletta Bello and its boiler-fed wand.",
     "strengths": [
-      "The Diletta Mio is the better fit when you want to set a brew temperature for straight espresso and still steam milk for a guest without changing boiler modes."
+      "A separate heater for steam lets you keep the brew boiler at your espresso setting.",
+      "The display switches from temperature to elapsed time as you brew."
     ],
     "tradeoffs": [
-      "Choose a repeatable dose and yield before comparing temperatures. The Bello makes more sense for someone drawn to the physical E61 lever and a heat-exchange workflow. Neither bundles a grinder into the machine."
+      "You stop the espresso and the milk separately, even when you start them together.",
+      "Three inches under the spouts can rule out your favorite cup once you add a scale."
     ],
     "facts": [
       {
-        "label": "Brew heat",
-        "value": "PID-controlled boiler"
+        "label": "Brew system",
+        "value": "400 ml brass boiler with adjustable temperature"
       },
       {
-        "label": "Steam heat",
-        "value": "Separate thermoblock"
+        "label": "Steam",
+        "value": "Separate, switchable thermoblock"
+      },
+      {
+        "label": "Portafilter",
+        "value": "58 mm"
+      },
+      {
+        "label": "Installed depth",
+        "value": "17 inches with handle fitted"
+      },
+      {
+        "label": "US listing",
+        "value": "White Mio, 120 V"
       }
     ],
     "sections": [
       {
-        "heading": "Brew and steam on different circuits",
+        "heading": "What does the side switch actually do?",
         "paragraphs": [
-          "The brew boiler keeps the coffee circuit at its selected setting. Diletta gives steam its own thermoblock, so the coffee boiler does not have to become a steam boiler between tasks. For a household mixing espressos and cappuccinos, that distinction is worth more than the number of buttons."
+          "It turns on the heater for the wand. The separate button on the front starts and stops steam. If you know you’ll want milk, switch the heater on before grinding so it can warm up while you fill the basket.",
+          "The 400 ml brass boiler sits at the brew group and looks after the espresso. Water for steam runs through its own heated block. That’s why you can steam without waiting for the brew boiler to get hot enough for milk and cool down again for the next shot.",
+          "Peter Wolinski at Tom’s Guide did both jobs at once in his test. The display counts seconds once you start brewing, but you still need to press the brew button again to end the shot. Leave a hand free."
         ]
       },
       {
-        "heading": "Make the temperature setting useful",
+        "heading": "Will a latte be ready when the shot stops?",
         "paragraphs": [
-          "Choose a repeatable dose and yield before comparing temperatures. The Bello makes more sense for someone drawn to the physical E61 lever and a heat-exchange workflow. Neither bundles a grinder into the machine."
+          "Give the milk a head start if you want to finish both together. Wolinski suggested allowing 45 to 60 seconds of steaming for an eight-ounce drink. With a 30-second espresso, starting both at once would still leave you holding the pitcher for another 15 to 30 seconds.",
+          "A smaller drink changes the calculation. On r/espresso, Mio owner wabysabiD liked the control of the single-hole tip for four-ounce milk drinks. They found the two-hole tip too quick for that small amount. Check which tips the seller supplies if your favorite drink is a cortado.",
+          "A household making big lattes in succession has a stronger case for the Bello. Its heat exchanger lets you brew and steam together too, and you get a dedicated hot water outlet for tea and Americanos. On the Mio I’d keep a kettle handy."
+        ]
+      },
+      {
+        "heading": "Why do warm-up times range from three to fifteen minutes?",
+        "paragraphs": [
+          "They describe different points in the morning. Wolinski saw the boiler display climb from 4°C to his 97°C setting in as little as three minutes. Diletta lists a seven-minute warm-up and the Mio instruction book recommends at least fifteen minutes before use.",
+          "The display can tell you what’s happening in the boiler. It can’t tell you how much heat a cold metal handle will take from your first shot. I’d lock in the empty portafilter when switching on and use the manual’s fifteen minutes when planning breakfast."
+        ]
+      },
+      {
+        "heading": "Can you pull a second double straight away?",
+        "paragraphs": [
+          "I’d start grinding for the second cup and check the display again before brewing. Wolinski put recovery under a minute. Tercius Bufete at Men’s Journal reported 90 seconds to two minutes and saw the display move between 91°C and 94°C with his target set to 93°C.",
+          "They used different settings and didn’t give a common test for when the machine counted as ready. Neither measured the water hitting the coffee. For two guests, finish pouring the first cappuccino while the boiler recovers."
+        ]
+      },
+      {
+        "heading": "Will your scale and cup fit together?",
+        "paragraphs": [
+          "Diletta lists three inches of cup clearance. A scale three-quarters of an inch thick leaves about 2¼ inches for the cup. Mio owner wabysabiD used low, wide ramekins. For a taller latte glass, I’d brew into a small cup and transfer the espresso.",
+          "Allow 17 inches of depth with the handle installed. The body is 10¾ inches wide, but the two-liter reservoir comes out at the side. Before putting the grinder beside the Mio, check that you can still take the tank out for a refill."
         ]
       }
     ],
     "sources": [
       {
         "url": "https://www.dilettaespresso.com/mio-espresso-machine",
-        "label": "Diletta product information"
+        "label": "Diletta Mio heaters, clearances and US specifications"
+      },
+      {
+        "url": "https://www.seattlecoffeegear.com/cdn/shop/files/Diletta_Mio_User_Manual.pdf?v=15591187875443566029",
+        "label": "Mio manual on warm-up, the side switch, brewing and steam controls"
+      },
+      {
+        "url": "https://www.tomsguide.com/home/coffee-makers/diletta-mio-review",
+        "label": "Peter Wolinski’s simultaneous brewing and milk test at Tom’s Guide"
+      },
+      {
+        "url": "https://www.mensjournal.com/gear/diletta-mio-review",
+        "label": "Tercius Bufete’s temperature display and recovery observations at Men’s Journal"
+      },
+      {
+        "url": "https://www.reddit.com/r/espresso/comments/18ve6hy/diletta_mio_espresso_machine_a_beginners_review/",
+        "label": "Mio owner wabysabiD on small milk drinks, steam tips and cup height"
+      },
+      {
+        "url": "https://www.dilettaespresso.com/bello-espresso-machine",
+        "label": "Diletta Bello heat exchanger, E61 group and hot water controls"
       },
       {
         "url": "https://www.dilettaespresso.com/faqs",
-        "label": "FAQs"
+        "label": "Diletta’s guidance on portafilter and group care"
       }
     ],
     "alternative": {
@@ -3387,17 +3446,18 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B09S5NWGVK",
     "question": {
-      "question": "Do I need to switch the brew boiler into steam mode?",
-      "answer": "The Mio has a separate steam thermoblock. Its brew boiler remains dedicated to espresso, a useful difference when making a milk drink immediately after a shot."
+      "question": "Does the Mio pre-infuse the coffee automatically?",
+      "answer": "No. Diletta lists no pre-infusion on the Mio. The cup button starts the pump and the display starts counting. Use a scale to decide when to stop if you’re working toward a particular weight of espresso."
     },
     "photo": {
       "path": "images/products/research-editions/diletta-mio.webp",
       "sourceUrl": "https://www.dilettaespresso.com/mio-espresso-machine",
       "originalUrl": "https://static.wixstatic.com/media/efa30c_1519829f317b46549f34c1b25cce5af2~mv2.jpg/v1/fill/w_1494,h_796,al_c/efa30c_1519829f317b46549f34c1b25cce5af2~mv2.jpg",
       "credit": "Diletta manufacturer product photography",
-      "alt": "Diletta Mio espresso machine",
+      "alt": "Stainless Diletta Mio with brew and steam buttons on the left and its wand beside a separate grinder",
       "width": 880,
-      "height": 469
+      "height": 469,
+      "caption": "The stainless machine is pictured. The linked US offer showed the white Mio. The grinder is separate."
     },
     "video": {
       "id": "eoMQrjBYoME",
@@ -3405,7 +3465,11 @@
       "creator": "Men's Journal",
       "url": "https://www.youtube.com/watch?v=eoMQrjBYoME",
       "thumbnail": "https://i.ytimg.com/vi/eoMQrjBYoME/hqdefault.jpg"
-    }
+    },
+    "title": "Diletta Mio Review – Leave Steam Off Until Someone Wants a Latte",
+    "description": "The Mio pairs a 400 ml brew boiler with a switchable steam heater. See how long milk takes, what the timer does and where the Bello wins.",
+    "methodology": "We checked Diletta’s specifications and operating instructions against Peter Wolinski’s and Tercius Bufete’s tests and a Mio owner’s experience with two steam tips. Coffeedant hasn’t measured brew temperature at the coffee or timed a series of drinks.",
+    "updated": "2026-12-15"
   },
   {
     "id": "gaggia-carezza-deluxe",
@@ -8779,53 +8843,123 @@
     "category": "Manual lever espresso machine",
     "format": "lever",
     "sourceUrl": "https://us.rok.coffee/pages/help",
-    "verdict": "The ROK EspressoGC is a useful choice when you already own a kettle and want direct control over the pull. The machine takes electricity out of the press itself, not out of the need for hot water.",
+    "verdict": "Yes, if you use the extra basket. The ROK EspressoGC Classic PLUS arrives with the standard basket in the handle. Swap in the SmartShot and you can use coffee ground at the shop without having to tamp. I’d buy this set for a kitchen that already has a kettle and might get an espresso grinder later. If you want a long breakfast coffee from one pull, I’d look elsewhere.",
     "strengths": [
-      "The ROK EspressoGC is a useful choice when you already own a kettle and want direct control over the pull. The machine takes electricity out of the press itself, not out of the need for hot water."
+      "Use a bag of shop-ground coffee now and add an espresso grinder later.",
+      "Both baskets use the same handle, so you can change how you brew without replacing the press."
     ],
     "tradeoffs": [
-      "Include an espresso-capable grinder and a way to heat water. For a packed bag or hotel room, the smaller Wacaco Nanopresso is easier to stow; the ROK’s open frame makes more sense on a regular counter."
+      "You supply hot water and move both arms by hand.",
+      "Milk frothing and heating are separate jobs with this kit."
     ],
     "facts": [
       {
-        "label": "Pressure source",
-        "value": "Hand-powered lever arms"
+        "label": "US set",
+        "value": "EspressoGC Classic PLUS"
       },
       {
-        "label": "Water heating",
-        "value": "External"
+        "label": "In the handle",
+        "value": "Standard basket"
+      },
+      {
+        "label": "Extra basket",
+        "value": "Pressurized SmartShot"
+      },
+      {
+        "label": "Listed weight",
+        "value": "5.3 lb"
+      },
+      {
+        "label": "Milk",
+        "value": "Separate manual frother"
       }
     ],
     "sections": [
       {
-        "heading": "How the two arms change the routine",
+        "heading": "Which basket should you try first?",
         "paragraphs": [
-          "Fill the chamber with hot water and press the arms to force it through the grounds. A stable worktop and an even motion matter. Leave space on both sides for your hands, which a front-on product photograph can understate."
+          "If you buy coffee by the bag already ground, start with SmartShot. A restriction in that basket helps build pressure even when water would pass quickly through the grounds. ROK says it can take anything from espresso-fine to French press coarse. I’d try a familiar espresso blend first.",
+          "One owner on r/ROKespresso, arsal194, used a SmartShot with preground coffee on mornings when hand grinding felt like too much work. They found the result a little weak and preferred a darker roast. That’s a useful distinction between what the basket accepts and what you’ll enjoy drinking.",
+          "If you already own a grinder that makes small espresso adjustments, leave the standard basket in place. In that setup the coffee supplies the resistance. A pull that rushes straight through with little effort at the handles gives you a reason to grind finer on the next round."
         ]
       },
       {
-        "heading": "What belongs in the total cost",
+        "heading": "How much espresso can one pull make?",
         "paragraphs": [
-          "Include an espresso-capable grinder and a way to heat water. For a packed bag or hotel room, the smaller Wacaco Nanopresso is easier to stow; the ROK’s open frame makes more sense on a regular counter."
+          "Think in terms of a short double. In a comparison for The Lever, Simone Forgia fit 18 g of a dark commercial blend into an EspressoGC basket. With the basket filled to capacity, a single stroke gave him about 34 g of espresso before the flow dwindled to drops.",
+          "The coffee was several months past roasting. Forgia cautioned that fresher coffee could retain more water. His result is a planning example for the EspressoGC and tells us little about yield with the extra SmartShot basket.",
+          "There’s a two-way spout adapter in the box. Clip it on to share that extraction between two small cups. If you each want a full double, plan on emptying the basket and making a second pull. For a longer drink with the same dose, keep some kettle water for an Americano."
+        ]
+      },
+      {
+        "heading": "What do you still have to do by hand?",
+        "paragraphs": [
+          "Heat water separately, warm the cup and portafilter and put the ROK on a stable surface. ROK says the insulating glass-composite water chamber can stay at room temperature. Have everything within reach before you add the freshly boiled water. Both hands will be busy once you raise the arms and press them down.",
+          "Anya Gilbert at Good Food liked the espresso after giving it time to soak. Her successful shot involved 15 seconds of pre-infusion and a 30-second press. She used an open-bottom portafilter from a different kit. The current Classic PLUS lists a regular portafilter, so I’d treat her timing as an example from that setup."
+        ]
+      },
+      {
+        "heading": "Does the PLUS package make sense for cappuccinos?",
+        "paragraphs": [
+          "Occasionally. There’s a hand frother in the set, but the ROK has no heater. For a hot cappuccino you’ll need a way to warm the milk as well as the kettle for coffee. If you’re camping, count the pan and the cleanup along with the 5.3 lb press.",
+          "For a fixed spot on the counter, the two arms are part of the appeal. For a backpack trip I’d take the much smaller Wacaco Nanopresso. Wacaco lists it at 336 g, about 12 ounces. You’ll still need hot water."
+        ]
+      },
+      {
+        "heading": "What’s different about the Black PLUS?",
+        "paragraphs": [
+          "ROK’s US listings show the same two basket choices, dosing funnel, clip-on splitter and milk frother in both sets. The Black PLUS adds a black powder-coated finish. I’d choose between them on price and color. The name SmartShot on the spare basket can also turn up on a different machine, the Presso Smartshot. Look for EspressoGC Classic PLUS on this box."
         ]
       }
     ],
     "sources": [
       {
+        "url": "https://us.rok.coffee/products/espressogc-classic-plus",
+        "label": "ROK US Classic PLUS contents, weight and two basket choices"
+      },
+      {
+        "url": "https://us.rok.coffee/products/smartshot-basket",
+        "label": "ROK SmartShot replacement basket and portafilter compatibility"
+      },
+      {
         "url": "https://us.rok.coffee/pages/help",
-        "label": "ROK product information"
+        "label": "ROK’s heat preparation and standard basket troubleshooting"
+      },
+      {
+        "url": "https://thelevermag.com/blogs/articles/portable-espresso-comparison",
+        "label": "Simone Forgia’s basket capacity and maximum single-stroke output tests at The Lever"
+      },
+      {
+        "url": "https://www.bbcgoodfood.com/review/rok-espresso-gc-machine",
+        "label": "Anya Gilbert’s earlier Espresso GC kit test at Good Food"
+      },
+      {
+        "url": "https://www.reddit.com/r/ROKespresso/comments/1hlna2i/anybody_using_the_smartshot_basket_with_the_gc/",
+        "label": "arsal194 on switching between preground coffee and hand grinding"
+      },
+      {
+        "url": "https://us.rok.coffee/products/espressogc-black",
+        "label": "ROK US Black PLUS finish and contents"
+      },
+      {
+        "url": "https://www.wacaco.com/products/nanopresso",
+        "label": "Wacaco Nanopresso travel weight and heating requirements"
+      },
+      {
+        "url": "https://us.rok.coffee/products/milk-frother",
+        "label": "ROK’s hand-operated milk frother"
       }
     ],
     "alternative": {
-      "name": "Wacaco Nanopresso",
-      "path": "/espresso-machine/wacaco-nanopresso/"
+      "name": "ROK EspressoGC Black PLUS",
+      "path": "/espresso-machine/rok-espresso-gc/"
     },
     "published": "2026-12-04",
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B0058D632S",
     "question": {
-      "question": "Will the EspressoGC heat water on the counter?",
-      "answer": "It is a mechanical press; supply hot water separately. For travel, count the kettle or flask and an espresso-capable grinder along with the weight of the press."
+      "question": "Can I add SmartShot to an EspressoGC I already own?",
+      "answer": "Yes. ROK sells the SmartShot basket on its own for the regular portafilter. If all you want is an easier way to brew a bag of preground coffee, that’s the part I’d buy."
     },
     "video": {
       "id": "ND-Ba-sLUZc",
@@ -8833,7 +8967,11 @@
       "creator": "ROK Coffee",
       "url": "https://www.youtube.com/watch?v=ND-Ba-sLUZc",
       "thumbnail": "https://i.ytimg.com/vi/ND-Ba-sLUZc/hqdefault.jpg"
-    }
+    },
+    "title": "ROK EspressoGC Classic PLUS Review – Can You Skip the Grinder?",
+    "description": "The Classic PLUS includes two baskets. Find out which one takes preground coffee, how much espresso one pull makes and what changes on the Black PLUS.",
+    "methodology": "We checked both US PLUS packages against ROK’s basket guide, Simone Forgia’s extraction measurements, Anya Gilbert’s test and an owner’s preground coffee routine. Coffeedant hasn’t tasted the two baskets side by side. The 34 g example comes from a single-stroke test of the EspressoGC.",
+    "updated": "2026-12-15"
   },
   {
     "id": "solis-barista-perfetta-plus",
@@ -8844,45 +8982,117 @@
     "category": "Semi-automatic espresso machine",
     "format": "semi",
     "sourceUrl": "https://global.solis.com/products/solis-barista-perfetta-plus-black",
-    "verdict": "The Barista Perfetta Plus is the compact option for someone who wants to adjust the brew and texture milk manually. It gives a dedicated grinder owner room to learn without committing to a large espresso station.",
+    "verdict": "I’d buy the Solis Barista Perfetta Plus for cappuccinos with a darker roast and leave the brew temperature on medium. In Kaffeemacher’s test, the hottest and coolest shots at that setting were 3.2°C apart. On high the gap more than doubled. The steam wand is the better reason to own this machine, especially if you’re learning how to make silky milk.",
     "strengths": [
-      "The Barista Perfetta Plus is the compact option for someone who wants to adjust the brew and texture milk manually. It gives a dedicated grinder owner room to learn without committing to a large espresso station."
+      "A steady whirlpool and gradual heating give a beginner time to work on milk texture.",
+      "The gauge gives you a way to spot a change in flow as you adjust the grind."
     ],
     "tradeoffs": [
-      "There is no built-in grinder to take up width. Keep enough free space for the steam pitcher and the separate grinder you actually intend to use. Compare the Bambino if you want a smaller set of controls and a fast heater."
+      "Selecting high gave Kaffeemacher less predictable brewing temperatures.",
+      "The steam knob and projecting handle need more room than the slim front suggests."
     ],
     "facts": [
       {
-        "label": "Model",
-        "value": "Type 1170"
+        "label": "US offer",
+        "value": "Stainless Perfetta Plus. Check the 120 V label."
       },
       {
-        "label": "Brew control",
-        "value": "Adaptive PID and preinfusion"
+        "label": "Brew settings",
+        "value": "Low, medium and high"
+      },
+      {
+        "label": "Pressure guide",
+        "value": "8–12 bar during extraction in the Solis manual"
+      },
+      {
+        "label": "Milk",
+        "value": "Manual steam wand"
+      },
+      {
+        "label": "Grinder",
+        "value": "Separate purchase"
       }
     ],
     "sections": [
       {
-        "heading": "Why the adjustments matter",
+        "heading": "What did five shots reveal about the temperature buttons?",
         "paragraphs": [
-          "Set a fixed dose and a target beverage weight before changing temperature. The preinfusion stage and brew settings can then help compare coffees under reasonably consistent conditions. The machine’s pressure gauge is one more observation to use alongside taste."
+          "Solis gives you three settings and ships the machine on medium. You’ll see a button light up to show the selection. The dial below it shows pressure, so there’s no temperature readout to tell you what’s happening while you brew.",
+          "Benjamin Hohlmann’s team at Kaffeemacher tested a European machine. They let it warm up for two minutes and averaged the temperature from seconds 10 through 25 of each extraction. Across five shots, the averages ranged from 85.9°C to 89.1°C on medium. On high, they ranged from 91.5°C to 98.6°C.",
+          "Ben Coleman at Whole Latte Love liked medium for darker coffees and high for medium and lighter roasts. I’d try his hotter setting if a particular coffee tastes sharp on medium, then make the same shot again before deciding. The spread in the measurements makes one excellent espresso a poor guide to tomorrow’s cup."
         ]
       },
       {
-        "heading": "What the small case leaves outside",
+        "heading": "When should you run a little water through the group?",
         "paragraphs": [
-          "There is no built-in grinder to take up width. Keep enough free space for the steam pitcher and the separate grinder you actually intend to use. Compare the Bambino if you want a smaller set of controls and a fast heater."
+          "Do it before grinding. The Solis manual recommends running water through the empty filter and handle to warm them for the first shot. In Kaffeemacher’s test, flushing immediately before brewing sent the temperature close to 100°C.",
+          "The team’s workaround was to run water for about five seconds and then take the time to grind and tamp. That left roughly a minute between the rinse and the espresso. If you already weigh and grind each dose separately, you can build the pause into a job you’re doing anyway."
+        ]
+      },
+      {
+        "heading": "What does the pressure gauge tell you about your double?",
+        "paragraphs": [
+          "Solis marks out 8 to 12 bar as a useful range during extraction. If a familiar double suddenly runs fast with the needle low, check how much coffee went into the basket before you touch the temperature setting.",
+          "Weigh the cup again after a grind change, too. Kaffeemacher saved a pour targeting 43 g with its Apas espresso and recorded 43.7 to 46.3 g with coffee in the basket. At a finer grind that fell to about 40 to 41 g. A saved double can change in both time and weight when you adjust the grinder."
+        ]
+      },
+      {
+        "heading": "Why choose it for cappuccinos?",
+        "paragraphs": [
+          "The wand gets milk moving well before it gets hot. In the Kaffeemacher test, Michel Indelicato got milk rolling even in a 600 ml pitcher. The team’s separate timed test took a minute to heat refrigerated milk to 60°C, about 140°F. They didn’t specify the milk volume in that timing.",
+          "That pace gives you time to watch the milk expand and then smooth out. The team could still taste chocolate and nut flavors from their coffee through the milk. I’d happily allow the extra minute for one cappuccino. For several in a row, remember that you brew and steam in turn."
+        ]
+      },
+      {
+        "heading": "How much counter space does the Perfetta Plus use?",
+        "paragraphs": [
+          "Kaffeemacher measured 17 cm across the case, 18.7 cm including the side knob and 47 cm deep with the handle installed. That’s about 7.4 inches across and 18.5 inches front to back in use. Leave room on the right to turn the knob while holding your pitcher.",
+          "Check the finish and electrical label as well. The US listing we checked was the stainless Perfetta Plus. The global Type 1170 pages show 220–240 V specifications, while Whole Latte Love lists a 120 V US version. Confirm the machine on offer matches your kitchen."
+        ]
+      },
+      {
+        "heading": "When would I pick the Breville Bambino instead?",
+        "paragraphs": [
+          "If the daily order is one fast coffee and you’d rather leave the temperature alone, I’d choose the base Bambino BES450. Breville quotes three seconds for its heater to reach brewing temperature. You still steam milk yourself. The Solis earns its place when you want to see the pressure, compare temperature settings and spend some time learning the wand."
         ]
       }
     ],
     "sources": [
       {
+        "url": "https://global.solis.com/products/solis-barista-perfetta-plus-silver",
+        "label": "Solis silver Perfetta Plus specifications and Type 1170 identity"
+      },
+      {
         "url": "https://global.solis.com/products/solis-barista-perfetta-plus-black",
-        "label": "Solis product information"
+        "label": "Solis black Type 1170 model pictured here"
+      },
+      {
+        "url": "https://www.seattlecoffeegear.com/cdn/shop/files/solis-perfetta-user-manual.pdf?v=7239286064665027107",
+        "label": "Solis instruction book on brew settings, pressure, rinsing and care indicators"
       },
       {
         "url": "https://global.solis.com/pages/manuals",
-        "label": "Solis Product Manuals & Downloads"
+        "label": "Solis manual library by appliance type"
+      },
+      {
+        "url": "https://kaffeemacher.de/en/blogs/coffee-knowledge/solis-barista-perfetta-plus",
+        "label": "Benjamin Hohlmann’s Kaffeemacher tests of heat, output, steam and working dimensions"
+      },
+      {
+        "url": "https://www.wholelattelove.com/blogs/reviews/solis-barista-perfetta-plus-review",
+        "label": "Ben Coleman’s temperature and roast recommendations at Whole Latte Love"
+      },
+      {
+        "url": "https://www.wholelattelove.com/products/solis-barista-perfetta-plus",
+        "label": "Whole Latte Love’s US model and voltage listing"
+      },
+      {
+        "url": "https://www.reddit.com/r/espresso/comments/i4a6z8/solis_barista_perfetta_plus_and_maintenance/",
+        "label": "Michaelion’s Perfetta Plus maintenance question on r/espresso"
+      },
+      {
+        "url": "https://www.breville.com/en-us/product/bes450",
+        "label": "Breville US BES450 heater and manual steam wand"
       }
     ],
     "alternative": {
@@ -8893,17 +9103,18 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B08KWLWR5Z",
     "question": {
-      "question": "Does the Perfetta Plus include a built-in grinder?",
-      "answer": "No. Its coffee preparation begins with ground coffee in the basket. A good separate grinder is central if you want to exploit temperature and extraction adjustments."
+      "question": "Why does the Perfetta Plus have different cleaning alerts?",
+      "answer": "The water filter, brew group and descaling routine have separate reminders. An owner posting as Michaelion on r/espresso encountered all three and wondered what to buy. Check the light pattern against the manual first. A cleaning tablet for coffee residue and a descaler for mineral buildup do different jobs."
     },
     "photo": {
       "path": "images/products/research-editions/solis-barista-perfetta-plus.webp",
       "sourceUrl": "https://global.solis.com/products/solis-barista-perfetta-plus-black",
       "originalUrl": "https://global.solis.com/cdn/shop/files/01_shop_front_square_barista_perfetta_plus_1.jpg?v=1718178213&width=1920",
       "credit": "Solis manufacturer product photography",
-      "alt": "Solis Barista Perfetta Plus espresso machine",
+      "alt": "Black Solis Barista Perfetta Plus with four buttons above the pressure gauge and the steam knob on the right",
       "width": 760,
-      "height": 760
+      "height": 760,
+      "caption": "The Type 1170 shown here is black. The linked Amazon US offer was stainless steel."
     },
     "video": {
       "id": "pytsmGMFmic",
@@ -8911,7 +9122,11 @@
       "creator": "Whole Latte Love",
       "url": "https://www.youtube.com/watch?v=pytsmGMFmic",
       "thumbnail": "https://i.ytimg.com/vi/pytsmGMFmic/hqdefault.jpg"
-    }
+    },
+    "title": "Solis Barista Perfetta Plus Review – Why I’d Leave the Heat on Medium",
+    "description": "Kaffeemacher tested five shots each on medium and high. See what the difference means for a cappuccino and how the Solis handles a change of grind.",
+    "methodology": "Coffeedant compared Solis’s Type 1170 documents with Kaffeemacher’s European test, Whole Latte Love’s US coverage and an owner’s maintenance questions. We haven’t measured the 120 V model. The temperature figures describe one test machine, so treat medium as a starting point.",
+    "updated": "2026-12-15"
   },
   {
     "id": "terra-kaffe-tk-02",
