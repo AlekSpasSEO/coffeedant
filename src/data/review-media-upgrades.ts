@@ -272,14 +272,7 @@ export const reviewMediaUpgrades: Record<string, ReviewMediaSeed[]> = {
       {
         src: 'https://assets.breville.com/BES500/BES500USCM_CAROUSEL1.png',
         alt: 'Breville official right-profile view of the Bambino Plus BES500',
-        caption: 'The official exact-model profile records the narrow body, rear tank, 54 mm portafilter, steam wand and compact drip tray. It documents product layout, not measured clearance, temperature, milk texture or durability.',
-        width: 1300,
-        height: 1300,
-      },
-      {
-        src: 'https://assets.breville.com/BES500/BES500USCM_CAROUSEL2.png',
-        alt: 'Breville official low-angle view of the Bambino Plus BES500 work area',
-        caption: 'The official exact-model angle makes the controls, group, tray and automatic-milk sensor easier to identify. It does not establish a Coffeedant test result or guarantee that every color package has identical accessories.',
+        caption: 'The water tank sits behind the group. Leave room above it to lift it out and enough space in front for the portafilter handle.',
         width: 1300,
         height: 1300,
       },
