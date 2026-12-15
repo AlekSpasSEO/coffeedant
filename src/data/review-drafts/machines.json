@@ -224,41 +224,115 @@
     "category": "Semi-automatic espresso machine",
     "format": "semi",
     "sourceUrl": "https://www.breville.com/en-us/product/bes840?sku=BES840XL",
-    "verdict": "The Infuser is a useful first machine for a household moving from preground coffee to a dedicated espresso grinder. It supplies the baskets for both stages.",
+    "verdict": "I’d take the Infuser over a Bambino if I already had an espresso grinder and wanted to try the same coffee 2°F hotter. Breville has discontinued the BES840XL in the US, so I’d ask the seller to show me the temperature controls on the actual machine. For a quick latte with the same beans every morning, I’d buy the Bambino.",
     "strengths": [
-      "The Infuser is a useful first machine for a household moving from preground coffee to a dedicated espresso grinder. It supplies the baskets for both stages."
+      "Five temperature settings let you try a small change without touching the grinder.",
+      "You can control how long the coffee gets wet at low pressure and still leave the usual double programmed for someone else."
     ],
     "tradeoffs": [
-      "The adjustable brew temperature becomes useful once your grinder and dose are repeatable. Choose the smaller Bambino if quick startup and fewer controls fit your mornings better."
+      "The pressure gauge can flag a change in the shot, but several different things can move that needle.",
+      "The temperature controls are hidden behind a startup sequence. Check that the unit you’re buying responds."
     ],
     "facts": [
       {
-        "label": "Baskets",
-        "value": "Single- and dual-wall"
+        "label": "Portafilter",
+        "value": "54 mm with four baskets"
       },
       {
-        "label": "Extraction",
-        "value": "Low-pressure preinfusion"
+        "label": "Brew temperature",
+        "value": "Default, plus or minus 2°F or 4°F"
+      },
+      {
+        "label": "Shot controls",
+        "value": "Two programmable volumes and manual override"
+      },
+      {
+        "label": "Grinder",
+        "value": "Separate purchase"
+      },
+      {
+        "label": "US listing",
+        "value": "BES840XL in the title, BES840BSS1BCA1 in the details. Verify the box label and US coverage."
       }
     ],
     "sections": [
       {
-        "heading": "Using the pressure gauge",
+        "heading": "How can you tell if an Infuser has adjustable temperature?",
         "paragraphs": [
-          "The low-pressure start wets the puck before full extraction. The gauge can help you recognize when one shot behaved differently from the previous one. Keep track of the dose, beverage weight and taste as well, since a needle position alone cannot tell you how the coffee tastes."
+          "With the machine off, hold the one-cup button and then press Power. Listen for one beep. In Breville’s Advanced Temperature Mode, the light that stays on tells you the current setting. If you only want to check, leave the buttons alone for ten seconds and the machine will go back to standby.",
+          "If you do want a change, use the two-cup button to cycle through the options. The Power light marks the default. Hot Water/Steam means 2°F warmer and the one-cup light means 4°F warmer. The cleaning light means 2°F cooler and Program means 4°F cooler.",
+          "Breville’s US product page describes 4°F steps. The North American manual gives the five settings above and identifies a light for each. I’d follow page 14 of the manual. The dial in the middle shows pressure, so you won’t see a temperature reading there."
         ]
       },
       {
-        "heading": "When it earns its counter space",
+        "heading": "Why check the particular machine for sale?",
         "paragraphs": [
-          "The adjustable brew temperature becomes useful once your grinder and dose are repeatable. Choose the smaller Bambino if quick startup and fewer controls fit your mornings better."
+          "A secondhand Infuser owner posting as Firm-Veterinarian-57 on r/espresso tried that sequence and got a normal startup each time. The discussion never settled why. Ask for a quick video showing the lights change. If the seller can’t demonstrate the feature, I’d skip that unit.",
+          "The Amazon US listing we checked used BES840XL in the title and BES840BSS1BCA1 in the model field. Breville Canada lists the latter code for its brushed stainless Infuser. Both country sites link to the same instruction book. Confirm the model on the carton, the return terms and US service coverage before ordering."
+        ]
+      },
+      {
+        "heading": "What would I change before turning up the heat?",
+        "paragraphs": [
+          "Warm the portafilter and basket with hot water, then dry them before dosing. Breville flags a cold handle and basket as enough to cool the first extraction. If only the first espresso of the day tastes sharp, try that before making every shot hotter.",
+          "Once the first and second shots taste alike, start at the default temperature and keep the dose, grind and weight in the cup steady. Try one step warmer and taste the two side by side. If you like the original better, the Power light tells you how to get back to the default."
+        ]
+      },
+      {
+        "heading": "Can you trust the pressure gauge?",
+        "paragraphs": [
+          "I’d use it to spot a change from a shot I liked. In Arne Preuss’s Coffeeness test, an 18 g dose of a medium-light blend barely pushed the needle into the espresso range. He liked the syrupy, balanced result after moving up to 20 g and changing his tamp.",
+          "That’s two changes at once. Would the extra coffee alone have done the trick? His test can’t tell us. And 20 g exceeds Breville’s approximate 16–19 g guide for the double basket.",
+          "Reddit user u/-LetsTryAgain- used a Baratza ESP, a secondhand Infuser and the regular double button. They liked shots around 35 g in the cup from 18 g of coffee in roughly 30 seconds. With a used machine, the previous owner may have saved a different volume. Weigh the first double before you blame the grinder."
+        ]
+      },
+      {
+        "heading": "What if you want a shorter shot than your partner?",
+        "paragraphs": [
+          "Use the manual override. Hold the two-cup button to wet the grounds at low pressure. Release it to start full pressure and tap it again when you want to stop. Your partner’s usual volume stays put.",
+          "For a milk drink, have the pitcher ready before switching to steam. Breville allows a six-second pause once you turn the dial back to standby to move the wand into the milk. Preuss noticed milk building up on the wand quickly, so keep a damp cloth beside the pitcher."
+        ]
+      },
+      {
+        "heading": "When would the Bambino win?",
+        "paragraphs": [
+          "If your plan is to start with preground coffee and buy a grinder later, both machines already cover that. Use a dual-wall basket for preground coffee and switch to single-wall when you can grind fresh and adjust in small steps.",
+          "The base Bambino BES450 also lets you control pre-infusion by hand. Breville says the heater reaches brewing temperature in three seconds. Allow time to warm the handle and cup, too. For one breakfast latte I’d put the money toward the grinder before paying extra for an Infuser’s gauge and temperature controls."
         ]
       }
     ],
     "sources": [
       {
-        "url": "https://www.breville.com/en-us/product/bes840?sku=BES840XL",
-        "label": "Breville product information"
+        "label": "Breville US Infuser accessories, controls and discontinuation notice",
+        "url": "https://www.breville.com/en-us/product/bes840?sku=BES840XL"
+      },
+      {
+        "label": "Breville Infuser instruction book, pages 11–17 on shot volume, temperature and steaming",
+        "url": "https://assets.breville.com/BES840/BES840_USC_IB_M23_LR.pdf"
+      },
+      {
+        "label": "Breville Canada’s stainless Infuser listing and shared manual",
+        "url": "https://www.breville.com/en-ca/product/BES840?bvstate=pg%3A2%2Fct%3Ar"
+      },
+      {
+        "label": "Arne Preuss’s single-wall basket and milk tests at Coffeeness",
+        "url": "https://www.coffeeness.de/en/breville-infuser-review/"
+      },
+      {
+        "label": "Firm-Veterinarian-57 on trying the temperature controls on a secondhand Infuser",
+        "url": "https://www.reddit.com/r/espresso/comments/16gejm4/breville_infuser_water_temperature_adjustment/"
+      },
+      {
+        "label": "An Infuser owner’s 18 g double with a Baratza ESP",
+        "url": "https://www.reddit.com/r/espresso/comments/1vjywps/breville_infuser_paired_with_a_baratza_esp_how_to/"
+      },
+      {
+        "label": "Breville US Bambino heater and included baskets",
+        "url": "https://www.breville.com/en-us/product/bes450"
+      },
+      {
+        "label": "Breville Bambino manual, pages 9–12 on baskets and manual pre-infusion",
+        "url": "https://assets.breville.com/BES450/BES450_USCM_IB_M26_LR.pdf"
       }
     ],
     "alternative": {
@@ -269,17 +343,18 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B0089SSOR6",
     "question": {
-      "question": "Which Infuser basket should I start with?",
-      "answer": "Breville supplies single- and dual-wall options. Use dual-wall for preground coffee and try single-wall when your grinder can make small espresso adjustments."
+      "question": "How do I clear someone else’s saved shot volumes?",
+      "answer": "Hold Program until the Infuser beeps three times, then release it. Breville lists the defaults as about 30 ml for one cup and 60 ml for two. Those are volume settings. If you follow a recipe in grams, check what lands in the cup with a scale."
     },
     "photo": {
       "path": "images/products/research-editions/breville-infuser.webp",
       "sourceUrl": "https://www.breville.com/en-us/product/bes840?sku=BES840XL",
       "originalUrl": "https://assets.breville.com/cdn-cgi/image/width=1300,format=auto/BES840/BES840XL.jpg?pdp",
       "credit": "Breville manufacturer product photography",
-      "alt": "Breville Infuser espresso machine",
+      "alt": "Breville Infuser with one-cup and two-cup buttons to the right of the pressure gauge",
       "width": 760,
-      "height": 760
+      "height": 760,
+      "caption": "Power and Program sit to the left of the gauge. In temperature mode, the two-cup button on the far right cycles through the settings."
     },
     "video": {
       "id": "8Zfxrm-_-i0",
@@ -287,7 +362,11 @@
       "creator": "Seattle Coffee Gear",
       "url": "https://www.youtube.com/watch?v=8Zfxrm-_-i0",
       "thumbnail": "https://i.ytimg.com/vi/8Zfxrm-_-i0/hqdefault.jpg"
-    }
+    },
+    "title": "Breville Infuser BES840XL Review – Check for Five Temperature Settings",
+    "description": "Considering a used Infuser? Learn which lights show the brew temperature setting, what the pressure gauge can tell you and when to buy a Bambino instead.",
+    "methodology": "Coffeedant compared the US and Canadian Breville listings with the North American manuals, Arne Preuss’s test and two secondhand owners’ accounts. We haven’t measured brew temperature at the coffee or established why one owner’s machine skipped the settings menu.",
+    "updated": "2026-12-15"
   },
   {
     "id": "cafe-bellissimo-semi-automatic-espresso-machine",
@@ -298,66 +377,141 @@
     "category": "Espresso machine with integrated grinder",
     "format": "integrated",
     "sourceUrl": "https://products.geappliances.com/appliance/gea-specs/C7CESAS2RS3/support",
-    "verdict": "The Bellissimo puts a grinder and portafilter in one appliance. It suits the person who wants to set the grind and texture milk personally while keeping one dedicated coffee station.",
+    "verdict": "Yes. Tap Grind twice, tamp the coffee and press Double to brew. You can even save a shorter pour at the machine. Changing how much coffee the grinder dispenses for a double takes the SmartHQ app. I’d buy the Café Bellissimo for a household that sticks to one favorite coffee. If you switch coffees every few days, I’d take the Breville Barista Express and its grind amount dial.",
     "strengths": [
-      "The Bellissimo puts a grinder and portafilter in one appliance. It suits the person who wants to set the grind and texture milk personally while keeping one dedicated coffee station."
+      "The portafilter rests under the built-in burr grinder while it fills.",
+      "You can save the amount of espresso in each cup directly on the front panel."
     ],
     "tradeoffs": [
-      "GE’s support page separates the owner’s manual from its cleaning instructions. Keep the model code C7CESAS2RS3 handy when ordering a basket or checking a cleaning step; the Café brand also sells a distinct automatic machine."
+      "The double grind preset lives in SmartHQ, away from the shot buttons.",
+      "Reviewed’s testers saw the amount of ground coffee vary even with the same settings."
     ],
     "facts": [
       {
-        "label": "Grinding",
-        "value": "Built-in burr grinder"
+        "label": "Grinder",
+        "value": "Built-in burr grinder with a rotating hopper"
+      },
+      {
+        "label": "Double dose",
+        "value": "Two quick taps on Grind"
       },
       {
         "label": "Milk",
-        "value": "Steam wand"
+        "value": "Manual steam wand"
+      },
+      {
+        "label": "Other finish",
+        "value": "Matte white, C7CESAS4RW3"
+      },
+      {
+        "label": "Linked US offer",
+        "value": "Matte black, C7CESAS3RD3. Check the selected finish."
       }
     ],
     "sections": [
       {
-        "heading": "Work from the hopper to the cup",
+        "heading": "What exactly does the Double button save?",
         "paragraphs": [
-          "Beans go into the hopper and ground coffee goes into the filter basket. Your tamp and milk technique are still part of every cappuccino. The appliance saves a separate grinder purchase, but learning to dial in a new bag is part of owning it."
+          "It saves how much espresso goes into the cup. Hold Double while brewing and release it when you have the amount you want. The next time you tap Double, the machine uses that setting.",
+          "Now imagine the basket is already overflowing before you brew. Changing Double won’t help. On this machine, holding Grind changes the amount of ground coffee for a single. To adjust the double dose, GE’s Bellissimo manual points you to SmartHQ. Turning the hopper changes how coarse or fine the grind is.",
+          "That split is easy to miss because there’s only one Grind button. On the Breville Barista Express BES870XL you select the basket size and turn a physical Grind Amount dial. I’d appreciate that dial every time I opened a different bag."
         ]
       },
       {
-        "heading": "Plan for the grinder as well as the espresso side",
+        "heading": "Will the grinder repeat yesterday’s dose?",
         "paragraphs": [
-          "GE’s support page separates the owner’s manual from its cleaning instructions. Keep the model code C7CESAS2RS3 handy when ordering a basket or checking a cleaning step; the Café brand also sells a distinct automatic machine."
+          "I’d weigh the first few doubles with a new bag. In a sponsored review, ReviewedByPhil adjusted grind time in SmartHQ and found it easy to repeat a shot he liked once he’d set the coffee and water amounts. He also found loose grounds on the tray.",
+          "Valerie Li Stack and Monica Petrucci at Reviewed saw the pile of grounds change size even when they left the settings alone. Some grind settings clogged their machine. They didn’t publish a series of dose weights, so we can’t tell how many grams the difference amounted to.",
+          "Put the portafilter and empty basket on a scale, zero it and weigh again after grinding. Repeat with the same beans. If the doses vary, try weighing out the same amount each time before you tamp. That way you can judge a change to the water volume on its own."
+        ]
+      },
+      {
+        "heading": "Where should you start with a double?",
+        "paragraphs": [
+          "Café suggests a hopper setting between 7 and 9 and 18–20 g in the double basket. Its example uses 18 g of coffee for 36 g of espresso. The factory double is described separately as about 60 ml, so check the weight in the cup before assuming the preset matches the recipe.",
+          "There are two double baskets in the original kit. A double-layer basket is more forgiving while you get the hang of the grinder. Choose the single-layer double if you want to taste what changes when you move the hopper one mark."
+        ]
+      },
+      {
+        "heading": "How much trouble is a clogged grinder?",
+        "paragraphs": [
+          "Enough to interrupt breakfast. A flashing red Grinder light means the grinder is blocked. Café’s cleaning procedure involves emptying the hopper, removing the upper burr and brushing both burrs and the outlet. Turn to page 16 of the manual for the full sequence.",
+          "A Bellissimo owner posting as jujubejuls on r/espresso reported regular cleaning and no clogs. We don’t know how often clogs happen across all machines. Before buying, take a look at the cleaning diagram and decide whether you’d be happy doing that job."
+        ]
+      },
+      {
+        "heading": "How would you make two lattes?",
+        "paragraphs": [
+          "Brew both espressos first, then steam the milk. Café warns that brewing immediately after steaming can affect the espresso because the machine runs hotter for steam. Have both cups ready so the first shot spends less time waiting.",
+          "ReviewedByPhil liked the silky texture he got from the manual wand. Reviewed’s team wanted hotter drinks. Those are separate qualities, and neither review reported a final milk temperature. If a very hot latte is the whole point of the purchase, I’d try the wand before committing."
+        ]
+      },
+      {
+        "heading": "Which Bellissimo finish does the listing show?",
+        "paragraphs": [
+          "The Amazon US offer we checked was C7CESAS3RD3 in matte black. The stainless machine pictured here is C7CESAS2RS3. GE lists its production through December 2025. Matte white is C7CESAS4RW3. All three share the same owner’s manual.",
+          "If you’re matching a set of Café appliances, confirm the code at checkout. Keep that code handy for parts, too. A listing for a Café espresso machine could also refer to the automatic Affetto."
         ]
       }
     ],
     "sources": [
       {
         "url": "https://products.geappliances.com/appliance/gea-specs/C7CESAS2RS3/support",
-        "label": "Café product support"
+        "label": "GE support and production dates for the stainless Bellissimo"
       },
       {
         "url": "https://www.cafeappliances.com/appliance/CAFE-BELLISSIMO-Semi-Automatic-Espresso-Machine-Frother-C7CESAS2RS3",
-        "label": "Café product information"
+        "label": "Café’s stainless machine and production notice"
+      },
+      {
+        "url": "https://products.geappliances.com/appliance/gea-specs/C7CESAS3RD3/support",
+        "label": "GE support for the matte black Bellissimo"
+      },
+      {
+        "url": "https://www.cafeappliances.com/content/pdf/Cafe_LookBook2025_Web.pdf#page=25",
+        "label": "Café’s model and finish chart for all three Bellissimos"
+      },
+      {
+        "url": "https://images.salsify.com/image/upload/s--mXZPAxZU--/9ff3e32d058fa5f0c6627598e00446e4728b081b.pdf",
+        "label": "Café Bellissimo manual, pages 9–17 on dose controls, filters, steam and cleaning"
+      },
+      {
+        "url": "https://www.reviewed.com/cooking/best-right-now/the-best-espresso-machines",
+        "label": "Valerie Li Stack and Monica Petrucci’s Bellissimo test at Reviewed"
+      },
+      {
+        "url": "https://www.reviewedbyphil.com/2022/08/cafe-bellissimo-semi-automatic-espresso.html",
+        "label": "ReviewedByPhil’s sponsored test of the SmartHQ controls and steam wand"
+      },
+      {
+        "url": "https://www.reddit.com/r/espresso/comments/1999vf3/cafe_bellissimo/",
+        "label": "Bellissimo owner jujubejuls on grinder cleaning and clogs"
+      },
+      {
+        "url": "https://assets.breville.com/BES870/BES870_USCM_IB_X26_LR.pdf",
+        "label": "Breville Barista Express manual, pages 7 and 12 on the dose dial and basket selector"
       }
     ],
     "alternative": {
-      "name": "Meraki Espresso Machine",
-      "path": "/espresso-machine/meraki-espresso-machine/"
+      "name": "Breville Barista Express",
+      "path": "/espresso-machine/breville-barista-express-bes870xl/"
     },
     "published": "2026-12-04",
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B09RHQZ3LK",
     "question": {
-      "question": "Will I need a separate coffee grinder?",
-      "answer": "The Bellissimo includes a burr grinder. You can put that part of the budget toward fresh beans and a scale for tracking your dose and beverage yield."
+      "question": "Can you turn off the Bellissimo’s beeps?",
+      "answer": "Yes. Hold Single and Grind together for three seconds. Leave Double alone. Holding all three buttons for that long restores the factory settings and clears the adjustments you made."
     },
     "photo": {
       "path": "images/products/research-editions/cafe-bellissimo-semi-automatic-espresso-machine.webp",
       "sourceUrl": "https://products.geappliances.com/appliance/gea-specs/C7CESAS2RS3/support",
       "originalUrl": "https://images.salsify.com/image/upload/s--0fAedHD6--/82beb8134b871ea8db079671d4a82dbdd2146cd3.jpg",
       "credit": "Café manufacturer product photography",
-      "alt": "Café Bellissimo Semi-Automatic Espresso Machine espresso machine",
+      "alt": "Stainless Café Bellissimo with a hopper on the left and a copper dial between the Grind and Single buttons",
       "width": 730,
-      "height": 760
+      "height": 760,
+      "caption": "The stainless C7CESAS2RS3 is pictured. The linked Amazon listing showed matte black when we checked."
     },
     "video": {
       "id": "-T6XTorSP3w",
@@ -365,56 +519,114 @@
       "creator": "ReviewedByPhil",
       "url": "https://www.youtube.com/watch?v=-T6XTorSP3w",
       "thumbnail": "https://i.ytimg.com/vi/-T6XTorSP3w/hqdefault.jpg"
-    }
+    },
+    "title": "Café Bellissimo Review – Can You Make a Double Without the App?",
+    "description": "GE’s Café Bellissimo semi-automatic espresso machine saves shot volume at the buttons. The grinder has different rules for singles and doubles.",
+    "methodology": "We compared GE’s shared manual and finish guide with Reviewed’s machine test, ReviewedByPhil’s sponsored demonstration and an owner’s cleaning experience. Coffeedant hasn’t tested the grinder, measured milk temperatures or checked the current SmartHQ screens.",
+    "updated": "2026-12-15"
   },
   {
     "id": "casabrews-3700-essential",
     "slug": "/espresso-machine/casabrews-3700-essential/",
     "brand": "CASABREWS",
     "model": "CASABREWS 3700 Essential",
-    "sku": null,
+    "sku": "3700 ESSENTIAL",
     "category": "Semi-automatic espresso machine",
     "format": "semi",
-    "sourceUrl": "https://www.casabrews.com/collections/espresso-machines/products/casabrews-3700essential-20-bar-espresso-coffee-machine-with-space-saving-design?_fid=f133a0819&_pos=4&_ss=c&bvstate=pg%3A2%2Fct%3Ar",
-    "verdict": "The 3700 Essential is a practical route to espresso with preground coffee when counter width and simple controls matter more than fine adjustments.",
+    "sourceUrl": "https://www.casabrews.com/products/casabrews-3700essential-20-bar-espresso-coffee-machine-with-space-saving-design",
+    "verdict": "I’d buy the CASABREWS 3700 Essential for a morning latte with preground espresso. Its little double basket takes about 13–15 g, so I’d start with 14 g and a shorter pour than the factory setting. If you drink your shots straight and the CM5418 costs about the same, I’d take the CM5418. It made the better espresso in a side-by-side test.",
     "strengths": [
-      "The 3700 Essential is a practical route to espresso with preground coffee when counter width and simple controls matter more than fine adjustments."
+      "Two pressurized baskets give you a way to start with preground coffee.",
+      "The single and double buttons can remember different pours.",
+      "Both reviewers got good results with the manual wand."
     ],
     "tradeoffs": [
-      "The CM5418 adds a prominent pressure gauge. Here, keep the dose and finished drink consistent and use taste to decide on your next change. The advertised pump rating is a hardware specification, not a measurement of the pressure on your coffee."
+      "The double basket is small for an 18 g recipe.",
+      "Coffee kept dripping after the pump stopped in TechRadar’s test."
     ],
     "facts": [
       {
-        "label": "Baskets",
-        "value": "Dual-wall"
-      },
-      {
         "label": "Portafilter",
         "value": "51 mm"
+      },
+      {
+        "label": "Included baskets",
+        "value": "Pressurized single and double"
+      },
+      {
+        "label": "Suggested doses",
+        "value": "7–9 g single, 13–15 g double"
+      },
+      {
+        "label": "Water tank",
+        "value": "43.9 fl oz (1.3 L)"
+      },
+      {
+        "label": "Milk",
+        "value": "Manual steam wand"
       }
     ],
     "sections": [
       {
-        "heading": "What you do for each drink",
+        "heading": "Will an 18 g espresso recipe fit?",
         "paragraphs": [
-          "The single- and double-shot buttons handle the brew cycle. You still measure the grounds and steam the milk with the wand. The included dual-wall baskets are forgiving when the coffee arrives already ground."
+          "In r/espresso, new owner lexiebord7 ran into a problem with a popular recipe. They wanted to try 18 g of grounds for 36 g in the cup. Their basket looked full somewhere around 11–13 g, and the double button gave them nearly 50 g of coffee.",
+          "CASABREWS recommends 13–15 g for the double in the US manual. The 14 g starting point splits that range. To try the same proportions as the larger recipe, aim for 28 g of espresso. If your coffee sits high in the basket, try a little less. You should be able to wipe the rim clean and lock the handle in place easily.",
+          "Both supplied baskets have a second wall that restricts the flow. That gives you some leeway with coffee ground ahead of time. I’d try a small bag ground for espresso before buying a grinder."
         ]
       },
       {
-        "heading": "Decide whether you want more feedback",
+        "heading": "How do you get a shorter double?",
         "paragraphs": [
-          "The CM5418 adds a prominent pressure gauge. Here, keep the dose and finished drink consistent and use taste to decide on your next change. The advertised pump rating is a hardware specification, not a measurement of the pressure on your coffee."
+          "The factory double is about 70 ml, according to the manual. That’s a volume, and the foam on top of the coffee counts toward it. A scale makes it much easier to see how much espresso you’ll actually be adding to your milk.",
+          "To save a shorter pour, hold the double button for three seconds. The machine beeps and starts brewing. Press the same button again to finish and save. CASABREWS allows a brew time of 8 to 60 seconds for that setting. Weigh the next cup after the drips settle and taste it before changing anything else."
+        ]
+      },
+      {
+        "heading": "How good is the espresso with the parts in the box?",
+        "paragraphs": [
+          "At Tom’s Guide, Erin Bashford used the supplied pressurized basket to turn 15 g of grounds into 30 g of espresso in 23 seconds. She found it strong and a little bitter. Her sweeter shots came with a separate bottomless portafilter setup. I’d leave that accessory out of the shopping cart until you know how the stock shot tastes in your usual drink.",
+          "Abigail Shannon at TechRadar liked her first espresso black. Over three weeks she found the results uneven, and she had trouble covering the whole basket with the little tamper on the scoop. When she tried the same beans and recipe on the CM5418, she preferred its balance. That comparison carries more weight for me than the pressure gauge on the CM5418."
+        ]
+      },
+      {
+        "heading": "Why pick the Essential for lattes?",
+        "paragraphs": [
+          "Bashford found it easier to angle a pitcher under the Essential’s wand than under the CM5418’s. Shannon also got the fine foam she wanted for a latte and could add more air for a cappuccino. Allow for a milk pitcher if you don’t own one.",
+          "For two lattes, I’d pull both shots before turning on the steam. The machine needs to cool before it can brew again. Shannon also saw enough drips and wet grounds after a shot to make cleanup messy. Keep a spare cup handy to catch the drips while you steam."
+        ]
+      },
+      {
+        "heading": "Will it fit in a six-inch gap?",
+        "paragraphs": [
+          "I wouldn’t count on it. Tom’s Guide and TechRadar list a width of 5.7 inches, while the US manual gives dimensions of 12.99 × 6.49 × 12.13 inches. Neither review establishes whether the side knob is part of that 5.7 inches. Leave room on the right to turn it and swing the wand into a pitcher."
         ]
       }
     ],
     "sources": [
       {
-        "url": "https://www.casabrews.com/collections/espresso-machines/products/casabrews-3700essential-20-bar-espresso-coffee-machine-with-space-saving-design?_fid=f133a0819&_pos=4&_ss=c&bvstate=pg%3A2%2Fct%3Ar",
-        "label": "CASABREWS product information"
+        "url": "https://www.casabrews.com/products/casabrews-3700essential-20-bar-espresso-coffee-machine-with-space-saving-design",
+        "label": "CASABREWS 3700 Essential dimensions, box contents and controls"
       },
       {
-        "url": "https://www.casabrews.com/pages/product-manual",
-        "label": "Product Manual & User Guide"
+        "url": "https://cdn.shopify.com/s/files/1/0624/8729/8290/files/3700_ESSENTIAL_product_manual.pdf?v=1689225409",
+        "label": "US 3700 Essential manual, doses on page 7 and button programming on page 10 (PDF)"
+      },
+      {
+        "url": "https://www.reddit.com/r/espresso/comments/1todrci/manually_pulling_shots_casabrews_3700essential/",
+        "label": "lexiebord7’s basket and yield question in r/espresso"
+      },
+      {
+        "url": "https://www.tomsguide.com/home/coffee-makers/casabrews-3700-essential-review",
+        "label": "Erin Bashford’s stock basket and bottomless setup at Tom’s Guide"
+      },
+      {
+        "url": "https://www.techradar.com/home/coffee-machines/casabrews-3700-essential-review",
+        "label": "Abigail Shannon’s three-week TechRadar test, including the CM5418 comparison"
+      },
+      {
+        "url": "https://www.casabrews.com/products/cm5418",
+        "label": "CASABREWS CM5418 pressure gauge and standard baskets"
       }
     ],
     "alternative": {
@@ -425,17 +637,18 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B0BRSP8YT6",
     "question": {
-      "question": "Will my existing 58 mm accessories fit?",
-      "answer": "CASABREWS specifies a 51 mm portafilter for this model. Check the internal basket diameter and lug pattern before buying a tamper, replacement filter holder or dosing funnel."
+      "question": "Can I use the tamper from my 58 mm machine?",
+      "answer": "A 58 mm tamper is too wide for the Essential’s 51 mm setup. If you replace the scoop tamper, check the inside diameter of the basket you plan to use."
     },
     "photo": {
       "path": "images/products/research-editions/casabrews-3700-essential.webp",
       "sourceUrl": "https://www.casabrews.com/collections/espresso-machines/products/casabrews-3700essential-20-bar-espresso-coffee-machine-with-space-saving-design?_fid=f133a0819&_pos=4&_ss=c&bvstate=pg%3A2%2Fct%3Ar",
       "originalUrl": "https://www.casabrews.com/cdn/shop/files/3700E_casabrews.png?v=1784100598&width=2048",
       "credit": "CASABREWS manufacturer product photography",
-      "alt": "CASABREWS 3700 Essential espresso machine",
+      "alt": "Silver CASABREWS 3700 Essential with four round buttons, side knob and steam wand on the right",
       "width": 760,
-      "height": 760
+      "height": 760,
+      "caption": "The two middle buttons save the single and double pours. The knob on the right controls the wand."
     },
     "video": {
       "id": "DoWO1FTnsNU",
@@ -443,7 +656,11 @@
       "creator": "HopperCoffee",
       "url": "https://www.youtube.com/watch?v=DoWO1FTnsNU",
       "thumbnail": "https://i.ytimg.com/vi/DoWO1FTnsNU/hqdefault.jpg"
-    }
+    },
+    "title": "CASABREWS 3700 Essential Review – Why I’d Start a Double at 14 Grams",
+    "description": "The 3700 Essential’s double button aims for about 70 ml. Here’s how to shorten the pour, use the supplied basket and decide between it and the CM5418.",
+    "methodology": "We checked the US 3700 Essential manual against the four-button machine in CASABREWS’ photos. The espresso and milk results come from Tom’s Guide and TechRadar. An owner’s question inspired the smaller recipe. Coffeedant hasn’t brewed that recipe or measured the machine’s working width.",
+    "updated": "2026-12-15"
   },
   {
     "id": "casabrews-cm5418",
@@ -454,45 +671,110 @@
     "category": "Semi-automatic espresso machine",
     "format": "semi",
     "sourceUrl": "https://www.casabrews.com/products/cm5418",
-    "verdict": "Choose the CM5418 if you want a small manual station with a visible gauge. The dial can make changes from one shot to the next easier to spot.",
+    "verdict": "I’d choose the CASABREWS CM5418 over the 3700 Essential at a similar price, especially if you drink espresso black. It won a direct taste comparison. The dial alone wouldn’t get me to spend more. Both supplied baskets build pressure of their own, so a needle in the espresso zone can still leave you with coffee you don’t like.",
     "strengths": [
-      "Choose the CM5418 if you want a small manual station with a visible gauge. The dial can make changes from one shot to the next easier to spot."
+      "The gauge lets you compare the flow and pressure of successive shots.",
+      "A 5.47-inch-wide body leaves room beside it for a small grinder.",
+      "The steam wand doubles as a hot water outlet for an Americano."
     ],
     "tradeoffs": [
-      "The machine has a filter holder and steam wand but no grinder. Preground coffee keeps the setup compact; a separate espresso grinder gives you another adjustment as you start buying whole beans."
+      "Trying a single-wall basket means shopping for additional parts.",
+      "The standard box leaves the milk pitcher to you."
     ],
     "facts": [
       {
-        "label": "Feedback",
-        "value": "Pressure gauge"
+        "label": "US listing",
+        "value": "CM5418BC-UL"
       },
       {
-        "label": "Milk",
-        "value": "Manual steam wand"
+        "label": "Body width",
+        "value": "5.47 inches"
+      },
+      {
+        "label": "Water tank",
+        "value": "34 fl oz (1 L)"
+      },
+      {
+        "label": "Portafilter",
+        "value": "51 mm"
+      },
+      {
+        "label": "Pump rating",
+        "value": "20 bar"
       }
     ],
     "sections": [
       {
-        "heading": "Reading the dial in context",
+        "heading": "What does the needle actually tell you?",
         "paragraphs": [
-          "Time the shot and weigh the result alongside the gauge reading. A different grind can change resistance without improving the drink. Those three observations give a beginner something more useful to repeat than a target needle position alone."
+          "Watch what happens below the gauge. If the needle climbs higher than usual and the spouts barely drip, check how much coffee you put in. With the same amount of the same beans, try a slightly coarser grind. A small shift in the needle on a shot that tastes great is a good reason to leave the grinder alone.",
+          "The 20-bar rating describes the pump. Both supplied baskets have a restricted outlet that helps build pressure. The dial can’t separate the effect of that outlet from the resistance of your coffee. And it has no idea how much landed in the cup.",
+          "Even swapping baskets doesn’t turn the gauge into a taste test. In r/espresso, CM5418 owner mattyinthesun reported using a nonpressurized setup with 18 g of coffee. The needle reached the high end of the espresso band. The result was about 46 g in 45 seconds and tasted sour to them. When you change the grind, write down time, weight and taste alongside the needle position."
         ]
       },
       {
-        "heading": "What the setup still needs",
+        "heading": "How good are the supplied baskets?",
         "paragraphs": [
-          "The machine has a filter holder and steam wand but no grinder. Preground coffee keeps the setup compact; a separate espresso grinder gives you another adjustment as you start buying whole beans."
+          "Abigail Shannon at TechRadar found a sweet, nutty flavor with Dark Arts Coffee’s Mask of the Mire. She liked the shots best in Americanos or milk drinks. In her separate 3700 Essential test, she put the same coffee and recipe through both machines and preferred the CM5418 for balance.",
+          "At Tom’s Guide, Erin Bashford ground local specialty beans on a Eureka Mignon Specialita. Her stock shot tasted flat and bitter. She liked the fruit and nut flavors she got after switching to a separate bottomless setup.",
+          "Those are different coffees and different comparisons. Shannon helps settle which box I’d bring home. Bashford gives me a reason to price a compatible single-wall setup if I already own an espresso grinder and want to explore individual coffees. Check the holder and basket fit together before buying a loose 51 mm basket."
+        ]
+      },
+      {
+        "heading": "What if you make a latte every morning?",
+        "paragraphs": [
+          "With preground espresso and the same mug of milk each day, I’d put the savings from a cheaper 3700 Essential toward a small pitcher. The CM5418’s standard package leaves it out. There’s no built-in grinder either.",
+          "Pitcher size matters here. DENG MZ at Brew Coffee Home couldn’t get the CM5418’s short wand down to the milk in a large jug. CASABREWS starts with about 4 fl oz of milk in a jug 70–75 mm across, with space for the milk to expand. That’s a useful shopping detail if you usually steam one serving.",
+          "GearLab’s Lesley Robinson found the wand could produce fine foam, though it took patience. Brew the espresso first. Alternating cup lights after steaming mean the machine needs to cool before it can make another shot."
+        ]
+      },
+      {
+        "heading": "What would I check on a used CM5418?",
+        "paragraphs": [
+          "Ask to see the steam wand working as well as a shot pouring. An owner posting as valtymor in r/espresso reported a leaking wand and pressure loss after about a year of use. That’s a reason to check for a persistent leak once the wand is off. One account can’t tell us how often this happens."
         ]
       }
     ],
     "sources": [
       {
         "url": "https://www.casabrews.com/products/cm5418",
-        "label": "CASABREWS product information"
+        "label": "CASABREWS CM5418 specifications and included accessories"
       },
       {
-        "url": "https://www.casabrews.com/pages/our-technology",
-        "label": "Espresso Machine Technology"
+        "url": "https://cdn.shopify.com/s/files/1/0624/8729/8290/files/CM5418_User_Manual_23db1723-ae82-4ef4-a319-f29f89602268.pdf?v=1711359931",
+        "label": "CASABREWS CM5418 manual on slow flow, hot water and milk (PDF)"
+      },
+      {
+        "url": "https://www.reddit.com/r/espresso/comments/1q4b0ev/need_help_dialing_in_casabrews_cm5418_breville/",
+        "label": "mattyinthesun’s nonpressurized CM5418 shot in r/espresso"
+      },
+      {
+        "url": "https://www.techradar.com/home/coffee-machines/casabrews-cm5418-review",
+        "label": "Abigail Shannon’s CM5418 basket and espresso test at TechRadar"
+      },
+      {
+        "url": "https://www.techradar.com/home/coffee-machines/casabrews-3700-essential-review",
+        "label": "TechRadar’s direct 3700 Essential comparison with the CM5418"
+      },
+      {
+        "url": "https://www.tomsguide.com/home/coffee-makers/casabrews-cm5418-review",
+        "label": "Erin Bashford’s two CM5418 setups at Tom’s Guide"
+      },
+      {
+        "url": "https://www.brewcoffeehome.com/casabrews-espresso-machine-cm5418-review/",
+        "label": "DENG MZ on pitcher reach at Brew Coffee Home"
+      },
+      {
+        "url": "https://www.techgearlab.com/reviews/kitchen/espresso-machine/casabrews-cm5418",
+        "label": "Lesley Robinson’s GearLab milk test"
+      },
+      {
+        "url": "https://www.reddit.com/r/espresso/comments/1ucs25d/my_honest_review_of_the_casabrews_cm5418_after_a/",
+        "label": "valtymor on longer-term use of the CM5418 in r/espresso"
+      },
+      {
+        "url": "https://www.casabrews.com/products/casabrews-3700essential-20-bar-espresso-coffee-machine-with-space-saving-design",
+        "label": "CASABREWS 3700 Essential controls and milk wand"
       }
     ],
     "alternative": {
@@ -503,17 +785,18 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B09X3WGJ3R",
     "question": {
-      "question": "Can the pressure dial tell me whether the espresso will taste good?",
-      "answer": "It shows a change in resistance, which can come from grind, dose or preparation. Taste the shot and note its yield before adjusting the next one."
+      "question": "Can I add hot water for an Americano without steaming?",
+      "answer": "Yes. Leave the machine in brew mode, put your mug under the wand and open the side knob to dispense hot water. Close the knob when you have enough."
     },
     "photo": {
       "path": "images/products/research-editions/casabrews-cm5418.webp",
       "sourceUrl": "https://www.casabrews.com/products/cm5418",
       "originalUrl": "https://www.casabrews.com/cdn/shop/files/casabrews_cm5418.jpg?v=1794158615&width=2048",
       "credit": "CASABREWS manufacturer product photography",
-      "alt": "CASABREWS CM5418 espresso machine",
+      "alt": "CASABREWS CM5418 with a circular pressure gauge under four slim buttons and a wand on the right",
       "width": 760,
-      "height": 760
+      "height": 760,
+      "caption": "Look for CM5418 on the listing. The front dial sits below the one-cup and two-cup controls."
     },
     "video": {
       "id": "6OJMsPTe7KA",
@@ -521,56 +804,123 @@
       "creator": "Casabrews",
       "url": "https://www.youtube.com/watch?v=6OJMsPTe7KA",
       "thumbnail": "https://i.ytimg.com/vi/6OJMsPTe7KA/hqdefault.jpg"
-    }
+    },
+    "title": "CASABREWS CM5418 Review – Is the Pressure Gauge Worth Paying For?",
+    "description": "The CM5418 pairs a 20-bar pump with two pressurized baskets. See what the dial can tell you about a slow shot and when the 3700 Essential wins.",
+    "methodology": "We matched the US CM5418 listing to CASABREWS’ four-button machine and checked its manual. TechRadar and Tom’s Guide supplied the espresso comparisons, with milk observations from Brew Coffee Home and GearLab. The two owner accounts describe individual machines. Coffeedant hasn’t calibrated the gauge or run a durability test.",
+    "updated": "2026-12-15"
   },
   {
     "id": "casabrews-ultra",
     "slug": "/espresso-machine/casabrews-ultra/",
     "brand": "CASABREWS",
     "model": "CASABREWS Ultra",
-    "sku": null,
+    "sku": "ULTRA",
     "category": "Semi-automatic espresso machine",
     "format": "semi",
-    "sourceUrl": "https://www.casabrews.com/products/casabrews-ultra-espresso-machine?_pos=1&_sid=0bd8bb019&_ss=r",
-    "verdict": "The CASABREWS Ultra is the more interesting choice in this line if you actually want to change brew temperature when you change coffee.",
+    "sourceUrl": "https://www.casabrews.com/products/casabrews-ultra-espresso-machine",
+    "verdict": "The CASABREWS Ultra makes sense if you want to experiment with fresh beans. You get single-wall baskets and four brew temperatures. I’d put a scale under the cup before touching the heat, though. In one test, another 6 g of espresso dripped through after the reviewer pressed stop. If you stick with one preground blend, I’d take the CM5418 whenever it costs less.",
     "strengths": [
-      "The CASABREWS Ultra is the more interesting choice in this line if you actually want to change brew temperature when you change coffee."
+      "Four baskets cover preground coffee and beans you grind yourself.",
+      "You can change brew temperature in 2°C steps.",
+      "The display shows elapsed time while you brew."
     ],
     "tradeoffs": [
-      "Its steam wand gives you direct control of the pitcher. Someone making a milk drink while preparing breakfast might get more benefit from an automatic milk system than from an LCD and extra temperature choices."
+      "The weight in the cup can keep climbing after you press stop.",
+      "Reviewers differed sharply on how easy it was to steam silky milk."
     ],
     "facts": [
       {
+        "label": "Portafilter",
+        "value": "58 mm"
+      },
+      {
+        "label": "Baskets",
+        "value": "Single and double in both wall types"
+      },
+      {
         "label": "Brew settings",
-        "value": "Four temperature levels"
+        "value": "90, 92, 94 and 96°C"
       },
       {
         "label": "Display",
-        "value": "LCD"
+        "value": "Brew time and temperature setting"
+      },
+      {
+        "label": "Water tank",
+        "value": "73 fl oz"
       }
     ],
     "sections": [
       {
-        "heading": "How to use the extra setting",
+        "heading": "How much coffee comes out on the double button?",
         "paragraphs": [
-          "There are four temperature choices. Start with one coffee, dose and shot volume, and change a single setting between drinks. This is a more useful reason to buy the Ultra than the pump-pressure number on the box."
+          "The manual puts a factory double at about 70 ml. At Tom’s Guide, Erin Bashford put 18.7 g of freshly ground coffee in the single-wall double basket. That program gave her 64 g of espresso. She liked it in oat milk but found it bitter on its own.",
+          "On a second shot she pressed stop at 37 g. By the time she lifted the cup, the scale read 43 g. She liked the brightness of that shorter shot and the bitterness was gone.",
+          "Those last 6 g are worth measuring on your machine. Ultra owner AspenF1 reported a much bigger change in r/espresso, from 20 g at shutoff to 33 g at the finish. Their grinder and preparation differed from Bashford’s. For the first couple of shots, keep the cup on the scale until the dripping stops. Then you’ll have a better idea of when to cut the next one short."
         ]
       },
       {
-        "heading": "Milk still takes your attention",
+        "heading": "What does the Ultra remember?",
         "paragraphs": [
-          "Its steam wand gives you direct control of the pitcher. Someone making a milk drink while preparing breakfast might get more benefit from an automatic milk system than from an LCD and extra temperature choices."
+          "CASABREWS describes the saved setting as a volume. The LCD shows seconds while you brew. Hold the two-cup button for five seconds to enter programming, press it again to start and once more to save the pour you like.",
+          "Dan Fauzi at Homes & Gardens recorded a 27-second pour, then saw 26 seconds on the next one. A one-second difference alone tells you very little about whether the machine delivered the same volume. If you’re trying to repeat yesterday’s espresso, compare the finished weights too.",
+          "Fauzi and a barista partner actually preferred a longer shot with their coffee. At 23 seconds it tasted a little sour. At 27.5 seconds it tasted right to them. Bashford compared weights and Fauzi compared times with different beans. There’s no common recipe here, but in both kitchens it paid to change where the pour ended."
+        ]
+      },
+      {
+        "heading": "Which of the four baskets should you start with?",
+        "paragraphs": [
+          "I’d use the pressurized double with preground espresso. When you have a grinder fine enough to adjust the flow yourself, try the single-wall double. The Ultra gives you both in the box. The CM5418 comes with two pressurized baskets, which may be all you need if the roaster grinds your coffee.",
+          "Don’t force the top end of the suggested dose into the 58 mm basket. The Ultra user guide lists 19–21 g for a double. Bashford found 21 g too much for hers. At Brew Coffee Home, DENG MZ started around 17 g and aimed for 36 g in the cup. Use the MAX mark inside the basket as your guide. Once the tamped coffee sits at or below that line and the handle locks in easily, keep the dose steady while adjusting the grind."
+        ]
+      },
+      {
+        "heading": "When do the temperature controls earn their keep?",
+        "paragraphs": [
+          "Once you can get two similar shots, taste one more at the next temperature. CASABREWS suggests going up for a light roast and down for a dark one. A step from 92°C to 94°C is easier to judge if the coffee, grind and finished weight stay the same.",
+          "Hold Hot Water for five seconds to enter the temperature menu. Check the choice on the display and confirm with Power. The four settings run from 90°C to 96°C, roughly 194°F to 205°F. They apply to brewing espresso. The steam and hot water stay on their own settings."
+        ]
+      },
+      {
+        "heading": "Is the wand a reason to upgrade?",
+        "paragraphs": [
+          "I’d buy the Ultra for the espresso controls. Fauzi got glossy milk after about 45–50 seconds of steaming. Bashford struggled to angle the wand and still saw large bubbles after plenty of practice. If the morning goal is a hands-free cappuccino, the Ultra still leaves you holding the pitcher."
         ]
       }
     ],
     "sources": [
       {
-        "url": "https://www.casabrews.com/products/casabrews-ultra-espresso-machine?_pos=1&_sid=0bd8bb019&_ss=r",
-        "label": "CASABREWS product information"
+        "url": "https://www.casabrews.com/products/casabrews-ultra-espresso-machine",
+        "label": "CASABREWS Ultra basket list, temperature choices and display"
       },
       {
-        "url": "https://www.casabrews.com/pages/product-manual",
-        "label": "Product Manual & User Guide"
+        "url": "https://m.media-amazon.com/images/I/91F%2BSHCZumL.pdf",
+        "label": "CASABREWS Ultra user guide on basket selection and saved volumes (PDF)"
+      },
+      {
+        "url": "https://device.report/m/9247549617be47ba2b2c4496d309d005eaa70874de6528c76d909b05f74e53a6_optim.pdf",
+        "label": "CASABREWS Ultra instruction manual, temperature and volume programming (PDF)"
+      },
+      {
+        "url": "https://www.tomsguide.com/home/coffee-makers/casabrews-ultra-review",
+        "label": "Erin Bashford’s weighed double shots at Tom’s Guide"
+      },
+      {
+        "url": "https://www.reddit.com/r/espresso/comments/1v9162z/cannot_dial_in_casabrews_ultra/",
+        "label": "AspenF1’s scale readings before and after shutoff in r/espresso"
+      },
+      {
+        "url": "https://www.homesandgardens.com/solved/casabrews-ultra-espresso-machine-review",
+        "label": "Dan Fauzi’s shot timing and milk tests at Homes & Gardens"
+      },
+      {
+        "url": "https://www.brewcoffeehome.com/casabrews-ultra-espresso-machine-review/",
+        "label": "DENG MZ on dialing in a 17 g dose at Brew Coffee Home"
+      },
+      {
+        "url": "https://www.casabrews.com/products/cm5418",
+        "label": "CASABREWS CM5418 included filters for comparison"
       }
     ],
     "alternative": {
@@ -581,17 +931,18 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B0D53126XJ",
     "question": {
-      "question": "Can two people share the Ultra at different temperatures?",
-      "answer": "You can select among the available temperatures before brewing. It helps to record the preferred coffee and setting for each person instead of changing the temperature in response to every unfamiliar shot."
+      "question": "Can two people save different brew temperatures on the cup buttons?",
+      "answer": "The one-cup and two-cup buttons let you save different volumes. The temperature menu sets one brewing temperature for the machine. Check the display and change it when you switch coffees."
     },
     "photo": {
       "path": "images/products/research-editions/casabrews-ultra.webp",
       "sourceUrl": "https://www.casabrews.com/products/casabrews-ultra-espresso-machine?_pos=1&_sid=0bd8bb019&_ss=r",
       "originalUrl": "https://www.casabrews.com/cdn/shop/files/casabrews_ultra_3d8a6fc9-69ad-41df-8558-19b505a73161.jpg?v=1794158615&width=2048",
       "credit": "CASABREWS manufacturer product photography",
-      "alt": "CASABREWS Ultra espresso machine",
+      "alt": "CASABREWS Ultra with a blue LCD above four buttons and a manual steam wand on the right",
       "width": 760,
-      "height": 760
+      "height": 760,
+      "caption": "The two cup buttons save brew volumes. The water button also opens the temperature menu."
     },
     "video": {
       "id": "4pTym4p6Qt8",
@@ -599,7 +950,11 @@
       "creator": "Casabrews",
       "url": "https://www.youtube.com/watch?v=4pTym4p6Qt8",
       "thumbnail": "https://i.ytimg.com/vi/4pTym4p6Qt8/hqdefault.jpg"
-    }
+    },
+    "title": "CASABREWS Ultra Review – Four Temperatures, but Watch the Last Few Grams",
+    "description": "One tester stopped a double at 37 g and got 43 g in the cup. Here’s how the Ultra saves shot volume, which 58 mm basket to use and when to change the heat.",
+    "methodology": "Coffeedant checked the US Ultra’s four baskets and control settings against CASABREWS’ documentation. Tom’s Guide measured shot weight, while Homes & Gardens compared pour times. We used Brew Coffee Home and an owner’s report for context. We haven’t measured water temperature at the coffee or tested repeatability ourselves.",
+    "updated": "2026-12-15"
   },
   {
     "id": "delonghi-all-in-one-combination-com530m",
@@ -1126,45 +1481,107 @@
     "category": "Semi-automatic espresso machine",
     "format": "semi",
     "sourceUrl": "https://www.delonghi.com/en-us/s/EC885M",
-    "verdict": "The Dedica Arte gives someone who makes a single latte a compact machine with a wand worth learning. The upgrade is in what your hand can do with the pitcher.",
+    "verdict": "Yes. The Dedica Arte’s stock wand can produce milk smooth enough to pour a heart. I’d buy the EC885M to practice that skill in a small kitchen. If you’d rather set the pitcher down and let the machine stop steaming, choose the Dedica Maestro Plus.",
     "strengths": [
-      "The Dedica Arte gives someone who makes a single latte a compact machine with a wand worth learning. The upgrade is in what your hand can do with the pitcher."
+      "The exposed tip lets you change how much air goes into the milk as it heats.",
+      "Two cups fit under the spouts for a shared double shot."
     ],
     "tradeoffs": [
-      "The Arte still expects you to prepare the coffee and steam the milk. A Dedica Maestro Plus makes a stronger case for a household that wants an automatic texture setting but still enjoys loading a portafilter."
+      "A pitcher may be a separate purchase, depending on the package.",
+      "The machine needs to cool down after steaming before you can pull another shot."
     ],
     "facts": [
       {
-        "label": "Model generation",
-        "value": "EC885"
+        "label": "Width",
+        "value": "5.9 inches"
       },
       {
-        "label": "Milk",
-        "value": "My LatteArt steam wand"
+        "label": "Steam wand",
+        "value": "Manual My LatteArt"
+      },
+      {
+        "label": "Coffee",
+        "value": "Ground espresso or ESE paper pods"
+      },
+      {
+        "label": "Shot controls",
+        "value": "Single and double with automatic stop"
+      },
+      {
+        "label": "Milk pitcher",
+        "value": "Check the seller’s box contents"
       }
     ],
     "sections": [
       {
-        "heading": "Why this wand changes the purchase",
+        "heading": "What does the Arte wand do differently?",
         "paragraphs": [
-          "The My LatteArt wand puts the angle and depth of the steam tip in your hands. A small pitcher and a little clearance beside the machine matter as much as its narrow front panel."
+          "Look at the metal tube on the right. The older Dedica EC685 has a wide frothing sleeve that draws air into the milk. With the Arte’s narrower tip, you control how much air gets in by moving the pitcher up or down. That’s useful when you want the foam to flow with the milk instead of sitting on top in a spoonful.",
+          "Marina Maletic tested the 885 for Craft Coffee Spot and got milk smooth enough for latte art. Lennart Gotta at COMPUTER BILD also got creamy foam with practice on the EC885.M. I’d keep the original wand and spend my first few tries watching what happens at the surface."
         ]
       },
       {
-        "heading": "When to choose automatic milk instead",
+        "heading": "Will a 12-ounce pitcher fit?",
         "paragraphs": [
-          "The Arte still expects you to prepare the coffee and steam the milk. A Dedica Maestro Plus makes a stronger case for a household that wants an automatic texture setting but still enjoys loading a portafilter."
+          "Maletic could reach the bottom of her 350 ml pitcher with the Arte wand. That pitcher holds just under 12 US fluid ounces, the size I’d try for a single drink. Check the height, too. You need to get the rim under the wand and tilt the pitcher on the right. A grinder snug against the Arte’s 5.9-inch body could be in the way.",
+          "Check the box contents before ordering a pitcher. Gotta’s German machine came with a stainless steel one. Maletic had to supply her own, and the US EC885M quick-start guide leaves it off the accessory list. If the seller shows a pitcher only in a serving photo, I’d budget for one."
+        ]
+      },
+      {
+        "heading": "How much milk should you practice with?",
+        "paragraphs": [
+          "De’Longhi suggests about 100 ml of cold milk for one cappuccino. That’s roughly 3.4 fluid ounces, with room to expand in a small pitcher. The wand’s reach matters here because you’re starting with so little liquid.",
+          "Pull your espresso first. Once the steam light holds steady, purge the wand briefly into an empty container. Start with the tip just under the surface to draw in a little air. Raise the pitcher slightly to take the tip deeper and get the milk rolling. Big bubbles are a sign you’re still drawing in too much air. Close the dial, wait for steam to stop and remove the pitcher. Purge the wand and wipe away the milk as directed in the manual.",
+          "Keep the milk and the fill level the same for a few attempts. On r/espresso, EC885 owner EliasBAM initially wondered whether changing the brew temperature had affected steaming time. They later reported that switching milk brands helped. The cause is uncertain, but it’s a good reason to change one thing at a time."
+        ]
+      },
+      {
+        "heading": "Can you keep the original coffee baskets too?",
+        "paragraphs": [
+          "Yes, especially if you buy ground espresso. The stock pressurized baskets give you a forgiving place to start. Tamp to the mark inside the basket. In Gotta’s test, an extra-fine grind gave him only a few drops, so I’d go a little coarser if the same thing happens to you.",
+          "Maletic preferred the chocolate flavor of her dark roast after switching to a nonpressurized basket and using a hand grinder. If your espresso tastes good in a latte, changing the basket won’t help you pour a heart."
+        ]
+      },
+      {
+        "heading": "Would the Maestro Plus make mornings easier?",
+        "paragraphs": [
+          "I’d take the Plus if two people share the machine and only one likes to steam milk. On the EC950M, you can set the pitcher down and choose the milk temperature and foam level. On the Arte, even a perfectly programmed double espresso leaves you holding the pitcher and deciding when to stop.",
+          "For back-to-back drinks, the Arte also needs to cool from steaming to brewing temperature. De’Longhi’s guide shows how to run hot water through the wand into a separate container to speed that up. If you only want a second shot to go in that first latte, pull it before you steam."
         ]
       }
     ],
     "sources": [
       {
         "url": "https://www.delonghi.com/en-us/s/EC885M",
-        "label": "De'Longhi product support"
+        "label": "De’Longhi US support for the Dedica Arte EC885M"
       },
       {
-        "url": "https://www.delonghi.com/en/s/EC885M",
-        "label": "DeLonghi"
+        "url": "https://dls.delonghigroup.com/files/docs/5/A1-5713250741.pdf",
+        "label": "De’Longhi EC885M quick-start guide, including the accessory list, basket mark and cooldown"
+      },
+      {
+        "url": "https://dls.delonghigroup.com/files/pdfmanuals/A1-57132C8529.pdf",
+        "label": "De’Longhi EC885 operating instructions, section 6 on milk quantity and steaming technique"
+      },
+      {
+        "url": "https://www.crateandbarrel.com/assets/VendorBonus/DeLonghiManual_CompChart_Dec23.pdf",
+        "label": "De’Longhi US comparison chart for body width and milk system, hosted by Crate & Barrel"
+      },
+      {
+        "url": "https://craftcoffeespot.com/espresso/delonghi-dedica-review/",
+        "label": "Marina Maletic’s Dedica Arte 885 test with a 350 ml pitcher and two basket designs for Craft Coffee Spot"
+      },
+      {
+        "url": "https://www.computerbild.de/artikel/cb-Tests-Haushalt-DeLonghi-Dedica-Arte-Test-Siebtraegermaschine-37923039.html",
+        "label": "Lennart Gotta’s EC885.M test and package photos for COMPUTER BILD, in German"
+      },
+      {
+        "url": "https://www.reddit.com/r/espresso/comments/1r6rzpd/steam_wand_suddenly_heats_milk_much_faster_after/",
+        "label": "EC885 owner EliasBAM’s milk steaming question and follow-up on r/espresso"
+      },
+      {
+        "url": "https://www.delonghi.com/en-us/p/dedica-maestro-dedica-maestro-plus-espresso-machine-with-automatic-steam-wand/EC950M.html",
+        "label": "De’Longhi US Maestro Plus EC950M milk controls"
       }
     ],
     "alternative": {
@@ -1175,15 +1592,15 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B09HLB4DP4",
     "question": {
-      "question": "Does the Arte steam the milk automatically?",
-      "answer": "No. The My LatteArt wand lets you position the tip and pitcher yourself. Choose it for that control, and compare the Maestro Plus if automatic texturing is the priority."
+      "question": "Can I use a tall latte glass under the Dedica Arte?",
+      "answer": "Remove the drip tray and set the glass on the lower mug and glass tray, labeled A10 in the EC885M guide. Check that the rim clears both spouts with the portafilter locked in."
     },
     "photo": {
       "path": "images/products/research-editions/delonghi-dedica-arte.webp",
       "sourceUrl": "https://www.delonghi.com/en-us/s/EC885M",
       "originalUrl": "https://dam.delonghi.com/902x902/assets/215464",
       "credit": "De'Longhi manufacturer product photography",
-      "alt": "De'Longhi Dedica Arte espresso machine",
+      "alt": "De’Longhi Dedica Arte EC885M with a slim manual steam wand on the right and two espresso cups under the spouts",
       "width": 760,
       "height": 760
     },
@@ -1193,7 +1610,11 @@
       "creator": "De'Longhi North America",
       "url": "https://www.youtube.com/watch?v=KSx7uc9X9QA",
       "thumbnail": "https://i.ytimg.com/vi/KSx7uc9X9QA/hqdefault.jpg"
-    }
+    },
+    "title": "De’Longhi Dedica Arte Review – Can You Learn Latte Art With the Stock Wand?",
+    "description": "A reviewer got silky milk with the EC885M and a 12-ounce pitcher. Here’s what to check in the box and when the Maestro Plus is worth buying instead.",
+    "methodology": "We compared the US EC885M guide with De’Longhi’s EC885 instructions and read Marina Maletic’s and Lennart Gotta’s hands-on reviews. Their boxes differed, so we checked the accessory lists separately from the steaming results. The milk change comes from one owner. Coffeedant did not test a unit or unpack the current US offer.",
+    "updated": "2026-12-15"
   },
   {
     "id": "delonghi-dedica-duo",
@@ -1505,45 +1926,111 @@
     "category": "Semi-automatic espresso machine",
     "format": "semi",
     "sourceUrl": "https://www.delonghi.com/en-us/p/dedica-maestro-dedica-maestro-plus-espresso-machine-with-automatic-steam-wand/EC950M.html",
-    "verdict": "The Dedica Maestro Plus is for someone who enjoys preparing the espresso but wants the machine to take over the least repeatable part of a weekday latte: steaming the pitcher.",
+    "verdict": "I’d buy the Dedica Maestro Plus for someone who enjoys pulling espresso and would gladly let go of the milk pitcher. Coffeeness tester Arne Preuss recommended the coolest milk setting and the most foam for a latte. Even then, the texture fell short of what he wanted for latte art. To practice my pour, I’d choose the manual Maestro.",
     "strengths": [
-      "The Dedica Maestro Plus is for someone who enjoys preparing the espresso but wants the machine to take over the least repeatable part of a weekday latte: steaming the pitcher."
+      "The supplied pitcher rests on the drip tray while the machine steams and stops on its own.",
+      "Manual mode keeps the milk temperature lights working as you steam."
     ],
     "tradeoffs": [
-      "Before buying, picture the portafilter locked in place and the pitcher parked under the wand. The plain Maestro leaves milk texture to your hand and is the closer match if that is the part of making coffee you enjoy."
+      "A hands-on tester struggled to get pourable microfoam across all three automatic settings.",
+      "You still have to prepare the portafilter, pour the milk and wipe the wand."
     ],
     "facts": [
       {
-        "label": "Model generation",
-        "value": "EC950"
+        "label": "Wand positions",
+        "value": "A for automatic, M for manual and OFF for rinsing"
       },
       {
-        "label": "Milk",
-        "value": "Automatic steam wand"
+        "label": "Automatic milk targets",
+        "value": "140°F, 149°F or 158°F"
+      },
+      {
+        "label": "Foam choices",
+        "value": "LatteArt, Fine or Dense"
+      },
+      {
+        "label": "Body width",
+        "value": "8.15 inches"
+      },
+      {
+        "label": "Grinder",
+        "value": "Separate"
       }
     ],
     "sections": [
       {
-        "heading": "What the Plus actually adds",
+        "heading": "Why start on Dense for a latte?",
         "paragraphs": [
-          "Its automatic steam wand uses selectable milk settings. You still load and tamp the coffee. That split suits a household where people want different milk textures without each person learning a wand technique."
+          "De’Longhi calls its lightest option LatteArt, with Fine in the middle and Dense at the other end. The EC950M manual lists Dense as the factory setting, paired with 149°F milk. For a first latte, I’d leave the foam button alone and drop the milk temperature one step to 140°F.",
+          "In Preuss’s EC950M test, both lighter settings disappointed him. Even on Dense he wanted more body for a cappuccino. His experience is a good reason to give that last setting a chance in an ordinary latte.",
+          "Try Dense and Fine with the same amount of the milk you normally buy. Keep the temperature fixed. Compare the foam after you pour, when you can see how much of it made it out of the pitcher and onto the coffee."
         ]
       },
       {
-        "heading": "Check the pitcher clearance",
+        "heading": "What can you leave to the machine?",
         "paragraphs": [
-          "Before buying, picture the portafilter locked in place and the pitcher parked under the wand. The plain Maestro leaves milk texture to your hand and is the closer match if that is the part of making coffee you enjoy."
+          "Once the espresso is ready, the Plus can handle the entire steaming step. Fill the supplied pitcher with cold milk to somewhere between its two marks. Lift the wand to M to slide the pitcher into place, then lower it to A with the pitcher resting on the tray. Start steam with the side dial. The machine stops steaming on its own.",
+          "Leave room beside the 8.15-inch body to get the pitcher out again. After you remove it, wipe the wand with a damp cloth and return it to OFF over the tray. That triggers a rinse while you pour the milk into your cup.",
+          "That division of labor worked for Jess Garratt, an Australian owner replacing a pod machine in a three-adult household. Her husband wanted to set the milk down. Garratt sometimes finished the foam by hand, using milk from the family’s own cows. She valued the choice even when the automatic result needed help."
+        ]
+      },
+      {
+        "heading": "Can you switch to manual for latte art?",
+        "paragraphs": [
+          "Yes. Start in M and you control tip depth and when to stop. The milk temperature lights still tell you how hot it’s getting. The automatic heat and texture choices are inactive in this mode.",
+          "The shape of the wand matters more once you’re holding the pitcher. Preuss found that its up-and-down movement limited his options. After five months with an EC950.M, an owner writing as footyengineer also struggled to get cold 3.5% milk rolling around the temperature probe. That’s one person’s experience learning the technique, but it’s a reason to try the movement before you buy.",
+          "If you already enjoy steaming by hand, the plain Dedica Maestro EC900M gives you a manual My LatteArt wand. I’d choose that model if the Plus would spend most of its life in M."
+        ]
+      },
+      {
+        "heading": "Will the espresso hold up under the milk?",
+        "paragraphs": [
+          "If the coffee tastes thin once you add milk, try a shorter double. De’Longhi sets the double button to 70 ml. Preuss used a Baratza Sette 30 grinder, cut his dose from 20 g to 14 g, went a little coarser and shortened the pour to about 44 ml. He liked the espresso he got with that combination.",
+          "Since he changed three things at once, it’s hard to tell which made the biggest difference. I’d try a shorter shot with your usual amount of milk first. To save a new volume, hold the double button for at least three seconds until its light blinks, then press again when you have enough espresso.",
+          "The US machine comes with both types of basket. Choose double-wall for store-bought grounds or single-wall if you have a grinder you can adjust for espresso. The Plus still needs you to fill and tamp the basket for every drink."
         ]
       }
     ],
     "sources": [
       {
         "url": "https://www.delonghi.com/en-us/p/dedica-maestro-dedica-maestro-plus-espresso-machine-with-automatic-steam-wand/EC950M.html",
-        "label": "De'Longhi product information"
+        "label": "De’Longhi US EC950M specifications, milk options and included baskets"
       },
       {
         "url": "https://www.delonghi.com/en-us/s/EC950M",
-        "label": "De'Longhi product support"
+        "label": "De’Longhi US support under EC950M"
+      },
+      {
+        "url": "https://www.delonghi.com/en-us/s/EC950.M",
+        "label": "De’Longhi US support under EC950.M"
+      },
+      {
+        "url": "https://dls.delonghigroup.com/files/docs/5/A1-5713250743.pdf",
+        "label": "De’Longhi EC950M quick-start guide, pages 10 and 11 on resting the pitcher and using the wand"
+      },
+      {
+        "url": "https://manualsfile.com/product/k4h5lkaykhe.html?page=12",
+        "label": "De’Longhi EC950M manual on ManualsFile, sections 3.2 and 4 on volumes, temperatures and default settings"
+      },
+      {
+        "url": "https://www.delonghi.com/en-us/faqs/How-do-I-Froth-Milk-using-the-%E2%80%98manual-mode%E2%80%99-on-my-Dedica-Maestro-Plus-EC950/a/568176",
+        "label": "De’Longhi US advice on the manual temperature indicator and automatic rinse"
+      },
+      {
+        "url": "https://www.delonghi.com/en-us/faqs/Which-is-the-difference-between-Dedica-Maestro-EC900-and-Dedica-Maestro-Plus-EC950/a/584781",
+        "label": "De’Longhi’s explanation of the EC900 and EC950 milk systems"
+      },
+      {
+        "url": "https://www.coffeeness.de/en/delonghi-dedica-maestro-plus-review/",
+        "label": "Arne Preuss’s Coffeeness test of the EC950M steam wand and shorter double espresso"
+      },
+      {
+        "url": "https://www.productreview.com.au/listings/delonghi-dedica-maestro-plus-ec950m",
+        "label": "Jess Garratt on sharing a Maestro Plus at home, ProductReview Australia"
+      },
+      {
+        "url": "https://www.reddit.com/r/espresso/comments/1wz1m3g/manual_milk_frothing_on_delonghi_ec950m/",
+        "label": "EC950.M owner footyengineer on learning manual steaming beside the temperature probe, r/espresso"
       }
     ],
     "alternative": {
@@ -1554,15 +2041,15 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B0CT2PT244",
     "question": {
-      "question": "Will the Maestro Plus grind the beans for me?",
-      "answer": "You need ground coffee or a separate grinder. The automatic feature applies to steaming milk, so portafilter preparation is still part of the workflow."
+      "question": "Is the Dedica Maestro Plus EC950.M the same model as the EC950M?",
+      "answer": "De’Longhi uses both spellings for the metal Maestro Plus on its US support site. Look for the separate milk temperature and foam buttons and the A position on the wand. The similar EC900M is the plain Maestro with manual steaming."
     },
     "photo": {
       "path": "images/products/research-editions/delonghi-dedica-maestro-plus.webp",
       "sourceUrl": "https://www.delonghi.com/en-us/p/dedica-maestro-dedica-maestro-plus-espresso-machine-with-automatic-steam-wand/EC950M.html",
       "originalUrl": "https://dam.delonghi.com/600x600/assets/245807",
       "credit": "De'Longhi manufacturer product photography",
-      "alt": "De'Longhi Dedica Maestro Plus espresso machine",
+      "alt": "De’Longhi Dedica Maestro Plus EC950M with two espresso cups on its raised tray and the automatic wand on the right",
       "width": 600,
       "height": 600
     },
@@ -1572,7 +2059,11 @@
       "creator": "De'Longhi North America",
       "url": "https://www.youtube.com/watch?v=Xycb7cLfSkc",
       "thumbnail": "https://i.ytimg.com/vi/Xycb7cLfSkc/hqdefault.jpg"
-    }
+    },
+    "title": "De’Longhi Dedica Maestro Plus Review – Why I’d Try Dense Foam at 140°F",
+    "description": "The EC950M stops steaming on its own. See how Auto LatteArt worked for a tester and a family, and when the manual Maestro makes more sense.",
+    "methodology": "We checked De’Longhi’s US controls and manual against Arne Preuss’s published test and two owners’ accounts. We matched his low temperature recommendation to the 140°F preset. Coffeedant did not measure the milk temperature or test how different milks foam.",
+    "updated": "2026-12-15"
   },
   {
     "id": "delonghi-dinamica-with-lattecrema",
@@ -8078,49 +8569,101 @@
     "slug": "/espresso-machine/wacaco-minipresso-ns/",
     "brand": "Wacaco",
     "model": "Wacaco Minipresso NS",
-    "sku": null,
+    "sku": "MINIPRESSO NS FBA",
     "category": "Portable espresso maker",
     "format": "travel",
     "sourceUrl": "https://www.wacaco.com/products/minipresso-ns",
-    "verdict": "The Minipresso NS is the simpler travel choice if you already buy Original-compatible capsules and can get hot water. A capsule is easier to pack and discard than a basket of wet grounds.",
+    "verdict": "Pack the Minipresso NS if a hotel kettle and one short espresso will get you through the morning. You can bring the same Nespresso Original capsules you use at home, but the amount in your cup may surprise you. If your usual order takes two capsules and so does your partner’s, that’s four rounds on a hand pump.",
     "strengths": [
-      "The Minipresso NS is the simpler travel choice if you already buy Original-compatible capsules and can get hot water. A capsule is easier to pack and discard than a basket of wet grounds."
+      "A familiar capsule takes care of measuring and packing the coffee.",
+      "The little cup travels on the brewer, so you can leave the espresso glasses at home."
     ],
     "tradeoffs": [
-      "Coffee choice is limited to compatible capsules, and the hand pump is still part of every drink. The GR version takes grounds if you would rather bring your own roast and rinse a basket afterward."
+      "There’s no heater. You need a separate source of hot water.",
+      "Wacaco warns that some third-party Original capsules can give poor results."
     ],
     "facts": [
       {
-        "label": "Capsules",
-        "value": "Original-compatible NS capsules"
+        "label": "Version",
+        "value": "First-generation Minipresso NS"
       },
       {
-        "label": "Water heating",
-        "value": "External"
+        "label": "Coffee",
+        "value": "One Nespresso Original or compatible capsule"
+      },
+      {
+        "label": "Water tank",
+        "value": "70 ml"
+      },
+      {
+        "label": "Length",
+        "value": "6.89 inches"
+      },
+      {
+        "label": "Included",
+        "value": "Cup, cleaning brush and pouch"
       }
     ],
     "sections": [
       {
-        "heading": "Know which supplies to bring",
+        "heading": "Which Nespresso capsules fit the Minipresso NS?",
         "paragraphs": [
-          "Wacaco’s NS designation refers to Original-compatible capsules. Vertuo capsules use a different format. Test your particular capsule at home before relying on it for a trip, and allow for a separate source of hot water."
+          "Look for Original on the sleeve. Vertuo capsules won’t fit. For third-party pods, a successful brew on the kitchen counter is worth more than a compatibility logo. Try one from the exact sleeve you plan to carry while you still have a choice of coffee.",
+          "Check the lettering above the pump, too. NS identifies this capsule brewer. The smaller NS2 is a later model with an 80 ml tank. Pick the Minipresso GR if you’d prefer to portion your own ground coffee into an 8 g basket."
         ]
       },
       {
-        "heading": "What you give up for the convenience",
+        "heading": "How much coffee makes it into the cup?",
         "paragraphs": [
-          "Coffee choice is limited to compatible capsules, and the hand pump is still part of every drink. The GR version takes grounds if you would rather bring your own roast and rinse a basket afterward."
+          "In a useful kitchen comparison, travel writer Robert Novak tried Peet’s Scura in his Minipresso NS and a KitchenAid Nespresso OriginalLine machine. He used the KitchenAid’s espresso setting to dispense about 40 ml of hot water for the handheld brewer, then brewed a capsule directly on the KitchenAid at that setting.",
+          "The KitchenAid gave him about twice as much coffee. Novak found the handheld shot especially strong. He’d used only part of the NS tank’s 70 ml capacity, so don’t count on that same difference with a full tank.",
+          "Sarah Warwick at Real Homes describes a 45 ml espresso from the NS. For a longer breakfast coffee, take a mug and add hot water to taste once you’ve pumped the shot. For more coffee in that mug, pack a second capsule."
+        ]
+      },
+      {
+        "heading": "Is it hard work for one shot?",
+        "paragraphs": [
+          "Novak counted about ten presses before the first drops appeared with the Peet’s capsule. Matt Woodburn-Simmonds at Home Coffee Expert usually needed 18 to 22 presses for an entire espresso on a borrowed NS. Those counts describe different stages of the brew.",
+          "Warwick found the effort considerable. Woodburn-Simmonds found the pump easy until he made two shots in a row and his hand ached. Wacaco recommends a two-handed grip. Anyone who struggles with repeated squeezing has a good reason to stick with an electric machine where there’s an outlet."
+        ]
+      },
+      {
+        "heading": "Does a separate cup earn its space?",
+        "paragraphs": [
+          "For a walk, the built-in cup is enough. In a hotel, use the room’s china. Warwick liked the crema and flavor but thought the aroma was clearer in her own cup. A mug also leaves space to turn that short shot into an Americano."
+        ]
+      },
+      {
+        "heading": "How much cleanup is there before checkout?",
+        "paragraphs": [
+          "The used capsule keeps the wet grounds together. You still need a few minutes at the sink. Wacaco calls for rinsing the cup and coffee adapter after each use and drying the water tank with a cloth. Use the supplied brush around the cutter and keep the parts out of the dishwasher."
         ]
       }
     ],
     "sources": [
       {
         "url": "https://www.wacaco.com/products/minipresso-ns",
-        "label": "Wacaco product information"
+        "label": "Wacaco Minipresso NS specifications, capsule guidance, care and Tank+"
       },
       {
-        "url": "https://www.wacaco.com/pages/minipresso-ns",
-        "label": "Wacaco"
+        "url": "https://rsts11travel.com/2019/05/06/nespresso-coffee-on-the-go-with-wacaco-and-barsetto-wacaco_ltd-barsetto/",
+        "label": "Robert Novak’s owner comparison with a KitchenAid OriginalLine and Peet’s Scura"
+      },
+      {
+        "url": "https://www.realhomes.com/reviews/wacaco-minipresso-ns-coffee-machine-review",
+        "label": "Sarah Warwick’s Minipresso NS test for Real Homes"
+      },
+      {
+        "url": "https://homecoffeeexpert.com/wacaco-minipresso-review/",
+        "label": "Matt Woodburn-Simmonds on brewing with the NS and GR at Home Coffee Expert"
+      },
+      {
+        "url": "https://www.wacaco.com/products/minipresso-ns2",
+        "label": "Wacaco Minipresso NS2 size and tank"
+      },
+      {
+        "url": "https://www.wacaco.com/products/minipresso-gr",
+        "label": "Wacaco Minipresso GR ground coffee basket"
       }
     ],
     "alternative": {
@@ -8131,15 +8674,15 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B01M4J94WY",
     "question": {
-      "question": "Will Vertuo capsules work with the Minipresso NS?",
-      "answer": "The NS is designed for Original-compatible capsules. Wacaco recommends checking compatibility, especially with third-party capsule materials."
+      "question": "Can I buy a larger tank for the original Minipresso NS?",
+      "answer": "Yes. Wacaco lists the Minipresso Tank+ for the first-generation NS and GR and describes a longer pour of up to 100 ml. You still have one capsule’s worth of coffee, so the larger tank makes more sense for a longer drink than a stronger one."
     },
     "photo": {
       "path": "images/products/research-editions/wacaco-minipresso-ns.webp",
       "sourceUrl": "https://www.wacaco.com/products/minipresso-ns",
       "originalUrl": "https://www.wacaco.com/cdn/shop/files/Minipresso-NS-PNG-001-LD_16b447fa-c9b8-4d39-8f46-193a406e4f3a.png?v=1706258553",
       "credit": "Wacaco manufacturer product photography",
-      "alt": "Wacaco Minipresso NS espresso machine",
+      "alt": "Black Wacaco Minipresso NS with its round hand pump beside a red Original-style capsule",
       "width": 600,
       "height": 600
     },
@@ -8149,56 +8692,120 @@
       "creator": "Wacaco - Portable Espresso Machines",
       "url": "https://www.youtube.com/watch?v=-Cev3cHjeUc",
       "thumbnail": "https://i.ytimg.com/vi/-Cev3cHjeUc/hqdefault.jpg"
-    }
+    },
+    "title": "Wacaco Minipresso NS Review – The Same Capsule Can Give You a Shorter Shot",
+    "description": "The Minipresso NS takes Nespresso Original capsules. See what happened in a side-by-side brew and how much hand pumping to expect for one espresso.",
+    "methodology": "We checked Wacaco’s guidance for the original NS against Robert Novak’s kitchen comparison and reviews by Real Homes and Home Coffee Expert. Only Novak specified the starting volume in that comparison. Coffeedant hasn’t measured output or pump effort.",
+    "updated": "2026-12-15"
   },
   {
     "id": "wacaco-nanopresso",
     "slug": "/espresso-machine/wacaco-nanopresso/",
     "brand": "Wacaco",
     "model": "Wacaco Nanopresso",
-    "sku": null,
+    "sku": "NANOPRESSO COLOR",
     "category": "Portable espresso maker",
     "format": "travel",
     "sourceUrl": "https://www.wacaco.com/products/nanopresso",
-    "verdict": "The Nanopresso is a good travel companion for someone who has access to a kettle and would rather pump by hand than carry a battery. Its standard configuration uses ground coffee.",
+    "verdict": "Leave the Barista Kit at home for a solo hike if one small espresso satisfies you. The Nanopresso’s 8 g basket can make a good shot with a scoop of coffee and a kettle. If you always order a double, the kit’s 16 g basket saves you from digging out damp grounds halfway through making your drink.",
     "strengths": [
-      "The Nanopresso is a good travel companion for someone who has access to a kettle and would rather pump by hand than carry a battery. Its standard configuration uses ground coffee."
+      "The pressurized basket gives a little leeway when you measure by eye.",
+      "The scoop doubles as a tamper and the cup fits over the tank."
     ],
     "tradeoffs": [
-      "Wacaco offers a separate NS adapter for compatible capsules and a Barista Kit for larger preparations. Choose the standard machine if its basket meets your needs. Compare the OutIn Nano if producing hot water is the hard part of your trip."
+      "The standard package brews one small dose before you have to empty the basket.",
+      "A double basket and a capsule adapter are separate purchases."
     ],
     "facts": [
       {
-        "label": "Pressure source",
-        "value": "Hand-operated pump"
+        "label": "Model",
+        "value": "Nanopresso in grey"
       },
       {
-        "label": "Standard input",
-        "value": "Ground coffee"
+        "label": "Standard basket",
+        "value": "8 g of ground coffee"
+      },
+      {
+        "label": "Water tank",
+        "value": "80 ml"
+      },
+      {
+        "label": "Brewer weight",
+        "value": "11.9 oz (336 g)"
+      },
+      {
+        "label": "Heat source",
+        "value": "Bring hot water or a kettle"
       }
     ],
     "sections": [
       {
-        "heading": "How the travel setup works",
+        "heading": "How much precision does a single shot need?",
         "paragraphs": [
-          "Put coffee in the basket, add hot water and operate the pump. Keeping water and coffee preparation separate makes the brewer small, but the kettle or insulated flask is part of the real kit. Preheating the brewing parts matters more in a cold campsite than in a hotel room."
+          "Noah Kaufman at Epicurious tried the Nanopresso two ways. With a scale, he measured 8 g of freshly ground coffee, filled the tank with 80 ml of water heated to 195°F and used the scoop to tamp. He liked the crema, though a Breville shot alongside it tasted brighter.",
+          "Then he left the scale and thermometer out of it. He scooped fresh grounds from a bag and judged the kettle by the steam coming off it. He still got a shot he liked. On a trip where every ounce counts, the scale would be one of the first things to leave behind.",
+          "The pressurized outlet helps build resistance. You still want finely ground coffee, and both of Kaufman’s trials used fresh grounds. They tell us little about the bag of coarse coffee beside a rental cabin’s drip brewer."
         ]
       },
       {
-        "heading": "Which extras belong in the budget?",
+        "heading": "What does the Barista Kit actually change?",
         "paragraphs": [
-          "Wacaco offers a separate NS adapter for compatible capsules and a Barista Kit for larger preparations. Choose the standard machine if its basket meets your needs. Compare the OutIn Nano if producing hot water is the hard part of your trip."
+          "Doubling the water through 8 g of coffee stretches a single. The kit lets you double the coffee itself. Its adapter ring makes room for a 16 g basket, and Wacaco supplies two of those baskets with caps, plus a spare capped 8 g basket, a tamper, a larger cup and a 140 ml tank.",
+          "For two people sharing a tent, the spare basket may be the best part. Fill both double baskets before breakfast and swap in the second when it’s time to brew again. Each person gets a separate round of pumping, but the spent coffee can wait until you’ve both had a drink."
+        ]
+      },
+      {
+        "heading": "How much extra weight goes in the pack?",
+        "paragraphs": [
+          "Wacaco lists 270 g for the full Barista Kit alongside 336 g for the Nanopresso. Pack both complete sets and that comes to 606 g before coffee or water. Using the bigger tank and cup in place of the originals trims the load. We don’t have a measured weight for that combination."
+        ]
+      },
+      {
+        "heading": "What can slow down the second brew?",
+        "paragraphs": [
+          "GearLab’s Mary Witlacil reported balanced espresso in blind tastings and a less appealing discovery at cleanup. The used grounds clung to the basket. Set out a cloth to collect the small parts and keep the brush handy for the rim by the orange seal, where Wacaco says coffee can interfere with the seal.",
+          "In an r/Coffee discussion, owner FreeWorld6789 reported leaks with a very fine grind and firm tamp in the 16 g basket. That account doesn’t establish the cause. Practice with the larger basket before the trip, while you still have your grinder handy."
+        ]
+      },
+      {
+        "heading": "When is the OutIn Nano a better buy?",
+        "paragraphs": [
+          "Picture the stop where you actually want coffee. If the stove is already going for breakfast, the Nanopresso can share the kettle and there’s no battery to charge. At a trailhead with only cold water, the rechargeable OutIn Nano can heat it and run the extraction for you."
         ]
       }
     ],
     "sources": [
       {
         "url": "https://www.wacaco.com/products/nanopresso",
-        "label": "Wacaco product information"
+        "label": "Wacaco Nanopresso specifications and included accessories"
+      },
+      {
+        "url": "https://www.wacaco.com/products/nanopresso-barista-kit",
+        "label": "Wacaco Barista Kit baskets, tank and weight"
+      },
+      {
+        "url": "https://www.epicurious.com/shopping/nanopresso-product-review-article",
+        "label": "Noah Kaufman’s measured and unmeasured Nanopresso shots at Epicurious"
+      },
+      {
+        "url": "https://www.outdoorgearlab.com/reviews/camping-and-hiking/camping-coffee/wacaco-nanopresso",
+        "label": "Mary Witlacil’s GearLab camping coffee test and cleanup notes"
       },
       {
         "url": "https://www.wacaco.com/blogs/news/faq-about-the-nanopresso",
-        "label": "FAQ about the Nanopresso!"
+        "label": "Wacaco’s Nanopresso cleaning instructions"
+      },
+      {
+        "url": "https://www.reddit.com/r/Coffee/comments/gtwkgb/for_those_with_nanopresso_can_you_help_me/",
+        "label": "FreeWorld6789’s experience with the 16 g basket in r/Coffee"
+      },
+      {
+        "url": "https://www.wacaco.com/products/nanopresso-ns-adapter",
+        "label": "Wacaco Nanopresso NS Adapter capsule compatibility"
+      },
+      {
+        "url": "https://outin.com/products/nano-portable-espresso-machine-space-grey",
+        "label": "OutIn Nano battery operation and water heating"
       }
     ],
     "alternative": {
@@ -8209,17 +8816,18 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B0797T2FYL",
     "question": {
-      "question": "Does the standard Nanopresso take capsules?",
-      "answer": "The standard setup is for ground coffee. Capsule brewing needs the appropriate optional NS adapter, so check inclusions when comparing travel bundles."
+      "question": "Will the Barista Kit let me brew Nespresso capsules?",
+      "answer": "No. That takes Wacaco’s Nanopresso NS Adapter. It accepts Nespresso Original capsules and some compatible pods. Wacaco rules out capsules with paper filter membranes."
     },
     "photo": {
       "path": "images/products/research-editions/wacaco-nanopresso.webp",
       "sourceUrl": "https://www.wacaco.com/products/nanopresso",
       "originalUrl": "https://www.wacaco.com/cdn/shop/products/Nanopresso_Grey-PNG--002-LD_b82dc871-a76d-4850-a66e-42d541261d2b.png?v=1698119888",
       "credit": "Wacaco manufacturer product photography",
-      "alt": "Wacaco Nanopresso espresso machine",
+      "alt": "Grey Wacaco Nanopresso with ribbed cup and a round piston on the front",
       "width": 600,
-      "height": 600
+      "height": 600,
+      "caption": "Wacaco’s Nanopresso in the grey finish shown in the US offer. The Barista Kit is sold separately."
     },
     "video": {
       "id": "lY5Pt957RhE",
@@ -8227,52 +8835,114 @@
       "creator": "Wacaco - Portable Espresso Machines",
       "url": "https://www.youtube.com/watch?v=lY5Pt957RhE",
       "thumbnail": "https://i.ytimg.com/vi/lY5Pt957RhE/hqdefault.jpg"
-    }
+    },
+    "title": "Wacaco Nanopresso Review – Is the 16 g Barista Kit Worth Packing?",
+    "description": "The standard Nanopresso brews an 8 g single. See how it did without a scale, what the double baskets add and which adapter you need for capsules.",
+    "methodology": "We matched the US grey listing to Wacaco’s standard Nanopresso specifications and checked the Barista Kit and NS Adapter separately. The single-shot results come from Epicurious and GearLab. Coffeedant added the published weights and hasn’t weighed or brewed with the double setup.",
+    "updated": "2026-12-15"
   },
   {
     "id": "wacaco-picopresso",
     "slug": "/espresso-machine/wacaco-picopresso/",
     "brand": "Wacaco",
     "model": "Wacaco Picopresso",
-    "sku": null,
+    "sku": "PPGR",
     "category": "Portable espresso maker",
     "format": "travel",
-    "sourceUrl": "https://www.wacaco.com/products/picopresso?locale=en",
-    "verdict": "The Picopresso is the portable brewer for someone who already enjoys dialing in an espresso grinder. The open basket makes channeling visible and leaves less room for an unsuitable grind.",
+    "sourceUrl": "https://www.wacaco.com/products/picopresso",
+    "verdict": "Buy the Picopresso if you enjoy chasing a better double and can take an adjustable espresso grinder with you. You can watch the shot form underneath the basket and feel every change in resistance through the pump. If you’d prefer to scoop coffee from a bag and get on with breakfast, the Nanopresso is more forgiving.",
     "strengths": [
-      "The Picopresso is the portable brewer for someone who already enjoys dialing in an espresso grinder. The open basket makes channeling visible and leaves less room for an unsuitable grind."
+      "A full 18 g double basket and a metal tamper come in the kit.",
+      "The exposed basket lets you see whether the coffee is flowing evenly."
     ],
     "tradeoffs": [
-      "Allow for the grinder, a kettle or flask, and a way to clean the basket. The Nanopresso is a friendlier choice when you want a smaller preparation task and do not need a bottomless basket."
+      "A change of beans can cost a few practice shots.",
+      "Even with the same dose and grind, your pumping rhythm can change the result."
     ],
     "facts": [
       {
         "label": "Basket",
-        "value": "Nonpressurized"
+        "value": "52 mm, nonpressurized"
       },
       {
-        "label": "Portafilter",
-        "value": "Bottomless"
+        "label": "Standard dose",
+        "value": "18 g"
+      },
+      {
+        "label": "Water chamber",
+        "value": "80 ml, filled hot"
+      },
+      {
+        "label": "Brewer height",
+        "value": "4.17 inches"
+      },
+      {
+        "label": "Weight",
+        "value": "12.35 oz (350 g)"
       }
     ],
     "sections": [
       {
-        "heading": "What you can see during the pull",
+        "heading": "Why did two reviewers disagree about 18 grams?",
         "paragraphs": [
-          "Its bottomless portafilter exposes the underside of the basket. An uneven stream can prompt you to check grind, dose or distribution on the next shot. It is useful feedback, but also a reason to practice with a new coffee before packing it for a trip."
+          "Laura Honey of Homes & Gardens weighed 18 g with a scale, used a Wacaco hand grinder and got a smooth, intense espresso. She thought the basket was about full at that dose.",
+          "At Tom’s Guide, Peter Wolinski kept getting watery shots at 18 g across several coffees, even with his Exagrind turned very fine. He got the body he wanted after increasing the dose to 20 g and backing off the grind. Over about a month he found a recipe he liked, though hand pumping still made one shot different from the next.",
+          "Wolinski changed two things together, and we don’t know how closely those coffees matched Honey’s. Start with Wacaco’s recommended 18 g and adjust the grind first. If your basket already looks full, there’s little reason to squeeze another two grams into it."
         ]
       },
       {
-        "heading": "Pack the entire setup",
+        "heading": "Can your grinder make a small enough adjustment?",
         "paragraphs": [
-          "Allow for the grinder, a kettle or flask, and a way to clean the basket. The Nanopresso is a friendlier choice when you want a smaller preparation task and do not need a bottomless basket."
+          "Start with beans you know. Wacaco suggests aiming for 36 g of espresso from 18 g of coffee. Put your cup on a scale, zero it and stop at that weight. Then taste the shot before changing anything.",
+          "A fast, thin shot calls for a small move finer. If the piston becomes very hard to work and coffee barely drips, stop and try a coarser grind on the next brew. Keep the dose and the way you pump as consistent as you can. If one click takes you from one extreme to the other, that grinder may be frustrating to travel with.",
+          "A new owner posting as DisastrousPackage574 in r/picopresso reported getting just 10 g in the cup, then 18 g on the next try after changing the grinder setting. The second tasted better but still missed the mark. Bring a little extra coffee when you change beans away from home."
+        ]
+      },
+      {
+        "heading": "What can you learn from the bottomless basket?",
+        "paragraphs": [
+          "An exposed patch of basket that stays dry while coffee rushes out of one side is a reason to look at how you filled it. Water can find an easier path through a thin spot in the grounds, a problem called channeling.",
+          "Before you move the grinder again, fit the funnel and use the supplied distribution tool to break up clumps all the way to the edge. Tamp level with the funnel in place. Wacaco suggests letting the coffee soak for about eight seconds before building pressure. Taste the result even when the stream looks beautiful."
+        ]
+      },
+      {
+        "heading": "Does the pressure gauge belong in your first order?",
+        "paragraphs": [
+          "The scale comes first. It lets you compare two shots at the same weight even when one has much more crema. The optional gauge helps later if you want to see how steady your hand is as you pump. The advertised 18 bar is the pump’s maximum. Wacaco’s brewing guide suggests roughly 9 to 12 bar during extraction."
+        ]
+      },
+      {
+        "heading": "How much of the setup fits in the case?",
+        "paragraphs": [
+          "The funnel, tamper and distribution tool nest inside the brewer. Allow separate space for the grinder, cup and scale, and make sure you have hot water where you’re going. Honey also found that a damp piston could leave water in a bag. Give it time to dry before zipping up.",
+          "For a last rehearsal, make two doubles in a row using only the gear you intend to pack. If the second one tastes as good as the first, note the beans, grinder setting and weight in the cup. That’s the recipe to take with you."
         ]
       }
     ],
     "sources": [
       {
-        "url": "https://www.wacaco.com/products/picopresso?locale=en",
-        "label": "Wacaco product information"
+        "url": "https://www.wacaco.com/products/picopresso",
+        "label": "Wacaco Picopresso specifications and included tools"
+      },
+      {
+        "url": "https://www.wacaco.com/blogs/guides/how-to-dial-in-picopresso",
+        "label": "Wacaco’s Picopresso guide to dose, yield, preparation and pressure"
+      },
+      {
+        "url": "https://www.homesandgardens.com/reviews/wacaco-picopresso-review",
+        "label": "Laura Honey’s 18 g Picopresso test for Homes & Gardens"
+      },
+      {
+        "url": "https://www.tomsguide.com/home/coffee-makers/wacaco-picopresso-review",
+        "label": "Peter Wolinski’s month with the Picopresso at Tom’s Guide"
+      },
+      {
+        "url": "https://www.reddit.com/r/picopresso/comments/1si4zgz/new_picopresso_owner_first_time_espresso_maker/",
+        "label": "DisastrousPackage574’s first two shots in r/picopresso"
+      },
+      {
+        "url": "https://www.wacaco.com/products/nanopresso",
+        "label": "Wacaco Nanopresso pressurized basket and standard dose"
       }
     ],
     "alternative": {
@@ -8283,15 +8953,15 @@
     "offerCondition": "standalone",
     "offerUrl": "https://www.amazon.com/dp/B097DCNLL6",
     "question": {
-      "question": "Will ordinary supermarket preground coffee work well in a Picopresso?",
-      "answer": "Its nonpressurized basket demands an espresso grind you can adjust. If you have no suitable grinder, consider that extra cost or choose a more forgiving portable brewer."
+      "question": "Can I use coffee ground for espresso at the shop?",
+      "answer": "You can try a small sample. The grounds themselves provide most of the resistance in the Picopresso, so a fixed grind gives you little room to correct a slow or fast pour. If the sample works, ask the shop to record the setting before buying more."
     },
     "photo": {
       "path": "images/products/research-editions/wacaco-picopresso.webp",
       "sourceUrl": "https://www.wacaco.com/products/picopresso?locale=en",
       "originalUrl": "https://www.wacaco.com/cdn/shop/files/Picopresso-306-PNG-LD.png?v=1785804489",
       "credit": "Wacaco manufacturer product photography",
-      "alt": "Wacaco Picopresso espresso machine",
+      "alt": "Black Wacaco Picopresso with its knurled metal ring and zippered carrying case",
       "width": 600,
       "height": 600
     },
@@ -8301,6 +8971,10 @@
       "creator": "Wacaco - Portable Espresso Machines",
       "url": "https://www.youtube.com/watch?v=szs-PzXr12E",
       "thumbnail": "https://i.ytimg.com/vi/szs-PzXr12E/hqdefault.jpg"
-    }
+    },
+    "title": "Wacaco Picopresso Review – Dial In Your Double Before You Leave Home",
+    "description": "Two testers had very different luck with the Picopresso’s 18 g basket. Here’s what to check on your grinder and how to read the flow from below.",
+    "methodology": "We compared Wacaco’s brewing guide with Laura Honey’s 18 g shot and Peter Wolinski’s month of trials. Their coffees and recipes differed, so the suggested practice routine follows the manufacturer’s starting dose. Coffeedant hasn’t tested these grinders or measured pressure.",
+    "updated": "2026-12-15"
   }
 ]
