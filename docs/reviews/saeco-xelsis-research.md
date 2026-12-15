@@ -1,72 +1,28 @@
-# Saeco Xelsis SM7685 research ledger
+# Saeco Xelsis SM7685 Review – Ask for Two Cappuccinos Before You Buy It Used
 
-- Route: `/espresso-machine/saeco-xelsis/`
-- Permanent ID: `CD-EM-000240`
-- Reviewed identity: North American 120 V Saeco Xelsis SM7685 generation
-- Research date: September 25, 2026
-- Method: research-led. Coffeedant did not possess, operate, measure, taste from, photograph, repair or service this machine.
+[Canonical review](https://coffeedant.com/espresso-machine/saeco-xelsis/) · CD-EM-000240 · Original publication 2026-07-27 · Research refresh 2026-12-15
 
-## Identity boundary
+Keep the original SM7685 generation’s strength in paired milk drinks. The old buying example was a sold-out SM7685/05. Its retailer URL now leads to a different model. Shift the recommendation to verifying the milk system and the exact used unit. Search Console worldwide Web, September 13–December 12, 2026 for this URL included Saeco Xelsis SM7685 review, Philips and Deluxe. Keep the distinction between the Philips support record, the 5400 alternative and newer Saeco generations.
 
-Philips maintains the official US support record for `SM7685/04`. Seattle Coffee Gear identifies its stainless certified-refurbished 120 V listing as `SM7685/05`. The review preserves that suffix difference and scores the North American 120 V SM7685 generation, not an assumed universal SKU.
+[Amazon US B09B2SX8NP](https://www.amazon.com/dp/B09B2SX8NP) showed the stainless SM7685/04 as Amazon Renewed, used or pre-owned, deliverable to San Jose 95141 on December 15. Preserve ASIN and condition. No current dollar figure or specific warranty promised.
 
-The page does not merge SM7684, SM7580, older HD89xx Xelsis machines, current Xelsis Deluxe or Suprema, European 230 V variants, imported units or unknown marketplace bundles. Buyers should photograph the rating plate and match parts, manuals and warranty to that exact suffix.
+## Evidence and limits
 
-## Volatile market check
+All source and offer checks were made on December 15, 2026. Other dates below refer to the underlying reports.
 
-- Seattle Coffee Gear displayed US$1,249 against a US$2,199 reference price on September 25, 2026.
-- The checked listing was certified-refurbished, sold out and included a six-month Seattle Coffee Gear warranty.
-- This is a dated condition-specific benchmark, not a current new-machine MSRP or a promise of availability.
-- Current Saeco Xelsis marketing covers the newer Deluxe and Suprema generation, not the scored SM7685.
+| Buyer question | Source and date | Exact version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| Which Xelsis is for sale? | Official [Philips USA support for Saeco SM7685/04](https://www.usa.philips.com/c-p/SM7685_04/xelsis-super-automatic-espresso-machine/support), [Philips Saeco SM7685/04 specification sheet](https://www.documents.philips.com/assets/20220419/5db8739f21164ffeaa5cae7c00ef6d44.pdf) | US Saeco SM7685/04, 120 V, specification issued January 15, 2023 | 15 selections, eight profiles, LatteDuo, 12 ceramic grinder positions, 283 × 489 × 393 mm in width, depth and height order. Water 1.7 L and milk 0.6 L, beans 450 g, grounds 14 portions. | Specification does not establish completeness of a renewed package. | Ask for the plate, milk hardware and written return terms. |
+| Can the old refurbished price be reused? | Retail records [Seattle Coffee Gear legacy refurbished product link](https://www.seattlecoffeegear.com/products/saeco-xelsis-sm7685-superautomatic-espresso-machine-stainless-steel-certified-refurbished), [Seattle Coffee Gear refurbished SM7685 guide](https://www.seattlecoffeegear.com/pages/product-resources/saeco-xelsis-sm7685-superautomatic-espresso-machine-stainless-steel-certified-refurbished-product-guide) | Older Seattle Coffee Gear SM7685/05 listing and equipment guide | The original product link identified titanium SM7684 when revisited. The SM7685 guide names expected accessories. | Historical sold-out $1,249 figure and six-month terms retired. Other seller and suffix. | Treat the renewed /04 separately. |
+| Which parts could be missing? | Official US parts channel [Philips Encompass, SM7685/04 parts](https://philips.encompass.com/model/SAESM7685%7C04) | Philips Encompass SM7685/04 | Carafe 421944075842, milk tube 421941310831. Connector 421944070202 up to serial TU901817035008 and 421944088411 from TU901817035009. | A catalog entry alone establishes neither fit by appearance nor current inventory. | Match the serial before pricing or ordering a connector. |
+| What should the seller demonstrate? | Official North American operating guide [Saeco Xelsis North American user manual](https://dam.versuni.com/m/4ffb9cb27d05f06a/original/User-Manual-Philips-Xelsis-Super-automatic-espresso-machine.pdf) | English pp. 12–15 | The 2x setting runs two grinding cycles in sequence. A single order supplies both cups. A pre-ground serving is one scoop and one drink, without strength adjustment. Use cold milk with the metal pickup. Milk volume, foam level and pour order adjust separately. | Updated manual link resolved via the Philips US support record. It does not specify any permissible difference in cup fill. | Testing plain foam followed by two identical cappuccinos is an editorial recommendation. A single espresso cannot establish milk performance. |
+| What cleaning remains? | Official maintenance chart [Saeco Xelsis North American user manual](https://dam.versuni.com/m/4ffb9cb27d05f06a/original/User-Manual-Philips-Xelsis-Super-automatic-espresso-machine.pdf) | English pp. 16–19 | Automatic steam burst after milk. HygieSteam after daily use. Weekly internal frother disassembly and wash, weekly brew group rinse, monthly Deep Milk Clean and brew group cleaning. Lubrication at four, two or one month intervals according to volume. | Use the full guide and prompts for the individual machine. | Account for cleaners and prior owner maintenance. |
+| How was espresso over time? | Independent editorial evidence and retailer video [James Brains at Brains Report, July 25, 2020](https://brainsreport.com/2020/07/25/saeco-xelsis-espresso-machine-review/), [Seattle Coffee Gear Xelsis Crew Review, October 2018](https://www.youtube.com/watch?v=yNaPPvjBDsU), [Arne Preuss at Coffeeness, Xelsis review](https://www.coffeeness.de/en/saeco-xelsis-review/) | James Brains, July 25, 2020, Seattle Coffee Gear, October 2018 and Preuss on SM7684/04 | Brains described about 1,500 shots and liked the espresso’s body and bitterness. Guests drank most milk drinks. Video shows the original generation. Preuss describes Coffee Equalizer sliders on a related model. | No transfer of SM7684 measurements or general lifetime prediction to the renewed /04. | Use these sources for original-generation context. Test the actual machine. |
+| Why ask to see foam? | Community [Npitt64 at Coffee Forums, April 2021](https://www.coffeeforums.com/threads/help-please-saeco-xelsis-sm7685-milk-frothing-issues.20480/) | Npitt64, used SM7685, April 11 and 27, 2021 | Milk flowed warm with little foam even after deep cleaning. The owner later reported a restriction in the air path and restoration of frothing. | A single repair report gives no failure frequency. | Document a failed demonstration and seek seller support during the return window. |
+| Would Philips be easier? | Community and official Philips [Shanksworthy73 on r/superautomatic](https://www.reddit.com/r/superautomatic/comments/14u3uow/saeco_xelsis_honest_feedback_wanted/), [stumbledotcom on the Philips 5400 and Xelsis](https://www.reddit.com/r/superautomatic/comments/18j8h9l/philips_5400_or_saeco_xelsis_for_130_more/), [Philips US 5400 LatteGo EP5447/94](https://www.documents.philips.com/assets/20220428/29cfa4cc805040418ff3ae8500f2357f.pdf), [Philips EP5447/94 LatteGo milk assembly](https://www.documents.philips.com/assets/20210529/f47257935b5e4251a48bad370087a1d6.pdf) | 5400 EP5447/94 and Xelsis SM7685 | stumbledotcom used both and valued several Xelsis foam textures and pour order despite extra care. Shanksworthy73 liked foam but disliked brewer maintenance. Philips specifies two LatteGo parts, no tube, 12 drinks, four profiles plus guest, 1.8 L water. | The second owner also discusses European firmware. The Philips documents describe the same machine. | For one standard milk texture and little washing, choose the 5400. |
+| How do I identify the Deluxe? | Official family and community purchase context [Saeco, current Xelsis family](https://saeco.com/xelsis/), [DarkSide-TheMoon on buying an SM7685](https://www.reddit.com/r/superautomatic/comments/17v48z1/just_ordered_the_saeco_xelsis_sm7685_1375_after/) | Current global Deluxe and Suprema versus the US SM7685 | Five-inch Deluxe and 7.84-inch Suprema displays. DarkSide-TheMoon raised warranty concerns about imports. | Menus and coverage depend on region. | Check code and regional support before relying on newer features. |
+| What other machines suit this kitchen? | Official [Gaggia US Cadorna Milk](https://www.gaggia-na.com/products/gaggia-cadorna-milk), [Gaggia US Cadorna Prestige](https://www.gaggia-na.com/products/gaggia-cadorna-prestige), [Miele USA CM 7750 CoffeeSelect](https://www.mieleusa.com/product/11106260/countertop-coffee-machine-cm-7750-coffeeselect-obsidian-black) | US Cadorna Milk, Prestige and CM 7750 | Gaggia showed $849 for Milk with external jug. Prestige uses a docked carafe. Miele offers three selectable beans. | Direct-store references on the check date only. | Decide whether repeat milk orders, less loose equipment or changes of beans are the bigger daily need. |
 
-## Product facts accepted
+## Unknowns and production notes
 
-The North American record supports 15 drinks, eight profiles on SM7685, Coffee Equalizer controls, a 12-step ceramic grinder, LatteDuo, LattePerfetto, HygieSteam, AquaClean, front-access containers and a removable brewer. Seattle Coffee Gear lists 11 by 20 by 15.5 inch dimensions, a 2 L reservoir, 12 oz hopper, 120 V and 1,350 W for its `/05` listing. Those retailer figures are not silently assigned to other regional variants.
-
-## Source ledger
-
-1. [Philips USA SM7685/04 support](https://www.usa.philips.com/c-p/SM7685_04/xelsis-super-automatic-espresso-machine/support)  
-   Official identity, manuals updated March 13, 2026, compatible care products, FAQs and troubleshooting.
-2. [Philips SM76xx user manual](https://dam.versuni.com/adaptivemedia/rendition?id=094871b54e3fa4be0932e478b37c7675727e36cf)  
-   Official operation, recipes, profiles, grinder, brewer, milk, filter, cleaning, lubrication and descaling guidance.
-3. [Philips Encompass SM7685/04 parts record](https://philips.encompass.com/model/SAESM7685%7C04)  
-   Official-parts channel with owner manual, service manual and exploded view.
-4. [Seattle Coffee Gear certified-refurbished listing](https://www.seattlecoffeegear.com/products/saeco-xelsis-sm7685-superautomatic-espresso-machine-stainless-steel-certified-refurbished)  
-   SM7685/05, 120 V, US$1,249, sold-out state, specifications and six-month warranty checked September 25, 2026.
-5. [Seattle Coffee Gear SM7685 product guide](https://www.seattlecoffeegear.com/pages/product-resources/saeco-xelsis-sm7685-superautomatic-espresso-machine-stainless-steel-certified-refurbished-product-guide)  
-   Exact-model package, eight profiles, LatteDuo, LattePerfetto, HygieSteam, setup and cleaning context.
-6. [Brains Report long-use Xelsis review](https://brainsreport.com/2020/07/25/saeco-xelsis-espresso-machine-review/)  
-   Independent household evaluation of sister model SM7684/04, published July 25, 2020. Used only for shared-platform workflow and care context.
-7. [Seattle Coffee Gear Xelsis Crew Review](https://www.youtube.com/watch?v=yNaPPvjBDsU)  
-   Independent retailer video published October 3, 2018, showing the generation’s interface, drink controls and milk workflow.
-8. [Saeco current Xelsis family](https://saeco.com/xelsis/)  
-   Current Deluxe and Suprema record used to keep Wi-Fi, BeanMaestro and current recipes separate.
-9. [Reddit Xelsis feedback discussion](https://www.reddit.com/r/superautomatic/comments/14u3uow/saeco_xelsis_honest_feedback_wanted/)  
-   Self-selected feedback about milk, interface, care and regional differences.
-10. [Reddit Philips 5400 versus Xelsis](https://www.reddit.com/r/superautomatic/comments/18j8h9l/philips_5400_or_saeco_xelsis_for_130_more/)  
-    Self-selected comparison emphasizing milk adjustment and added maintenance.
-11. [Reddit imported SM7685 caution](https://www.reddit.com/r/superautomatic/comments/17v48z1/just_ordered_the_saeco_xelsis_sm7685_1375_after/)  
-    Community account highlighting voltage and warranty questions around an imported unit.
-12. [Coffee Forums SM7685 milk troubleshooting](https://www.coffeeforums.com/threads/help-please-saeco-xelsis-sm7685-milk-frothing-issues.20480/)  
-    Self-selected used-unit troubleshooting about cleaning and a blocked air path, not incidence evidence.
-
-## Conflict and limitation record
-
-- Official Philips US support uses suffix `/04`; Seattle Coffee Gear uses `/05`. The review keeps both visible and does not claim parts equivalence.
-- Seattle Coffee Gear’s page title metadata occasionally says SM7684 while the on-page product name and specifications say SM7685. The review relies on the visible exact-model text and records the inconsistency.
-- The independent Brains Report evaluation is SM7684/04, not SM7685. It informs only shared-platform context and does not prove LatteDuo or eight-profile behavior.
-- Saeco’s current Xelsis page describes Deluxe and Suprema. Its Wi-Fi, BeanMaestro and larger recipe catalog are excluded from SM7685 scoring.
-- Owner reports vary on milk heat, foam, cleaning and reliability. They are not representative and cannot establish a rate.
-- Coffeedant has no representative measurement for dose, brew temperature, pump pressure at the puck, extraction, taste, milk temperature, foam, speed, sound, energy, durability or failure incidence.
-
-## Unknown evidence
-
-Unknown evidence includes remaining component inventory for every `/04` and `/05` part, refurbishment protocol for each seller, prior drink count, scale exposure, repair history, milk-system wear, display life, valve life, grinder calibration, real warm-up time, energy consumption, service turnaround and future stock. These unknowns belong in the buying decision rather than being converted into confidence claims.
-
-## Editorial decisions
-
-- The hero and two inline images come from the exact-model Seattle Coffee Gear listing and are credited as retailer product media.
-- Community evidence is summarized inside Coffeedant without outbound links in that panel. Original URLs and limitations remain in this ledger.
-- US$1,249 is labeled with its September 25, 2026 check date, sold-out status and refurbished condition.
-- Scores are editorial judgments, not Coffeedant lab measurements.
-- The selected video is unique in the registry and has matching `VideoObject` metadata verified from YouTube.
+Unknowns include seller refurbishment history, remaining grinder and pump life, tube hygiene and actual temperature at the buyer’s cup. Coffeedant did not test this unit. Keep original scores, photos, video, source and section IDs, including saeco-xelsis-owner-title in the link-free community aside. Post-publication and Search Console outcomes belong to the batch record.

@@ -1,96 +1,27 @@
-# Miele CM 7750 CoffeeSelect research ledger
+# Miele CM 7750 CoffeeSelect Review – Are Three Bean Hoppers Worth $1,500 More?
 
-## Scope and identity
+[Canonical review](https://coffeedant.com/espresso-machine/miele-cm7750-coffeeselect/) · CD-EM-000212 · Original publication 2026-07-27 · Research refresh 2026-12-15
 
-- Canonical route: `/espresso-machine/miele-cm7750-coffeeselect/`
-- Permanent product ID: `CD-EM-000212`
-- Reviewed article: Obsidian Black US CM 7750 CoffeeSelect, manufacturer material 11106260, EAN 4002516116196, old material 29775020USA, 120 V, 15 A.
-- Region boundary: European, Canadian, Australian and Asian CM 7750 articles can use different material numbers, voltage, price, warranty, package and availability. The US record controls this page.
-- Family boundary: not CM 7550, CM 7500, CM 6360 or a built-in CVA machine.
-- Method: research-led. Coffeedant did not receive or test this machine and did not reproduce third-party sensory observations or measurements.
+The original opener enumerated the hardware and price. The refreshed review compares the exact US 7750 and a single-hopper 6360, walks through assigning beans to two versions of an espresso and highlights the limitations of a shared grinder. Search Console worldwide Web, September 13–December 12, 2026 on this exact URL showed Miele coffee machine and both CM 7750 and CM7750 review wording. The premium calculation is a comparison of two machines with multiple differences.
 
-## Current commercial snapshot
+[Amazon US B09BG7NRJQ](https://www.amazon.com/dp/B09BG7NRJQ) was available to Olathe 66061 for material 11106260. Keep the US Obsidian Black countertop model, EAN 4002516116196. No transfer from the 7550, built-in CVA or international listings.
 
-- Miele USA displayed $4,499 on September 24, 2026 for exact material 11106260.
-- Abt displayed $4,499 and required a call for availability on September 24, 2026.
-- Designer Appliances displayed $4,499 with an in-stock state on September 24, 2026.
-- Williams Sonoma displayed $4,499.95 on September 24, 2026.
-- These are dated observations, not a permanent street-price range or availability promise.
+## Evidence and limits
 
-## Official specification record
+All source and offer checks were made on December 15, 2026. Other dates below refer to the underlying reports.
 
-- CoffeeSelect: three bean containers, 150 g, 210 g and 180 g; 540 g total. The product sheet lists one conical grinder, not three grinders.
-- Water container 2.2 L, glass milk container 0.7 L, drip tray 0.8 L, waste container 16 servings.
-- CM Touch control panel, 10 programmable profiles, Expert mode, heated cup storage, CupSensor and BrilliantLight.
-- Programmable ground quantity, water, temperature, milk, froth and pre-brewing; selectable grind and ground-coffee chute.
-- Single and paired coffee and milk recipes, coffee pot, teapot, tea temperatures, hot water, hot milk and froth.
-- AutoDescale cartridge, automatic milk-pipe rinse, ComfortClean, removable milk pipework and removable brew unit.
-- 311 × 420 × 445 mm W×H×D, 80–160 mm spout range, 1.45 kW, 120 V, 15 A.
-- Included: glass milk container, descaling cartridge and cleaning tablets.
-- The manual identifies touch-display operation and schedules physical cleaning for the milk flask and path, tray, waste bin, water tank, CupSensor, spout, bean system, ground-coffee chute and brew unit.
-- Miele warns that additional manual descaling can be necessary depending on use.
+| Buyer question | Source and date | Exact version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| What is the actual premium? | Official US store and retail cross-check [Miele USA, CM 7750 CoffeeSelect 11106260](https://www.mieleusa.com/product/11106260/countertop-coffee-machine-cm-7750-coffeeselect-obsidian-black), [Miele USA, CM 6360 MilkPerfection in Lotus White](https://www.mieleusa.com/product/11648190/countertop-coffee-machine-cm-6360-milkperfection-lotus-white-cm), [Abt, Miele 11106260](https://www.abt.com/Miele-CM-7750-CoffeeSelect-Obsidian-Black-Countertop-Coffee-Machine-11106260/p/167665.html) | CM 7750 11106260 and Lotus White CM 6360 11648190 | Miele displayed $4,499 and $2,999 respectively, giving a $1,500 difference. Abt also displayed $4,499 for the 7750. Both have OneTouch for Two and a ground coffee option. The 6360 has one 300 g hopper and 1.8 L water. | Date-specific US direct prices. Prices can differ by finish, seller and promotion. | The 6360 can already serve two matching coffees. Use frequency of bean changes to judge the extra spend. |
+| Where should the three bags go? | Official US data sheet [Miele USA specification sheet 11106260](https://media.miele.com/downloads/n-/us/FS_11106260_USE_US-en-US.pdf) | 11106260, 120 V, 15 A | 150 g, 210 g and 180 g containers sum to 540 g. Water 2.2 L, glass flask 0.7 L, waste 16 portions, ten profiles. Body 311 × 420 × 445 mm. US sheet lists 16⅝ inches of height. | The fractional measurements are rounded. Working clearance exceeds the body measurements. | Use the largest hopper for the daily bag. Allow for pouring beans above, door access and the flask beside the machine. |
+| Can each person choose different beans? | Official operating instructions [Miele CM 7750 operating instructions, US and Canada](https://media.miele.com/downloads/02/07/02_7CED8D23BC481FD1BBE514E02AE60207.pdf) | US and Canada, M.-Nr. 12 921 051, pp. 27–29 and 43 | During setup unassigned drinks use the third bean. Use Type of beans then Change allocation by profile. Renaming a duplicate requires a new allocation. One grinder adjustment serves all beans. Minimal caffeine residues can remain in grinder or brew chamber. | Current direct PDF from Miele’s download section replaces the older link. Residual amount unmeasured. | Choose beans compatible with a common grind and reassess other drinks after changing one step. Separate equipment is preferable for strict segregation. |
+| What do two portions and AutoDescale actually do? | Official care chart and beverage instructions [Miele CM 7750 operating instructions, US and Canada](https://media.miele.com/downloads/02/07/02_7CED8D23BC481FD1BBE514E02AE60207.pdf) | Same manual, pp. 37–39, 59, 76 and 79 | DoubleShot adds another grinding and brewing phase to one coffee with named exceptions. Two portions repeats one drink. Automatic descaling defaults to 4 a.m. with about 30 minutes switched off. Cartridge life estimated at seven to twelve months. Daily flask, water, tray and sensor care and weekly brew unit access remain. | Instructions define owner tasks without timing the cleaning labor. | Schedule the machine around early shifts. Make two separate selections for different beans. |
+| Does the grinder remove every trace? | Independent reviewer [Arne Preuss at Coffeeness, CM 7750 review](https://www.coffeeness.de/en/miele-cm-7750-review/) | CM 7750, regional packaging may differ | Preuss described an impeller for excess grounds and praised latte macchiato layering. | The article does not quantify caffeine transfer. The US manual warning stands. | Use the review for milk behavior and treat the shared coffee path as a limitation. |
+| Can I see how to fill it? | Retailer demonstration [Seattle Coffee Gear, CM 7750 Crew Review](https://www.youtube.com/watch?v=KC17QB6hszs), [Seattle Coffee Gear roundup, April 8, 2022](https://www.seattlecoffeegear.com/blogs/scg-blog/video-roundup-4-8-2022) | Seattle Coffee Gear, April 8, 2022 | Video shows drink selection, setup and service access. | Roundup identifies the same video. No second test or current price inferred. | Compare available cabinet space with the access demonstrated. |
+| Does anyone really use three bags? | Community [mohammaz on a first CM7750, r/superautomatic](https://www.reddit.com/r/superautomatic/comments/18w4f1m/first_superautomatic_cm7750/), [KitchenAid KF8 and Miele discussion on r/superautomatic](https://www.reddit.com/r/superautomatic/comments/1gs2yig/kitchenaid_kf8_vs_miele_cm7750_which_would_you/) | CM7750 owner and shopping discussion | mohammaz switched from a Breville Touch, kept espresso, dark roast and decaf loaded and began selecting Americanos. Evening-Nobody-7674 and tragicaddiction differed over value and complexity in a KF8 comparison. | An early report. The KF8 thread mixes 7550 and 7750 in the opening. No hardware conclusions from that thread. | Count the number of bags that are genuinely open at once. |
+| Can US buyers still look for it? | Community and retailer records [US and German availability discussion on r/Miele](https://www.reddit.com/r/Miele/comments/1r1s2kh/miele_cm7750_discontinued/), [Williams Sonoma, Miele CM7750](https://www.williams-sonoma.com/products/miele-cm7750-fully-automatic-espresso-machine/), [Designer Appliances, Miele CM 7750](https://www.designerappliances.com/miele-cm7750ob.html) | German catalog discussion and US retail pages | A discussion about the German range raised a discontinuation question. US brand and retailer pages reference 11106260. | Regional listings cannot settle global production plans or local repair coverage. | Verify service by material number. |
+| Which machine changes beans differently? | Official alternatives [JURA US J8 twin, 15658](https://us.jura.com/en/homeproducts/machines/j8-twin-diamond-black-naa-15658), [KitchenAid KF8, US product information](https://www.kitchenaid.com/countertop-appliances/coffee-products/espresso-machine/p.fully-automatic-espresso-machine-kf8.KES8558JP.html), [JURA US C9 Piano Black, 15739](https://us.jura.com/en/homeproducts/machines/c9piano-black-naa-15739) | J8 twin 15658, KitchenAid KF8 and C9 15739 | J8 twin has dual 180 g hoppers with separate grinders. KF8 offers removable hopper and Auto Purge. C9 switches brewing modes with one hopper. | Separate grinders do not establish isolated brew paths. | Choose the twin for different grind needs or KF8 for an occasional bag switch. |
 
-## Independent evaluation
+## Unknowns and production notes
 
-- Coffeeness publishes an exact-model hands-on review by Arne Preuss, updated January 7, 2025 and fact-checked by Nicholas Marshall.
-- It praises espresso, milk foam, grinder noise, build and interface while emphasizing the unusually high price.
-- It reports 10 profiles, 2.2 L water, one conical grinder, three containers totaling 540 g, a pre-ground bypass, 16-serving waste capacity, 1,450 W and 14.2 kg.
-- Sensory language and usability judgments remain attributed. Coffeedant did not reproduce them.
-
-## Owner and community context
-
-- Miele’s current owner set contains eight reviews at 4.8/5: six five-star and two four-star reviews when checked September 24, 2026.
-- A September 18, 2026 owner review praises espresso, automation, three bean bins and milk; a March 16, 2026 review praises coffee, operation and maintenance. These are self-selected manufacturer-hosted reviews.
-- An exact-model community comparison values the three-container design but includes criticism of size, deep menus, pace and value. It is not a controlled owner study.
-- A separate Miele community thread discusses regional delisting and successor speculation. Current US manufacturer status controls US claims.
-- No population-level failure rate, repair-frequency dataset or controlled lifespan study was located.
-
-## Video record
-
-- YouTube ID: `KC17QB6hszs`
-- Title: `Miele CM7750 Coffee Select Superautomatic Espresso Machine | Crew Review`
-- Creator: Seattle Coffee Gear
-- Publication evidence: Seattle Coffee Gear’s April 8, 2022 video roundup embeds and identifies the exact review.
-- Scope: retailer-produced visual evidence for controls, bean selection, drink workflow and cleaning access. It is not independent long-term reliability evidence.
-
-## Editorial scoring rationale
-
-- Espresso 8.7/10: meaningful automatic recipe controls and positive attributed hands-on context, limited by one shared grinder and fixed automatic brew path.
-- Milk 9.0/10: broad single and paired recipes with programmable milk and froth, balanced by real cleaning work.
-- Workflow 8.8/10: three beans, 10 profiles, CupSensor and 16-serving capacity are unusually useful, but the cabinet and menu system are substantial.
-- Build 8.3/10: removable-brewer access and substantial construction are positives without proving lifespan.
-- Features 9.5/10: CoffeeSelect, AutoDescale, CupSensor, CM Touch, profiles, pots and connectivity are exceptional; no cold-extraction suite is documented.
-- Value 6.1/10: the $4,499 dated price requires frequent use of the uncommon multi-bean and multi-user workflow.
-
-## Media rights and use
-
-- Hero and two inline images come from the exact Miele USA product gallery for material 11106260.
-- Credit: Miele USA exact CM 7750 CoffeeSelect product gallery.
-- Usage basis: current manufacturer product-page media used for identification and editorial analysis with source link and disclosure.
-- Hero: official front working view with milk flask and two drinks, 1080 × 1063 after Miele’s 1024 gallery transform.
-- Inline 1: official three-quarter paired-espresso view, 1080 × 1140 after transform.
-- Inline 2: official side view, 1080 × 865 after transform.
-- These are manufacturer images, not Coffeedant test photographs. No ownership or exclusive right is claimed.
-
-## Unknown evidence
-
-- Miele does not publish a representative failure rate, component-life distribution or repair-frequency dataset for this exact US article.
-- The official product sheet does not state the number of thermoblocks, pump-pressure behavior at the coffee bed, grinder retention or beverage heat-up time.
-- Independent sensory findings were not reproduced by Coffeedant.
-- Community posts do not establish prevalence, and regional delisting reports do not prove US discontinuation.
-- Current retailer inventory, digital-service availability, app functions, promotions, warranty administration and included consumables can change.
-- AutoDescale cartridge life depends on water and use; no universal replacement interval is asserted here.
-
-## Sources checked September 24, 2026
-
-1. Miele USA exact product page: https://www.mieleusa.com/product/11106260/countertop-coffee-machine-cm-7750-coffeeselect-obsidian-black
-2. Miele US operating instructions, M.-Nr. 12 921 051: https://media.miele.com/downloads/9a/2a/01_7CED8D23BC481FE1A49ADA49DC759A2A.pdf
-3. Abt exact-model listing: https://www.abt.com/Miele-CM-7750-CoffeeSelect-Obsidian-Black-Countertop-Coffee-Machine-11106260/p/167665.html
-4. Coffeeness independent review: https://www.coffeeness.de/en/miele-cm-7750-review/
-5. Seattle Coffee Gear exact-model video: https://www.youtube.com/watch?v=KC17QB6hszs
-6. Miele exact US product sheet: https://media.miele.com/downloads/n-/us/FS_11106260_USE_US-en-US.pdf
-7. Seattle Coffee Gear April 8, 2022 video roundup: https://www.seattlecoffeegear.com/blogs/scg-blog/video-roundup-4-8-2022
-8. Reddit exact-model comparison: https://www.reddit.com/r/superautomatic/comments/1gs2yig/kitchenaid_kf8_vs_miele_cm7750_which_would_you/
-9. Reddit regional availability discussion: https://www.reddit.com/r/Miele/comments/1r1s2kh/miele_cm7750_discontinued/
-10. Williams Sonoma exact-model listing: https://www.williams-sonoma.com/products/miele-cm7750-fully-automatic-espresso-machine/
-11. Designer Appliances exact-model listing: https://www.designerappliances.com/miele-cm7750ob.html
+Remaining unknowns include measured cross-contamination, service experience in each region and current cartridge cost per cup. Coffeedant carried out desk research only. Keep the scored dimensions, original photos, video and historical miele-cm7750-owner-title, source and section IDs. The batch record holds publishing and inspection outcomes.
