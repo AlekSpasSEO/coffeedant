@@ -1,51 +1,49 @@
-# Breville Barista Touch BES880 research ledger
+# Breville Barista Touch BES880BSS Review – Eight Saved Drinks, One Grind Dial
 
-Checked September 15, 2026. Target: current US Breville Barista Touch BES880 / BES880BSS, product CD-EM-000122, canonical route `/espresso-machine/breville-barista-touch-bes880bss/`. Research-led assessment only, with no Coffeedant physical test.
+Research refresh 2026-12-15. Original publication 2025-10-02. Product CD-EM-000122. [Canonical review](https://coffeedant.com/espresso-machine/breville-barista-touch-bes880bss/). Coffeedant desk research only.
 
-## Identity, lifecycle and price
+[Amazon US package](https://www.amazon.com/dp/B078WMLXXG) checked in the batch offer workflow on December 15, 2026. Preserve check-price behavior. All numerical comparisons here refer to the manufacturer store on the date shown.
 
-- Breville US lists BES880 with an add-to-cart control at $999.95. The machine is current.
-- This is the original Barista Touch, not the BES881 Barista Touch Impress. BES880 has automatic milk but leaves distribution and tamping manual. BES881 adds assisted dosing and tamping.
-- The correct category is assisted semi-automatic espresso machine with integrated grinder. Coffee is ground into a removable 54 mm portafilter, so “automatic” marketing does not make it a bean-to-cup super-automatic.
-- Current US facts include 30 external grinder settings, ThermoJet with a claimed three-second heater-ready time, 54 mm portafilter with 18 g target, Auto MilQ from 104°F to 167°F with eight texture settings, up to eight personalized drinks and sequential espresso and steam.
+## Decision and refresh scope
 
-## Official evidence
+The BES880 page used to focus on guidance versus hand preparation. Preserve that separation from the BES881, move the five-year household example ahead of a control list and show the difference between saving grind time and physically moving the dial. The brushed stainless US original is BES880BSS, full Breville model BES880BSS1BUS1. The Impress adds a prominent tamp lever and dose feedback. Keep both the maintenance distinction from November and the two original October fragment targets.
 
-1. [Breville US BES880 product page](https://www.breville.com/en-us/product/bes880): current identity, dated price, grinder, brew, milk, profile, accessory and dimension claims.
-2. [BES880 2026 USCM instruction book](https://assets.breville.com/BES880/BES880_USCM_IB_AB26_LR.pdf): model-matched setup, water, operation and care.
-3. [BES880 product hub](https://www.breville.com/en-us/producthub/bes880): official tutorials, documents, registration and support.
-4. [Breville warranty route](https://www.breville.com/en-us/support/warranty): current general regional claim terms.
-5. [BES880 parts route](https://www.breville.com/en-us/shop/espresso/parts/bes880): official model storefront. It does not prove complete internal stock.
+Exact URL Google Search Console, worldwide Web, September 13–December 12, 2026. Search language supplied for the batch includes BES880, BES880BSS and brushed stainless. The household decision follows the reviews and owner accounts. No change in query demand, position or index status is inferred.
 
-The manual identifies a 2 L / 68 fl oz rear tank, 250 g / 8.8 oz hopper, 120 V, 60 Hz, 1680 W configuration, single-wall and dual-wall baskets, PID control, dedicated hot water, programmable or manual volume and automatic wand purge. It recommends soaking the supplied filter for five minutes and replacement after three months or 10.6 US gallons / 40 L, subject to water and use. Distilled, demineralized and highly filtered water are discouraged.
+Two people sharing one blend are deciding between the Touch and manual-steam Pro. Individual brew duration and automatic milk make the Touch worthwhile once the grinder is set. I would change that advice for two fresh coffees alternating at every order, when a single-dose grinder and Bambino Plus make more sense.
 
-## Independent evidence
+| Buyer question | Source and date | Exact version and market | Observation and conditions | Limitation | Buying consequence |
+|---|---|---|---|---|---|
+| Is this the right Touch? | Official 1, 2, 7, 14, 17, checked 2026-12-15 | BES880 US brushed stainless and BES881 comparison | Separate hand tamper, side grind selector, 54 mm filter handle, 2 L and 250 g capacities, 30 settings. The current kit includes a funnel. | Earlier video predates current packaging. Variants appear under shared listings. | Ask for the model sticker, tamper and accessories. |
+| What does a favorite remember? | Official 1–2 and independent 8, 10, 2022-03-19 film | Original Barista Touch | Add New supports up to eight custom drinks. Grind time, brew duration, temperature and milk texture can change between recipes. Burr spacing is set manually. | One Lifestyle Lab evaluation in two formats. No test of changing hoppers. | Different milk preferences are easier than different beans. |
+| Is there a durable use case? | Independent 5, updated 2026-06-16 | Longobucco, US home kitchen | Five-year usage report, one person prefers 25 seconds and the other about 30. Wand also used for matcha. | No blind comparison of one coffee brewed two ways. | Try two durations without changing the grind. |
+| Does a timer replace weighing? | Independent 6, updated 2025-05-21 | Arne Preuss on the Touch | Adjusting the grinder required rechecking the timed dose to reach a satisfying espresso. | No repeat dose series. | Weigh again after a grind change. |
+| Is the milk predictable? | Independent 9, 2026-07-23, and 8 | Woodburn-Simmonds and Lifestyle Lab, original Touch | The former liked cold milk, 140°F and level 2 for automatic art attempts. He found it close to target, Lifestyle Lab reported warmer milk. | Milk, load, units for the reported offset and methods are unmatched. | Check contact with the tray sensor and adjust to taste. |
+| Where can it go wrong? | Community 11–13, checked 2026-12-15 | JessicaOkayyy and TxBrandi on r/espresso, AU BES880 reviews | The first owner liked being able to make a stronger latte. The second recorded 55 g and 30 g after multiple variables changed and lost track of the better setting. | Self-selected samples, no fault diagnosis. | Record dial, dry dose and yield alongside the saved recipe. |
+| What needs attention? | Official 2–4, 15–17, AB26 pp. 17–18 and 23–24 | US BES880 | Separate group clean, descaling, dry burr care and filter guidance. 40 L at hardness 4 and 60 L at 2. Manual advises warming the handle. | Supply of internal parts and individual warranty rights unknown. | Verify the grinder and original milk jug with a used machine. |
+| Which sale matters? | Official 1, 7, 18–20, 2026-12-15 | Breville US | Touch $799.95 versus Pro $849.95, Impress $999.95 and Plus $399.95 without a grinder. Jet is an automatic tamp alternative. | Product page displays only, before tax or shipping. | A cheaper Pro is a conditional alternative. At this check the Touch cost $50 less. |
 
-1. [Food & Wine five-year Barista Touch review](https://www.foodandwine.com/breville-barista-touch-review-8721486): extended household use, updated June 16, 2026.
-2. [Coffeeness Barista Touch review](https://www.coffeeness.de/en/breville-barista-touch-review/): scale, puck preparation, warm parts and interface context.
-3. [Coffee Kev Touch and Touch Impress comparison](https://coffeekev.com/barista-touch-and-touch-impress-review/): model and workflow separation.
-4. [Lifestyle Lab Barista Touch review](https://lifestylelab.ca/breville-barista-touch-review/): independent workflow demonstration.
-5. [Home Coffee Expert Barista Touch review](https://homecoffeeexpert.com/breville-barista-touch-review/): additional coffee, milk and ownership view.
-6. [Lifestyle Lab video](https://www.youtube.com/watch?v=_Fmx5_nNwvg): “Breville Barista Touch Review  | Do you need a screen?”, published March 19, 2022.
+Unknowns include actual cup clearance in a buyer’s kitchen, lifetime of grinder and display, matched milk temperature differences and the cost of a repair. Preserve image and video provenance from the existing record. The existing video serves as a workflow reference. No new video timing measurements.
 
-## Owner and community pools
+## Source key
 
-1. [r/espresso Barista Touch discussion](https://www.reddit.com/r/espresso/comments/1h4ds5n/breville_barista_touch/): grinder purge, settings, success, inconsistency and longevity anecdotes.
-2. [r/espresso sour-shot troubleshooting](https://www.reddit.com/r/espresso/comments/180gxuh/help_sour_espresso_no_matter_what_i_do_breville/): one detailed recipe problem, not a product-wide result.
-3. [ProductReview Australia BES880 owner pool](https://www.productreview.com.au/listings/breville-the-barista-touch-bes880bss): self-selected regional reviews with some verified buyers.
-4. [Best Buy Barista Touch customer-review pool](https://www.bestbuy.com/product/breville-the-barista-touch-espresso-machine-with-9-bars-of-pressure-milk-frother-and-integrated-grinder-stainless-steel/J72668FC6X): large US retailer pool with selection, incentive and follow-up limits.
-
-No owner pool supplies a denominator or verified diagnosis. The review does not publish a fault rate or lifetime estimate.
-
-## Disagreements and boundaries
-
-- Independent sources agree that good espresso is possible, while differing on how effortless and consistent it is. The review separates brew capability from timed dosing and manual puck variation.
-- Three-second readiness is kept as Breville's heater claim, never total drink time or proof that a cold portafilter is thermally ready.
-- Auto MilQ is described as automatic temperature and texture, not automatic jug fill, positioning, pouring or cleaning.
-- Official dimensions are retained with Breville's stated W × D × H axes and a fit-verification warning because the displayed order is unusual.
-
-## Image and QA
-
-- Existing featured image mirrored to `public/images/products/breville-barista-touch-bes880bss.png`.
-- Isolated rendered `<main>` count after editorial trim: 5,176 visible words.
-- Unknowns: exact warranty duration for every seller, comprehensive internal parts inventory, out-of-warranty repair pricing, verified cup clearance and population-level lifespan.
+1. [Breville US, Barista Touch BES880](https://www.breville.com/en-us/product/bes880)
+2. [Breville BES880 US instruction book](https://assets.breville.com/BES880/BES880_USCM_IB_AB26_LR.pdf)
+3. [Barista Touch product support](https://www.breville.com/en-us/producthub/bes880)
+4. [Breville US warranty terms](https://www.breville.com/en-us/support/warranty)
+5. [Alyssa Longobucco at Food & Wine](https://www.foodandwine.com/breville-barista-touch-review-8721486)
+6. [Arne Preuss at Coffeeness](https://www.coffeeness.de/en/breville-barista-touch-review/)
+7. [Breville US, Barista Touch Impress BES881](https://www.breville.com/en-us/product/bes881)
+8. [Lifestyle Lab on the original Touch](https://lifestylelab.ca/breville-barista-touch-review/)
+9. [Matt Woodburn-Simmonds at Home Coffee Expert](https://homecoffeeexpert.com/breville-barista-touch-review/)
+10. [Lifestyle Lab demonstrates the Barista Touch](https://www.youtube.com/watch?v=_Fmx5_nNwvg)
+11. [JessicaOkayyy on r/espresso](https://www.reddit.com/r/espresso/comments/1h4ds5n/breville_barista_touch/)
+12. [TxBrandi on r/espresso](https://www.reddit.com/r/espresso/comments/180gxuh/help_sour_espresso_no_matter_what_i_do_breville/)
+13. [ProductReview Australia, BES880 owners](https://www.productreview.com.au/listings/breville-the-barista-touch-bes880bss)
+14. [Best Buy US, stainless Barista Touch](https://www.bestbuy.com/product/breville-the-barista-touch-espresso-machine-with-9-bars-of-pressure-milk-frother-and-integrated-grinder-stainless-steel/J72668FC6X)
+15. [Breville US, parts for the BES880](https://www.breville.com/en-us/shop/espresso/parts/bes880)
+16. [BES880 water and grinder maintenance](https://assets.breville.com/BES880/BES880_USCM_IB_AB26_LR.pdf#page=23)
+17. [BES880 controls and accessories](https://assets.breville.com/BES880/BES880_USCM_IB_AB26_LR.pdf#page=8)
+18. [Breville US, Barista Pro BES878](https://www.breville.com/en-us/product/bes878)
+19. [Breville US, Bambino Plus BES500](https://www.breville.com/en-us/product/bes500)
+20. [Breville US, Oracle Jet BES985](https://www.breville.com/en-us/product/bes985)
