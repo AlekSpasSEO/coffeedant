@@ -6,6 +6,7 @@ import { applyAscasoBuyingAudit } from './reviews/ascaso-buying-audit';
 import { applyGaggiaAutomaticDecember } from './reviews/gaggia-automatic-december';
 import { applyBoschEvoDecember } from './reviews/bosch-evo-december';
 import { applyManualDecember } from './reviews/manual-december';
+import { applyNinjaES301 } from './reviews/ninja-es301';
 import { applyJuraE6Z10 } from './reviews/jura-e6-z10';
 import manifest from './review-batch-manifest.json';
 import { automaticReviews } from './reviews/automatics';
@@ -260,7 +261,7 @@ export const modernReviews: MachineReviewData[] = manifest.map((item) => {
   const refreshed = applyPriorityReviewUpgrade(applyReviewRefresh(review));
   const audited = applyAscasoBuyingAudit(applyRancilioBuyingAudit(refreshed));
   const december = applyManualDecember(applyBoschEvoDecember(applyGaggiaAutomaticDecember(audited)));
-  return applyJuraE6Z10(december);
+  return applyNinjaES301(applyJuraE6Z10(december));
 });
 
 export const modernReviewSlugs = new Set(modernReviews.map((review) => review.slug));
