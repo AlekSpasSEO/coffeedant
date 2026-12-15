@@ -1,27 +1,16 @@
 # Gaggia Classic Evo Pro RI9380/46 research ledger
 
-- Canonical route: `/espresso-machine/gaggia-classic-evo-pro/`
-- Permanent product ID: `CD-EM-000173`
-- Research checked: September 23, 2026
-- Method: research-led; Coffeedant did not physically test this machine
+US refresh, December 15, 2026. Retain `/espresso-machine/gaggia-classic-evo-pro/`, `CD-EM-000173`, published 2026-07-27. Source and section IDs, media and existing presentation stay in place. Preserve all applicable scores.
 
-## Identity and region
+Exact-page Search Console Web, worldwide, September 13 to December 12, 2026. Classic Pro, Classic Evo Pro, reviews and variants overlap. Lead with the boiler in the RI9380/46, then separate the original model, documented service replacements and current E24.
 
-This review is deliberately limited to the North American 2023 RI9380/46 Classic Evo Pro generation with a factory-coated aluminum boiler. It is discontinued and is not the later uncoated transition version, brass-boiler E24 or dual-boiler GT.
+| Buyer question | Source checked December 15, 2026 unless dated separately | Version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| Is this the same machine as in the listing? | [Amazon US](https://www.amazon.com/dp/B08CF97MVD), [Whole Latte Love on the 2023 North American Evo Pro](https://www.wholelattelove.com/blogs/reviews/introducing-the-gaggia-classic-evo-pro), [Gaggia North America manuals](https://www.gaggia-na.com/pages/product-manuals) | US 2023 launch model and current Amazon set | B08CF97MVD in stock 07:48:30 UTC for Philadelphia. Title includes RI9380/46 and Lavazza Super Crema whole beans. US rollout featured a nine-bar valve, brass group, polished stainless handle and coated boiler. | Current production date, installed boiler, seller condition and warranty unknown. No grinder identified in the title. | Frame the offer as a bundle. Score only the original North American configuration. |
+| What do I need to brew on arrival? | [Gaggia US Classic Evo manual](https://www.gaggia.com/app/uploads/2023/07/4219-465-10461-MANUAL-GAG.-CLASSIC-USA-Rev-00_New_Classic_Evo.pdf), [Lifestyle Lab’s 2023 Evo Pro review](https://www.youtube.com/watch?v=LSTzXjZ4fW0) | US manual, figures 5 to 7. Lifestyle Lab September 2023 | Crema Perfetta requires the extra jet piece. Traditional double uses neither part of that combination. Single boiler returns to coffee by flushing a cup. | Video shows external operation. No guarantee the full kit travels with a used sale. | Check small parts, ask for a complete cycle and budget for a grinder. |
+| Why did the next coffee taste sour? | [Mark Prince at CoffeeGeek](https://coffeegeek.com/reviews/firstlooks/gaggia-classic-evo-pro-espresso-machine-first-look/) | CoffeeGeek independent First Look, 2023 | Mark Prince used 18.5 g People’s Daily for 45 g with a Sette 270Wi as principal grinder. Synchronizing with the heat cycle helped. He noted short cup space and single-plane wand travel. | One reviewer, particular coffee and recipe. No Coffeedant tests. | Try the same point in the thermostat cycle before changing the grind. |
+| How can I check a changed boiler? | [Whole Latte Love’s EG1003 parts diagram](https://www.wholelattelove.com/collections/semi-automatic-espresso-machines/products/gaggia-classic-evo-pro-part-diagram-eg1003), [Gaggia regional contacts](https://www.gaggia.com/contacts/), [Gaggia’s brass boiler assembly](https://www.gaggia-na.com/products/gaggia-2024-brass-boiler-120-230v-gag-classic-assy-ga-642001010420), [Espresso Manual’s Classic generation guide](Secondary context on early coated and later aluminum Evo variants. It can’t identify a particular machine.) | Gaggia assembly, dealer exploded drawing and generation guide | Part GA-642001010420 identifies a brass assembly. Secondary history notes differences among Evo boilers. Support can help interpret service records. | No universal factory cutoff inferred. Individual fit and service cannot be established from an exterior photo. | Get the work order or ask a qualified shop to identify the part. |
+| What does the reporting on particles establish? | [Misenk0’s service question](https://www.reddit.com/r/gaggiaclassic/comments/1ikhxej/gaggia_classic_evo_pro_boilergate_any_fix_this_is/), [An Amazon buyer’s North American support exchange](https://www.reddit.com/r/gaggiaclassic/comments/19dzwng/) | Czech service contact and January 2024 North American discussion | One reported contamination and flow trouble, the other reports an offer to replace with an unlined boiler after serial check. | Self-selected community evidence only. No estimated incidence, diagnosis, health conclusion or entitlement. | Pause and contact service if symptoms occur. Require machine-specific evidence. |
+| What does a new machine buy? | [Gaggia North America Classic Pro E24](https://www.gaggia-na.com/products/gaggia-classic-pro), [Whole Latte Love’s US Profitec GO](https://www.wholelattelove.com/products/profitec-go-espresso-machine), [Rancilio Silvia](https://www.ranciliogroupna.com/equipment/rancilio-silvia/) | North American alternatives | Official E24 solid brass boiler and $549. Original GO temperature controller and timer at $1,099. Rancilio Silvia is a manual single boiler. | $400 used offer in copy is a worked example. New prices subject to change. | Compare delivered offers with the cost of a service visit and coverage. |
 
-## Current market evidence
-
-The $499 figure is a documented 2023 launch reference, not a current new-stock offer. A used or old-stock buyer must verify rating plate, boiler history, service records, voltage, condition and warranty individually.
-
-## Evidence decisions
-
-- The official 2023 US manual controls operation, safety and exact model identity.
-- CoffeeGeek and Lifestyle Lab provide dated independent evaluation and visible workflow context.
-- Coating complaints are treated as a used-buying inspection and service issue. Self-selected reports do not establish a defect rate.
-- The current E24 product page is used only as successor context, never as proof that the 2023 machine has a brass boiler.
-
-## Media and rights
-
-Current official Classic family media illustrates the shared exterior and workflow. Captions explicitly state that exterior images do not establish the internal boiler revision.
-
-Evidence classes remain explicit: independent evidence supplies dated evaluation, community evidence supplies inspection questions, and unknown evidence such as failure incidence stays unknown.
+The official US operating guide and original North American dealer record describe different parts of the buying decision. The independent cup observations and community support stories stay separate. Actual bundle boiler, warranty and individual replacement history remain unknown.
