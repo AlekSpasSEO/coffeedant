@@ -467,6 +467,41 @@ const decisions: Record<string, BeanDecision> = {
     finalTitle: 'A specific EA decaf worth a small trial',
     finalVerdict: 'Onyx Inzá San Antonio is a credible small-bag decaf for buyers seeking its EA process and fruit-led filter or espresso brief. Check today’s lot and roast date rather than assuming the page’s February 2024 harvest describes the bag. Try another decaf if a subdued iced latte or a zero-caffeine guarantee is the priority.',
   },
+  'lavazza-super-crema': {
+    headings: ['The 2.2 lb bag is the real commitment', 'A sweet seller brief meets a divided independent cup', 'Dial espresso before judging a kilo', 'The valve does not publish a roast day', 'The displayed US price is not a completed order', 'Gran Crema changes the espresso emphasis'],
+    trialTitle: 'Try a smaller pack if you can order it',
+    trial: 'Select the exact US whole-bean format and inspect the delivered date label. If the 10.5 oz or 22 oz option is actually available, use that for a first espresso dial-in. Taste a shot before adding your usual milk and record whether you would willingly repeat it through a larger bag. Lavazza’s honey words and one older independent cup cannot answer that personal question.',
+    finalTitle: 'Make the volume earn its place',
+    finalVerdict: 'Super Crema is a credible repeat-shot choice when the household uses its large Arabica and Robusta bag promptly. Start smaller if possible, and do not turn Lavazza’s sweet notes or an older tester’s bitterness into a promise about the delivered cup.',
+  },
+  'lavazza-espresso-barista-gran-crema': {
+    headings: ['An espresso-only 2.2 lb brief', 'A dated tester liked its force in milk', 'Compare black espresso and the finished cappuccino', 'Large bags need a plan after opening', 'Verify the exact US checkout', 'Super Crema is the gentler comparison'],
+    trialTitle: 'Let your real milk drink decide',
+    trial: 'Check the US whole-bean bag and date print, then dial a measured espresso and make the cappuccino you normally serve. Record how much milk it takes to keep the coffee present without making the drink harsh. Sara Klimek’s 2025 chocolate-oriented sample and a Magnifica owner’s settings are context, not instructions for your current bag.',
+    finalTitle: 'A large bag for frequent espresso drinks',
+    finalVerdict: 'Gran Crema belongs in a high-throughput espresso household seeking a heavier seller brief. The current US notes differ from an older tested pack, and a kilo is a poor trial size when the household is unsure. Confirm the actual order before buying by the display.',
+  },
+  'lavazza-dolcevita-classico': {
+    headings: ['The 12 oz restyled Classico bag', 'Two note descriptions and mixed older cups', 'Begin with the listed filter methods', 'Read the date on the delivered package', 'A smaller trial still needs a real cart', 'Perfetto changes the blend composition'],
+    trialTitle: 'Brew the first cup black and filtered',
+    trial: 'Use the exact 12 oz whole beans for a small black drip, Chemex or French-press cup, following your ordinary method. Note the bag date and whether the result is pleasantly full or too dark for you. An espresso owner’s astringent shot is a caution about that method, not proof every filter cup will disappoint.',
+    finalTitle: 'A bounded filter trial',
+    finalVerdict: 'Dolcevita Classico earns a first bag when a medium Arabica and Robusta filter brief sounds appealing and 12 oz is the right volume. Its maker’s nutty and fruity words conflict, so the delivered cup and date should decide the repeat purchase.',
+  },
+  'lavazza-house-blend-perfetto': {
+    headings: ['The 12 oz 100% Arabica whole bean', 'Resolve the medium and dark wording on the bag', 'Begin with a black filter cup', 'Protect the opened smaller bag', 'Compare the exact delivered whole-bean cost', 'Dolcevita is the Robusta-containing alternative'],
+    trialTitle: 'Inspect the package before chasing a roast label',
+    trial: 'Choose the 12 oz whole-bean Perfetto, not the similarly named ground bag. Read the physical roast and date print, then make a normal black filter cup and judge whether its caramel direction is enjoyable. If the maker’s online medium/dark conflict matters to your purchase, wait for a clear package rather than guessing from the page.',
+    finalTitle: 'Buy the bag you can identify',
+    finalVerdict: 'Perfetto gives a small 100% Arabica filter experiment, but the current maker page contradicts itself on roast. The exact package can settle the purchase; an older independent cup and retailer titles cannot settle every later bag.',
+  },
+  'lavazza-qualita-rossa': {
+    headings: ['A 2.2 lb blend named for several methods', 'Older independent tasters disagree', 'Give espresso and filter separate grinds', 'Keep the opened kilo protected', 'Use the full cart and realistic consumption', 'Espresso-specific bags narrow the choice'],
+    trialTitle: 'Ask whether one bag serves both routines',
+    trial: 'Check the exact whole-bean bag and date print, then brew a black filter cup and a separately dialed espresso with recorded settings. Ask whether both drinks are good enough to justify a large repeat bag. Nigel Ong, Asser Christensen and Sara Klimek sampled older packs under different methods; none can replace the present cup.',
+    finalTitle: 'Versatility must work in the household',
+    finalVerdict: 'Qualità Rossa’s current US brief supports espresso and filter, with an Arabica and Robusta medium-roast label. Mixed independent impressions and its 2.2 lb size make a careful first-bag trial more useful than a universal flavor score.',
+  },
 };
 
 const sectionIds = ['identity', 'flavor', 'brewing', 'freshness', 'value', 'alternatives'];

@@ -47,6 +47,10 @@ const additionalMethods: Record<string, Method[]> = {
   'equator-dipsea-espresso': ['Moka pot', 'AeroPress'],
   'stumptown-homestead': ['French press', 'AeroPress'],
   'equator-mocha-java-blend': ['Cold brew'],
+  // The current Lavazza US pages explicitly list filter use for these exact whole-bean bags.
+  'lavazza-dolcevita-classico': ['Drip coffee maker'],
+  'lavazza-house-blend-perfetto': ['Drip coffee maker'],
+  'lavazza-qualita-rossa': ['Drip coffee maker'],
 };
 
 const flavors = [
