@@ -106,6 +106,8 @@ const finderIdentityOverrides: Record<string, Partial<Pick<CoffeeFinderItem, 'wo
   '/espresso-machine/quick-mill-vetrano-2b-evo/': { workflow: 'hands-on', grinder: 'separate' },
   '/espresso-machine/9barista-mk2/': { grinder: 'separate' },
   '/espresso-machine/ecm-puristika/': { drink: 'espresso' },
+  // The US Estetika's six-plus drink pace has no independent 110 V test yet.
+  '/espresso-machine/ecm-estetika/': { volume: 'three-five' },
   '/espresso-machine/quick-mill-carola-evo/': { drink: 'espresso' },
   // The Mini brews straight espresso and drip and has a manual steam wand.
   '/espresso-machine/ninja-luxe-cafe-mini-es301/': { drink: 'mixed' },
