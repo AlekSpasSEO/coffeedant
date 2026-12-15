@@ -2918,6 +2918,14 @@ export const reviewMediaUpgrades: Record<string, ReviewMediaSeed[]> = {
       { src: 'https://assets.breville.com/cdn-cgi/image/width=1304,format=auto,quality=75/ZCG987/ZCG987_Carousel2.png', alt: 'Baratza Vario W+ official detail of the control and adjustment layout', caption: 'The official gallery illustrates the macro and micro controls; a copied setting still depends on burr calibration and coffee.', width: 652, height: 652 },
     ],
   ),
+  '/grinder/baratza-sette-270wi/': officialProductMedia(
+    'Baratza US Sette 270Wi product gallery',
+    'https://www.baratza.com/en-us/product/sette-270wi-230v-coffee-grinder-zcg1279',
+    [
+      { src:'https://assets.breville.com/cdn-cgi/image/width%3D902%2Cformat%3Dauto%2Cquality%3D80/ZCG1279/ZCG1279_Carousel1.png', alt:'Baratza official Sette 270Wi gallery image of the black grinder', caption:'The maker gallery identifies the Wi body and its direct grounds path; use the manual to check how your portafilter rests on the holder.', width:902, height:902 },
+      { src:'https://assets.breville.com/cdn-cgi/image/width%3D902%2Cformat%3Dauto%2Cquality%3D80/ZCG1279/ZCG1279_Carousel2.png', alt:'Second Baratza official Sette 270Wi product-gallery view', caption:'This official product view illustrates the grinder exterior. It does not document sound, dose accuracy or long-term reliability.', width:902, height:902 },
+    ],
+  ),
   '/espresso-machine/ninja-luxe-cafe-mini-es301/': officialProductMedia(
     'SharkNinja US black ES301 product gallery',
     'https://www.sharkninja.com/ninja-luxe-cafe-mini-espresso-machine/ES301.html?dwvar_ES301_color=000000',
