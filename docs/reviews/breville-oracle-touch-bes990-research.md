@@ -1,50 +1,47 @@
-# Breville Oracle Touch BES990 research ledger
+# Breville Oracle Touch BES990 Review – Eight Saved Drinks Share One Grind Setting
 
-Checked September 15, 2026. Target: US Breville Oracle Touch BES990, product CD-EM-000019, canonical route `/espresso-machine/breville-oracle-touch-bes990/`. Research-led assessment, not a Coffeedant physical test.
+Research refresh 2026-12-15. Original publication 2025-10-02. Product CD-EM-000019. [Canonical review](https://coffeedant.com/espresso-machine/breville-oracle-touch-bes990/). Coffeedant desk research only.
 
-## Identity, lifecycle and price treatment
+[Amazon US package](https://www.amazon.com/dp/B073TYYM91) checked in the batch offer workflow on December 15, 2026. Preserve check-price behavior. All numerical price comparisons here refer to the manufacturer store on the date shown.
 
-- [Breville's US BES990 page](https://www.breville.com/en-us/product/bes990) explicitly states that the model is discontinued.
-- No current official new price is presented. The review displays “Discontinued” rather than inventing a typical price from old MSRP, remaining stock, refurbished and private-sale offers.
-- Oracle Touch is an automated portafilter espresso machine with dual boilers. It is not a conventional one-touch super-automatic because the user transfers, inserts, empties and cleans the 58 mm portafilter and pours the milk.
-- Official current archived facts include 45 grinder settings with Baratza European precision burrs, automated nominal 22 g grind, dose and tamp, a 58 mm stainless-steel portafilter, dual stainless boilers plus heated PID group, simultaneous espresso and steam, Auto MilQ from 104°F to 167°F with nine texture settings, and eight personalized drinks.
+## Decision and refresh scope
 
-## Official evidence
+Selected Amazon US BES990BSS in brushed stainless steel, in stock with cart for Aurora 60505 at 08:19:26 UTC. The manufacturer explicitly marks BES990 discontinued. No inference of authorized seller, warranty, production date or condition from stock. Preserve the Oracle Touch route and IDs, published date, media including the Hoffmann video and existing ratings. Retain the lifecycle warning and distinguish this model from BES980 and BES995.
 
-1. [Breville US BES990 product page](https://www.breville.com/en-us/product/bes990): discontinued status and feature set.
-2. [BES990 2026 USCM instruction book](https://assets.breville.com/BES990/BES990_USCM_IB_V26_LR.pdf): current model-matched setup, water, grinder, tamp, brew, milk and care instructions.
-3. [BES990 product hub](https://www.breville.com/en-us/producthub/bes990): official documents, tutorials and support path.
-4. [BES990 parts route](https://www.breville.com/en-us/shop/espresso/parts/bes990): official storefront route, not proof that all internal assemblies remain available.
-5. [Breville warranty terms](https://www.breville.com/en-us/support/warranty): general regional claim route. Coverage for old stock, refurbs and used machines must be confirmed in writing.
+Exact URL Google Search Console worldwide Web, September 13–December 12, 2026. BES990, Oracle Touch and review searches, including 255 impressions for bes990. No index status or visibility trend inferred.
 
-## Independent reviews and comparison
+The household sharing one coffee and different milk settings gains from eight named drinks. For several coffees, the physical dial and tamp fan still affect every recipe. Test the stored settings as well as two consecutive pours. A discounted offer requires actual support and return evidence.
 
-1. [Coffeeness Oracle Touch review](https://www.coffeeness.de/en/breville-oracle-touch-review/): independent coffee, milk and workflow use.
-2. [Just One Cookbook after six months](https://www.justonecookbook.com/breville-oracle-touch-review-after-6-months/): extended use, including grinder and tamp inconsistency on that specific unit.
-3. [CoffeeGeek first look](https://coffeegeek.com/reviews/firstlooks/breville-oracle-touch-espresso-machine-first-look/): detailed hybrid-workflow explanation.
-4. [WIRED 2017 Oracle Touch review](https://www.wired.com/2017/07/review-breville-oracle-touch): early interface and firmware-service context.
-5. [Home Coffee Expert Oracle Touch review](https://homecoffeeexpert.com/breville-oracle-touch-review/): espresso, milk and ownership assessment.
-6. [Coffee Kev current Oracle range review](https://coffeekev.com/breville-oracle-range-review/): current lifecycle and replacement context.
-7. [TechRadar Oracle Touch versus Barista Touch](https://www.techradar.com/home/coffee-machines/breville-oracle-touch-vs-breville-barista-touch-how-to-choose-the-right-bean-to-cup-coffee-maker-for-you): workflow and hardware comparison. Its category wording is not adopted uncritically.
-8. [James Hoffmann video](https://www.youtube.com/watch?v=fRBOxyu2b2Q): independent launch-era demonstration, published December 23, 2017.
+| Buyer question | Source and date | Exact version and market | Observation and conditions | Limitation | Buying consequence |
+|---|---|---|---|---|---|
+| Which Touch? | Official 1, 17–18 and comparison 11, checked 2026-12-15 | US BES990, BES980 and BES880 | Automated 58 mm handle and touchscreen identify the Oracle Touch. Original Oracle uses physical buttons. Barista Touch uses 54 mm and hand tamp. US BES990 and BES980 marked discontinued. | Remaining listings can stay active. | Check the housing label and support, then compare prices. |
+| What can a recipe control? | Official 1–2, checked 2026-12-15 | US V26, pages 13–16 | Eight personalized coffees, adjustable brew time, milk temperature and texture. Grind display reads a separate 45-setting side dial. | The drink screen cannot physically move the grinder. | Use one coffee as the base for different milk recipes. |
+| Can the dose change? | Official 1–2, checked 2026-12-15 | US V26, pages 14 and 18 | Rated double is 22 g. The single basket is another option and tamping height is adjusted at the fan with a hex key. Five-second group flush and first drops within roughly 8–12 seconds. | Nominal basket dose depends on the coffee and adjustment. | Weigh a full basket and check for prior adjustment on a used unit. |
+| Does it make good first shots? | Independent 8, July 28, 2017 and video 12, December 23, 2017 | Joe Ray at WIRED and James Hoffmann at launch | Ray enjoyed a first shot with fresh store beans and commented on recalibration. Physical details include the swivel foot and hot-water outlet. Hoffmann shows the original handle transfer. | Launch-era operation only. | Test the actual unit twice and check reach and movement. |
+| What changed over months? | Independent owner 6, updated July 8, 2024 | Shen Chen at Just One Cookbook, six months with a purchased machine | Two or more drinks each morning. Variable dry doses and 2–5 g differences in the cup at matching dry weights. Eventually moved to a separate Rocket Faustino. | One machine, no prevalence or design fault established. | Price a separate setup first if you expect a dedicated grinder. |
+| How different can the milk be? | Official 1–2 and independent 5, checked 2026-12-15 | US BES990 and Arne Preuss at Coffeeness | Nine levels and 104–167°F. Preuss liked level three for pouring, found level nine very stiff. Simultaneous steam and coffee. | Different milks and amounts can change the result. | Give the same espresso two personalized milk recipes. |
+| What can go wrong? | Community 13–15, checked 2026-12-15 | Two replies to a cross-posted question and a separate Americano discussion | blanketyblank1 reported three breakdowns across replacement machines, sparklingwaterll an early grinder fault but favorable steam. The third thread mixes Oracle models and only supplies buyer intent. | Duplicate question counted once. No reliability rate. | Test grinder, steam and screen with the seller. |
+| What is a fair deal? | Official 3–4, 7, 9–10, 16 and 18, checked 2026-12-15 | Current Breville US models and service resources | Touch $799.95, Dual Boiler $1,599.95 without grinder, Jet $1,999.95, Oracle Dual Boiler $2,999.95. Model support and parts pages exist. | No verified numeric BES990 offer or evidence of service eligibility for a given unit. | Compare the price with the model you would actually buy, allowing for missing items and confirmed repairs. |
 
-## Owner and community pools
+Unknowns include US serial-specific support, local refurbishment terms, actual long-term failure incidence and repeatability on any individual unit. Keep manufacturer prices dated and the marketplace link at check price.
 
-1. [r/superautomatic Oracle Touch value thread](https://www.reddit.com/r/superautomatic/comments/1dvwekn/the_oracle_touch_is_it_worth_it/)
-2. [r/coffeestations parallel discussion](https://www.reddit.com/r/coffeestations/comments/1dvyy7c/the_oracle_touch_is_it_worth_it/)
-3. [r/espresso Oracle Touch buying thread](https://www.reddit.com/r/espresso/comments/kzwaiu/buy_or_not_breville_oracle_touch/)
+## Source key
 
-These discussions are self-selected, and the first two originated around the same buying question. They are treated as separate audience pools but not independent surveys. Reports include grinder faults, dose inconsistency, leaks, satisfied long-term use and strong opinions about value. No prevalence claim is made.
-
-## Disagreements and 2026 buying logic
-
-- Reviewers agree that the dual-boiler, 58 mm, automatic-milk workflow is distinctive. They disagree on whether the integrated grinder and fixed nominal dose justify the price and reduced control.
-- A reported early firmware service event is kept tied to WIRED's early unit and is not generalized to the full population.
-- Oracle Jet is current and faster from cold, while Oracle Touch preserves true dual-boiler extraction and steam overlap. The review does not call Jet an identical replacement.
-- Every remaining offer is evaluated as machine plus condition, seller, written warranty, return shipping, complete accessories and parts path.
-
-## Image and QA
-
-- Existing featured image mirrored to `public/images/products/breville-oracle-touch-bes990.png`.
-- Isolated rendered `<main>` count after editorial trim: 5,372 visible words.
-- Unknowns: a normalized 2026 market price, future internal-parts availability, exact warranty for any marketplace unit, repair and shipping cost, firmware state of a used unit, and population-level lifespan.
+1. [Breville US, Oracle Touch BES990](https://www.breville.com/en-us/product/bes990)
+2. [Breville, US Oracle Touch instructions](https://assets.breville.com/BES990/BES990_USCM_IB_V26_LR.pdf)
+3. [Breville US, Oracle Touch support](https://www.breville.com/en-us/producthub/bes990)
+4. [Breville US, parts for BES990](https://www.breville.com/en-us/shop/espresso/parts/bes990)
+5. [Arne Preuss at Coffeeness](https://www.coffeeness.de/en/breville-oracle-touch-review/)
+6. [Shen Chen at Just One Cookbook](https://www.justonecookbook.com/breville-oracle-touch-review-after-6-months/)
+7. [Breville US, Oracle Dual Boiler BES995](https://www.breville.com/en-us/product/bes995)
+8. [Joe Ray at WIRED](https://www.wired.com/2017/07/review-breville-oracle-touch/)
+9. [Breville US, Dual Boiler BES920](https://www.breville.com/en-us/product/bes920)
+10. [Breville US, Oracle Jet BES985](https://www.breville.com/en-us/product/bes985)
+11. [Cat Ellis at TechRadar](https://www.techradar.com/home/coffee-machines/breville-oracle-touch-vs-breville-barista-touch-how-to-choose-the-right-bean-to-cup-coffee-maker-for-you)
+12. [James Hoffmann, Sage and Breville Oracle Touch review](https://www.youtube.com/watch?v=fRBOxyu2b2Q)
+13. [blanketyblank1 on r/superautomatic](https://www.reddit.com/r/superautomatic/comments/1dvwekn/the_oracle_touch_is_it_worth_it/)
+14. [sparklingwaterll on r/coffeestations](https://www.reddit.com/r/coffeestations/comments/1dvyy7c/the_oracle_touch_is_it_worth_it/)
+15. [Oracle buying discussion on r/espresso](https://www.reddit.com/r/espresso/comments/kzwaiu/buy_or_not_breville_oracle_touch/)
+16. [Breville US warranty terms](https://www.breville.com/en-us/support/warranty)
+17. [Breville US, Oracle BES980](https://www.breville.com/en-us/product/bes980)
+18. [Breville US, Barista Touch BES880](https://www.breville.com/en-us/product/bes880)

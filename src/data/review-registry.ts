@@ -16,6 +16,8 @@ import { applyBreville11 } from './reviews/december-breville-11';
 import { applyAuto11 } from './reviews/december-auto-11';
 import { applyManual11 } from './reviews/december-manual-11';
 import { applySilvia11 } from './reviews/december-silvia-11';
+import { applyBreville12 } from './reviews/december-breville-12';
+import { applySpecialty12 } from './reviews/december-specialty-12';
 import { applyLegato08 } from './reviews/december-legato-08';
 import { applyRiveliaEXAM44055B } from './reviews/rivelia-exam44055b';
 import { applyNinjaES601ES701 } from './reviews/ninja-es601-es701';
@@ -274,7 +276,7 @@ export const modernReviews: MachineReviewData[] = manifest.map((item) => {
   const refreshed = applyPriorityReviewUpgrade(applyReviewRefresh(review));
   const audited = applyAscasoBuyingAudit(applyRancilioBuyingAudit(refreshed));
   const december = applyManualDecember(applyBoschEvoDecember(applyGaggiaAutomaticDecember(audited)));
-  return applySilvia11(applyManual11(applyAuto11(applyBreville11(applySpecialty09(applyAuto09(applyBreville09(applyLegato08(applyArte08(applyHx08(applyGaggia08(applyRiveliaEXAM44055B(applyNinjaES601ES701(applyNinjaES301(applyJuraE6Z10(december)))))))))))))));
+  return applySpecialty12(applyBreville12(applySilvia11(applyManual11(applyAuto11(applyBreville11(applySpecialty09(applyAuto09(applyBreville09(applyLegato08(applyArte08(applyHx08(applyGaggia08(applyRiveliaEXAM44055B(applyNinjaES601ES701(applyNinjaES301(applyJuraE6Z10(december)))))))))))))))));
 });
 
 export const modernReviewSlugs = new Set(modernReviews.map((review) => review.slug));
