@@ -1,26 +1,23 @@
-# Bezzera Strega research ledger
+# Bezzera Strega Review – The Lever Keeps Going After Your Cup Is Full
 
-- Canonical route: `/espresso-machine/bezzera-strega/`
-- Product ID: `CD-EM-000131`
-- Evidence lock: 2026-09-17
-- Assessment type: research-led; Coffeedant did not physically test the machine
+CD-EM-000131, December 15, 2026. Preserve the 12 sections, rating weights, US footprint and steam guidance. The switchable TOP replaces the loose description of upgraded trim. Exact URL Search Console, worldwide Web for September 13 through December 12, shows Strega S, S AL and hand lever queries. A buyer comparing a Strega to an ordinary pump machine needs to understand how to end a drink, what drives the group and which installation to order.
 
-## Official evidence
+| Buyer question | Source and date checked | Exact version and market | Observation | Limitation | Buying consequence |
+|---|---|---|---|---|---|
+| Does it fit? | [Bezzera’s Strega technical sheet](https://www.bezzera.it/en/machines/strega), 2026-12-15 | Current Strega AL | Heated group, paired springs and 2 L boiler. The 710 mm height applies to the maker’s drawing. | Individual handles and clearances vary. | Allow for the lever. |
+| Do all versions have a pump? | [Bezzera’s S, R and TOP brochure](https://www.bezzera.it/uploads/prod_images/Strega/STREGA%20AL-Depliant.pdf#page=2), 2026-12-15 | S, R, TOP, p. 2 | Water paths differ between the three versions. The TOP accepts both sources. | Verify the exact revision. | Choose the feed before ordering. |
+| What is the US reference? | [Whole Latte Love’s US Strega listing](https://www.wholelattelove.com/products/bezzera-strega-lever-espresso-machine), 2026-12-15 | US switchable machine | The US dealer lists a 29-inch height, 3.5-inch cup space and a price of $2,699 on December 15, 2026. | Dealer price and dimensions, no offer guarantee. | Measure at the installation point. |
+| How do steam and fill overlap? | [Whole Latte Love’s Strega demonstration](https://www.wholelattelove.com/blogs/reviews/bezzera-strega-lever-espresso-with-a-pump-twist), 2026-12-15 | US retailer | August 2023 article. The pump can contribute to the beginning of a shot. The retailer describes 45 seconds of steam before recovery. | No controlled steaming protocol. Disregard the unloaded flush in favor of the manual. | Watch where the fill ends. |
+| What moves on the counter? | [Whole Latte Love’s earlier Strega video](https://www.youtube.com/watch?v=MXlzUW_bfII), 2026-12-15 | October 2014 | A dealer demonstration of the lever and steam controls. Follow Bezzera’s safety instructions for the machine you buy. | Same publisher as the article. | Check the lever arc. |
+| Can it be serviced? | [Bezzera’s Strega parts drawings](https://www.bezzera.it/uploads/Catalogo-ricambi-macchine/strega-9942051.04-rev00-ed.07_26.pdf), 2026-12-15 | Current parts book | Model drawings and electrical variants, July 2026. | No local stock guarantee. | Give service the serial number. |
+| Can you stop the pour? | [Bezzera Strega manual hosted by 1st-line](https://www.1st-line.com/wp-content/uploads/2017/03/9941081.03-Bezzera-Strega-manual.pdf), 2026-12-15 | S, R and TOP edition | Sections 4.4 and 5.3 cover the TOP water connection, tray, continuous delivery, loaded portafilter and lever precautions. | Verify the manual supplied with a later unit. | Move the cup for yield and keep clear of the lever. |
+| What becomes a habit? | [Pinkpotatopew on five years with a Strega](https://www.reddit.com/r/espresso/comments/1v2fm7s/considering_a_bazerra_strega_what_should_i_know/), 2026-12-15 | Individual community account | A long-term owner describes quieter extraction after filling and moving the cup at the desired yield. | Version not established. | Check tray space. |
+| What did it taste like? | [Koffee_Kosmo’s two-year Strega report](https://www.coffeeforum.org.au/discussion/4803/bezzera-strega-lever-machine-2-year-review), 2026-12-15 | Early evaluation machine | June 2013. An Australian owner involved in an early evaluation used home roasts and a BNZ grinder. | Owner comparison with other machines, no blind tasting. | Taste your own coffee. |
+| Can I eliminate the pump sound? | [Profitec PRO 800 specifications](https://www.profitec-espresso.com/en/products/pro800), 2026-12-15 | Current PRO 800 | Dipper group, boiler PID and a pump that stays off when plumbed in. A drain connection is possible. | Fixed line only. | Compare if plumbing is available. |
+| Can I supply the pressure? | [La Pavoni’s lever machine instructions](https://www.lapavoni.com/media/usermanual/154), 2026-12-15 | Professional family | The Professional uses direct hand pressure on the lever. | Kits vary by market. | Select a direct lever for manual force. |
+| Switch instead of lever? | [Rancilio’s Silvia Pro X](https://www.ranciliogroup.com/rancilio/silvia-pro-x/), 2026-12-15 | Pro X | Independent brew and steam boilers with digital control. | Check US electrical details separately. | Choose independent boilers. |
+| Can I save a stop time? | [LELIT Elizabeth PL92T](https://www.lelit.com/product/elizabeth-pl92t/), 2026-12-15 | Original Elizabeth | Separate boilers and programmable brew time on the push-button model. | Applies to PL92T. | Choose a preset for shared use. |
+| Does it help a beginner? | [Julia Bobak’s Home Grounds Strega review](https://www.homegrounds.co/bezzera-strega-review/), 2026-12-15 | Strega family | Independent commentary on how pump assistance and a heated group affect the learning curve. | No common pressure trace across versions or puck preparation. | Avoid promising a universal pressure or flavor. |
+| What is available? | [Amazon US B01LX17T3U](https://www.amazon.com/dp/B01LX17T3U), 2026-12-15 | TOP, US listing | Model field TOP and title switchable. Selected ASIN with stock and cart at York 17401. | Listing title omits voltage and exact kit contents. | Confirm plate, fittings and warranty before payment. |
 
-Bezzera's current Strega page, official brochure, and July 2026 spare-parts catalog anchor the identity. The machine uses a 2 L boiler and 4 L reservoir, measures 330 × 450 × 710 mm, and weighs about 28 to 31 kg by S, R, or TOP variant. S and TOP use a vibration pump to fill the group; the spring supplies the extraction force. R is the direct-water version without that pump. The 110–120 V power figure is 1350 W. Variant details must not be merged.
-
-## Independent evidence
-
-Whole Latte Love's October 14, 2014 video is a commercial retailer demonstration but clearly shows the lever envelope, group-fill sequence, controls, and steam workflow. It is cited as independent visual evidence, not Coffeedant testing. The retailer's $2,699 context was checked on September 17, 2026 and is a dated seller snapshot, not a global price promise.
-
-## Community evidence
-
-Three Reddit discussions were used to identify spring-lever ownership themes: tactile declining pressure, quiet extraction after filling, heat-state learning, lever safety, dose and headspace sensitivity, and the appeal of a physical routine. Some threads discuss the category rather than the exact Strega. They are self-selected community anecdotes and do not establish reliability, performance, or satisfaction rates.
-
-## Unknown or unresolved
-
-Unknown evidence includes market-wide failure incidence, typical out-of-warranty repair cost, local spring-group technician coverage, exact US package contents, and how current stock maps to each trim. No Coffeedant pressure curve, group-temperature, steam-time, or extraction measurement exists. Buyers should confirm variant, voltage, water arrangement, warranty, safe clearance, and parts route in writing.
-
-## Editorial decisions
-
-The article scores the Strega as a specialist spring-lever purchase rather than a universal premium machine. The 710 mm height is treated as a working lever envelope, not simple case height. Strong steam and substantial construction raise the milk and build scores; ritual, safety, warmup, and specialist support constrain workflow and value.
+Official instructions in section 5.3 take precedence over unloaded flushing in third-party demonstrations. The independent review gives context on technique. The dealer video and article are one source. Community voices describe life with the machine. The exact test pressures at the puck, cause of the one-inch difference in reported height, local parts availability and a representative service interval remain unknown.
