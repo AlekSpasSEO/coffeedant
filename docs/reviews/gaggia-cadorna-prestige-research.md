@@ -1,27 +1,23 @@
-# Gaggia Cadorna Prestige research ledger
+# Gaggia Cadorna Prestige Over Ice Review – A Second Grind Helps the Coffee Stand Up to Ice
 
-- Canonical route: `/espresso-machine/gaggia-cadorna-prestige/`
-- Permanent product ID: `CD-EM-000171`
-- Research checked: September 23, 2026
-- Method: research-led; Coffeedant did not physically test this machine
+[Canonical review](https://coffeedant.com/espresso-machine/gaggia-cadorna-prestige/) · CD-EM-000171 · First published 2026-07-27 · Research refresh 2026-12-15
 
-## Identity and region
+Exact page Search Console worldwide Web from September 13 to December 12, 2026 showed Cadorna Prestige, review and Over Ice 110 V searches. The earlier page identified the new revision but left out the two-grind setting and the cost in paired servings. Focus on a household alternating a hot milk order with an iced drink. Retain the earlier video as a clearly dated demonstration.
 
-This review covers the current North American Cadorna Prestige Over-Ice revision with fifteen beverages, four profiles, integrated 0.6 L milk carafe and 110–120 V specification. Older regional Prestige packages can omit Over-Ice or use a different suffix.
+## Evidence and limits
 
-## Current market evidence
+All source and offer checks were made on December 15, 2026. Other dates below refer to the underlying reports.
 
-Gaggia North America listed the current revision at $1,049 on the check date. Tax, inventory, finish and warranty remain volatile.
+| Buyer question | Source and date | Exact version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| Which Prestige? | Official and [Amazon US](https://www.amazon.com/dp/B0DWGR1R7W) [Gaggia North America Cadorna Prestige](https://www.gaggia-na.com/products/gaggia-cadorna-prestige), [Gaggia Cadorna Prestige and Over Ice](https://www.gaggia.com/automatic-machines/cadorna-prestige/), [Gaggia North America Prestige manual selector](https://www.gaggia-na.com/pages/gaggia-cadorna-prestige-manuals), [Original US Cadorna Prestige instructions](https://www.gaggia.com/app/uploads/2024/10/6420-010-21243-MANUAL-GAG.-CAD.-PRESTIGE-EN-FR-120US-Rev-00.pdf) | North American Over Ice | Gaggia listed 15 beverages and 110–120 V at $1,099. Manual selector separates older and Over Ice versions. Amazon item data identifies B0DWGR1R7W, Cadorna Over Ice 19090541 Moonlight Grey. US in-stock cart observed at 08:25 UTC in Cary 27519. | An attached carafe and old video cannot establish Over Ice. | Check the menu, rating label and revision. |
+| Why does Boost matter? | Official US and Canadian instructions [Cadorna Prestige Over Ice US and Canada manual](https://www.gaggia.com/app/uploads/2024/10/6420-010-22622-MANUAL-GAG.-CAD.-PRESTIGE-OVERICE-EN-FR-120US-Rev-00.pdf) | 120US Over Ice manual, pages 18–19 and 23–24 | 90 ml factory serving, about six cubes, lower temperature and slower flow. Aroma 5 or Coffee Boost is suggested. Boost grinds twice. Neither Boost nor preground permits paired delivery. | No in-house temperature or taste test. Ice size varies. | Compare strength with the same glass before changing the grinder. |
+| Can I follow steam with Over Ice? | Official manual [Cadorna Prestige Over Ice US and Canada manual](https://www.gaggia.com/app/uploads/2024/10/6420-010-22622-MANUAL-GAG.-CAD.-PRESTIGE-OVERICE-EN-FR-120US-Rev-00.pdf) | Over Ice | Pages 18–19 describe heat carryover both ways. Use the incoming coffee program in preground mode without coffee for a conditioning pass. | No measured degrees or recovery interval. | Group orders by temperature. |
+| How does the carafe work? | Independent February 9, 2026 and retailer October 2, 2020 [Arne Preuss at Coffeeness, February 2026](https://www.coffeeness.de/en/gaggia-cadorna-prestige-review/), [Whole Latte Love Cadorna Prestige walkthrough, October 2020](https://www.youtube.com/watch?v=cXpgP705LB4), [Cadorna Prestige Over Ice US and Canada manual](https://www.gaggia.com/app/uploads/2024/10/6420-010-22622-MANUAL-GAG.-CAD.-PRESTIGE-OVERICE-EN-FR-120US-Rev-00.pdf) | Cadorna Prestige and older video | Arne Preuss liked the milk-first latte macchiato sequence. The carafe spout extends toward the glass. Current manual lists 300 ml milk and 50 ml coffee for Latte Macchiato XL. | Earlier layout evidence only. The manual takes precedence over general descriptions of automatic cleaning. | Check glass width and milk supply. |
+| Is the rinse sufficient? | Official and community [Cadorna Prestige Over Ice US and Canada manual](https://www.gaggia.com/app/uploads/2024/10/6420-010-22622-MANUAL-GAG.-CAD.-PRESTIGE-OVERICE-EN-FR-120US-Rev-00.pdf), [Cadorna Prestige owner in a Gaggia comparison](https://www.reddit.com/r/superautomatic/comments/197aeam/not_a_lot_of_information_on_these_two_machines/), [chasejcornell on the Prestige milk outlet](https://www.reddit.com/r/superautomatic/comments/w7mfdb/gaggia_cadorna_prestige_carafe_dispensing_a_lot/), [TheseImpression7723 on a Prestige rinse](https://www.reddit.com/r/superautomatic/comments/113egnj) | Prestige family | The chart calls for Quick Clean, daily jug and suction tube washing, weekly disassembly and monthly deep cleaning. An owner nearing a year found cleaning manageable but foam ordinary. chasejcornell saw water precede milk. TheseImpression7723 reported intermittent carafe detection during cleaning. | Owner revision not established. No failure rate. | Test frothing and Quick Clean before buying used. |
+| Which Cadorna earns the premium? | Official US products [Gaggia North America Cadorna Milk](https://www.gaggia-na.com/products/gaggia-cadorna-milk), [Gaggia North America Cadorna Barista Plus](https://www.gaggia-na.com/products/gaggia-cadorna-barista-plus) | Cadorna Milk and Barista Plus | Cadorna Milk listed $849 with Capp-in-Cup and four profiles. The Barista Plus offered a manual wand at $899. | Catalog prices only. | Pay $250 above the Milk for the attached jug and extra recipes together. |
+| Do I need a separate wand? | Official products [Gaggia North America Magenta Prestige](https://www.gaggia-na.com/products/gaggia-magenta-prestige), [Gaggia Accademia technical sheet](https://accademia.gaggia.com/app/uploads/2022/10/GAGGIA-ACCADEMIA_TECH-INFO.pdf) | Magenta Prestige and Accademia | Magenta has a jug. Accademia includes both jug and wand. | No side-by-side texture test. | Choose according to the milk routine. |
 
-## Evidence decisions
+## Unknowns and production notes
 
-- Current Gaggia North America and global pages control drink count, milk architecture, capacities and maintenance.
-- Coffeeness supplies independent usability context; Whole Latte Love's October 2, 2020 video supplies visible workflow evidence.
-- Owner discussion contributes maintenance and milk-texture questions, never a measured failure rate.
-- Over-Ice is described as a programmed coffee-over-ice extraction, not cold brew.
-
-## Media and rights
-
-The hero and two inline images are externally embedded and credited to Gaggia North America as official manufacturer media.
-
-Evidence classes remain explicit: independent evidence supplies workflow context, community evidence supplies owner questions, and unknown evidence such as failure incidence stays unknown.
+Unknowns include measured drink temperature after switching, ice dilution with personal glassware and carafe service incidence. The prior page’s IDs, dates, score values and visual assets remain attached. Search Console inspection is separate from this editorial record.
