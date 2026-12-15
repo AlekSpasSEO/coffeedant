@@ -1,26 +1,16 @@
 # De'Longhi ECP3420 research ledger
 
-- Canonical route: `/espresso-machine/delonghi-ecp3420/`
-- Product ID: `CD-EM-000146`
-- Evidence lock: 2026-09-17
-- Assessment type: research-led; Coffeedant did not physically test the machine
+US refresh, December 15, 2026. Retain `/espresso-machine/delonghi-ecp3420/`, `CD-EM-000146`, published 2026-07-27. Source and section IDs, media and existing presentation stay in place. Preserve all applicable scores.
 
-## Official evidence
+Exact-page Search Console Web, worldwide, September 13 to December 12, 2026. ECP3420 and De’Longhi name variants dominate. Stilosa overlap makes the model code and included filters necessary early distinctions.
 
-The exact ECP3420 support record and manual anchor the US 1100 W machine, removable 37 fl oz tank, 15-bar maximum pump rating, pressurized single and double baskets, ESE pod support, manual Advanced Cappuccino frother, and double drip tray. ECP31.21, ECP33.21, and ECP35.31 family traits are not silently assigned to the US model.
+| Buyer question | Source checked December 15, 2026 unless dated separately | Version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| Which machine is for sale? | [Amazon US](https://www.amazon.com/dp/B00YCP71VK), [De’Longhi US ECP3420 support](https://www.delonghi.com/en-us/s/ECP3420), [BrickSeek ECP3420 product record](https://brickseek.com/products/de-longhi-15-bar-pump-espresso-machine/4278054) | US black ECP3420 | Amazon US B00YCP71VK in stock at 07:50:14. Generic title, independent ASIN match via BrickSeek and product code on maker support. | Current seller price, exact carton contents and coverage need a fresh check. | Show check price and tell buyers to confirm the box. |
+| How much goes in the two-cup filter? | [De’Longhi ECP3420 instructions](https://www.delonghi.com/medias/ECP3420-222491?context=bWFzdGVyfGRhbV9tYW51YWxzfDEwNjAzMTd8YXBwbGljYXRpb24vcGRmfGFEQTNMMmcxTlM4NE5EQXhNVFkwTXpVd01qWXlNaTlGUTFBek5ESXdMVEl5TWpRNU1RfGQxODk3MDM4ZDcwNTk4ZTk3MDM5OGJiYWJiYTQ1MWQyN2Y2NzJkNWNjMjczYjI5MDE5OTcwZDU0YmY0MmY2ZmY#page=4) | North American factory filters, pp. 8 to 10 | Single 7 g, double two loose measures of 6 g. Warm handle with two rinses. Return to ON to stop. Cool after steam. | 12 g is the recommended start. Maximum replacement basket fill and cup yield are unknown. | Use one small cup and offer the 24 g output as an experiment. |
+| What does preheating change? | [Tom’s Coffee Corner on the ECP3420](https://tomscoffeecorner.com/delonghi-ecp-3420-review/), [Tom’s ECP3420 walkthrough](https://www.youtube.com/watch?v=au92VvBYLrA), [Tom’s ECP model comparison](https://tomscoffeecorner.com/delonghi-ecp-whats-the-difference/) | Tom’s US 3420 and ECP family comparison | The independent reviewer likes the heat path from boiler to group. Standard 51 mm family size, three baskets and sleeved wand. | One reviewer across media. No Coffeedant temperature measurements or guaranteed accessory compatibility. | Warm the handle and cup. Keep the original setup for preground coffee. |
+| Which nozzle instructions apply? | [De’Longhi ECP3420 instructions](https://www.delonghi.com/medias/ECP3420-222491?context=bWFzdGVyfGRhbV9tYW51YWxzfDEwNjAzMTd8YXBwbGljYXRpb24vcGRmfGFEQTNMMmcxTlM4NE5EQXhNVFkwTXpVd01qWXlNaTlGUTFBek5ESXdMVEl5TWpRNU1RfGQxODk3MDM4ZDcwNTk4ZTk3MDM5OGJiYWJiYTQ1MWQyN2Y2NzJkNWNjMjczYjI5MDE5OTcwZDU0YmY0MmY2ZmY#page=4), [De’Longhi ECP help center](https://support.delonghi.com/en/manual-espresso-maker-ecp3630-ecp3420-ecp3220) | ECP3420 branch | 100 g starting milk, expansion, target 60°C. Selector ring on ECP3630 only. Steam runs up to 60 seconds and three successive froths maximum. | Instructions describe use. Actual milk texture depends on starting milk and technique. | Brew first and clean the sleeved nozzle after use. |
+| Should I switch baskets immediately? | [A basket and tamper fit question](https://www.reddit.com/r/espresso/comments/1ar32us/which_51mm_basket_should_i_get_for_delonghi/), [Sharing an ECP3420 at home](https://www.reddit.com/r/espresso/comments/1lur285/upgrade_from_delongi_ecp3420_500/) | Community users in r/espresso | One nominal tamper mismatch and one household using the original and aftermarket sets together. | Self-selected owner accounts. They do not establish a defect frequency. | Keep the factory handle and confirm the dimensions before spending. |
+| What else fits this budget? | [De’Longhi US Stilosa EC260BK](https://www.delonghi.com/en-us/p/stilosa-stilosa-espresso-machine/EC260BK.html), [Breville US Bambino BES450](https://www.breville.com/en-us/product/bes450) | US EC260BK and BES450 | Stilosa separate code and manual frother. Bambino 18 g, 54 mm, $249.95 when checked. | Prices and availability move. Stilosa stock unclear for a live order. | Compare the cost of adapters against a machine already built for 18 g. |
 
-## Independent evidence
-
-Tom's Coffee Corner's review and December 30, 2022 video show basket handling, preparation, espresso, steaming, cup clearance, and cleaning. The $169.95 Amazon context was checked September 17, 2026. Reviewer and seller observations are clearly separated from Coffeedant testing.
-
-## Community evidence
-
-Reddit ECP3420 and broader ECP searches were used to identify common beginner questions about grinders, pressurized versus non-pressurized baskets, preheating, wand technique, accessory fit, and scaling. Model mixing and modification posts are not treated as official fit or safety evidence.
-
-## Unknown or unresolved
-
-Unknowns include brew-temperature behavior across units, actual puck pressure, warmup and recovery under controlled conditions, steam rate, sound, long-term failure incidence, and current exact package by seller. Coffeedant made no coffee or milk measurements.
-
-## Editorial decisions
-
-The ECP3420 is evaluated as an entry-level pressurized platform. Espresso, milk, build, and features scores preserve its technical limits. Value scores well only because the low machine price can leave room for coffee and a grinder, not because it performs like a premium machine.
+The official two-cup dose explains why a tall latte can taste dilute. Independent demonstration, community context and our suggested tasting trial stay separate. Durability and repeatability remain unknown.

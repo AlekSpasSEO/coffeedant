@@ -1,80 +1,28 @@
-# De'Longhi Eletta Explore ECAM450 research ledger
+# De’Longhi Eletta Explore Review – Two Milk Jugs Don’t Guarantee Cold Brew
 
-Checked September 15, 2026. This packet supports a research-led review, not a Coffeedant hands-on test.
+[Canonical review](https://coffeedant.com/espresso-machine/delonghi-eletta-explore-ecam450/) · CD-EM-000039 · First published 2025-11-27 · Research refresh 2026-12-15
 
-## Identity and publication scope
+Exact page Search Console Web worldwide from September 13 to December 12, 2026 included Eletta Explore cold brew, ECAM450.86.T review and ECAM45055S. The family name and even two carafes are insufficient evidence for cold extraction. Lead with a physical model and menu check, then show what a cold milk order requires. Keep the original route, scoring, assets and source identifiers. US pricing below is direct retailer context, separate from Amazon.
 
-- Product ID: `CD-EM-000039`
-- Canonical route: `/espresso-machine/delonghi-eletta-explore-ecam450/`
-- Exact current US model: Eletta Explore `ECAM45086S EX:4`
-- Taxonomy: connected fully automatic hot-and-cold espresso machine
-- Public image: `public/images/products/delonghi-eletta-explore.png`
-- Review export: `delonghiElettaExploreReview`
+## Evidence and limits
 
-This scope is deliberately narrower than the family name. Older `ECAM450.86.T`, `ECAM450.65`, other ECAM450 suffixes and non-US packages can differ in recipes, connectivity, included travel cup, carafes, electrical specification or cold-extraction generation. Every current feature and price claim is anchored to the US EX:4 page. Regional family reviews are used only for clearly labeled behavior and owner context.
+All source and offer checks were made on December 15, 2026. Other dates below refer to the underlying reports.
 
-## Dated price and current US facts
+| Buyer question | Source and date | Exact version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| Which version is this? | Official and retailer [De’Longhi US Eletta Explore ECAM45086S EX:4](https://www.delonghi.com/en-us/p/eletta-explore-eletta-explore-espresso-machine/ECAM45086S%2BEX%3A4.html?pid=0132250196), [US support for the Eletta Explore ECAM45086S](https://www.delonghi.com/en-us/s/ECAM45086S), [Amazon US Eletta Explore listing](https://www.amazon.com/dp/B0CGL7878G) | US ECAM45086S | The manufacturer identifies EX:4, Cold Brew, a separate Cold Coffee option, hot and cool milk, four profiles and 15 travel options. US direct price $1,699.95. Amazon B0CGL7878G named ECAM45086S and offered an in-stock cart in Santa Maria 93455 at 07:50:32 UTC. | The storefront model field does not establish an EX revision, nationwide stock or a universal bundle. | Check the model and the Cold menu. |
+| Can a used 55S make cold brew? | Official regional support and independent comparison [De’Longhi US ECAM45055S support](https://www.delonghi.com/en-us/s/ECAM45055S), [De’Longhi ECAM450.86.T regional support](https://www.delonghi.com/en-gb/s/ECAM450.86.T), [Espresso Ciao comparison of 55S and 86S](https://espressociao.com/delonghi-eletta-explore-review/) | US ECAM45055S, US ECAM45086S and international ECAM450.86.T | The 55S has two milk temperatures. The comparison separates this from the dedicated cold extraction on the 86S. International support identifies the 86.T cold brew version. | Regional electrical and warranty details differ. | Ask for an actual menu photo before buying. |
+| What arrives and what needs washing? | Official instructions, mirrored manual [De’Longhi ECAM45086S instructions](https://library.delonghigroup.com/assetbank-delonghi/action/directLinkImage?assetId=293486&download=true), [De’Longhi Eletta Explore quick guide](https://library.delonghigroup.com/assetbank-delonghi/action/directLinkImage?assetId=293485&download=true), [ECAM45086S operating instructions reproduced on ManualsFile](https://manualsfile.com/product/k45auepjhop.html) | ECAM45086S | Sections 9, 10 and 16.10 cover fresh water, ice, consecutive milk service, the Clean dial and full disassembly. Hot and cold have separate assemblies. | Manufacturer links retained for support. Readable text was checked via the reproduced instructions. | Budget cleaning time for each jug that gets used. |
+| Can a mug fit? | Independent, June 2024 [Josephine Watson at TechRadar, June 2024](https://www.techradar.com/home/coffee-machines/delonghi-eletta-explore-review) | Josephine Watson’s Eletta Explore, one month | She liked the suggested ice counts with the supplied tray. Both outlets could miss a narrow rim if aligned for only one stream. She reported loose lids, some bitterness in rapid cold extraction and occasional sharp espresso. | Her vessel, roast and machine were specific to the review. | Check rim width and carry the jug from below. |
+| How is iced coffee different? | Independent, August 8, 2025 [Matt Woodburn-Simmonds at Home Coffee Expert, August 2025](https://homecoffeeexpert.com/delonghi-eletta-explore-review/) | Matt Woodburn-Simmonds’s Eletta Explore | He liked the fourth of five aroma options and the fifth finest grind setting. Ordinary iced coffee reached the ice hot. | The reported iced temperatures cannot establish cold extraction temperature. | Try aroma before changing the shared grind. |
+| How much coffee is in a strong drink? | Independent written test and accompanying video, April 2024 video [Tom’s Coffee Corner, Eletta Explore review](https://tomscoffeecorner.com/delonghi-eletta-explore-espresso-machine-review/), [Tom’s Coffee Corner video review, April 2024](https://www.youtube.com/watch?v=pZF0VneC56I) | Tom’s Coffee Corner unit | He estimates 14–15 g for his Doppio+ and discusses milk texture. | One reviewer across two formats. No Coffeedant weighing or dose guarantee. | Consider Doppio+ for a stronger milk base. |
+| Can I generalize regional reviews? | Independent regional context [LB Tech Reviews, Eletta Explore](https://www.lbtechreviews.com/test/delonghielettaexplore), [Ideal Home, Eletta Explore](https://www.idealhome.co.uk/kitchen/delonghi-eletta-explore-coffee-machine-review) | Other Eletta Explore coverage | Both discuss the broader family. | No common US revision and test protocol across these reports. | Keep US recipe, temperature and package claims tied to matching evidence. |
+| Are milk drinks hot enough? | Community [Eletta Explore owners on r/superautomatic](https://www.reddit.com/r/superautomatic/comments/18q0e46/delonghi_eletta_explore_experiences/) | Mixed owner reports | BistitchualBeekeeper cited about 110°F despite warming the cup. SnowWest described about 140°F for a flat white. Montecatini reported convenient infuser care in Scotland after four months. | Unmatched recipes, vessels, readings and variants. | Try your normal order and avoid averaging the temperatures. |
+| What about long-term reliability? | Community and retail feedback [Whirlpool Forums, Eletta owner discussion](https://forums.whirlpool.net.au/archive/9l10qym8), [Walmart Eletta buyer feedback](https://www.walmart.com/reviews/product/1730917044) | Australian Eletta discussion and mixed buyer reports | Older Eletta products and wider review pools also appear. | No exact-model failure rate. | Use as background only. |
+| Can I service an import? | Official parts and warranty [De’Longhi US parts support](https://www.delonghi.com/en-us/customer-services/spare-parts), [De’Longhi coffee care accessories](https://www.delonghi.com/en-us/c/coffee-e-espresso/accessories-e-maintenance), [De’Longhi US warranty information](https://www.delonghi.com/en-us/warranty-information) | US service channel | Parts, care accessories and coverage need a specific machine and eligible purchase. | A listing alone cannot confirm service eligibility. | Check the plate and regional terms. |
+| Are two carafes worth buying? | Official US products [De’Longhi US Dinamica Plus ECAM38085SB](https://www.delonghi.com/en-us/p/dinamica-plus-dinamica-plus-espresso-machine/ECAM38085SB.html), [De’Longhi US Magnifica Evo ECAM29084SB](https://www.delonghi.com/en-us/p/magnifica-evo-magnifica-evo-espresso-machine--automatic-milk-frother/ECAM29084SB.html) | ECAM38085SB and ECAM29084SB | Dinamica Plus offered 24 drinks with hot milk at $1,499.95. Magnifica Evo listed Over Ice at $599.95. | Direct prices on the check date, no Amazon price comparison. | A hot-milk household can save $200 at those prices. |
+| What if I want another cold coffee routine? | Official US products [JURA US Z10 Aluminium Black](https://us.jura.com/en/homeproducts/machines/z10-aluminium-black-nab-15702), [De’Longhi US La Specialista Opera](https://www.delonghi.com/en-us/p/la-specialista-opera-la-specialista-opera-espresso-machine-with-cold-brew/EC9555M.html) | JURA Z10 and La Specialista Opera | JURA offers another cold extraction automatic. Opera combines cold brew and Espresso Cool with basket preparation. | No head-to-head tasting. | Choose based on who prepares the dose and milk. |
 
-The current exact De'Longhi US EX:4 product page displayed $1,999.95 on September 15, 2026. The article records that dated direct price and tells readers to verify the model plate, both milk carafes, travel mug, retailer bundle and warranty before purchase.
+## Unknowns and production notes
 
-Exact US EX:4 facts used:
-
-- 50-plus hot and cold recipe claim
-- Cold Extraction Technology claim of cold brew in under three minutes
-- separate LatteCrema Hot and LatteCrema Cool carafes
-- built-in grinder with 13 settings
-- 3.5-inch color touch display
-- four profiles and Coffee Link personalization with Bean Adapt guidance
-- approximately 60.87-fluid-ounce tank, 10.58-ounce hopper and 14-puck grounds capacity
-- listed dimensions 17.50 inches deep, 10.25 inches wide and 15.13 inches high
-- 120 V, 1450 W, 26.89 pounds and 6.24-inch maximum cup clearance
-- current travel-mug claim covering 15 recipes up to 16 ounces
-- removable brew group and one-dose preground bypass
-
-## Official evidence
-
-1. [De'Longhi US ECAM45086S EX:4 product page](https://www.delonghi.com/en-us/p/eletta-explore-eletta-explore-espresso-machine/ECAM45086S%2BEX%3A4.html?pid=0132250196). Exact price, US package, recipes, specifications, profiles and connected functions.
-2. [De'Longhi US ECAM45086S Support Center](https://www.delonghi.com/en-us/s/ECAM45086S). Exact support, care and service route.
-3. [ECAM45086S instructions](https://library.delonghigroup.com/assetbank-delonghi/action/directLinkImage?assetId=293486&download=true). Manufacturer asset `293486`; basis for drink adjustment, two-carafe care, grinder, bypass dose, brew group and descaling.
-4. [ECAM45086S quick-start guide](https://library.delonghigroup.com/assetbank-delonghi/action/directLinkImage?assetId=293485&download=true). Manufacturer asset `293485`; setup, water and accessory workflow.
-5. [De'Longhi US spare-parts route](https://www.delonghi.com/en-us/customer-services/spare-parts). Current compatibility-checking route, not a guarantee that every ECAM45086S EX:4 component is stocked.
-6. [De'Longhi US accessories and maintenance catalog](https://www.delonghi.com/en-us/c/coffee-e-espresso/accessories-e-maintenance). Current source for filters, descaler, milk carafes and travel accessories; exact EX:4 compatibility must be checked.
-7. [De'Longhi US warranty information](https://www.delonghi.com/en-us/warranty-information). Current general terms route.
-
-## Independent evidence
-
-1. [TechRadar Eletta Explore review](https://www.techradar.com/home/coffee-machines/delonghi-eletta-explore-review). Hands-on menu, drink and usability context.
-2. [Home Coffee Expert review](https://homecoffeeexpert.com/delonghi-eletta-explore-review/). Household ownership and value perspective.
-3. [Tom's Coffee Corner review](https://tomscoffeecorner.com/delonghi-eletta-explore-espresso-machine-review/). Drink customization, cold functions and cleaning demonstration.
-4. [LB Tech Reviews test](https://www.lbtechreviews.com/test/delonghielettaexplore). Independent espresso, milk and breadth assessment.
-5. [Ideal Home household review](https://www.idealhome.co.uk/kitchen/delonghi-eletta-explore-coffee-machine-review). Domestic workflow, counter and menu perspective.
-
-Selected video: [Tom's Coffee Corner: “Delonghi Eletta Explore Superautomatic Coffee Machine Review (Cold Brew and more)”](https://www.youtube.com/watch?v=pZF0VneC56I), published April 26, 2024. The video can depict an older or regional ECAM450 variant, so the public note directs readers back to the current US EX:4 facts.
-
-## Owner and community pools
-
-1. [r/superautomatic Eletta Explore experiences](https://www.reddit.com/r/superautomatic/comments/18q0e46/delonghi_eletta_explore_experiences/). Multiple longer-use reports, cleaning discussion and conflicting milk-temperature experiences.
-2. [Whirlpool Forums Eletta Explore thread](https://forums.whirlpool.net.au/archive/9l10qym8). Long-form regional owner discussion. Australian variants cannot set US package facts.
-3. [Walmart Eletta Explore buyer-review pool](https://www.walmart.com/reviews/product/1730917044). Large retailer pool with ease praise and setup/support complaints.
-
-These pools are used for routines and return-window questions, not defect prevalence or numerical reliability.
-
-## Disagreements and unknowns
-
-- Owners report materially different milk-drink temperatures. Cup preheating, recipe, milk quantity, settings, variant and unit condition can all matter. The article does not publish one universal latte temperature.
-- Rapid machine “cold brew” uses low-temperature controlled flow and pressure. It is not claimed to be chemically identical to 12-to-24-hour immersion concentrate.
-- Recipe counts can change by region, generation and firmware. The article dates the 50-plus EX:4 claim rather than backfilling it to all ECAM450 machines.
-- App pairing and menu reports vary with software, phones and network conditions. The panel is treated as the essential baseline.
-- Reviewers disagree about cold-drink intensity and whether the menu feels useful or excessive. Value is tied to repeated use of both milk systems, cold extraction, profiles and travel-mug programs.
-- No public dataset establishes repair rate, app longevity, service cost or product lifespan.
-- No Coffeedant temperature, noise, dose, extraction, milk-texture or long-term measurement exists.
-
-## Editorial decisions and QA record
-
-The review rewards unusually broad hot/cold capability, separate foam systems, four profiles, guided interface and owner-accessible brew group. It penalizes the $1,999.95 price, deep setup, two-carafe cleaning and the risk of paying for unused recipes. It includes all six ratings and deep dives, quick answers, owner synthesis, real-routine and care sections, quick and expanded comparison, four recommendation cards, FAQ, author note and 17 sources.
-
-Isolated rendered `<main>` QA count: 5,399 visible words. The exact `ECAM45086S EX:4` boundary appears in the title, facts, author note, methodology, comparison caveat, FAQ and final buying logic. The source module contains no unsupported first-person use claim, raw WordPress media path, em dash or banned house-style wording.
-
-## Image provenance
-
-The product image is a local mirror of the featured asset already used by the existing Coffeedant article: `https://coffeedant.com/wp-content/uploads/2025/11/delonghi-eletta-explore.png`. It is not presented as a new Coffeedant photograph.
+Unknowns include the individual EX revision, actual cup temperatures with the buyer’s milk and a long-term failure rate. No in-house testing or independent verification of the maker’s under-three-minute timing. This research record does not assert publication, URL inspection or an indexing request.

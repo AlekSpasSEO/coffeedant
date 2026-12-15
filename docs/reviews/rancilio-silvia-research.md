@@ -1,39 +1,24 @@
-# Rancilio Silvia V6 research ledger
+# Rancilio Silvia V6 Review – Is It Ready When the Orange Light Goes Out?
 
-## October 17, 2026 revision
+December 15, 2026. CD-EM-000011. Keep the five short buyer sections, first publication, comparison anchors, diagram and licensed archive photograph. Retain the service case, changing modes, body dimensions and grinder budget. Search Console searches for the V6 and E point to mixed region advice. The reader choosing between a thermostat and factory PID should know what the light measures and which part of a real routine takes time.
 
-Revised stock-V6 espresso, milk and ownership sections explain thermal-state logging, batching coffee before steam, boiler restoration and used-unit water/service history. Three pro tips address a consistent start, a permanent heat-safe refill vessel and complete cost after a planned PID. No universal seconds-after-lamp recipe, measured service speed or energized inspection is recommended. Manufacturer photographs replace generic community imagery. Scores and stock identity remain. Controlled current-unit temperatures, repair costs and representative failure rates remain unknown. Official, independent and community sources are traced in [the batch ledger](priority-review-upgrades-2026-10-17.md).
+| Buyer question | Source and check date | Version and conditions | Observation | Limitation | Buying consequence |
+|---|---|---|---|---|---|
+| How to identify it? | [Rancilio North America: Silvia](https://www.ranciliogroupna.com/equipment/rancilio-silvia/), 2026-12-15 | US stock Silvia | Stock controls, water reservoir and official product photos. | No timing data. | Verify controls. |
+| Counter size? | [Rancilio North America: Silvia spec sheet (PDF)](https://www.ranciliogroupna.com/wp-content/uploads/2024/09/SPEC-HL_SLV.pdf), 2026-12-15 | US V6, 2024, body only | Dimensions, 0.3 L boiler and included hardware. | Handle extends forward. Includes 8 and 16 g baskets per sheet. | Mark 9.2 × 11.4 inches and budget grinder space. |
+| What does orange indicate? | [Rancilio: Silvia 120 V manual (PDF)](https://www.ranciliogroupna.com/wp-content/uploads/2025/02/Manual-User-Silvia-120V-2024-03.pdf), 2026-12-15 | US 120 V March 2024, pp. 6 and 9–10 | North American first fill, operation and care. | Indicator describes boiler heating, no puck probe. | Warm the portafilter too. |
+| Two flat whites? | [Rancilio: Silvia brew-to-steam workflow](https://www.ranciliogroupna.com/rancilio-silvia-workflow/), 2026-12-15 | US Silvia | Manufacturer demonstration of mode switching, steaming and refill. | Demonstration only. | Group shots before milk. |
+| Upkeep? | [Rancilio: Silvia group and wand cleaning](https://www.ranciliogroupna.com/rancilio-silvia-how-to-perform-weekly-cleaning/), 2026-12-15 | US Silvia | Manufacturer’s maintenance walkthrough. | General procedure. | Ask for the water and cleaning history. |
+| Service? | [Rancilio North America support](https://www.ranciliogroupna.com/support/), 2026-12-15 | North America | Manuals and the manufacturer service contact. | Seller terms vary. | Ask who handles a modification. |
+| Replacement parts? | [Rancilio North America parts diagrams](https://store.ranciliogroupna.com/), 2026-12-15 | North America | Use the Home Line diagram for your exact model or revision. | Availability varies. | Match by model and serial. |
+| Why did flavor vary? | [Peter Wolinski’s V6 test for Tom’s Guide](https://www.tomsguide.com/home/coffee-makers/rancilio-silvia-v6-review), 2026-12-15 | V6 test with 18 g and same grinder, 30–45 minute routine | He kept dose, grinder setting and beans constant while working through the heating cycle. | No exact brew temperatures. | Try a repeatable flush. |
+| How long to steam? | [Asser Christensen on espresso and steam on the V6 E](https://coffeechronicler.com/rancilio-silvia-review/), 2026-12-15 | V6 E, at least 15 min warm-up, about 90 sec changeover | His warm-up and switch to steam describe a European machine. | Different market and start and end conditions from Wolinski. | Avoid applying that standby timer or an exact time to the US M. |
+| 30 or 50 seconds? | [V6 owner discussion of the orange light](https://www.reddit.com/r/ranciliosilvia/comments/1wpv8tt/temperature_surfing_on_the_new_silvia_e_v6_30_sec/), 2026-12-15 | V6 ownership, described flush at 30 and brew at 50 | nicmaxii compares two clock readings. BABOON2828 describes a different routine. Neither measures temperature at the coffee. | A question and one reply, no universal timing. | Identify which event starts the timer. |
+| Skip temperature surfing? | [Profitec GO single boiler and PID controls](https://www.profitec-espresso.com/media/pages/produkte/go/45a5339242-1718192873/profitec_produktkarte_go_satiniert-en.pdf), 2026-12-15 | GO | A factory temperature setting on one boiler. | Single boiler. | Prefer a factory PID. |
+| Can milk overlap? | [Rancilio Silvia Pro X brewing and steam controls](https://www.ranciliogroup.com/rancilio/silvia-pro-x/), 2026-12-15 | Pro X | Independent boilers allow the two jobs to overlap. | Different machine. | Buy for repeated milk drinks. |
+| Hands-free froth? | [Breville US Bambino Plus BES500](https://www.breville.com/en-us/product/bes500), 2026-12-15 | US BES500 | Quick heating and automatic milk texturing. | Different basket size. | Pick for quicker lattes. |
+| Which offer? | [Amazon US B084RT95LQ](https://www.amazon.com/dp/B084RT95LQ), 2026-12-15 | Stainless Silvia M V6 | Same ASIN in product details and US cart, in stock for 33401. | Catalog title only says Silvia. | Confirm voltage and whether a PID has been fitted. |
 
-Review route: `/espresso-machine/rancilio-silvia/`
-Product ID: `CD-EM-000011`
-Model scope: current North American single-boiler Silvia V6/M-family listing, not Silvia Pro, Silvia Pro X, or a machine with an aftermarket PID.
-Price check: September 15, 2026. Whole Latte Love listed a new Silvia at $995 and a refurbished example at $895. These are dated offer observations, not a permanent market price.
+## Evidence boundaries
 
-## Official evidence
-
-1. [Rancilio North America product page](https://www.ranciliogroupna.com/equipment/rancilio-silvia/) establishes the current US identity, 0.3 L single boiler, 2 L reservoir, 58 mm group, manual controls, and included hardware.
-2. [2024 Silvia and Silvia E manual](https://www.ranciliogroupna.com/wp-content/uploads/2025/05/460100001_MA_Silvia_AC_2024-03.pdf) governs filling, startup, brewing, steam, hot water, cleaning, dimensions, and regional electrical variants.
-3. [North American specification sheet](https://www.ranciliogroupna.com/wp-content/uploads/2024/09/SPEC-HL_SLV.pdf) provides a second manufacturer check on the regional specification.
-4. [Rancilio North America support](https://www.ranciliogroupna.com/support/) is the current service contact. Warranty duration, labor, freight, and seller obligations must be confirmed in the written terms attached to the chosen offer.
-
-## Independent evidence
-
-The Coffee Chronicler, Kaffeemacher, TechGearLab, Coffee Blog, and Whole Latte Love were used for separately produced workflow context. They converge on the importance of warmup, temperature surfing, sequential brew-to-steam operation, and a capable grinder. Lifestyle Lab's Profitec GO comparison and Home-Barista discussions help test the value of buying a factory PID rather than immediately modifying the Silvia. The four-year Technotes account is useful longevity context for an earlier generation, not proof of a 2026 unit's life.
-
-Selected video: [Whole Latte Love, Review: Rancilio Silvia M Espresso Machine with Techniques and History](https://www.youtube.com/watch?v=Y-tsXSoCaGk), published March 31, 2016. It is a commercial demonstration of an earlier M-badged revision. Current identity and safety facts remain tied to the 2024 manual and North American product material.
-
-## Community evidence
-
-The r/espresso Silvia-versus-Profitec GO thread and the Home-Barista PID comparison provide multiple owner viewpoints about temperature control, modification cost, grinder allocation, and repair familiarity. They identify recurring decision questions, but they do not supply a controlled denominator and cannot establish defect frequency or expected lifespan.
-
-## Unknowns and disagreements
-
-- A representative failure rate and expected life for current V6 production remain unknown.
-- Current internal-parts inventory, local technician availability, labor price, and freight responsibility vary by seller and location.
-- Reviewers use different coffees, warmup periods, thermostat timing, baskets, and electrical variants, so their temperature and taste observations are not interchangeable measurements.
-- An aftermarket PID can improve repeatability, but its safety, installation, warranty, and resale consequences depend on the kit and installer.
-- UK and European Silvia E energy behavior must not be transferred silently to a 120 V US purchase.
-
-## Asset provenance
-
-The local review image mirrors the existing Coffeedant featured asset at `https://coffeedant.com/wp-content/uploads/2025/11/rancilio-silvia-min.png`. It is not represented as a new Coffeedant photograph.
+Official sources establish the US controls, kit contents and refill steps. The independent tests by Wolinski and Christensen use different clocks and versions. The community discussion explains what the two intervals refer to. The actual temperature at the coffee, a controlled comparison of flush methods and typical repair rates remain unknown.

@@ -1,77 +1,17 @@
-# Nuova Simonelli Musica research ledger
+# Nuova Simonelli Musica Reservoir Standard research ledger
 
-## Identity lock
+US refresh, December 15, 2026. Retain `/espresso-machine/nuova-simonelli-musica/`, `CD-EM-000215`, published 2026-07-27. Source and section IDs, media and existing presentation stay in place. Preserve all applicable scores.
 
-- Canonical route: `/espresso-machine/nuova-simonelli-musica/`
-- Permanent ID: `CD-EM-000215`
-- Scored product: current US reservoir-only Musica, standard black-lining version, 110-125 V and NEMA 5-15.
-- Direct-connect/plumbed Musica and Lux/LED trim are excluded from the exact product score.
-- 220-240 V regional machines and older units with different boards, water history or service history are not silently treated as the same purchase.
-- This review does not imply that reservoir and direct-connect versions convert with a simple hose.
+Exact-page Search Console Web, worldwide, September 13 to December 12, 2026. The exact model, espresso machine and review searches call for a clear buying decision. The US offer names the black-trim pour-over, so compare that model with the timed Oscar II.
 
-## Claims ledger
+| Buyer question | Source checked December 15, 2026 unless dated separately | Version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| Which Musica is for sale? | [Amazon US](https://www.amazon.com/dp/B005NICZ66), [Nuova Simonelli Musica](https://nuovasimonelli.com/machine/musica/), [Simonelli USA Musica installation sheet](https://www.simonelliusa.com/PDFs/Musica/Musica-SpecSheet-All.pdf), [Seattle Coffee Gear’s standard reservoir model](https://www.seattlecoffeegear.com/products/nuova-simonelli-musica-standard-version-black-lining) | US black lining with tank | Amazon B005NICZ66 showed 16 in stock in Hampton at 07:48:56 UTC. Manufacturer 32 W × 40 D × 43 H cm, 20 kg. Electrical sheet 110 to 125 V, 1,200 W, 10 A, NEMA 5-15. | The US title describes the tank machine. Direct-connect and Lux are different order choices. Price comparisons use Seattle Coffee Gear. | Allow overhead tank space, confirm condition and choose plumbing before ordering. |
+| What does the double key remember? | [Simonelli USA Musica electrical diagram](https://www.simonelliusa.com/PDFs/Musica/Musica-Electrical-All.pdf#page=1), [Musica operating manual](https://www.simonelliusa.com/PDFs/Musica/Musica-Manual-All.pdf), [Musica brochure](https://www.simonelliusa.com/PDFs/Musica/Musica-Brochure-All.pdf) | Musica diagram, manual sections 6 and 7, brochure | Flow meter and two volumetric coffee stops. Hold continuous five seconds and save a dose under coffee. Standard 40 cc and 60 cc, hot water timed with zero as continuous, no coffee and hot water together. Pre-infusion about three seconds. | Volume inside a machine cannot predict exact beverage mass. A suggested 18 g and 36 g trial is an example. | Weigh the next two drinks and program the hot water separately. |
+| How big is the tank? | [Musica operating manual](https://www.simonelliusa.com/PDFs/Musica/Musica-Manual-All.pdf), [Musica brochure](https://www.simonelliusa.com/PDFs/Musica/Musica-Brochure-All.pdf), [Espresso Outlet on the two water options](https://espressooutlet.com/blogs/news/nuova-simonelli-musica-in-depth-review) | US manual PDF p. 9, brochure and retailer photos | Manual lists 2.3 L and brochure lists 3 L. Espresso Outlet shows rear hatch with cups nearby. Boiler is a separate 2 L copper vessel. | Exact tank included with a particular unit is unknown. | Assume smaller capacity until seller confirms the tank. |
+| How much attention does the wand take? | [Espresso Outlet on the two water options](https://espressooutlet.com/blogs/news/nuova-simonelli-musica-in-depth-review), [Arne Preuss at Coffeeness](https://www.coffeeness.de/en/nuova-simonelli-musica-review/), [Seattle Coffee Gear’s Crew Review](https://www.seattlecoffeegear.com/blogs/scg-blog/crew-review-nuova-simonelli-musica), [Gail demonstrates the Musica](https://www.youtube.com/watch?v=iOMgcvGHm1s) | Espresso Outlet, independent Coffeeness assessment and Seattle Coffee Gear crew | Lever travel, steam strength, angled handle, boiler gauge and simultaneous shot and steam. Reviews differ in the emphasis they give cooling flushes after idle. | The crew article and video share one demonstration. No independent Coffeedant timing, temperature or throughput measurements. | Practice the wand separately and compare the first and second cups under similar conditions. |
+| Will I see the same mass every time? | [Two Musica owners on shot weight](https://www.reddit.com/r/espresso/comments/16cgz9f/nuova_simonelli_musica_from_2020_for_560_would/) | Two community accounts in one used Musica discussion | One described a water-only rinse close to target and 36 g versus 42 g doubles. Another reported 36 g, 42 g and 29 g. | Self-selected anecdotes with uncontrolled variables, no diagnosis or estimated tolerance. | Ask to see repeat pours with actual coffee. |
+| What does the dealer cover? | [Seattle Coffee Gear’s standard reservoir model](https://www.seattlecoffeegear.com/products/nuova-simonelli-musica-standard-version-black-lining), [Simonelli USA Musica options and warranty](https://www.simonelliusa.com/musica?quantity=1), [Musica parts book](https://www.simonelliusa.com/PDFs/Musica/Musica-PartsBook-Current.pdf) | Simonelli USA warranty language and parts record | The US product page describes two years and water requirements. Seattle Coffee Gear lists one year. Parts records require configuration and year. | Individual regional coverage and used transferability unknown. | Confirm written coverage and water treatment before purchase. |
+| Is the price difference justified? | [Seattle Coffee Gear’s standard reservoir model](https://www.seattlecoffeegear.com/products/nuova-simonelli-musica-standard-version-black-lining), [Simonelli USA Oscar II](https://www.simonelliusa.com/Oscar-II), [US Silvia Pro X specifications](https://www.ranciliogroupna.com/wp-content/uploads/2024/09/SPEC-HL_SPX.pdf), [Rancilio North America Silvia Pro X](https://www.ranciliogroupna.com/equipment/rancilio-silvia-pro-x/), [Lelit Elizabeth PL92T](https://www.lelit.com/product/elizabeth-pl92t/), [Oscar II manufacturer brochure](https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-Brochure-All.pdf), [Lelit MaraX PL62X](https://www.lelit.com/product/marax-pl62x/) | US prices and manufacturer comparisons | Seattle Coffee Gear table $2,950 reservoir, $3,150 plumbed and $1,995 Oscar II. Timed Oscar versus volume-based Musica creates a $955 comparison. Rancilio North America $2,195 SPX. Elizabeth timed dual boiler and MaraX narrower case. | Dated price snapshots exclude tax and freight. No automatic equivalence among dealer plans. | Pay for the two extra controls only if they solve an everyday need. |
 
-- Current Nuova Simonelli family page and US records: 2 L copper heat-exchanger boiler, thermoregulated group, electronic pre-infusion, simultaneous brewing and steaming, programmable volumetric doses and 58 mm portafilter.
-- Current US installation record: 110-125 V, 1,200 W, 10 A and NEMA 5-15, with an approximately 13 × 17 × 16-inch countertop envelope.
-- Current manufacturer dimensions: 32 × 43 × 40 cm, about 20 kg, stainless steel plus ABS.
-- Exact controls: programmed single and double doses, continuous/manual brewing, dedicated hot water, boiler gauge and adjustable lighting.
-- No user-facing brew-temperature PID, integrated shot timer, grinder, scale or app is documented for this exact machine.
-- Current exact-version price: $2,950 at Seattle Coffee Gear on September 24, 2026, available to add to cart with a vendor-shipping notice.
-- Independent exact-model evaluations consistently identify steam power and simultaneous milk workflow as the principal advantage. Coffeedant did not reproduce those observations.
-
-## Conflicts and limits
-
-- Reservoir capacity conflicts across official records. The official brochure says 3.0 L while the US manual states 2.3 L. The review discloses both and asks the buyer to confirm the delivered tank.
-- Musica is sold in reservoir and direct-connect configurations and in standard Black and Lux/LED trims. A generic Musica listing does not prove the exact scored configuration.
-- Current Pro Coffee Gear pricing supports market context but does not clearly lock the displayed unit to the same reservoir-only configuration.
-- A boiler-pressure gauge does not report water temperature at the puck.
-- Volumetric stopping repeats measured water movement, not beverage mass after puck absorption.
-- Manufacturer parts documentation supports exact part identification and qualified service planning. It does not prove a failure rate, repair cost or component lifespan.
-
-## Price and availability check
-
-- Seattle Coffee Gear: exact reservoir-only standard black-lining version displayed at $2,950, available to add to cart, with vendor-shipping notice and a one-year manufacturer warranty on September 24, 2026.
-- Pro Coffee Gear: Musica displayed at $2,950 with in-stock language on September 24, 2026. Exact water configuration must be confirmed before comparison.
-- Price, stock, shipping, warranty plan, trim and water configuration can change. Neither listing is treated as a permanent MSRP promise.
-
-## Independent and community evidence
-
-- Espresso Outlet exact-model hands-on review: configuration choice, heat-exchanger routine, volumetric controls, steam lever, space and maintenance context.
-- Coffeeness exact-model review: attributed observations about design, steaming, workflow and included accessories.
-- Seattle Coffee Gear Crew Review and companion video: controls, espresso and steam workflow under that reviewer's conditions.
-- A used 2020-machine discussion includes one former owner's positive milk and espresso experience plus a warning to check water history.
-- Current Nuova Simonelli community discussion frames the mature professional HX platform as powerful for milk but less prominent among home buyers seeking PID dual boilers.
-- These owner and community records are self-selected. They have no representative denominator and cannot establish durability or defect rates.
-
-## Media-rights note
-
-- Hero: Espresso Outlet exact-model product photograph, 3781 × 2525.
-- Inline 1: Nuova Simonelli current official three-quarter product image, 1268 × 800.
-- Inline 2: Espresso Outlet exact-model reservoir photograph, 4240 × 2832.
-- The manufacturer and retailer-review records are used for product identification and analysis with direct credit.
-- The images are not Coffeedant test photography. Coffeedant claims no ownership, license exclusivity or independent testing access.
-
-## Unknown evidence
-
-- No representative Musica failure rate, pump-life, boiler-life, repair-incidence or average-lifespan dataset was located.
-- No controlled Coffeedant brew-temperature, steam-rate, warm-up, noise, taste or recovery measurement was performed.
-- Exact delivered accessories, reservoir capacity, board generation, service coverage and warranty handling may vary by seller, age and region.
-- Current listing status does not prove continuous stock or fresh production.
-- Used-machine condition cannot be inferred from model name, exterior appearance or a low asking price.
-
-## Sources checked September 24, 2026
-
-1. Nuova Simonelli current global Musica page: https://nuovasimonelli.com/machine/musica/
-2. Nuova Distribution USA document archive: https://www.simonelliusa.com/all-equipment-documents-archive
-3. Nuova Simonelli Musica US manual: https://www.simonelliusa.com/PDFs/Musica/Musica-Manual-All.pdf
-4. Nuova Simonelli Musica brochure: https://www.simonelliusa.com/PDFs/Musica/Musica-Brochure-All.pdf
-5. Nuova Distribution USA Musica specification sheet: https://www.simonelliusa.com/PDFs/Musica/Musica-SpecSheet-All.pdf
-6. Nuova Simonelli Musica current parts book: https://www.simonelliusa.com/PDFs/Musica/Musica-PartsBook-Current.pdf
-7. Seattle Coffee Gear current reservoir listing: https://www.seattlecoffeegear.com/products/nuova-simonelli-musica-standard-version-black-lining
-8. Espresso Outlet Musica review: https://espressooutlet.com/blogs/news/nuova-simonelli-musica-in-depth-review
-9. Coffeeness Musica review: https://www.coffeeness.de/en/nuova-simonelli-musica-review/
-10. Seattle Coffee Gear Crew Review: https://www.seattlecoffeegear.com/blogs/scg-blog/crew-review-nuova-simonelli-musica
-11. Seattle Coffee Gear Musica Crew Review video: https://www.youtube.com/watch?v=iOMgcvGHm1s
-12. Musica used-machine owner discussion: https://www.reddit.com/r/espresso/comments/16cgz9f/nuova_simonelli_musica_from_2020_for_560_would/
-13. Current Nuova Simonelli community discussion: https://www.reddit.com/r/espresso/comments/1q25r8s/nuova_simonelli_is_not_discussed_a_lot_or_what/
-14. Pro Coffee Gear current market page: https://procoffeegear.com/collections/nuova-simonelli
+The official coffee and hot water programs answer different questions. Independent observations and community anecdotes stay distinct. Cup accuracy under a controlled protocol remains unknown.
