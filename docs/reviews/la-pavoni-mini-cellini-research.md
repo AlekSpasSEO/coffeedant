@@ -1,65 +1,32 @@
-# La Pavoni Mini Cellini research ledger
+# La Pavoni Mini Cellini Review – The LELIT Mara X Is 15 mm Narrower
 
-- Route: `/espresso-machine/la-pavoni-mini-cellini/`
-- Permanent product ID: `CD-EM-000198`
-- Exact reviewed identity: EU stainless `LPSMCS01EU`, 220-240 V, 50/60 Hz, 1400 W, Schuko plug
-- Research checked: September 24, 2026
-- Method: research-led. Coffeedant did not claim hands-on access, taste testing, instrumented temperature work, pressure measurement, noise testing or long-term ownership.
+December 15, 2026. CD-EM-000198. [Original review](https://coffeedant.com/espresso-machine/la-pavoni-mini-cellini/). Retain July 27 publication, EU LPSMCS01EU identity and score, 12 current sections, six rating anchors, historical source anchors, mini-cellini-owner-title, official images and dealer video.
 
-## Identity and generation boundary
+Exact URL worldwide Web notes, September 13 through December 12, 2026, in 12-leads.json include Mini Cellini review and LELIT Mara X comparison. The client is deciding how to fit a traditional machine and grinder on one worktop. At comparable local prices the Mini favors an espresso-first kitchen. A household preparing multiple milk drinks can get simultaneous steam in less width with a PL62X. Width difference computed from the official 240 and 225 mm specifications. Avoid claiming a net depth advantage without checking the fitted handles. The comparison refers to PL62X, excluding the newer MaraX3.
 
-The current official EU page and product sheet name stainless `LPSMCS01EU`. The exact sheet was generated September 15, 2026. Matte-black `LPSMCB01`, white `LPSMCW01`, US, UK and Australian electrical variants require separate checks. The newer Mini Cellini X `LPSMXS02EU`, Cellini Classic HX and Cellini Evoluzione products are not the reviewed machine.
+| Buyer question | Source and date checked | Exact version and market | Observation and conditions | Limitation | Buying consequence |
+|---|---|---|---|---|---|
+| What is the scored machine? | [La Pavoni’s Mini Cellini LPSMCS01EU](https://lapavoni.com/en/products/domestic-machines/mini-cellini), 2026-12-15 | EU silver LPSMCS01EU | La Pavoni lists the 0.8 L single boiler, E61 group, Schuko plug and €1,247 price on the EU model page. Checked December 15, 2026. | Catalog gauge label conflicts with the instructions and drawing. | Verify the exact suffix, especially when importing. |
+| Does it fit in a narrow space? | [La Pavoni’s factory sheet for LPSMCS01EU](https://pi-exchange.smeg.it/catalog/LPSMCS01EU/en-TT), 2026-12-15 | Official EU specification, pages 1–2 | The case measures 240 mm across, 420 mm deep and 370 mm high. The net weight is 18 kg. | No measurement from rear wall to fitted handle. | Check the feet and handle at the intended position. |
+| What does the dial show? | [La Pavoni’s operating manual](https://www.lapavoni.com/media/usermanual/110#page=23), 2026-12-15 | LPSMCS01, LPSMCB01 and LPSMCW01, English pp. 23–27 of PDF | Item 6 identifies the pump gauge. Sections 5.2 to 5.5 cover dose, pressure, steaming and the return to brewing. Section 6 covers the wand, blind filter and tank. | Guidance for grind and pressure, no instrument at the puck. | Use the dial in combination with the speed of the pour. |
+| Does the manufacturer confirm the pump gauge? | [La Pavoni’s Mini Cellini parts diagram](https://www.lapavoni.com/media/spareparts/110#page=5), 2026-12-15 | Factory component drawings, pp. 4–8 | Page 5 specifies a 0–16 bar pump gauge. The drawings also distinguish 120 V heater, pump and lead variants. | Drawings cannot identify the individual unit shipping. | Use the full serial and rating plate for parts. |
+| How did it perform with milk? | [Olivia Wolfe’s Livingetc evaluation](https://www.livingetc.com/reviews/la-pavoni-mini-cellini-espresso-machine-review), 2026-12-15 | Black regional review unit, January 2026 | January 2026. Wolfe used a Kube Mill and a black Mini Cellini in a shop for about eight shots and milk work. | Short session with no timed return from steaming. | Do a complete mixed drink demonstration. |
+| Is there a dependable heat-up time? | [Coffeeness on E61 warm-up](https://www.coffeeness.de/en/la-pavoni-mini-cellini-review/), 2026-12-15 | Mini Cellini preview | The author describes the time the heavy group needs to heat and identifies the article as a preview written before testing. | No measurements. | Time the first satisfactory espresso from cold. |
+| Which is narrower? | [LELIT’s MaraX PL62X](https://www.lelit.com/product/marax-pl62x/), 2026-12-15 | PL62X, original Mara X family | LELIT lists 225 mm width, 520 mm depth and a 1.8 L heat exchanger with coffee and steam modes. | Measurement endpoints for depth unspecified. | The Mini is 15 mm wider. |
+| When does steam become available? | [Alternative Brewing’s Mini Cellini demonstration](https://www.youtube.com/watch?v=XH5sQfqhdIU), 2026-12-15 | Australian dealer, August 2025 | The retailer explains the switch from brewing to steam on the single boiler. | No equivalent EU timing protocol. | Cup order matters after frothing. |
+| When is the wait acceptable? | [Epegos on choosing a Mini Cellini in Germany](https://www.reddit.com/r/espresso/comments/1qs5erw/la_pavoni_mini_cellini/), 2026-12-15 | Community account from Germany | A solo owner using a Eureka Mignon Zero 55s describes a one- or two-coffee day. | Early experience without a controlled timing. | Weigh the number of drinkers. |
+| What was confusing at home? | [CorrectAd5817 on thin espresso from a new Mini](https://www.reddit.com/r/LaPavoniLovers/comments/1sb864v/tips_on_using_mini_cellini/), 2026-12-15 | Community discussion, April 2026 | A new Mini owner reported thin espresso. Replies disagreed on the meaning of the gauge, which the manual resolves. | No established cause for the flavor. | Use the maker’s pump gauge guidance. |
+| What is the US variant? | [European Gift & Houseware’s silver Mini Cellini](https://europeangift.com/products/mini-cellini-stainless-steel), 2026-12-15 | US silver retail listing | The supplier names LPSMCS01US and a pump gauge. Its combination of 110 V, 50 Hz and Schuko plug calls for confirmation. | The electrical fields conflict. | Request the actual plate and plug before ordering. |
+| Can a dealer verify North American voltage? | [The Kitchen Barista’s North American listing](https://thekitchenbarista.com/products/la-pavoni-mini-cellini-espresso-machine-stainless-steel), 2026-12-15 | North American stainless listing | A North American seller quotes 110/120 V for the stainless version. | The Amazon unit’s electrical plate is unverified. | Treat the listing as a reason to check the exact unit. |
+| Is the suffix proof of voltage? | [Germain Larivière’s LPSMCS01US listing](https://germainlariviere.com/en/products/la-pavoni-mini-cellini-semi-professionnelle-machine-espresso-lpsmcs01us), 2026-12-15 | Canadian dealer listing | The US suffix appears beside a 220–240 V rating, inconsistent with another North American listing. | An apparent catalog inconsistency does not establish the physical rating. | Confirm the frequency and warranty too. |
+| What does the X change? | [La Pavoni’s Mini Cellini X](https://www.lapavoni.com/en/products/domestic-machines/mini-cellini-x), 2026-12-15 | Mini Cellini X | La Pavoni specifies a heat exchanger on the X. The original Mini uses one boiler that changes temperature for steam. | Separate design and model code. | Avoid applying this timing advice to the X. |
+| Can I compare quoted depths? | [Édika’s MaraX dimensions](https://www.edika.com/en/products/machine-espresso-manuelle-marax-lelit), 2026-12-15 | Canadian PL62X listing | The Canadian dealer reports 410 mm depth, while LELIT publishes 520 mm. | No common reference point confirmed. | Request installed and operating measurements. |
+| Does the alternative overlap tasks? | [Home Barista Corner’s MaraX V2 demonstration](https://www.youtube.com/watch?v=Xt-BGeso6qw), 2026-12-15 | White PL62X V2, April 2023 | The creator describes simultaneous espresso and steam on a white PL62X V2 in brew priority mode. | One workflow, no comparative recovery measurements. | Check the mode on the unit you see. |
+| What if temperature matters more than milk? | [ECM’s Classika PID](https://www.ecm.de/en/products/classika-pid/), 2026-12-15 | Current Classika PID | The 250 mm Classika has a single boiler, adjustable temperature and a shot timer. Confirm separately whether a dealer includes a flow kit. | The standard specification does not establish a fitted flow valve. | Check the exact package. |
+| Can I go narrower with adjustable heat? | [Profitec’s current GO](https://www.profitec-espresso.com/en/products/go), 2026-12-15 | Updated two-button GO | The newer GO has a 210 mm body, OLED display, PID and timed brewing buttons. | Earlier GO versions have different controls. | Look for the two buttons. |
+| What if I have enough room for two boilers? | [LELIT’s Elizabeth PL92T](https://www.lelit.com/product/elizabeth-pl92t/), 2026-12-15 | Original PL92T | Two boilers let the 320 mm Elizabeth steam while espresso is pouring. | Exclude the Elizabeth3. | Consider the wider machine for regular milk service. |
+| Which US offer was checked? | [Amazon US B0D5JTCGVK](https://www.amazon.com/dp/B0D5JTCGVK), 2026-12-15 | Silver LPSMCS01US candidate | Retail model fields matched the specialist code. The selected US ASIN at San Jose 95141 showed one left and a cart at 07:51 UTC. | The storefront title alone says Mini Cellini Silver. Plate, voltage, plug, condition and local warranty remain unverified. | Separate US link with explicit check before purchase. Keep EU offer and SKU unchanged. |
 
-## Exact official facts adopted
+La Pavoni’s official English manual item 6, pressure advice in section 5.3 and the factory drawing outweigh the generic specification’s boiler gauge field. The pump gauge reading does not establish puck pressure. Correct the hero description and independent gallery caption and alt at integration. The [brand’s service directory](https://www.lapavoni.com/en/service-centers) names European Gift & Houseware, but its conflicting electrical fields require confirmation. A dealer’s 430 mm US depth must remain separate from the European 420 mm figure.
 
-- Stainless 0.8 L single boiler without heat exchanger.
-- Chromed-brass E61 group and 58 mm internal filter-holder diameter.
-- Vibration pump with a 15-bar component rating. This is not presented as pressure at a coffee puck.
-- 2.9 L removable tank, tank-empty alarm and no direct water connection.
-- One boiler manometer, temperature light and passive cup warmer.
-- Cool-touch stainless wand with steam and hot-water functions.
-- 240 × 420 × 370 mm, 18 kg net and 1.8 m cord.
-- Double-spout holder, single, double and blind filters, ABS tamper, scoop and brush.
-- `LPAFLOWM01` is a compatible optional flow-profile kit, not included factory equipment.
-
-## Price and regional boundary
-
-La Pavoni listed EU LPSMCS01EU at €1,247 on September 24, 2026. Livingetc discussed a black UK machine at roughly £1,000. Alternative Brewing describes an Australian electrical configuration. The page dates each figure and does not transfer plug, voltage, warranty, price or availability across markets.
-
-## Performance boundary
-
-Livingetc reports an in-store session with roughly eight shots on a black regional variant, consistent crema, capable steam and a separate grinder. It did not publish instrumented temperature, puck pressure, shot-yield, warm-up, sound, recovery or pitcher-time data. Coffeeness explicitly calls its article an initial review and says the machine had not yet been tested, so it is treated as a secondary preview only.
-
-The E61 group carries substantial thermal mass even though the boiler is small. La Pavoni calls the machine quick to heat but publishes no full-group readiness time. The roughly 25-minute figure in secondary guidance is retained as non-factory workflow context, not a controlled result.
-
-## Unknowns retained
-
-- Exact pressure at a prepared coffee puck is unknown; 15 bar is the pump rating and the stock gauge measures boiler pressure.
-- Full E61 heat-soak time, brew-temperature range, steam recovery, pitcher time, sound and energy use are unknown.
-- Representative service life and failure rates are unknown; materials and a parts drawing cannot prove longevity.
-- Local parts stock, labour coverage and warranty terms remain region- and dealer-dependent.
-
-## Community evidence boundary
-
-Selected Reddit discussions show buyer confusion about the E61 lever, PID, single-boiler workflow and boiler versus group pressure. They mix finishes, markets and nearby models. Their useful signal is the decision friction, not a reliability rate, measured performance claim or universal recipe.
-
-## Media record
-
-All three editorial images come from the exact official `LPSMCS01EU` gallery and were visually inspected at 1300 × 1300 pixels. The hero is a full three-quarter machine view. Inline image one is a front view showing controls, group and gauge. Inline image two is a rear view showing cabinet depth and top-access needs. They are credited as manufacturer media and are not Coffeedant test photographs.
-
-## Annotated source set
-
-1. La Pavoni exact Mini Cellini page: current EU identity, live price, materials, architecture and package.
-2. La Pavoni `LPSMCS01EU` sheet: dated exact specifications and compatible accessories.
-3. La Pavoni Mini Cellini manual record: setup, brewing, steam, cleaning and safety.
-4. La Pavoni spare-parts drawing: model-family service identification.
-5. Livingetc review: short independent in-store evaluation of a black regional variant.
-6. Coffeeness initial review: explicitly untested secondary preview and comparison context.
-7. Coffee Italia range guide: commercial comparison separating Mini and Classic boiler architecture.
-8. Alternative Brewing video: retailer-produced exact-model demonstration published August 9, 2025.
-9. Reddit Mini Cellini versus Profitec Go thread: self-selected PID, E61 and lever questions.
-10. Reddit Mini Cellini gauge thread: self-selected modification question illustrating stock gauge limits.
-
-## Editorial conclusion
-
-The Mini Cellini is best understood as a compact 58 mm E61 single boiler. Its case is traditional group hardware, a narrow steel body, a large removable tank and current exact documentation. Its trade-offs are E61 heat-soak time, brew-to-steam switching, analog temperature management, sparse feedback and the added cost of grinder, scale, proper tamper, water treatment and specialist service.
+Olivia Wolfe’s independent evaluation describes a short store trial with a separate grinder. The Coffeeness article describes a planned test. The Australian retailer demonstration and owner community accounts supply context without a controlled clock. Cold-start temperature, return time after frothing, actual US plug and delivered warranty remain unknown. The 16 g to 32 g suggestion is a tasting example. It does not convert the maker’s milliliter guidance or report a Coffeedant extraction. Deployment, live verification, inspection and indexing outcomes belong in the batch log.

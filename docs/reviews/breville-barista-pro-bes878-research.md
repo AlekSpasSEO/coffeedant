@@ -1,43 +1,26 @@
-# Breville Barista Pro BES878 research ledger
+# Breville Barista Pro Review – When Does the Shot Clock Start?
 
-Checked September 15, 2026. Target: current US Breville Barista Pro BES878, product CD-EM-000048, canonical route `/espresso-machine/breville-barista-pro-bes878/`. Research-led assessment only. Article narrative count: approximately 4,007 words, excluding separate rating deep dives and interface metadata.
+CD-EM-000048. Worldwide Search Console Web, September 13 to December 12, 2026, exact URL. The main Barista Pro term had 416 impressions. The clock question is an editorial way to explain what the Pro offers over the Express. Keep the integrated grinder, milk transition, temperature, manual care, video and owner trade-offs. Replace the old short link with the available US finish. All performance judgments remain research-led.
 
-## Identity, price and official record
+| Buyer question | Source and date checked | Version and market | Evidence | Limitation | Consequence |
+|---|---|---|---|---|---|
+| Does the latest machine use Baratza burrs? | [Breville US • Barista Pro BES878](https://www.breville.com/en-us/product/bes878), 2026-12-15 | BES878 US | The US listing specifies Baratza, hardened steel conical burrs and 30 external steps. | Used examples may predate the grinder change. | Ask which unit a seller photographed. |
+| When does the shot timer start? | [Breville • 2026 US and Canadian manual, pages 13–16](https://assets.breville.com/BES878/BES878_USCM_IB_Q26_LR.pdf#page=16), 2026-12-15 | North American Q26 edition | Pages 13 to 16 separate dosing time, pre-infusion and programmed water volume. Page 16 puts the clock at pre-infusion. | The guide gives approximate volumes. Crema changes the cup reading. | Use the same timing convention and weigh the yield. |
+| Where can a second owner start? | [Breville • Pro support](https://www.breville.com/en-us/producthub/bes878), 2026-12-15 | US support | Product-specific instructions. | Availability changes over time. | Match the model before a cleaning cycle. |
+| Who handles a repair? | [Breville • warranty and service](https://www.breville.com/en-us/support/warranty), 2026-12-15 | US sales | Coverage depends on the terms for the purchase. | No individual seller warranty verified. | Keep the invoice and return terms. |
+| Can I find another basket? | [Breville • BES878 parts](https://www.breville.com/en-us/shop/espresso/parts/bes878), 2026-12-15 | BES878 US | Accessories have their own product references. | No promise of internal assembly availability. | Check the exact part before budgeting. |
+| How does it compare as an all-in-one? | [Coffeeness • Barista Pro review](https://www.coffeeness.de/en/breville-barista-pro-review/), 2026-12-15 | Breville review sample | Independent discussion of an integrated setup. | No measurement from this source transferred to the current grinder. | Use for context. |
+| Where is the speed useful? | [Lifestyle Lab • Barista Pro test](https://lifestylelab.ca/breville-barista-pro-review/), 2026-12-15 | Earlier Pro | The review identifies the transition from coffee to steam as the important gain. | Earlier hardware, no comparable current timed trial. | Milk drinkers have the stronger case. |
+| Can a shopper see the controls? | [Seattle Coffee Gear • Barista Pro review](https://www.seattlecoffeegear.com/blogs/scg-blog/barista-pro-review), 2026-12-15 | Early Pro | Retailer overview of the all-in-one machine. | The dealer also sells machines. | Check the interface alongside current instructions. |
+| Why is the first cup different? | [Home Explained • long-term review](https://homeexplained.com/breville-barista-pro-review/), 2026-12-15 | Earlier review machine | The cup tray and group stayed cool at idle. The author used water to preheat and reported up to 0.5 g retained. | One machine with no matched test of current burrs. | Warm the handle and weigh grounds after a change. |
+| Is the Express enough? | [Breville • Barista Express BES870](https://www.breville.com/en-us/product/bes870), 2026-12-15 | US BES870 | Manual milk, Thermocoil and 16 settings. | No simultaneous test. | An existing Express can be paired with a timer. |
+| Who is content with one machine? | [r/espresso • why people keep the Pro](https://www.reddit.com/r/espresso/comments/18k67n2/why_is_the_breville_barista_pro_never_recommended/), 2026-12-15 | Owners, 2023 discussion | Daily use and upgrade views differ. | Versions and skill levels vary. | Consider how often the household changes beans. |
+| Is a timed grind always the same weight? | [r/BrevilleCoffee • a year with the Pro](https://www.reddit.com/r/BrevilleCoffee/comments/1g929hu/what_ive_learned_one_year_owner_of_barista_pros/), 2026-12-15 | Modified owner setup | The owner reported variation and a habit of preheating. | An individual account with modifications. | Weigh several doses before changing the grinder settings. |
+| Which model helps with tamping? | [Breville • Express Impress BES876](https://www.breville.com/en-us/product/bes876), 2026-12-15 | US Impress | The lever assists with tamping, and the dose system can adjust. | Different grinder. | Choose it for preparation help. |
+| Can someone skip manual steaming? | [Breville • Touch BES880](https://www.breville.com/en-us/product/bes880), 2026-12-15 | US Touch | Automatic milk and drink menu. | The drinker still moves the handle. | Compare it when sharing the machine. |
+| How do the two controls look in motion? | [Lifestyle Lab • Express and Pro on video](https://www.youtube.com/watch?v=IOSwiiXXZUA), 2026-12-15 | Earlier machines | The video shows interfaces and wand handling. | Same outlet as the earlier review. | Use for ergonomics only. |
+| Could I start with separate equipment? | [Breville • Bambino Plus BES500](https://www.breville.com/en-us/product/bes500), 2026-12-15 | US BES500 | An independent grinder can serve this small machine. | Total cost depends on the grinder. | Choose it for frequent bean changes. |
+| Can coffee and steam overlap? | [Breville • Dual Boiler BES920](https://www.breville.com/en-us/product/bes920), 2026-12-15 | US BES920 | Separate boilers allow the two tasks to overlap. | Requires a grinder. | Compare for a queue of milk drinks. |
+| Which listing matches? | [Amazon US • brushed stainless steel BES878BSS](https://www.amazon.com/dp/B08133HX34), 2026-12-15 | US brushed stainless | The US listing identified the BES878BSS and showed an orderable offer plus a used alternative. | The former Black Truffle ASIN B08ZCNP8YR showed no buyable offer during the check. | Link the available finish and avoid a static price. |
 
-- [Breville US BES878 product page](https://www.breville.com/en-us/product/bes878): $849.95 with add-to-cart; current Baratza European Precision Burrs; 30 grinder settings; ThermoJet with a claimed three-second readiness point; LCD; 54 mm portafilter; manual steam wand; 2 L tank; 120 V, 60 Hz, 1680 W. Displayed dimensions are `16.1 x 13.8 x 13.1 in` under W x D x H and should be verified for a tight installation.
-- [Current BES878 USCM instruction book](https://assets.breville.com/BES878/BES878_USCM_IB_Q26_LR.pdf): current controls, adjustable shot temperature, custom pre-infusion, short group flow for temperature stabilization and portafilter warming, hot-water function, baskets and care.
-- [BES878 product hub](https://www.breville.com/en-us/producthub/bes878): official support and documentation entry point.
-- [North American warranty terms](https://www.breville.com/en-us/support/warranty): general regional route; exact offer eligibility and duration require confirmation.
-- [BES878 parts route](https://www.breville.com/en-us/shop/espresso/parts/bes878): official storefront route; comprehensive internal stock was not verified.
-
-Older Barista Pro reviews may document an earlier burr set or a different external setting count. The public article lets the 2026 US product page and manual control current identity, and does not silently apply the current grinder to every used BES878.
-
-## Independent evidence
-
-1. [Coffeeness Barista Pro review](https://www.coffeeness.de/en/breville-barista-pro-review/) for hands-on espresso, interface and milk observations.
-2. [Lifestyle Lab Barista Pro review](https://lifestylelab.ca/breville-barista-pro-review/) for direct use and lineup comparison.
-3. [Seattle Coffee Gear review](https://www.seattlecoffeegear.com/blogs/scg-blog/barista-pro-review) for an Express-versus-Pro retailer demonstration.
-4. [Home Explained long-term review](https://homeexplained.com/breville-barista-pro-review/) for extended ownership and maintenance context.
-5. [Coffee Kev Breville comparison](https://coffeekev.com/best-breville-espresso-machine/) for experienced family-level comparison, with UK Sage facts kept regional.
-
-Selected video: Lifestyle Lab, [Breville Barista Express vs Barista Pro](https://www.youtube.com/watch?v=IOSwiiXXZUA), published March 8, 2020. It demonstrates heater, display and steam-workflow differences but predates the current burr specification.
-
-## Owner-community pools
-
-- [r/espresso Barista Pro owner defense and trade-offs](https://www.reddit.com/r/espresso/comments/18k67n2/why_is_the_breville_barista_pro_never_recommended/)
-- [r/BrevilleCoffee one-year owner notes](https://www.reddit.com/r/BrevilleCoffee/comments/1g929hu/what_ive_learned_one_year_owner_of_barista_pros/)
-- [r/JamesHoffmann integrated Pro versus separate equipment](https://www.reddit.com/r/JamesHoffmann/comments/xbraby/breville_barista_pro_or_niche_flair/)
-- [r/espresso current Baratza-grinder discussion](https://www.reddit.com/r/espresso/comments/1r5gc1g/sage_barista_pro_builtin_baratza_grinder_worth/)
-
-The pools help identify satisfaction with speed and one-body convenience, plus frustration with grinder flexibility and repair concentration. They do not supply a denominator, controlled generation or US-only reliability record.
-
-## Editorial limits and rating record
-
-- Three-second readiness is a ThermoJet claim, not a fully heated portafilter, finished drink or zero-wait guarantee.
-- The current 30-setting Baratza-burr specification is not backdated to every used machine.
-- Brew and steam remain sequential despite faster transition.
-- Grinder dose is not gravimetric, and the LCD does not choose the correct grind or judge flavor.
-- Exact Amazon offer, used-machine burr revision, internal-parts inventory, local service time, dimensional fit and representative lifespan remain unknown.
-- Six editorial scores: Espresso 8.5, Milk 8.2, Workflow 9.2, Build 7.6, Features 8.8, Value 8.4.
-
-Media provenance: only Coffeedant's existing featured image was mirrored to `public/images/products/breville-barista-pro-bes878.png`. No third-party editorial image was added.
+Official evidence comes from Breville’s Q26 instructions and product sheet. Independent reviews describe the earlier Pro, and the community accounts cover individual machines. Retention on the exact current US grinder, the life of the pump and the seller’s repair terms remain unknown.

@@ -1,30 +1,22 @@
-# Gaggia Accademia Glass RI9781/01 research ledger
+# Gaggia Accademia Review – Will You Use the Steam Wand Once You Try the Carafe?
 
-## October 17, 2026 revision
+CD-EM-000164. Scored RI9781/01 Glass. Worldwide Web exact URL, September 13 through December 12, 2026. Accademia, review and Reddit searches support using attributable reports alongside a hands-on test. A household sharing the machine should try the automatic carafe first and decide if the wand earns its counter space. Keep the 2022 demonstration, distinguish steel and glass and retire the stale price.
 
-Revised recipe, milk, workflow and feature copy explains physical grinder/outlet settings shared behind profiles, coffee-first tuning, the carafe-versus-wand decision and rinse handling. Three pro tips add a base-recipe habit, a two-milk-route demonstration and bounded rinse-cup guidance. Automatic alternatives replace an irrelevant lever recommendation. The European 230 V RI9781/01 identity and scores remain. Owner reports from another regional suffix do not establish exact feature parity. Milk temperature, rinse volume, throughput and defect incidence remain unknown. Official, independent and community provenance is in [the batch ledger](priority-review-upgrades-2026-10-17.md).
+| Buyer question | Source and date checked | Version and market | Evidence | Limitation | Consequence |
+|---|---|---|---|---|---|
+| Which Accademia is scored? | [Gaggia • Accademia Glass RI9781/01](https://www.gaggia.com/product-search/ri9781-01-accademia-glass/), 2026-12-15 | Glass RI9781/01 | Official support identifies the Glass variant. | No seller condition established. | Ask for a model plate photograph. |
+| Which drinks can I double? | [Gaggia • Glass and Steel technical sheet](https://accademia.gaggia.com/app/uploads/2023/04/tech-ACCADEMIA-RANGE-2023.pdf), 2026-12-15 | RI9781 and RI9782, 2023 range | Two servings apply to coffee drinks except Americano. Four foam levels, four profiles, 1.6 L reservoir and 0.6 L milk carafe. | Two electrical ratings, confirm the individual unit. | Make cappuccinos in sequence. |
+| Where should a UK buyer start? | [Gaggia Direct • UK Accademia](https://www.gaggiadirect.com/accademia1.html), 2026-12-15 | UK | Original regional shopping reference for Glass. | No live regional price promise. | Check invoice, plug and service. |
+| How would a short espresso taste? | [Arne Preuss at Coffeeness • Accademia test](https://www.coffeeness.de/en/gaggia-accademia-review/), 2026-12-15 | Test unit listed as 1003380 | The test used 40 ml espresso and 120 ml coffee. Preuss praised the automatic frother. | Different coffee and market. No equivalent test on RI9781/01. | Taste a short serving before adding milk. |
+| Where are the two milk controls? | [Whole Latte Love • Accademia demonstration](https://www.youtube.com/watch?v=jMgkpqBgrKU), 2026-12-15 | 2022 retailer machine | Demonstration of current controls. | Retailer interest. No independent thermal trial. | Use it to see where the pitcher goes. |
+| What does the quick rinse leave to do? | [Gaggia • cleaning and maintenance, page 32](https://www.gaggia.com/app/uploads/2023/07/4219-465-09642-NEW-ACCADEMIA-230V-EN-Rev-00-1.pdf#page=32), 2026-12-15 | 230 V English manual chart | The chart lists weekly disassembly of the milk carafe and a weekly brew group rinse. The internal tray has a separate prompt. | Follow supplied regional directions. | Try removing the tray and milk parts before you buy. |
+| Can I tune the pour? | [Gaggia North America • Accademia](https://www.gaggia-na.com/collections/steam-wand/products/gaggia-accademia-2022), 2026-12-15 | North American model family | The dial can change flow during extraction. | It is a physical control shared between profiles. | Note its position before changing it. |
+| Is the wand easy to pick up? | [r/superautomatic • learning the wand](https://www.reddit.com/r/superautomatic/comments/1c08ptt), 2026-12-15 | 2022 generation, owner report | One person needed help with milk technique. | Milk and jug vary. | Try the wand yourself. |
+| Are profiles enough to justify the Accademia? | [Gaggia • Cadorna Prestige](https://www.gaggia-na.com/products/gaggia-cadorna-prestige), 2026-12-15 | Current US catalog | Cadorna Prestige also offers four profiles and a carafe. | Regional menus vary. | Compare the two without paying for an unused wand. |
+| What if I only want a wand? | [Gaggia • Cadorna Barista Plus](https://www.gaggia-na.com/products/gaggia-cadorna-barista-plus), 2026-12-15 | US Cadorna Barista Plus | Four profiles and a steam wand. | No integrated automatic milk carafe. | Compare the wand-only model. |
+| What if we order the same thing? | [Gaggia • Magenta Prestige](https://www.gaggia-na.com/products/gaggia-magenta-prestige), 2026-12-15 | Current US Magenta Prestige | Removable milk and automatic drinks. | Earlier menus can differ. | Check the actual menu. |
+| Does everyone use both systems? | [r/superautomatic • Accademia first impressions and follow-up](https://www.reddit.com/r/superautomatic/comments/18ejkco), 2026-12-15 | Owner account, unknown suffix | One home stayed with the carafe. Others described emptying the inner tray separately. | Self-selected accounts. No general rate. | Compare with a carafe-only machine first. |
+| Can I avoid an integrated carafe? | [Gaggia • Cadorna Milk](https://www.gaggia-na.com/products/gaggia-cadorna-milk), 2026-12-15 | US Cadorna Milk | Capp-in-Cup for milk. | Separate cleaning routine. | Check how the tube detaches. |
+| Can I buy the same finish in the US? | [Amazon US • Accademia Steel RI9782/46](https://www.amazon.com/dp/B0CCW52LPP), 2026-12-15 | US RI9782/46 | The listing advertised steel and a delivery window with an active shopping button. | Cannot substitute for the reviewed 230 V Glass or establish identical support. | Label as a separate US option outside the reviewed SKU and structured offers. |
 
-- Canonical route: `/espresso-machine/gaggia-accademia-ri9781-01/`
-- Product ID: `CD-EM-000164`
-- Evidence lock: 2026-09-23
-- Assessment type: research-led; Coffeedant did not physically test the machine
-
-## Official evidence
-
-Gaggia's exact record identifies RI9781/01 as Accademia Glass. Official platform and technical material documents up to 19 drinks, four profiles, 5-inch touch display, rotary and backlit controls, ceramic grinder with eight levels, 1.6 L water, 0.6 L milk, 350 g beans, automatic carafe, professional wand, 28.2 by 38.5 by 42.8 cm dimensions, 13.8 kg weight and European 230V, 1900W electrical data.
-
-## Independent evidence
-
-Coffeeness and Whole Latte Love provide interface, beverage, milk and cleaning context. Gaggia Direct's exact RI9781/01 record showed a £1,699 sale price against £1,799 list and five-year parts-warranty language on September 23, 2026. Regional specifications remain anchored to the exact official documents.
-
-## Community evidence
-
-The cited r/superautomatic searches identify recurring questions about rinse water, tray emptying, milk temperature, profiles and service. Posts can concern RI9781/46 or stainless models and cannot establish incidence for RI9781/01.
-
-## Unknown or unresolved
-
-Measured brew temperature, grinder distribution, milk temperature, sound, energy use, long-term reliability, repair frequency and regional service outcomes remain unknown. Coffeedant did not test, taste, measure or disassemble the machine.
-
-## Editorial decisions
-
-The route is fixed to Glass RI9781/01 and its 230V European evidence. The article does not transfer North American voltage, price or warranty, scores milk highly for two documented paths, and keeps cleaning and proprietary service costs visible.
+Community evidence comes from the two linked owner discussions. Their precise model suffixes are unknown. The official technical sheet establishes the drink and profile limits. The independent tasting covers a separate review unit.
