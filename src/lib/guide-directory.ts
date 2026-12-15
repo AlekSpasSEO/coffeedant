@@ -117,6 +117,11 @@ const comparisons: DirectoryGuide[] = [
     topics: [espresso], keywords: 'bean to cup hoppers caffeine',
   },
   {
+    path: '/espresso-machine/best-superautomatic-espresso-machines-with-removable-brew-groups/', title: 'Superautomatic machines with removable brew groups',
+    description: 'Compare exact US Rivelia and Philips 5500 maintenance, removable-group access and milk-carafe care.',
+    topics: [espresso], keywords: 'cleaning removable brew group infuser lattego maintenance',
+  },
+  {
     path: '/espresso-machine/best-espresso-machines-for-americanos/', title: 'Espresso machines for Americanos',
     description: 'Compare three ways to add hot water to a shot, from a programmed drink to dispensing the water yourself.',
     topics: [espresso], keywords: 'long black hot water spout',
