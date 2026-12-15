@@ -1,27 +1,24 @@
-# Gaggia Cadorna Milk research ledger
+# Gaggia Cadorna Milk review research
 
-- Canonical route: `/espresso-machine/gaggia-cadorna-milk/`
-- Permanent product ID: `CD-EM-000170`
-- Research checked: September 23, 2026
-- Method: research-led; Coffeedant did not physically test this machine
+[Canonical review](https://coffeedant.com/espresso-machine/gaggia-cadorna-milk/) · CD-EM-000170 · First published 2026-07-27 · Refresh and source check 2026-12-15
 
-## Identity and region
+## Gaggia Cadorna Milk Review – Do You Need the Prestige Carafe for Cappuccino?
 
-This review covers the current North American Cadorna Milk with Capp-in-Cup milk system, four profiles, ten beverages and 110–120 V, 1400 W specification. It is not the manual-wand Barista Plus or integrated-carafe Prestige.
+Search Console exact URL, worldwide Web, September 13–December 12, 2026, showed Cadorna Milk terms and questions around the Prestige carafe and Style. The old shorthand about avoiding a carafe obscured the supplied freestanding container. Compare what goes on the counter, what the machine pours on its own and which parts need cleaning afterward. The Milk already prepares a cappuccino. The stronger reasons to pay more are a docked jug and particular additional drinks.
 
-## Current market evidence
+The retained [Amazon US listing B089DNV5HK](https://www.amazon.com/dp/B089DNV5HK) identifies RI9603/47 and showed stock for Yonkers 10701 on December 15. The listing title mentions 60.8 fl oz. Both North American and international Gaggia specifications give the water tank as 1.5 L, about 50.7 US fl oz. Follow the two Gaggia specifications. The milk container is separate. Availability depends on date and delivery area.
 
-Gaggia North America listed it at $849 on the check date. The dated price is a US direct reference, not a worldwide availability promise.
+| Buyer question | Source and date | Version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| What is included? | Official [Gaggia North America](https://www.gaggia-na.com/products/gaggia-cadorna-milk) and [international product specifications](https://www.gaggia.com/automatic-machines/cadorna-milk/), checked December 15 | US RI9603/47 and international Cadorna Milk | Freestanding 0.5 L jug, hose and Capp-in-Cup frother. Width 10.2 in, height 15 in and depth 17.3 in. The US ten-choice menu includes cappuccino, latte macchiato, café au lait and separate milk foam. | The international over-ice reference may describe other menus. Width excludes the external jug. | Leave room beside the machine. Check the US recipe list before assuming a named flat white is available. |
+| What happens before the first cappuccino? | Official [US manual library](https://www.gaggia-na.com/pages/gaggia-cadorna-milk-manuals), [Gaggia US and Canada 120 V instructions](https://img.kavosdraugas.lt/edb4d854-e4b7-4029-b778-f8a788a41e80/original/4219-450-08051-manual-gag-cad-milk-en-fr-120us-rev-01compressedpdf.pdf), 4219-450-08051 Rev 01, p. 20, and [additional diagrams](https://manuals.plus/m/8a840657d7c307ea5c353a3898f3a995f91bb6f511a9ca43e62e0b158d36e882_optim.pdf) | RI9603 Capp-in-Cup, manufacturer instructions hosted by third parties | Keep the fill between the marks and tube near the bottom. Gaggia recommends cold milk around 5°C and discusses protein content and soy options. Recipe determines pour order. Remove the frother for hot water. | The diagrams describe assembly. No independent comparison of alternative milks. | Check tube position, temperature and fill before changing beans if milk fails to draw. |
+| Can I adjust one drink without affecting the other? | US instructions above, pp. 21–23 | Cadorna Milk | Coffee and milk amounts can be varied separately. Four profiles. Temperature controls coffee. Milk drinks, hot water and Americano are outside the two-cup function. Preground serves one at a time. | Saved amounts are not a milk temperature control. | Reduce the milk first if the espresso disappears. For two cappuccinos plan two cycles. |
+| Is Quick Clean enough? | US instructions above, pp. 20 and 24–25 | RI9603 milk path | Accept the prompt preferably within ten seconds, or find Quick Clean later via Clean/Setting and Clean. Wash the spout after use, handle the jug daily and refrigerate remaining milk. Monthly deep clean and component washing, weekly brew-group rinse. | Ten seconds describes a response window. No timed rinse claim. | Include the last drink’s cleanup in the comparison with a wand. |
+| How does the café au lait compare? | Independent commentary from [Coffee Kev’s comparison](https://coffeeblog.co.uk/gaggia-coffee-machines/) and [Cadorna range video](https://www.youtube.com/watch?v=COIJ6d0Gqew), checked December 15 | UK family overview | The café au lait option stands out in the range. Use the regional manual for its controls. | One creator and a family overview. No verified independent side-by-side milk texture test of this exact US unit. | Choose by drink order and saved quantities. Avoid predicting a café’s version from the name alone. |
+| Will it suit someone who also drinks black coffee? | Community [ChaosReality69, r/superautomatic](https://www.reddit.com/r/superautomatic/comments/1gimjzm/gaggia_cadorna_milk_takes_its_place_on_the_counter/), November 3, 2024 | Cadorna Milk, early owner report | The owner used two Americano selections for a large mug and liked cherry and chocolate notes after switching to a Guatemalan blend. Milk attachments were still untried. | Bean change and personal tasting. Provides no evidence about froth, maintenance burden or longevity. | Count the number of pours for a travel mug before paying for milk features. |
+| What does the premium buy? | Official [Gaggia NA Prestige](https://www.gaggia-na.com/products/gaggia-cadorna-prestige), [Gaggia Cadorna Style](https://www.gaggia.com/automatic-machines/cadorna-style/) and [Gaggia NA Barista Plus](https://www.gaggia-na.com/products/gaggia-cadorna-barista-plus), December 15 | US Milk, Prestige and Barista Plus, international Style | Gaggia showed $849 for Milk, $1,099 for Prestige and $899 for Barista Plus. Prestige has a docked carafe and 15 choices including cortado and flat white. Style has an assisted wand and four profiles. Plus has a two-hole manual wand. | US prices can change. No US stock claim for the international Style. | At a $250 premium, buy Prestige for the jug system or missing recipes. Use the Plus for manual milk texture. |
+| Would a simpler model suffice? | [Whole Latte Love black Brera](https://www.wholelattelove.com/products/gaggia-brera-espresso-machine-in-black), [official Brera specifications](https://www.gaggia.com/automatic-machines/brera/) and [Gaggia North America Anima](https://www.gaggia-na.com/products/gaggia-anima), December 15 | US retailer and manufacturer references | Brera offers two coffee buttons and a 1.2 L reservoir. Anima has a 1.8 L reservoir and five strengths. Both leave milk to the drinker. | Different cup and tank needs can outweigh the menu. | For mostly black coffee, budget for the capacity and adjustment actually used. |
 
-## Evidence decisions
+## Unknowns and editorial checks
 
-- Gaggia's current product page and manual control specifications, drink names, capacity, safety and cleaning.
-- Coffee Kev's independent Cadorna review and dated video provide visible workflow context.
-- Owner discussion informs questions about grinder settling, beans, profiles and Capp-in-Cup cleanup, not reliability rates.
-- Over-Ice and integrated-carafe claims are excluded because they belong to the current Prestige revision.
-
-## Media and rights
-
-The hero and two inline images are externally embedded and credited to Gaggia North America. They are official product media, not Coffeedant test photographs.
-
-Evidence classes remain explicit: independent evidence supplies workflow context, community evidence supplies owner questions, and unknown evidence such as failure incidence stays unknown.
+Measured milk temperature, elapsed rinse time, long-term hose life and foam quality relative to Prestige remain unknown. No hands-on claims. The original product identity, scored dimensions, published date, media and section anchors are retained. Owner details sit in the unlinked aside with the discussion in Sources. Batch tracking handles live verification and Search Console status.

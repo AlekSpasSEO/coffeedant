@@ -1,78 +1,22 @@
 # Nuova Simonelli Oscar II research ledger
 
-## Identity lock
+US refresh, December 15, 2026. Retain `/espresso-machine/nuova-simonelli-oscar-ii/`, `CD-EM-000216`, published 2026-07-27. The original score, six dimension scores, source and section IDs, approved stills and video stay in place.
 
-- Canonical route: `/espresso-machine/nuova-simonelli-oscar-ii/`
-- Permanent ID: `CD-EM-000216`
-- Scored product: current US black Oscar II reservoir/pour-over version, 110-125 V and NEMA 5-15.
-- Direct-connect Oscar II, red and blue regional variants, and 220-240 V machines are excluded from the exact product score.
-- Oscar Mood is a separate current product family and does not lend its controls or features to Oscar II.
-- The current global page shortens the name to Oscar, while its brochure and current US archive identify the same dimensions and platform as Oscar II. The US archive still lists Oscar II among active machines before its discontinued section.
+The live page named the timer and powerful steam but treated them as separate features. A buyer making two cappuccinos can time one pitcher, wait to start it until partway through the next espresso and let the shot button handle the finish. This matters most with one coffee, a capable grinder and regular milk orders. A dual boiler makes more sense for changing brew temperature between coffees.
 
-## Claims ledger
+Worldwide Web Search Console, exact URL, September 13–December 12, 2026. Queries included Oscar II, Oscar 2, Oscar coffee machine and review, with clicks on model and review terms. Spell out the water configuration early for buyers comparing listings. The black US tank version remains the only scored model. Direct Connect, the Oscar Mood and non-US voltages are outside that scope.
 
-- Current official product and US records: 2 L copper heat-exchanger boiler, thermocompensated group, pre-infusion, simultaneous brewing and steaming, 58 mm filter holder and four-hole articulated steam wand.
-- Current US installation record: 110-125 V, 1,200 W, 10 A and NEMA 5-15, with a 12 × 16 × 16-inch countertop envelope.
-- Current manufacturer dimensions: 300 × 400 × 408 mm W×H×D, 13 kg, stainless steel plus ABS.
-- Exact controls: two time-programmable coffee buttons plus manual stopping and a push-pull steam lever.
-- Official brochure records a 3 L reservoir and approximately 1 L drip tray. There is no dedicated hot-water outlet or plumbed tray drain.
-- No user-facing brew-temperature PID, pressure gauge, integrated shot timer display, grinder, scale, app or flowmeter-based volumetric dosing is documented for this exact machine.
-- Current exact-version price: $1,995 at WebstaurantStore on September 24, 2026 for item 238OSC2POBL, black, pour-over and 110 V.
-- Independent exact-model evaluations consistently identify steam power and compact simultaneous milk workflow as the principal advantage. Coffeedant did not reproduce those observations.
+| Buyer question | Source checked December 15, 2026 unless dated separately | Version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| Which Amazon listing? | [Amazon US](https://www.amazon.com/dp/B0018YDTIM) | US queue 112, December 15 at 07:13 UTC | Selected B0018YDTIM listed Oscar II, limited stock and cart for Elkhart. Earlier US fields show MOP1400104. | Title and model confirm the family. The short listing title does not settle tank, color, voltage or service package. | Retain the existing ASIN and tell buyers to confirm Black, 110 V and Pour Over on the selected offer. |
+| Which options matter? | [Nuova Simonelli Oscar construction](https://nuovasimonelli.com/machine/oscar/), [Simonelli USA Oscar II](https://www.simonelliusa.com/Oscar-II), [Black 110 V pour-over at WebstaurantStore](https://www.webstaurantstore.com/nuova-simonelli-oscar-ii-black-professional-espresso-machine-pourover-110v/238OSC2POBL.html), [Pro Coffee Gear Oscar II configurations](https://procoffeegear.com/products/nuova-simonelli-oscar-ii-1-group) | Official global Oscar and US Oscar II, plus two US sellers | USA offers Pour Over and Direct Connect, black or red. WebstaurantStore 238OSC2POBL identifies the black US refillable version. Both feeds have time dosing, push-pull steam, 2 L boiler and removable tray. Global product page specifies steel plus ABS. | Configurable quotes can include different service choices. The earlier September price has been removed. Seller water-capacity wording is inconsistent with the installation sheet. | Use an exact configuration quote and leave room for rear access. |
+| What does the US site require? | [US Oscar II installation sheet](https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-SpecSheet-All.pdf) | Nuova Distribution USA specification sheet | 12 in wide by 16 deep by 16 high. 110 V nominal, 110–125 V, 1,200 W, NEMA 5-15. Hardness limit 3 grains per gallon or 50 ppm. Dedicated water line only on Direct Connect. | One gallon is estimated daily use, not reservoir capacity. Body depth does not establish working depth. | Check the water report and cabinet before ordering. |
+| What do the buttons remember? | [Oscar II operating instructions](https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-Manual-All.pdf#page=24), [Oscar II manufacturer brochure](https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-Brochure-All.pdf), [Nuova Simonelli Oscar quick guide](https://nuovasimonelli.com/ns-files/Oscar_QuickGuide.pdf#page=3) | Manufacturer manual section 3, Oscar II brochure and model-family quick guide | Heat exchanger, temperature-compensated group and timer. Hold double five seconds, select the desired key to start and stop, then hold double five seconds to save. Programming exits after 30 seconds of inactivity. | The manual uses dose terminology. The US model table and brochure specify time. Quick guide offers the clearest save sequence. | Program after dialing in. Check yield again when flow changes. |
+| How would I identify a service part? | [Nuova Distribution electrical drawing](https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-Electrical-All.pdf), [Oscar II illustrated parts book](https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-PartsBook-All.pdf) | Manufacturer drawings and parts book | Illustrated panels, keypad and assemblies for service identification. | Drawings do not establish reliability, service prices or instructions for owner electrical work. | Ask a service technician to quote by model and serial. |
+| How fast is the milk? | [Seattle Coffee Gear’s Oscar II test](https://www.seattlecoffeegear.com/blogs/scg-blog/crew-review-nuova-simonelli-oscar-ii), [Seattle Coffee Gear Crew Review video](https://www.youtube.com/watch?v=tr0hp_m4W7s) | Independent of maker, Seattle Coffee Gear retail review and companion video, May 2016 | Heater light out at nine minutes. Suggested about 30 minutes to warm through. Cold pitcher gave microfoam in under ten seconds. Beginners on the team struggled with timing. | The article and video represent one source. No common volume or final temperature with Prima. Timing is a reviewer observation. | Try steaming separately, then start later during a shot. |
+| Will the plumbed demonstration apply? | [Ryan Felbinger at Prima Coffee](https://prima-coffee.com/blog/video-overview-nuova-simonelli-oscar-ii-espresso-machine/) | Ryan Felbinger, Prima Coffee, October 30, 2025. Direct-connect Oscar II | Four-hole articulating steam wand and lever. Approximately 15 seconds for a pitcher, brew and steam together. About 197–204°F in testing, lower for espresso alone and higher under repeated steam work. Self-contained tray even with a supply line. | A commercial demonstration of another feed option. No independent verification of sustained throughput or equivalence to the US reservoir sample. | Treat the timing as context only. 28 minus 15 equals a 13-second delay in an illustrative recipe, not a measured optimum. |
+| How large is the reservoir? | [Arne Preuss at Coffeeness](https://www.coffeeness.de/en/nuova-simonelli-oscar-ii-review/), [Simonelli USA Oscar II](https://www.simonelliusa.com/Oscar-II), [US Oscar II installation sheet](https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-SpecSheet-All.pdf) | Arne Preuss at Coffeeness and US distributor | 58 mm portafilter and rear removable tank. Coffeeness lists 2.5 L. Simonelli USA’s current table gives 1 L. Both US supply variants list 2 L boilers. | Exact tank size on the available listing remains unknown. A direct-connect sample cannot resolve it. | Buyers prioritizing refill intervals should ask for the delivered tank specification. |
+| How do owners approach the first shot? | [gedrap and xfreedomboix in r/Coffee](https://www.reddit.com/r/Coffee/comments/j5g2aj/any_thoughts_on_the_nuova_simonelli_oscar_2/) | Community reports in r/Coffee, 2020 | gedrap preferred the first shot in milk after around three years of ownership. xfreedomboix reported a good first cup and slower first drops after overflushing. | Two users and different routines. Neither implies a universal flush, warm-up or fault. | Taste two shots and ask about the grinder when evaluating a used machine. |
+| What do the other machines buy? | [US Silvia Pro X specifications](https://www.ranciliogroupna.com/wp-content/uploads/2024/09/SPEC-HL_SPX.pdf), [Rancilio North America Silvia Pro X](https://www.ranciliogroupna.com/equipment/rancilio-silvia-pro-x/), [Lelit Elizabeth PL92T](https://www.lelit.com/product/elizabeth-pl92t/), [Lelit USA Elizabeth](https://www.lelit.com/en-us/product/elizabeth-pesel01), [Rancilio Silvia](https://www.ranciliogroupna.com/equipment/rancilio-silvia/), [Rocket Espresso Appartamento TCA](https://rocket-espresso.com/products/domestic-models/appartamento-tca) | Rancilio North America, Lelit US and PL92T, Rocket | Silvia Pro X 9.8 in wide, dual PID and shot timer, US $2,195. Elizabeth PL92T 32 cm wide, brew-time control and dual boilers, Lelit USA $1,799.95. Classic Silvia for sequential use. Rocket TCA for a manual lever heat exchanger. | Manufacturer displays on December 15, 2026, not guaranteed purchase prices or matching bundles. No shared taste comparison. | Compare an actual quote including grinder, water treatment and service. |
 
-## Conflicts and limits
-
-- The global manufacturer page says Oscar while the current US official archive and linked brochure say Oscar II. Dimensions, platform, controls and linked records align; the review discloses the naming difference instead of treating Oscar Mood as the successor identity.
-- Seller pages sometimes call timed coffee buttons volumetric. The official programming guide shows that the buttons store pump-on time, not flowmeter-measured water volume.
-- The reservoir and direct-connect versions have different installation needs. The direct-connect option does not establish that the scored pour-over machine can be converted with a hose.
-- Prima demonstrated a direct-connect unit and reports no plumbable drain. Its throughput and steam-timing statements are attributed observations, not Coffeedant measurements.
-- Manufacturer parts and electrical documentation support exact part identification and qualified service planning. They do not prove a failure rate, repair cost or component lifespan.
-- Owner discussion about pressure modifications mixes years, regions and altered machines. It is not transferred to the current exact configuration without serial-level evidence.
-
-## Price and availability check
-
-- WebstaurantStore: exact black pour-over 110 V version displayed at $1,995 on September 24, 2026, with non-stock processing and availability caveats.
-- Pro Coffee Gear: Oscar II displayed at $1,995 with black or red, pour-over or direct-connect, and multiple warranty choices on September 24, 2026.
-- Price, stock, lead time, shipping, warranty plan, color and water configuration can change. Neither listing is treated as a permanent MSRP promise.
-
-## Independent and community evidence
-
-- Prima Coffee exact-model overview dated October 30, 2025: timed dosing, direct-connect demonstration, 2 L copper HX, steam wand, tray handling and light-commercial context.
-- Coffeeness 2026 exact-model review: attributed design, espresso, steam and workflow observations.
-- Seattle Coffee Gear Crew Review dated May 2, 2016 and companion video: warm-up, timed programming, espresso, steam and construction observations under that reviewer's conditions.
-- A self-selected owner thread includes a positive three-year ownership report, a warning to budget for the grinder, and discussion of warm-up, flushing and the steam learning curve.
-- These reviewer and owner records do not establish average durability, throughput, defect prevalence or a universal temperature routine.
-
-## Media-rights note
-
-- Hero: Nuova Simonelli current official three-quarter Oscar product image, 1268 × 800.
-- Inline 1: Nuova Simonelli current official control and group photograph, 960 × 900.
-- Inline 2: Nuova Simonelli current official steam-wand and pitcher photograph, 960 × 900.
-- The manufacturer records are used for product identification and analysis with direct credit.
-- The images are not Coffeedant test photography. Coffeedant claims no ownership, license exclusivity or independent testing access.
-
-## Unknown evidence
-
-- No representative Oscar II failure rate, pump-life, boiler-life, repair-incidence or average-lifespan dataset was located.
-- No controlled Coffeedant brew-temperature, pressure, steam-rate, warm-up, noise, taste, recovery or throughput measurement was performed.
-- Exact delivered accessories, board generation, internal pressure configuration, service coverage and warranty handling may vary by seller, production date and region.
-- Current listing status does not prove continuous stock or fresh production.
-- Used-machine condition cannot be inferred from model name, exterior appearance, modification claims or a low asking price.
-
-## Sources checked September 24, 2026
-
-1. Nuova Simonelli current global Oscar page: https://nuovasimonelli.com/machine/oscar/
-2. Nuova Distribution USA document archive: https://www.simonelliusa.com/all-equipment-documents-archive
-3. Nuova Simonelli Oscar II manual: https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-Manual-All.pdf
-4. Nuova Simonelli Oscar II brochure: https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-Brochure-All.pdf
-5. Nuova Distribution USA Oscar II specification sheet: https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-SpecSheet-All.pdf
-6. Nuova Simonelli Oscar II electrical record: https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-Electrical-All.pdf
-7. Nuova Simonelli Oscar II programming guide: https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-Programming-Guide.pdf
-8. Nuova Simonelli Oscar II current parts book: https://www.simonelliusa.com/PDFs/Oscar%20II/OscarII-PartsBook-All.pdf
-9. WebstaurantStore exact black pour-over listing: https://www.webstaurantstore.com/nuova-simonelli-oscar-ii-black-professional-espresso-machine-pourover-110v/238OSC2POBL.html
-10. Pro Coffee Gear Oscar II listing: https://procoffeegear.com/products/nuova-simonelli-oscar-ii-1-group
-11. Prima Coffee Oscar II overview: https://prima-coffee.com/blog/video-overview-nuova-simonelli-oscar-ii-espresso-machine/
-12. Coffeeness Oscar II review: https://www.coffeeness.de/en/nuova-simonelli-oscar-ii-review/
-13. Seattle Coffee Gear Oscar II Crew Review: https://www.seattlecoffeegear.com/blogs/scg-blog/crew-review-nuova-simonelli-oscar-ii
-14. Seattle Coffee Gear Oscar II video: https://www.youtube.com/watch?v=tr0hp_m4W7s
-15. Oscar II owner discussion: https://www.reddit.com/r/Coffee/comments/j5g2aj/any_thoughts_on_the_nuova_simonelli_oscar_2/
+Retained commercial demo credentials and separated the direct-feed unit from the product scored. There was no Coffeedant tasting, timing or temperature test. Unknowns include a common milk load, thermometer location and repeatability between configurations.

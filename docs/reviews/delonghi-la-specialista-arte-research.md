@@ -1,3 +1,21 @@
+# De’Longhi La Specialista Arte EC9155MB
+
+Refreshed December 15, 2026 for CD-EM-000063. The existing US route and 51 mm basket guidance support a buyer moving from pods. This refresh keeps the grinder limitation and replaces the dated price pitch with a practical distinction between grind and dose. The choice is one familiar blend with an included kit or a separate grinder for frequent experiments. No Coffeedant tasting or timed experiment.
+
+| Buyer question | Source and access | Version and market | Observation | Limitation | Decision |
+| --- | --- | --- | --- | --- | --- |
+| What does 20 mean? | [Josh Kirschner, Techlicious](https://www.techlicious.com/review/delonghi-la-specialista-arte-delivers-for-at-home-baristas/), September 22 2022, consulted Dec 15 | US original, medium to medium-dark beans | Eight steps for grind. His separate dose setting ran 15 to 20 on the front dial. The funnel helped contain grounds and an empty hopper could cut the fill short. | The dial is a reference and varies by bean. | Note both numbers, then check the fill. |
+| Where should the coffee sit? | [Manufacturer EC9155 instructions](https://www.delonghi.com/en-us/s/EC9155MB), Dec 15 | EC9155 family guidance and US model identification | Basket marking and matching one or two cup settings matter. | The manual gives a starting point. No universal weight implied. | Try a single basket size for a week. |
+| Can the next grind step change the flow? | [iAttackNoobs](https://www.reddit.com/r/espresso/comments/w2dtu6/anybody_here_use_a_delonghi_la_specialista_arte/), Dec 15 | Owner of original Arte, suffix unknown | 15 g to 40 g in about 20 s on third finest. Second finest often stalled. | Multiple temperatures and doses varied. | Control the beverage weight before changing the dose, respect fill limit. |
+| How do the drinks taste? | [GearLab](https://www.techgearlab.com/reviews/kitchen/espresso-machine/delonghi-la-specialista-arte), Dec 15 | Original Arte, trained tasters | Slight bitterness up front then sweetness, lighter body. Slow, even steam gave latte art. | Do not repeat the article’s conflation of extraction yield and dissolved solids. No beginner result guaranteed. | Good reason to buy for milk. Taste a straight shot first if body matters. |
+| Does repetition help? | [AbeRod1986](https://www.reddit.com/r/espresso/comments/zynv31/delonghi_la_specialista_arte_ec9155mb_good/), Dec 15 | EC9155MB discussion, about a year | Owner liked daily coffee after settling on a blend and settings. | Unclear total shot count excluded. | A steady routine favors the included grinder. |
+| What else should buyers compare? | [Coffeeness](https://www.coffeeness.de/en/delonghi-la-specialista-arte-review/), Dec 15 | Original Arte and integrated rivals | Eight positions and convenient interface. Competing grinders offer more increments. | Model-specific difference, no exact US price comparison. | Buy a separate grinder for frequent changes. |
+| Which version is for sale? | [Amazon US](https://www.amazon.com/dp/B099YT9MYG), Dec 15 | EC9155MB | Selected B099YT9MYG had stock and cart at a US ZIP. | Future seller and bundle can change. | Check the label and kit. Do not assume EC9255 cold extraction. |
+
+## Existing evidence retained for reference
+
+The September price below is historical and has been removed from the live offer.
+
 # De'Longhi La Specialista Arte EC9155 research ledger
 
 Checked September 15, 2026. This packet supports a research-led review, not a Coffeedant hands-on test.
@@ -67,3 +85,25 @@ Isolated rendered `<main>` QA count: 5,437 visible words. Taxonomy is consistent
 ## Image provenance
 
 The product image is a local mirror of the featured asset already used by the existing Coffeedant article: `https://coffeedant.com/wp-content/uploads/2025/11/delonghi-la-specialista-arte.png`. No unrelated product image was introduced.
+
+## Original source destinations
+
+- [De'Longhi US: La Specialista Arte EC9155MB Support Center](https://www.delonghi.com/en-us/s/EC9155MB)
+- [De'Longhi: La Specialista Arte EC9155 instructions](https://library.delonghigroup.com/assetbank-delonghi/action/directLinkImage?assetId=229357&download=true)
+- [De'Longhi New Zealand: La Specialista Arte EC9155 switching guidance](https://www.delonghi.com/en-nz/s/EC9155.YE)
+- [De'Longhi US: spare-parts and out-of-warranty support](https://www.delonghi.com/en-us/customer-services/spare-parts)
+- [De'Longhi US: coffee accessories and maintenance](https://www.delonghi.com/en-us/c/coffee-e-espresso/accessories-e-maintenance)
+- [De'Longhi US: warranty information](https://www.delonghi.com/en-us/warranty-information)
+- [Coffeeness: De'Longhi La Specialista Arte review](https://www.coffeeness.de/en/delonghi-la-specialista-arte-review/)
+- [GearLab: De'Longhi La Specialista Arte tested review](https://www.techgearlab.com/reviews/kitchen/espresso-machine/delonghi-la-specialista-arte)
+- [Techlicious: La Specialista Arte at-home review](https://www.techlicious.com/review/delonghi-la-specialista-arte-delivers-for-at-home-baristas/)
+- [Tom's Coffee Corner: La Specialista Arte EC9155 review](https://tomscoffeecorner.com/delonghi-specialista-arte-ec-9155-review/)
+- [Espresso Rabbit Hole: comparison of La Specialista models](https://espressorabbithole.com/comparing-all-delonghi-specialista-models/)
+- [Home Coffee Solutions: De'Longhi La Specialista Arte review](https://www.youtube.com/watch?v=HnOYsyXihr8)
+- [r/espresso: EC9155 dialing-in discussion](https://www.reddit.com/r/espresso/comments/w2dtu6/anybody_here_use_a_delonghi_la_specialista_arte/)
+- [r/espresso: EC9155MB owner experience, including a high-use report](https://www.reddit.com/r/espresso/comments/zynv31/delonghi_la_specialista_arte_ec9155mb_good/)
+- [r/espresso: La Specialista Arte grinder-access discussion](https://www.reddit.com/r/espresso/comments/16a8cnq/delonghi_specialista_arte/)
+- [Best Buy: La Specialista Arte EC9155MB buyer-review pool](https://www.bestbuy.com/site/reviews/delonghi-la-specialista-arte-ec9155mb-espresso-machine-stainless-steel-black/6513287)
+- [ProductReview Australia: La Specialista Arte EC9155 owner pool](https://www.productreview.com.au/listings/delonghi-la-specialista-arte-ec9155)
+- [Amazon US: La Specialista Arte listing](https://www.amazon.com/dp/B099YT9MYG?tag=coffeedant03-20)
+- [Tom's Guide: La Specialista Arte Evo review](https://www.tomsguide.com/home/coffee-makers/delonghi-la-specialista-arte-evo-review)
