@@ -10,13 +10,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const migration = JSON.parse(fs.readFileSync(path.join(root, 'src/data/review-migration-batches.json'), 'utf8'));
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+const comparisonSitemap = fs.readFileSync(path.join(dist, 'sitemap-comparisons.xml'), 'utf8');
 const buyingGuides = new Set([
   '/espresso-machine/beginners/', '/espresso-machine/built-in-grinder/', '/espresso-machine/cheap-budget-under-500/',
   '/espresso-machine/prosumer-under-1000/', '/espresso-machine/single-boiler/', '/espresso-machine/small/',
   '/espresso-machine/superautomatic/', '/espresso-machine/without-grinder/',
 ]);
 const productPattern = /^\/(?:espresso-machine|coffee-machine|grinder)\/[^/]+\/$/;
-const sitemapRoutes = new Set([...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map((match) => {
+const sitemapRoutes = new Set([...(sitemap + comparisonSitemap).matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map((match) => {
   const pathname = new URL(match[1]).pathname.replace(/^\/coffeedant/, '') || '/';
   return pathname.endsWith('/') ? pathname : `${pathname}/`;
 }));
