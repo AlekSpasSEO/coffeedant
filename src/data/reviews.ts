@@ -1,3 +1,4 @@
+import { applyBambino10 } from './reviews/december-bambino-10';
 import { bambinoArticle } from './bambino-article';
 import { bambinoPlusIdentity, bambinoPlusFacts, bambinoPlusPrice } from './products/bambino-plus';
 
@@ -80,7 +81,7 @@ export const getReviewOverallScore = (evaluation: ReviewEvaluation) => {
   return Math.round((weightedScore / 2) * 10) / 10;
 };
 
-export const bambinoReview: MachineReviewData = {
+const originalBambinoReview: MachineReviewData = {
   slug: new URL(bambinoPlusIdentity.url_map[0].legacy_url).pathname,
   productId: bambinoPlusIdentity.product_id,
   brand: bambinoPlusIdentity.brand,
@@ -352,6 +353,8 @@ export const bambinoReview: MachineReviewData = {
     note: 'Coffee Kev’s long-term perspective adds context beyond a short review. His UK Sage experience is separate from the US specifications and buying terms used here. This is an external review, not Coffeedant testing.',
   },
 };
+
+export const bambinoReview = applyBambino10(originalBambinoReview);
 
 const validateReview = (review: MachineReviewData) => {
   const dimensionIds = review.evaluation.dimensions.map((dimension) => dimension.id);
