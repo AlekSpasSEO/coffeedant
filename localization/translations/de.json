@@ -145342,16 +145342,68 @@
     "page:d23038611476e762edd9": {
       "sourcePath": "/journal/who-invented-the-espresso-machine/",
       "path": "/journal/wer-erfand-die-espresso-maschine/"
+    },
+    "page:cbfd33c9c924463e97b5": {
+      "sourcePath": "/coffee-beans/best-peets-coffee-beans-by-roast/",
+      "path": "/kaffeebohnen/beste-peets-kaffeebohnen-nach-röstgrad/"
+    },
+    "page:7e9ec85083324eb368c6": {
+      "sourcePath": "/coffee-beans/lavazza-dolcevita-classico/",
+      "path": "/kaffeebohnen/lavazza-dolcevita-classico/"
+    },
+    "page:55969930997b43cf5d38": {
+      "sourcePath": "/coffee-beans/lavazza-espresso-barista-gran-crema/",
+      "path": "/kaffeebohnen/lavazza-espresso-barista-gran-crema/"
+    },
+    "page:79b1e29b01cf4e5afdc2": {
+      "sourcePath": "/coffee-beans/lavazza-house-blend-perfetto/",
+      "path": "/kaffeebohnen/lavazza-house-blend-perfetto/"
+    },
+    "page:fcc85971f05d2583d980": {
+      "sourcePath": "/coffee-beans/lavazza-qualita-rossa/",
+      "path": "/kaffeebohnen/lavazza-qualita-rossa/"
+    },
+    "page:fa62addaf1ed120a284b": {
+      "sourcePath": "/coffee-beans/lavazza-super-crema/",
+      "path": "/kaffeebohnen/lavazza-super-crema/"
+    },
+    "page:f2c7ddea20b65fef6b86": {
+      "sourcePath": "/espresso-machine/best-assisted-tamping-espresso-machines/",
+      "path": "/espresso-maschine/beste-espresso-maschinen-mit-unterstutzter-stampfung/"
+    },
+    "page:2b54626ac5c84d0195bb": {
+      "sourcePath": "/espresso-machine/best-espresso-machines-with-adjustable-brew-temperature/",
+      "path": "/espresso-maschine/beste-espresso-maschinen-mit-einstellbarer-bruh-temperatur/"
+    },
+    "page:a6948ed9a1d411af38d2": {
+      "sourcePath": "/espresso-machine/best-superautomatic-espresso-machines-with-removable-brew-groups/",
+      "path": "/espresso-maschine/beste-superautomatische-espresso-maschinen-mit-entfernbarer-bruhgruppe/"
+    },
+    "page:545bd10035de06a1db14": {
+      "sourcePath": "/espresso-machine/ecm-estetika/",
+      "path": "/espresso-maschine/ecm-estetika/"
+    },
+    "page:452777d11d151fac5803": {
+      "sourcePath": "/espresso-machine/ecm-estetika/video/kaffeemacher/",
+      "path": "/espresso-maschine/ecm-estetika/video/kaffeemacher/"
+    },
+    "page:2d749bf2d542f0fb92f9": {
+      "sourcePath": "/grinder/baratza-sette-270wi/",
+      "path": "/mahlwerk/baratza-sette-270wi/"
+    },
+    "page:6441fe0e34b6b7564268": {
+      "sourcePath": "/grinder/baratza-sette-270wi/video/eric-the-coffee-guy/",
+      "path": "/mahlwerk/baratza-sette-270wi/video/eric-the-coffee-guy/"
     }
   },
   "lastModel": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
   "lastUsage": {
-    "prompt_tokens": 3832,
-    "completion_tokens": 2135,
-    "total_tokens": 5967,
+    "prompt_tokens": 1183,
+    "completion_tokens": 508,
+    "total_tokens": 1691,
     "prompt_tokens_details": {
       "cached_tokens": 0
     },
-    "neurons": 539.4498901367188
+    "neurons": 135.58895874023438
   }
 }
