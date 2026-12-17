@@ -1,69 +1,28 @@
-# De'Longhi Dedica EC685 research ledger
+# De’Longhi Dedica EC685 Review – Two Small Upgrades Make Room for a Taller Latte
 
-Checked September 15, 2026. This packet supports a research-led review, not a Coffeedant hands-on test.
+[Canonical review](https://coffeedant.com/espresso-machine/delonghi-dedica/) · CD-EM-000012 · First published 2025-11-22 · Research refresh 2026-12-15
 
-## Identity and publication scope
+The [worldwide Google Search Console Web brief](../14-leads.json) for this exact URL, September 13 to December 12, 2026, identifies EC685, review and EC680. The old width advice was sound but also applies to adjacent Dedicas. The EC685-specific question is whether a buyer would use the additional cup level or Hot Milk position. A person with a tall latte glass gains both. Someone with a sound EC680 drinking small shots can reasonably keep it. The strongest reason to choose an Arte is manual milk texture control.
 
-- Product ID: `CD-EM-000012`
-- Canonical route: `/espresso-machine/delonghi-dedica/`
-- Exact US model: Dedica DeLuxe `EC685M`
-- Taxonomy: compact semi-automatic espresso machine with programmable water delivery and manual Panarello milk
-- Excluded family members: EC885 Dedica Arte, EC890 Dedica Duo, EC900 Dedica Maestro and EC950 Maestro Plus
-- Public image: `public/images/products/delonghi-dedica-ec685.jpg`
-- Review export: `delonghiDedicaReview`
+Read the US DeLuxe record and review against the family comparison and the December 15 used listing. Keep stock hardware and enthusiast modifications in separate evidence groups.
 
-The exact EC685M support center remains live, but De'Longhi US no longer presents EC685M on a current direct-sale page. This is therefore a legacy-stock decision. A marketplace seller, remaining inventory and the buyer's invoice determine the real offer. The article must not describe it as a current manufacturer-direct model.
+## Evidence and limits
 
-## Dated price and availability
+All source and offer checks were made on December 15, 2026. Other dates below refer to the underlying reports.
 
-The article records a $248.85 Amazon US snapshot checked September 15, 2026. That is a dated retailer observation, not a universal MSRP, authorized-seller confirmation or stock promise. The public buying advice tells readers to verify EC685M, condition, seller, return rights, included pieces and warranty coverage.
+| Buyer question | Source and date | Exact version and market | Observation and conditions | Limitation | Buying consequence |
+| --- | --- | --- | --- | --- | --- |
+| What changed from EC680? | Official US De’Longhi model page, support, quick guide and comparison [De’Longhi US EC685M support](https://www.delonghi.com/en-us/s/EC685M), [De’Longhi EC685M quick guide](https://library.delonghigroup.com/assetbank-delonghi/action/directLinkImage?assetId=282348&download=true), [De’Longhi US Dedica DeLuxe EC685M](https://www.delonghi.com/en-us/p/dedica-manual-espresso-makers-dedica-deluxe-espresso-machine/EC685M.html?pid=0132106179), [De’Longhi on the difference between EC680 and EC685](https://www.delonghi.com/en-us/faqs/Which-is-the-difference-between-Dedica-EC680-and-EC685/a/82179) | Metallic Dedica DeLuxe EC685M and earlier EC680 | Two-position milk sleeve and second cup level. The US chart gives 4.68 inches maximum, 120 V, 60 Hz, 37.2 fl oz and a 5.9-inch narrow side. The comparison rounds cup fit to 4.5 inches or 12 cm. | A numerical maximum leaves little room to remove a full glass. US dimension order is easy to misread. | Check the lower tray and collar, measure the rim and leave handle clearance. |
+| What does the current US offer establish? | Amazon US 08:41 UTC and retailer cross-checks [Amazon US EC685M metallic, used, Like New](https://www.amazon.com/dp/B072WZL4ZT?tag=coffeedant03-20), [Best Buy US metallic Dedica EC685M](https://www.bestbuy.com/product/delonghi-dedica-espresso-machine-with-15-bars-of-pressure-and-milk-frother-metal/6307958), [Walmart US white Dedica listing](https://www.walmart.com/ip/De-Longhi-15-Bar-Stainless-Steel-Espresso-and-Cappuccino-Machine/40440289) | Metallic EC685M B072WZL4ZT, The Bronx 10466. Walmart also shows a white version. | Amazon’s transaction panel showed Used, Like New. The title says automatic and 35 oz. Best Buy identifies the metal model. Similar retail pages include other finishes. | Stock was local. Retail phrases conflict with manual portafilter work and the manufacturer tank figure. Retail reviews may mix variants. | Expose condition, prioritize manufacturer data, ask for pictures of filters, collar and both cup levels, and withhold a live price. |
+| How did the US unit perform? | Independent GearLab, Max Mutter, April 16, 2018 [Max Mutter at GearLab, April 2018](https://www.techgearlab.com/reviews/kitchen/espresso-machine/delonghi-ec685m) | US EC685M | A robust shot appeared slightly watery beside leading machines. Good cappuccino foam and less convincing creamy steamed texture. A 27-minute descale took attention. | Different comparative standard from a pod test. Descale time depends on condition and process. | Start with a shorter shot. Treat the sleeve as a cappuccino aid and budget time for descaling. |
+| Which reviewer tried both ground coffee and pods? | Independent TechRadar, Helen McCue, August 27, 2021 [Helen McCue at TechRadar, August 2021](https://www.techradar.com/reviews/delonghi-dedica-style-ec685) | White EC685.W | She rated the E.S.E. shot close to the ground coffee. Two small cups fit narrowly. On Cappuccino, 150 ml of milk reached 59°C in 30 seconds. Foam stayed stable and she found similar results with dairy and oat milk. | A white regional version under her test conditions. The 30 seconds exclude other steps. Stable foam and a silky pour are different criteria. | Paper pods deserve consideration. Avoid promising total latte times or an exact result for used stock. |
+| Which baskets and temperatures? | Independent Coffeeness and Coffee Blog [Arne Preuss at Coffeeness](https://www.coffeeness.de/en/delonghi-dedica-review/), [Kev at Coffee Blog on the EC685](https://coffeeblog.co.uk/delonghi-dedica-coffee-machine-review/) | Arne Preuss on the DeLuxe and Kev on the EC685 | Preuss describes 51 mm pressurized filters, a thermoblock, three heat levels and a preference for the highest. Kev explains the grind precision a single-wall basket requires. | A changed basket may require a compatible holder. Personal temperature preference is not a measurement. | Try warming the cup and holder before adding grinder and hardware expense. |
+| Can it brew again directly after steam? | Independent Tom’s Coffee Corner, July 11, 2022 video, plus official US FAQ and EC685 family guide [Tom’s Coffee Corner, Dedica guide](https://tomscoffeecorner.com/delonghi-dedica-the-ultimate-review/), [Tom’s Coffee Corner, Dedica video](https://www.youtube.com/watch?v=G-GeZ9fbajw), [De’Longhi US on two lights blinking after frothing](https://www.delonghi.com/en-us/faqs/Why-are-the-control-panel-lights-flashing-after-I-used-the-frother-on-my-Dedica/a/82729), [De’Longhi EC685 family operating instructions](https://www.delonghi.com/medias/EC685M-296210?context=bWFzdGVyfGRhbV9tYW51YWxzfDIyNTcxMDV8YXBwbGljYXRpb24vcGRmfGFESTJMMmczWmk4NE1EWTJOamMxTnpFd016WTBOaTlGUXpZNE5VMHRNamsyTWpFd3wzZWFlZjczYTM1YjQ0ZDRlNTBlNDdiZGY4NWI4NDJlZTUwMDZjMWUxZTM4NzYzYWI5YjQ4MGYyYzYwZjJmZmRk) | EC685 and Dedica range | Brew before steam. Both brew indicators flashing after steaming point to excess heat. Draw water through the steam outlet into a container until flow stops, then close the dial. Hold and release for a programmed amount. | The video includes enthusiast context. A different warning needs separate attention. | For two identical lattes, make both bases first. Program a drink with the button in use. |
+| What if the descale reminder still flashes? | Official De’Longhi Canada troubleshooting [De’Longhi Canada on an incomplete Dedica descale](https://www.delonghi.com/en-ca/faqs/I-am-having-difficulty-on-descaling-Dedica-pump-espresso.-What-can-I-do/a/585897) | EC680 and EC685 family | For an unregistered descale the manufacturer specifies additional water, rinse completion and closing the dial. | This follows a completed attempt. It is distinct from the hot brew indicators. | Keep the specific care link and avoid generic reset advice. |
+| What do owners change? | Community, three separate accounts [An EC685M owner’s beginner guide](https://www.reddit.com/r/espresso/comments/1o4nsoh/delonghi_dedica_ec685m_a_beginners_guide_by_an/), [Dedica owner Q&A](https://www.reddit.com/r/espresso/comments/197qgzr/delonghi_dedica_reviewama/), [An older Dedica owner’s repair question](https://www.reddit.com/r/espresso/comments/1j7p0pz/is_my_machine_repairable_delonghi_dedica/) | EC685M beginner, modified Dedica owner and uncertain older model | A beginner describes settings. A second user changed basket and wand. A third sought help for an older unit whose exact identity was uncertain. | No common test conditions, original accessories or representative failure rate. | Ask for photographs and evidence of a loaded shot. Do not transfer a modification result or lifespan to stock EC685M. |
+| How should a buyer price missing pieces? | Official service, accessories, warranty and dealer records [De’Longhi US spare parts](https://www.delonghi.com/en-us/customer-service/spare-parts), [De’Longhi US coffee accessories](https://www.delonghi.com/en-us/c/coffee-e-espresso/accessories-e-maintenance), [De’Longhi US warranty information](https://www.delonghi.com/en-us/customer-service/warranty), [De’Longhi US authorized retailers](https://www.delonghi.com/en-us/customer-service/where-to-buy) | United States | Parts and warranty questions have separate routes. Seller identity affects coverage. | These records confirm no particular unit’s accessory stock or warranty eligibility. | Check exact part numbers, seller, return period and coverage before purchase. |
+| When does a newer Dedica make more sense? | Retailer feature reference and official comparison [Whole Latte Love, Dedica Arte EC885M](https://www.wholelattelove.com/products/delonghi-ec885m-dedica-arte-espresso-machine), [De’Longhi US Dedica Maestro Plus EC950M](https://www.delonghi.com/en-us/p/dedica-maestro-dedica-maestro-plus-espresso-machine-with-automatic-steam-wand/EC950M.html) | US EC885M Arte and EC950M Maestro Plus | The Arte offers a manual My LatteArt wand. The wider Maestro Plus adds automatic temperature and texture settings. | Separate machines. No head-to-head milk test. | Choose by desired control rather than spending on accessories to recreate another model. |
 
-## Official evidence
+## Unknowns and production notes
 
-1. [De'Longhi US EC685M Support Center](https://www.delonghi.com/en-us/s/EC685M). Exact model support, setup videos, cleaning help and service routes.
-2. [EC685 quick-start guide](https://library.delonghigroup.com/assetbank-delonghi/action/directLinkImage?assetId=282348&download=true). Manufacturer asset `282348`; used for controls, temperature menu, baskets, E.S.E. pod support, milk sequence and care.
-3. [De'Longhi US spare-parts route](https://www.delonghi.com/en-us/customer-services/spare-parts). A route for checking compatible parts, not proof that every EC685M component is stocked.
-4. [De'Longhi US accessories and maintenance catalog](https://www.delonghi.com/en-us/c/coffee-e-espresso/accessories-e-maintenance). Current source for filters, descaler and coffee accessories; fit must be checked against EC685M.
-5. [De'Longhi US warranty information](https://www.delonghi.com/en-us/warranty-information). Current general route. No model-specific term is asserted for marketplace stock.
-
-Documented proposition used in the review: approximately 5.9-inch-wide body, roughly 35-fluid-ounce removable rear tank, 51 mm family portafilter, stock pressurized baskets, E.S.E. compatibility, three temperature levels, programmable single and double delivery, hot water and sequential brew/steam operation. The 15-bar pump label is not treated as a cup-quality claim or puck-pressure measurement.
-
-## Independent evidence
-
-1. [GearLab EC685M tested review](https://www.techgearlab.com/reviews/kitchen/espresso-machine/delonghi-ec685m). Exact-model hands-on context for taste, ease, steaming and compactness.
-2. [Coffeeness Dedica review](https://www.coffeeness.de/en/delonghi-dedica-review/). Independent test and market context for the narrow body, settings and ceiling.
-3. [Coffee Blog EC685 review](https://coffeeblog.co.uk/delonghi-dedica-ec685-review/). Long-form independent ownership/test perspective, updated in 2026.
-4. [Tom's Coffee Corner Dedica review](https://tomscoffeecorner.com/delonghi-dedica-the-ultimate-review/). Demonstrates stock and modified workflows without converting the modified result into a base-machine claim.
-5. [Whole Latte Love EC885M overview](https://www.wholelattelove.com/products/delonghi-ec885m-dedica-arte-espresso-machine). Used only to explain the later EC885 alternative. No EC885 feature is assigned to EC685M.
-
-Selected video: [Tom's Coffee Corner: “Delonghi Dedica Home Espresso Machine Review & Test”](https://www.youtube.com/watch?v=G-GeZ9fbajw), published July 11, 2022. The creator's demonstration is attributed; Coffeedant does not claim to have reproduced it.
-
-## Owner and community pools
-
-1. [r/espresso EC685 advanced-beginner guide](https://www.reddit.com/r/espresso/comments/1o4nsoh/delonghi_dedica_ec685m_a_beginners_guide_by_an/). Detailed workflow discussion, treated as anecdotal technique rather than measured performance.
-2. [r/espresso Dedica owner review and AMA](https://www.reddit.com/r/espresso/comments/197qgzr/delonghi_dedica_reviewama/). Comparative owner perspective, including stock-hardware and Bambino trade-offs.
-3. [r/espresso long-owned Dedica repair discussion](https://www.reddit.com/r/espresso/comments/1j7p0pz/is_my_machine_repairable_delonghi_dedica/). One repair question after roughly eight to nine years. It proves neither typical lifespan nor failure rate.
-4. [Best Buy Dedica EC685 buyer reviews](https://www.bestbuy.com/product/delonghi-dedica-espresso-machine-white/J7G8ZGSFV2/sku/6307923/reviews). A distinct US retailer pool covering footprint, cleaning and expectations; some entries are incentivized.
-5. [Walmart Dedica EC685 buyer reviews](https://www.walmart.com/ip/De-Longhi-15-Bar-Stainless-Steel-Espresso-and-Cappuccino-Machine/40440289). A second distinct retailer pool with long-running beginner-use feedback and variant caveats.
-
-Owner material supports recurring questions about warming, volume programming, grinder choice, basket blockage, modification and repair. It is not representative survey data.
-
-## Disagreements and unknowns
-
-- Independent reviewers reach different conclusions about espresso and milk quality. Coffee freshness, stock versus conventional baskets, grinder, preparation and expectations differ.
-- A conventional basket can raise control and difficulty together. Third-party parts are not credited to the stock rating.
-- A bottomless portafilter does not correct distribution or grinding by itself.
-- Exact third-party basket ears, depth and handle clearance were not verified.
-- The live general warranty route does not establish the coverage of an individual legacy-stock offer.
-- Parts and service routes exist, but complete inventory, repair cost, US failure rate and expected lifespan remain unknown.
-- No Coffeedant temperature, pressure, noise, extraction or longevity measurement exists.
-
-## Editorial decisions and QA record
-
-The verdict rewards narrow placement and low entry cost. It penalizes legacy-offer uncertainty, pressurized-basket limits, sequential milk and the risk of spending enough on conversion parts to erase the value advantage. The review includes all six mandatory category ratings, six matching deep dives, quick answers, owner synthesis, care and real-routine sections, quick and expanded comparison tables, four recommendation cards, FAQ, author note and 18 source records.
-
-Isolated rendered `<main>` QA count: 5,478 visible words. The source module contains no unsupported first-person use claim, raw WordPress media path, em dash or banned house-style wording.
-
-## Image provenance
-
-The product image is a local mirror of De'Longhi's official silver EC685M product asset: `https://dam.delonghi.com/902x902/assets/223687`. It replaced a legacy red EC685-family image so the pictured finish now matches the reviewed `EC685M` suffix.
+Unknowns include actual used accessories, service history, cup removal clearance with a specific portafilter, comparable brew temperatures and warranty eligibility. Coffeedant undertook desk research only. Replace the self-reference at the legacy source anchor with the US maker’s chart. Preserve the original publication date, scores, media, full source history, section IDs and owners-reddit-title heading. The batch owner manages publication, live check and Search Console outcomes.

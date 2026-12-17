@@ -1004,8 +1004,8 @@ export const reviewMediaUpgrades: Record<string, ReviewMediaSeed[]> = {
     [
       {
         src: 'https://assets.4flow.cloud/WEB_LPSMCS01EU_01.jpg.jpg?pEFs=cVY2M1MyN1ZOMFFadEQ5ZlVOMzhVOGpvT2I2eUJJYXYva3BZYmJWLy9RcEhYeUpLTDNYdVdRREZWcG01UXZDTGdZTzBlZXJBcGxPd093aEo2RTZwTlRZZkhsN3RiVDBIK01EK0lkekJmV0paT01rMTZwTTdYWkpYS1NaS1RmNVo4NHRnekhtZHNCZXBHQWphNHhRR1dmLy94ZGdHTzJkeHo1cy9KOFl0YWR3PQ',
-        alt: 'La Pavoni official front view of the stainless Mini Cellini with E61 group, steam wand and boiler manometer',
-        caption: 'The exact-model front view confirms the E61 lever, separate steam and hot-water controls, and one boiler manometer. It does not establish brew pressure or temperature.',
+        alt: 'La Pavoni official front view of the stainless Mini Cellini with E61 group, steam wand and pump pressure gauge',
+        caption: 'The lever starts and stops the pump. The dial shows pump pressure during extraction. The light indicates when the machine is ready.',
         width: 1300, height: 1300,
       },
       {
